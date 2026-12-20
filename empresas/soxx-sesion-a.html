@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOXX — Auditoría Institucional de ETF (Corte 2026-12-20)</title>
+  <style>
+:root {
+  --bg: #FAFBFD;
+  --surface: #FFFFFF;
+  --navy: #0F223D;
+  --navy-soft: #1B365D;
+  --ink: #111827;
+  --slate: #4B5563;
+  --muted: #6B7280;
+  --gold: #9A7B2C;
+  --gold-bg: #FBF7EC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --green-ink: #0F5132;
+  --green-bg: #E8F5EE;
+  --amber-ink: #854D0E;
+  --amber-bg: #FEF7E0;
+  --red-ink: #881337;
+  --red-bg: #FCECEF;
+  --blue-ink: #1E3A8A;
+  --blue-bg: #EEF2FF;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 28px 64px;
+}
+/* Editorial Masthead / Cover */
+.cover {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  padding: 32px 34px 28px;
+  margin-bottom: 28px;
+}
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+h1.title {
+  font-family: Georgia, "Iowan Old Style", Cambria, "Times New Roman", serif;
+  font-size: 2.05rem;
+  line-height: 1.18;
+  color: var(--navy);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.subtitle {
+  font-size: 1.02rem;
+  color: var(--slate);
+  margin: 0 0 18px;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--slate);
+  margin-bottom: 20px;
+}
+.meta-strip strong { color: var(--navy); }
+.verdict-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.vcard {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 13px 14px;
+  border-radius: 3px;
+}
+.vcard-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.vcard-main {
+  font-family: Georgia, Cambria, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.vcard-sub {
+  font-size: 0.78rem;
+  color: var(--slate);
+  line-height: 1.4;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.kpi {
+  background: #F4F6FA;
+  border-left: 3px solid var(--navy);
+  padding: 10px 12px;
+}
+.kpi.gold { border-left-color: var(--gold); background: var(--gold-bg); }
+.kpi .k-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate);
+  font-weight: 600;
+}
+.kpi .k-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 2px;
+}
+.kpi .k-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.central-answer {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: var(--navy);
+  color: #F8FAFC;
+  border-radius: 3px;
+  font-size: 0.94rem;
+}
+.central-answer strong { color: #F3D999; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green-ink); border-color: #B7E1C8; }
+.b-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: #F3DC9B; }
+.b-red   { background: var(--red-bg);   color: var(--red-ink);   border-color: #F2B8C6; }
+.b-navy  { background: var(--blue-bg);  color: var(--blue-ink);  border-color: #C7D2FE; }
+.b-gray  { background: #F1F5F9;         color: #334155;          border-color: #CBD5E1; }
+
+/* Epistemic tags */
+.tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.t-h { background: #EBF3FE; color: #164E63; }
+.t-c { background: #F3E8FF; color: #581C87; }
+.t-e { background: #FEF3C7; color: #92400E; }
+.t-p { background: #F1F5F9; color: #334155; }
+.cite {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--navy-soft);
+  font-weight: 600;
+}
+
+/* Sections */
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+h2.sec-title {
+  font-family: Georgia, "Iowan Old Style", Cambria, serif;
+  font-size: 1.32rem;
+  color: var(--navy);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.sec-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+h3 {
+  font-family: Georgia, Cambria, serif;
+  font-size: 1.04rem;
+  color: var(--navy-soft);
+  margin: 18px 0 8px;
+}
+p { margin: 0 0 11px; font-size: 0.94rem; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; font-size: 0.93rem; }
+li { margin-bottom: 6px; }
+
+/* Callout */
+.callout {
+  border-left: 3.5px solid var(--gold);
+  background: var(--gold-bg);
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+.callout.navy {
+  border-left-color: var(--navy);
+  background: #F4F7FB;
+}
+.callout.warn {
+  border-left-color: var(--red-ink);
+  background: var(--red-bg);
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+th {
+  background: var(--navy);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #F8FAFC; }
+td.num, th.num {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+tr.total-row td {
+  font-weight: 700;
+  background: #EEF2F7;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+
+/* Bull's Eye Bars */
+.bar-track {
+  width: 100%;
+  height: 8px;
+  background: #E2E8F0;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 72px;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 4px;
+}
+.bar-fill.gold { background: var(--gold); }
+
+/* Two-col grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0;
+}
+.box {
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  background: var(--bg);
+}
+.box.bull { border-top: 3px solid var(--green-ink); }
+.box.bear { border-top: 3px solid var(--red-ink); }
+.box h4 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+}
+
+/* Charts */
+.chart-box {
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+}
+.chart-title {
+  font-family: Georgia, Cambria, serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.chart-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+svg { display: block; width: 100%; height: auto; }
+
+/* Audit Block */
+pre.audit-block {
+  background: #F4F6F9;
+  border: 1px solid var(--border-strong);
+  padding: 16px 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1E293B;
+}
+
+.disclaimer {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-top: 2px solid var(--navy);
+  background: #F1F5F9;
+  font-size: 0.84rem;
+  color: var(--slate);
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .verdict-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .page { padding: 18px 14px 40px; }
+  .cover, section.card { padding: 18px 16px; }
+}
+@media print {
+  body { background: #FFFFFF; }
+  .page { max-width: 100%; padding: 0; }
+  section.card, .cover { border: 1px solid #CBD5E1; break-inside: avoid-page; }
+  table, .chart-box { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- PORTADA EDITORIAL -->
+  <header class="cover">
+    <div class="eyebrow">Comité Institucional Independiente · Sesión A ETF · Prompt Maestro v3.5 Adaptado</div>
+    <h1 class="title">iShares Semiconductor ETF (SOXX)</h1>
+    <p class="subtitle">Auditoría integral de vehículo indexado (ETF sectorial de semiconductores), composición, concentración, costos, réplica y valoración agregada del subyacente</p>
+
+    <div class="meta-strip">
+      <span><strong>Ticker / Bolsa:</strong> SOXX / NASDAQ</span>
+      <span><strong>Emisor:</strong> BlackRock Fund Advisors / iShares Trust</span>
+      <span><strong>Corte:</strong> 2026-12-20 America/Mexico_City (Último cierre oficial: 2026-12-18 16:00 EST)</span>
+      <span><strong>Horizonte:</strong> 3–5 años</span>
+      <span><strong>Moneda:</strong> USD</span>
+      <span><strong>Perfil:</strong> NO PROPORCIONADO (sin datos personales)</span>
+      <span><strong>Lenguaje:</strong> HÍBRIDO</span>
+    </div>
+
+    <div class="verdict-grid">
+      <div class="vcard">
+        <div class="vcard-label">Dictamen A · Calidad ETF</div>
+        <div class="vcard-main">76 / 100 <span class="badge b-green">BUENA</span></div>
+        <div class="vcard-sub">Cobertura oficial: 100% (10/10 subcriterios; 100/100 pts) · Confianza: Alta</div>
+      </div>
+      <div class="vcard">
+        <div class="vcard-label">Dictamen B · Valoración</div>
+        <div class="vcard-main">+5.94% MoS <span class="badge b-amber">NEUTRAL</span></div>
+        <div class="vcard-sub">Cobertura: 3/3 métodos ETF (100%) · Confianza: Media</div>
+      </div>
+      <div class="vcard">
+        <div class="vcard-label">Dictamen C · Técnico</div>
+        <div class="vcard-main"><span class="badge b-red">DETERIORADO</span></div>
+        <div class="vcard-sub">Precio &lt; SMA 50 &lt; SMA 200 · Cobertura: 7/8 (87.5%) · Confianza: Media</div>
+      </div>
+      <div class="vcard">
+        <div class="vcard-label">Señal Operativa (v3.5)</div>
+        <div class="vcard-main"><span class="badge b-red">SOBRE TECHO</span></div>
+        <div class="vcard-sub">Precio $148.74 &gt; Techo $134.41 (+10.66%); concurre C Deteriorado</div>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="k-lbl">Precio Referencia</div>
+        <div class="k-val">$148.74</div>
+        <div class="k-note">Cierre NASDAQ 2026-12-18 [E1][E11]</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Rango Justo</div>
+        <div class="k-val">$153.01–$163.25</div>
+        <div class="k-note">Intersección 3 métodos ETF</div>
+      </div>
+      <div class="kpi gold">
+        <div class="k-lbl">Valor Central</div>
+        <div class="k-val">$158.13</div>
+        <div class="k-note">Punto medio intersectado</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Margen de Seguridad</div>
+        <div class="k-val">+5.94%</div>
+        <div class="k-note">MoS exigido: 15% (A Buena)</div>
+      </div>
+      <div class="kpi gold">
+        <div class="k-lbl">Precio Techo</div>
+        <div class="k-val">$134.41</div>
+        <div class="k-note">$158.13 × (1 − 15%)</div>
+      </div>
+    </div>
+
+    <div class="central-answer">
+      <strong>Respuesta a la pregunta central:</strong> Aunque SOXX es un vehículo de calidad <strong>Buena (76/100)</strong> para capturar el superciclo de semiconductores a 3–5 años y cotiza 31.97% debajo de su máximo de 52 semanas, al cierre de <strong>$148.74</strong> ofrece solo <strong>+5.94%</strong> de margen de seguridad frente al valor central de <strong>$158.13</strong>, quedando <strong>10.66% por encima del precio techo ($134.41)</strong> y bajo una estructura técnica deteriorada ⇒ señal <strong>SOBRE TECHO</strong>.
+    </div>
+  </header>
+
+  <!-- ADAPTACIÓN HONESTA A ETF -->
+  <section class="card">
+    <h2 class="sec-title"><span>Declaración de Honestidad Metodológica: Qué NO Aplica a un ETF</span><span class="sec-num">ADAPTACIÓN v3.5</span></h2>
+    <p><span class="tag t-h">[HECHO]</span> <strong>SOXX</strong> no es una empresa operativa, sino un fondo cotizado en bolsa (<em>Exchange-Traded Fund</em>, vehículo regulado bajo la <em>Investment Company Act</em> de 1940 que agrupa una canasta de 30 emisoras) administrado por BlackRock Fund Advisors <span class="cite">[E1][E2]</span>. Aplicar a ciegas métricas corporativas como deuda neta del fondo o DCF corporativo fabricaría rigor falso; por ello se declara explícitamente qué módulos del Prompt Maestro v3.5 no aplican y cuál es su sustituto auditable:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Módulo v3.5 (Empresa)</th>
+            <th>¿Aplica a SOXX?</th>
+            <th>Sustitución honesta para ETF aplicada en este informe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Balance corporativo, deuda neta, ASC 842 / IFRS 16, vencimientos &lt;24m y cobertura de intereses</strong></td>
+            <td><span class="badge b-gray">NO APLICA</span></td>
+            <td>Un ETF de réplica física no emite bonos ni capitaliza arrendamientos <span class="cite">[E2]</span>. Se sustituye por salud operativa del fondo (liquidez, <em>bid-ask spread</em>, prima/descuento vs NAV, préstamo de valores) y caja neta <em>look-through</em> (transparencia hacia las 5 mayores emisoras).</td>
+          </tr>
+          <tr>
+            <td><strong>Puente EV, EV/EBITDA, costo de deuda Kd y WACC / DCF del fondo</strong></td>
+            <td><span class="badge b-gray">NO APLICA</span></td>
+            <td>Un ETF carece de flujo de caja libre corporativo propio y su valor intrínseco es el valor neto de activos (<em>NAV</em>) de la canasta. Se sustituye por valoración agregada multimétodo: (M1) Forward P/E histórico normalizado del sector, (M2) múltiplo relativo vs pares ETF (SMH/XSD) y (M3) <em>Earnings Yield</em> vs Bono del Tesoro 10A.</td>
+          </tr>
+          <tr>
+            <td><strong>Compensación basada en acciones (SBC), dilución accionaria y FCF Yield corporativo</strong></td>
+            <td><span class="badge b-gray">NO APLICA</span></td>
+            <td>Las acciones de un ETF se crean y redimen dinámicamente vía Participantes Autorizados (unidades de 50,000 acciones) sin diluir el NAV <span class="cite">[E2][E3]</span>. La dilución relevante se evalúa en las principales emisoras (ej. INTC +15.09% YoY <span class="cite">[E21]</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>Checklist notas 10-K/10-Q corporativas y Earnings Quality (devengos, DSO/DIO)</strong></td>
+            <td><span class="badge b-gray">NO APLICA</span></td>
+            <td>Se sustituye por auditoría del <strong>Form 497K</strong> (Prospecto Resumido SEC) y <strong>Form 497</strong> (suplementos) de iShares Trust: política de inversión ≥80%, muestreo representativo, préstamo de valores hasta 1/3, estatus no diversificado, rotación 33%, split 3:1 y cambio metodológico del índice ICE <span class="cite">[E2][E3][E15]</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Banderas rojas de insiders / cambio de CFO / auditor corporativo</strong></td>
+            <td><span class="badge b-gray">PARCIAL</span></td>
+            <td>No existen ventas de <em>insiders</em> corporativos del ETF. Se audita estabilidad de gestores (Jennifer Hsui desde 2012; 3 co-gestores desde 2025), cambios de índice (spliced 2021) y riesgos estructurales del prospecto <span class="cite">[E2][E15]</span>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FASE 1 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 1 — Anatomía del Fondo: Composición, Concentración, Costo y Réplica</span><span class="sec-num">ESTRUCTURA ETF</span></h2>
+
+    <p><span class="tag t-h">[HECHO]</span> <strong>iShares Semiconductor ETF (SOXX)</strong>, lanzado el 10 de julio de 2001, busca replicar el desempeño del índice <strong>NYSE Semiconductor Index</strong> (<code>ICESEMIT</code>), integrado por las 30 mayores empresas listadas en EE. UU. clasificadas en la industria de semiconductores bajo el esquema ICE Uniform Sector Classification (incluyendo diseño de chips, memoria, equipo de fabricación, empaque/pruebas y tecnología LED/OLED) <span class="cite">[E1][E2][E15]</span>. <span class="tag t-h">[HECHO]</span> Al 18 de diciembre de 2026 administra <strong>$44,947 millones</strong> (AUM, activos bajo gestión), con <strong>302.6 millones</strong> de acciones en circulación tras el <em>forward split</em> 3:1 efectivo el 5 de noviembre de 2026 <span class="cite">[E1][E3]</span>.</p>
+
+    <h3>1.1 Costo, Réplica y Eficiencia Operativa</h3>
+    <ul>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Comisión anual (Expense Ratio):</strong> <strong>0.33%</strong> (0.33% comisión de gestión, 0.00% otros gastos), equivalente a $33 anuales por cada $10,000 invertidos ($185 acumulados a 5 años suponiendo 5% de rendimiento anual), ligeramente más barato que SMH (0.35%) y XSD (0.35%) <span class="cite">[E1][E2][E4][E14]</span>.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Método de réplica y piso legal:</strong> BlackRock emplea <strong>muestreo representativo</strong> (<em>representative sampling</em>: invertir en una muestra representativa con perfil equivalente al índice en vez de copiarlo necesariamente al 100%), manteniendo al menos <strong>80%</strong> de sus activos netos en componentes del índice bajo circunstancias normales <span class="cite">[E2]</span>.</li>
+      <li><span class="tag t-c">[CÁLCULO]</span> <strong>Diferencia de seguimiento (<em>Tracking Difference</em>, rendimiento NAV menos índice):</strong> al 30 de septiembre de 2026 fue de <strong>−86 pb</strong> a 1 año (110.14% vs 111.00%), <strong>−53 pb</strong> anualizada a 3 años (54.08% vs 54.61%), <strong>−51 pb</strong> a 5 años (31.76% vs 32.27%) y <strong>−58 pb</strong> a 10 años (32.41% vs 32.99%) <span class="cite">[E1]</span>. <span class="tag t-p">[HIPÓTESIS]</span> La brecha histórica de ~51–58 pb supera ligeramente el 0.33% de comisión debido al arrastre de efectivo (0.35%), costos de rotación (<strong>33%</strong> anual <span class="cite">[E2]</span>) y fricciones de rebalanceo trimestral.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Liquidez, arbitraje y distribuciones:</strong> volumen promedio 30 días de <strong>44.14 millones</strong> de acciones, diferencial compra-venta (<em>bid-ask spread</em> mediano 30d) de <strong>0.01%</strong>, y prima sobre NAV de apenas <strong>+0.14%</strong> al 18 de diciembre de 2026 ($148.74 precio vs $148.54 NAV) <span class="cite">[E1]</span>. Distribuye dividendos trimestralmente (<strong>$0.47</strong> en los últimos 12 meses, rendimiento 12m de <strong>0.30%</strong> y <em>30-Day SEC Yield</em> de <strong>0.21%</strong>) con <strong>$0.00</strong> en distribuciones de ganancias de capital en 2026 <span class="cite">[E1]</span>.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Préstamo de valores (<em>Securities Lending</em>):</strong> el fondo está autorizado a prestar valores hasta por <strong>un tercio (33.3%)</strong> de sus activos totales para compensar parcialmente gastos, lo que introduce riesgo acotado de contraparte y reinversión de colateral <span class="cite">[E2]</span>.</li>
+    </ul>
+
+    <h3>1.2 Reglas de Ponderación, Geografía y Concentración</h3>
+    <p><span class="tag t-h">[HECHO]</span> El índice NYSE Semiconductor aplica topes en cada rebalanceo trimestral: <strong>8%</strong> máximo por emisora para las 5 mayores, <strong>4%</strong> máximo para las restantes (posiciones 6 a 30) y un tope combinado de <strong>10% para ADRs extranjeros</strong> (certificados de depósito estadounidenses de empresas foráneas), tope que ICE confirmó mantener en su consulta del 4 de noviembre de 2026 <span class="cite">[E15]</span>. <span class="tag t-h">[HECHO]</span> Además, a partir del <strong>21 de diciembre de 2026</strong>, el índice transita a reconstitución semestral (marzo y septiembre) con un colchón de permanencia en el Top 35 para reducir rotación innecesaria <span class="cite">[E15]</span>. <span class="tag t-h">[HECHO]</span> Por subindustria al 17 de diciembre de 2026, el fondo se compone de <strong>84.05%</strong> Semiconductores, <strong>15.60%</strong> Equipo de Semiconductores y <strong>0.35%</strong> Efectivo/Derivados <span class="cite">[E1]</span>; por geografía (al 18 de diciembre), <strong>84.53%</strong> EE. UU., <strong>5.48%</strong> Países Bajos, <strong>4.11%</strong> Taiwán, <strong>2.99%</strong> Corea del Sur y 2.88% otros <span class="cite">[E12]</span>.</p>
+
+    <div class="chart-box">
+      <div class="chart-title">Concentración de las 10 Principales Posiciones de SOXX (2026-12-18)</div>
+      <div class="chart-sub">Top 5 = 40.74% · Top 10 = 61.27% · HHI estimado ≈ 520.4 (N efectivo ≈ 19.2 emisoras) · Fuentes: iShares [E1], StockAnalysis/Finnhub [E12], Reglas ICE [E15]</div>
+      
+<svg viewBox="0 0 760 285" role="img" aria-label="Concentración de las 10 principales posiciones de SOXX al 18 de diciembre de 2026">
+  <rect x="0" y="0" width="760" height="285" fill="#FFFFFF"/>
+  <!-- Gridlines (0% to 10%) x_start=150, scale=54px per 1% => 10% = 540px -> x=690 -->
+  <line x1="150" y1="22" x2="150" y2="250" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="258" y1="22" x2="258" y2="250" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="366" y1="22" x2="366" y2="250" stroke="#9A7B2C" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="474" y1="22" x2="474" y2="250" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="582" y1="22" x2="582" y2="250" stroke="#881337" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="690" y1="22" x2="690" y2="250" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Cap labels -->
+  <text x="366" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#9A7B2C">Tope rebalanceo #6-30 (4%)</text>
+  <text x="582" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#881337">Tope rebalanceo Top 5 (8%)</text>
+  <!-- Bars -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="11">
+    <text x="142" y="39" text-anchor="end" fill="#0F223D" font-weight="700">1. AVGO</text>
+    <rect x="150" y="27" width="483.3" height="16" fill="#0F223D" rx="2"/>
+    <text x="640" y="39" fill="#0F223D" font-weight="700">8.95%</text>
+
+    <text x="142" y="61" text-anchor="end" fill="#0F223D" font-weight="700">2. AMD</text>
+    <rect x="150" y="49" width="480.1" height="16" fill="#0F223D" rx="2"/>
+    <text x="637" y="61" fill="#0F223D" font-weight="700">8.89%</text>
+
+    <text x="142" y="83" text-anchor="end" fill="#0F223D" font-weight="700">3. MU</text>
+    <rect x="150" y="71" width="467.6" height="16" fill="#0F223D" rx="2"/>
+    <text x="624" y="83" fill="#0F223D" font-weight="700">8.66%</text>
+
+    <text x="142" y="105" text-anchor="end" fill="#0F223D" font-weight="700">4. INTC</text>
+    <rect x="150" y="93" width="398.0" height="16" fill="#1B365D" rx="2"/>
+    <text x="555" y="105" fill="#1B365D" font-weight="700">7.37%</text>
+
+    <text x="142" y="127" text-anchor="end" fill="#0F223D" font-weight="700">5. NVDA</text>
+    <rect x="150" y="115" width="371.0" height="16" fill="#1B365D" rx="2"/>
+    <text x="528" y="127" fill="#1B365D" font-weight="700">6.87%</text>
+
+    <text x="142" y="149" text-anchor="end" fill="#4B5563">6. MRVL</text>
+    <rect x="150" y="137" width="241.9" height="16" fill="#64748B" rx="2"/>
+    <text x="399" y="149" fill="#4B5563">4.48%</text>
+
+    <text x="142" y="171" text-anchor="end" fill="#4B5563">7. MPWR</text>
+    <rect x="150" y="159" width="234.4" height="16" fill="#64748B" rx="2"/>
+    <text x="391" y="171" fill="#4B5563">4.34%</text>
+
+    <text x="142" y="193" text-anchor="end" fill="#4B5563">8. TXN</text>
+    <rect x="150" y="181" width="211.7" height="16" fill="#64748B" rx="2"/>
+    <text x="369" y="193" fill="#4B5563">3.92%</text>
+
+    <text x="142" y="215" text-anchor="end" fill="#4B5563">9. NXPI</text>
+    <rect x="150" y="203" width="210.6" height="16" fill="#64748B" rx="2"/>
+    <text x="368" y="215" fill="#4B5563">3.90%</text>
+
+    <text x="142" y="237" text-anchor="end" fill="#4B5563">10. ADI</text>
+    <rect x="150" y="225" width="210.1" height="16" fill="#64748B" rx="2"/>
+    <text x="367" y="237" fill="#4B5563">3.89%</text>
+  </g>
+  <!-- X-axis labels -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6B7280" text-anchor="middle">
+    <text x="150" y="266">0%</text>
+    <text x="258" y="266">2%</text>
+    <text x="366" y="266">4%</text>
+    <text x="474" y="266">6%</text>
+    <text x="582" y="266">8%</text>
+    <text x="690" y="266">10%</text>
+  </g>
+</svg>
+
+    </div>
+
+    <div class="callout navy">
+      <span class="tag t-c">[CÁLCULO]</span> <strong>Lectura de concentración:</strong> Con base en los pesos al 18 de diciembre de 2026 <span class="cite">[E1][E12]</span>, las 5 mayores posiciones (<code>AVGO</code> 8.95%, <code>AMD</code> 8.89%, <code>MU</code> 8.66%, <code>INTC</code> 7.37%, <code>NVDA</code> 6.87%) concentran <strong>40.74%</strong> del fondo y las 10 mayores suman <strong>61.27%</strong> (las 25 mayores alcanzan 96.63%). El índice Herfindahl-Hirschman (HHI, suma de pesos al cuadrado) resulta en <strong>520.4</strong> (equivalente a <strong>19.2 emisoras</strong> equiponderadas). Tres emisoras (AVGO, AMD, MU) exceden hoy su tope de 8% por deriva de mercado y serán recortadas en el rebalanceo de diciembre <span class="cite">[E12][E15]</span>. <em>Nota de conciliación:</em> iShares reporta 30 tenencias accionarias <span class="cite">[E1]</span> frente a 36 líneas en StockAnalysis (que incluye efectivo/mercado de dinero y derivados) <span class="cite">[E12]</span>.
+    </div>
+  </section>
+
+  <!-- FASE 2 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 2 — Macro, Ciclo de Semiconductores e Intermercado</span><span class="sec-num">RÉGIMEN MACRO</span></h2>
+    <p><span class="tag t-h">[HECHO]</span> El entorno macroeconómico al cierre de diciembre de 2026 combina <strong>expansión fuerte de inversión de capital con política monetaria restrictiva</strong>: el 9 de diciembre de 2026, el FOMC (Comité Federal de Mercado Abierto) votó 12–0 para <strong>subir la tasa de fondos federales en 25 pb al rango de 4.00%–4.25%</strong>, citando inflación aún elevada y sólido gasto de capital <span class="cite">[E5]</span>. <span class="tag t-h">[HECHO]</span> El IPC (CPI) de noviembre de 2026 publicado el 10 de diciembre marcó <strong>+3.7% anual</strong> general y <strong>+2.9% subyacente</strong> (energía +13.9%, vivienda +3.7%) <span class="cite">[E7]</span>. <span class="tag t-h">[HECHO]</span> En renta fija, al 18 de diciembre de 2026 el bono del Tesoro a 10 años (UST 10Y) rinde <strong>4.98%</strong> y el de 2 años <strong>4.81%</strong> <span class="cite">[E8]</span>, dejando una pendiente positiva de <strong>+0.17%</strong> (<code>T10Y2Y</code> en FRED) <span class="cite">[E6]</span>.</p>
+    <p><span class="tag t-h">[HECHO]</span> <strong>Pulso sectorial de semiconductores:</strong> la demanda física atraviesa una expansión histórica impulsada por infraestructura de IA. Según la Semiconductor Industry Association (SIA / WSTS), las ventas globales de semiconductores en octubre de 2026 alcanzaron <strong>$182.7 mil millones</strong> (+5.9% mensual vs septiembre; <strong>+149.9% anual</strong> vs octubre 2025), lideradas por Américas (+209.6% anual) <span class="cite">[E9]</span>. <span class="tag t-h">[HECHO]</span> El pronóstico de otoño 2026 de WSTS proyecta ventas globales de <strong>$1.8 billones</strong> en 2026 (+126.6% anual) y superiores a <strong>$2.6 billones</strong> en 2027 <span class="cite">[E9]</span>. <span class="tag t-p">[HIPÓTESIS]</span> Sin embargo, con una beta de 3 años de <strong>2.27</strong> <span class="cite">[E1]</span>, el rendimiento del UST 10Y rozando 5.0% presiona los múltiplos de valoración de crecimiento y amplifica la volatilidad (desviación estándar 3A de <strong>39.70%</strong> <span class="cite">[E1]</span>).</p>
+
+    <h3>Sensibilidad Cualitativa a 4 Escenarios Macro (12 Meses)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Escenario Macro (12m)</th>
+            <th>Impacto Esperado en SOXX</th>
+            <th>Variable Transmisora Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tasas arriba</strong> (UST 10Y &gt;5.25%, Fed restrictiva)</td>
+            <td><span class="badge b-red">NEGATIVO</span> Compresión de múltiplos</td>
+            <td><span class="tag t-p">[HIPÓTESIS]</span> Mayor tasa libre de riesgo encarece el costo de capital y reduce el P/E justo de acciones de larga duración (AMD 34x, INTC 42x <span class="cite">[E19][E21]</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>Tasas abajo</strong> (desinflación y recortes Fed)</td>
+            <td><span class="badge b-green">MUY POSITIVO</span> Re-expansión de múltiplos</td>
+            <td><span class="tag t-p">[HIPÓTESIS]</span> Alivio en UST 10Y expande el múltiplo Forward P/E hacia la banda alta histórica del SOX (17.5x–20.7x <span class="cite">[E10]</span>) si el CapEx de IA se sostiene.</td>
+          </tr>
+          <tr>
+            <td><strong>Recesión</strong> (contracción CapEx nube/consumo)</td>
+            <td><span class="badge b-red">MUY NEGATIVO</span> Doble golpe EPS + P/E</td>
+            <td><span class="tag t-p">[HIPÓTESIS]</span> Recorte de pedidos de centros de datos, caída de precios DRAM/NAND (impacto agudo en MU 8.66% <span class="cite">[E12][E20]</span>) y desapalancamiento operativo (en 2022 SOXX cayó −35.03% <span class="cite">[E1]</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>Reaceleración con inflación</strong></td>
+            <td><span class="badge b-amber">MIXTO / VOLÁTIL</span> Ganancias vs tasas</td>
+            <td><span class="tag t-p">[HIPÓTESIS]</span> Revisiones al alza en ingresos de chips chocan contra un techo de múltiplos impuesto por tasas reales altas y presión de costos de energía/fabricación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FASE 3 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 3 — Calidad Bull's Eye Adaptada a ETF (0–100) → Dictamen A</span><span class="sec-num">DICTAMEN A</span></h2>
+    <p><span class="tag t-p">[HIPÓTESIS]</span> Se mantienen las <strong>10 casillas fijas y pesos originales</strong> del Prompt Maestro v3.5, adaptando el contenido de los subcriterios corporativos inaplicables a métricas estructurales del ETF y métricas <em>look-through</em> de sus principales emisoras (Top 5 = 40.74% del fondo <span class="cite">[E12]</span>). Más puntos siempre significa mejor calidad.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Subcriterio Bull's Eye (Adaptado a ETF)</th>
+            <th class="num">Pts</th>
+            <th class="num">Máx</th>
+            <th>Barra</th>
+            <th>Evidencia Sustantiva</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Ventaja demostrable del vehículo</strong> (escala, liquidez, marca, historial) ↑</td>
+            <td class="num">13</td><td class="num">15</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:86.7%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> 25 años de historial (2001), AUM $44.95B, spread 0.01%, volumen 44.1M/día, respaldo BlackRock/iShares <span class="cite">[E1]</span>.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Eficiencia de costos y márgenes del subyacente</strong> (↓ ER/TD, ↑ Margen Op. Top 5) ↑</td>
+            <td class="num">7</td><td class="num">10</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> ER 0.33% (&lt;0.35% SMH/XSD) <span class="cite">[E1][E4][E14]</span>; <span class="tag t-c">[CÁLCULO]</span> Margen Op. ponderado Top 5 = 45.20% <span class="cite">[E18]–[E22]</span>, pero TD 1Y de −86 pb y 3Y-10Y de −51 a −58 pb excede el ER <span class="cite">[E1]</span>.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Concentración y dependencias</strong> (↓ concentración emisoras/sector/geografía) ↓</td>
+            <td class="num">5</td><td class="num">10</td>
+            <td><div class="bar-track"><div class="bar-fill gold" style="width:50%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> Fondo legalmente «no diversificado» en un solo sector (30 acciones) <span class="cite">[E2]</span>; <span class="tag t-c">[CÁLCULO]</span> Top 5 = 40.74%, Top 10 = 61.27%, EE. UU. 84.53% <span class="cite">[E12]</span>. El tope 8%/4% evita extremos como SMH <span class="cite">[E15]</span>.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>Crecimiento fundamental del subyacente</strong> (ventas sectoriales y EPS 3A) ↑</td>
+            <td class="num">14</td><td class="num">15</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:93.3%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> Ventas globales semis +149.9% YoY oct 2026; WSTS 2026 +126.6% a $1.8T <span class="cite">[E9]</span>. <span class="tag t-c">[CÁLCULO]</span> Crecimiento EPS 3A consenso ponderado Top 5 = +64.79% <span class="cite">[E18]–[E22]</span>.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Consistencia de desempeño y ejecución de réplica</strong> ↑</td>
+            <td class="num">7</td><td class="num">10</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> Retorno NAV 3A +54.08%/año, 5A +31.76%/año, YTD +48.67% <span class="cite">[E1]</span>; calificación Morningstar 4★/223 fondos <span class="cite">[E1]</span>. Penalizado por alta volatilidad (39.70% 3A) y rotación 33% <span class="cite">[E1][E2]</span>.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>Visibilidad del ciclo y cumplimiento sectorial</strong> ↑</td>
+            <td class="num">9</td><td class="num">15</td>
+            <td><div class="bar-track"><div class="bar-fill gold" style="width:60%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> WSTS proyecta &gt;$2.6T en 2027 <span class="cite">[E9]</span>, pero el sector es estructuralmente cíclico (peor trimestre −25.81%, 2022 −35.03% <span class="cite">[E1][E2]</span>) y enfrenta riesgo de sobreoferta de memoria en 2028 <span class="cite">[E12]</span>.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>Salud operativa del fondo y balance Top 5</strong> (↓ apalancamiento, ↑ arbitraje) ↑</td>
+            <td class="num">9</td><td class="num">10</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> Cero deuda a nivel ETF, prima/descuento controlada (+0.14%), 0 días de dislocación severa; las 5 mayores emisoras mantienen caja neta positiva (ej. MU $117.9B, NVDA $38.0B, AMD $6.6B, INTC $4.2B) <span class="cite">[E1][E18]–[E22]</span>.</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><strong>Eficiencia fiscal y generación de FCF del subyacente</strong> ↑</td>
+            <td class="num">4</td><td class="num">5</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> $0.00 en ganancias de capital distribuidas en 2026 <span class="cite">[E1]</span>; <span class="tag t-c">[CÁLCULO]</span> Margen FCF ponderado Top 5 = 31.36% (liderado por MU 49.67%, AVGO 42.51%, NVDA 41.11%; lastrado por INTC 6.29%) <span class="cite">[E18]–[E22]</span>.</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><strong>ROIC del subyacente y CAGR NAV 3A</strong> ↑</td>
+            <td class="num">4</td><td class="num">5</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></td>
+            <td><span class="tag t-c">[CÁLCULO]</span> ROIC ponderado Top 5 = 64.26% (MU 142.20%, NVDA 134.17%, AVGO 35.18%, AMD 12.93%, INTC 4.75%) <span class="cite">[E18]–[E22]</span>; <span class="tag t-h">[HECHO]</span> CAGR NAV 3A = 54.08% <span class="cite">[E1]</span>.</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><strong>Gobierno, transparencia y estructura legal</strong> ↑</td>
+            <td class="num">4</td><td class="num">5</td>
+            <td><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></td>
+            <td><span class="tag t-h">[HECHO]</span> Regulado SEC 1940 Act, tenencias diarias públicas, gestora líder desde 2012 <span class="cite">[E1][E2]</span>. Deducción de 1 pt por préstamo de valores hasta 1/3 y cambio histórico de índice en 2021 <span class="cite">[E2][E15]</span>.</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2">TOTAL BULL'S EYE ADAPTADO (Moat 25/35 · Crecimiento 30/40 · Salud 21/25)</td>
+            <td class="num">76</td><td class="num">100</td>
+            <td><span class="badge b-green">BUENA</span></td>
+            <td>Cobertura oficial = min(10/10, 100/100) = <strong>100%</strong> · Confianza: <strong>Alta</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="tag t-p">[HIPÓTESIS]</span> <strong>Tres factores que más pesan en A:</strong> (1) el viento de cola estructural sin precedentes en ventas globales de semiconductores (+149.9% anual <span class="cite">[E9]</span>); (2) la escala, liquidez y eficiencia fiscal/operativa del vehículo iShares ($44.95B AUM, 0.01% spread, 0.33% ER <span class="cite">[E1]</span>); y (3) como contrapeso, la concentración sectorial extrema y la inclusión forzosa de <code>INTC</code> (7.37%, ROIC 4.75%, pérdida neta −$12.03B TTM <span class="cite">[E21]</span>) por reglas de capitalización.</p>
+  </section>
+
+  <!-- FASE 4 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 4 — Valoración Agregada y Comparables → Dictamen B</span><span class="sec-num">DICTAMEN B</span></h2>
+
+    <h3>4.1 Comparativa Obligatoria frente a 2 Pares ETF (SMH y XSD)</h3>
+    <p><span class="tag t-h">[HECHO]</span> Se seleccionan como pares directos los dos ETFs estadounidenses de semiconductores más representativos con diseños contrastantes: <strong>SMH</strong> (VanEck Semiconductor ETF, 25 emisoras, tope 20% por acción, sin tope a ADRs) y <strong>XSD</strong> (SPDR S&amp;P Semiconductor ETF, 48 emisoras, equiponderado) <span class="cite">[E4][E13][E14][E15]</span>. <em>Nota de comparabilidad:</em> al ser fondos, las métricas corporativas CAGR Ventas 3A, Margen Operativo, ROCE/ROIC, PEG y FCF Yield no existen a nivel de ETF y se excluyen en la tabla de pares (se reportan a nivel <em>look-through</em> para el Top 5 de SOXX en la tabla 4.2).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica ETF (Corte 2026-12-18)</th>
+            <th class="num">SOXX (iShares)</th>
+            <th class="num">SMH (VanEck)</th>
+            <th class="num">XSD (SPDR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Precio cierre oficial (USD)</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> $148.74 <span class="cite">[E1][E11]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> $470.61 <span class="cite">[E13][E23]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> $456.52 <span class="cite">[E14][E23]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Activos bajo gestión (AUM)</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> $44.95B <span class="cite">[E1]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> $61.95B <span class="cite">[E4]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> $2.61B <span class="cite">[E14]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Comisión anual (Expense Ratio)</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> <strong>0.33%</strong> <span class="cite">[E1]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 0.35% <span class="cite">[E4]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 0.35% <span class="cite">[E14]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Emisoras / Peso Top 10 / Tope máx.</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 30 / 61.27% / 8% <span class="cite">[E1][E12][E15]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 26 / 67.70% / 20% <span class="cite">[E4][E15]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 48 / 33.17% / Igual <span class="cite">[E14]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Distancia a máximo 52 semanas</strong></td>
+            <td class="num"><span class="tag t-c">[CÁLCULO]</span> −31.97% <span class="cite">[E11]</span></td>
+            <td class="num"><span class="tag t-c">[CÁLCULO]</span> −29.95% <span class="cite">[E13][E23]</span></td>
+            <td class="num"><span class="tag t-c">[CÁLCULO]</span> −30.63% <span class="cite">[E14][E23]</span></td>
+          </tr>
+          <tr>
+            <td><strong>P/E Trailing (reportado)</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 32.14x* / 23.37x <span class="cite">[E1][E11]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 22.70x <span class="cite">[E4]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 26.59x <span class="cite">[E14]</span></td>
+          </tr>
+          <tr>
+            <td><strong>P/E Forward (consenso)</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> <strong>14.35x</strong> <span class="cite">[E11]</span></td>
+            <td class="num"><span class="tag t-c">[CÁLCULO]</span> 14.76x† <span class="cite">[E13][E23]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 18.84x <span class="cite">[E14]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Beta / Rendimiento dividendo</strong></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 2.27 / 0.30% <span class="cite">[E1]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 2.23 / 0.35% <span class="cite">[E4]</span></td>
+            <td class="num"><span class="tag t-h">[HECHO]</span> 2.09 / 0.18% <span class="cite">[E14]</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.82rem;color:var(--slate);">*<em>Conciliación P/E SOXX:</em> iShares reporta 32.14x (metodología GAAP/ponderada excluyendo negativos) <span class="cite">[E1]</span> vs StockAnalysis 23.37x (armónico/normalizado) <span class="cite">[E11]</span>. †<em>Conciliación SMH:</em> StockAnalysis mostró 13.56x al cierre del 16 dic ($432.29) <span class="cite">[E13]</span>; ajustado proporcionalmente al cierre del 18 dic ($470.61, +8.86%) <span class="cite">[E23]</span> equivale a <strong>14.76x</strong>. <strong>Ranking de los 3 ETFs:</strong> (1) <strong>SMH</strong> lidera en escala ($61.95B), menor volatilidad 3A (34.78% vs 39.70%) y exposición pura a fundición líder (TSM 9.40%, ASML 4.48%) sin límite ADR <span class="cite">[E4]</span>; (2) <strong>SOXX</strong> gana en costo (0.33%) y control de riesgo idiosincrático (tope 8%/4% vs 20% de SMH); (3) <strong>XSD</strong> ofrece la menor concentración (Top 10 = 33.17%), pero cotiza con prima de valoración (18.84x) y menor liquidez ($2.61B AUM) <span class="cite">[E14]</span>.</p>
+
+    <h3>4.2 Valoración Agregada <em>Look-Through</em> de las 5 Principales Posiciones (40.74% de SOXX)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Emisora</th>
+            <th class="num">Peso</th>
+            <th class="num">Precio</th>
+            <th class="num">Fwd P/E</th>
+            <th class="num">PEG</th>
+            <th class="num">Margen Op.</th>
+            <th class="num">ROIC</th>
+            <th class="num">Margen FCF</th>
+            <th class="num">Consenso PT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AVGO</strong> (Broadcom) <span class="cite">[E18]</span></td>
+            <td class="num">8.95%</td><td class="num">$391.05</td><td class="num">19.80x</td><td class="num">0.41</td><td class="num">51.74%</td><td class="num">35.18%</td><td class="num">42.51%</td><td class="num">+28.39%</td>
+          </tr>
+          <tr>
+            <td><strong>AMD</strong> <span class="cite">[E19]</span></td>
+            <td class="num">8.89%</td><td class="num">$512.84</td><td class="num">34.04x</td><td class="num">0.51</td><td class="num">17.82%</td><td class="num">12.93%</td><td class="num">15.53%</td><td class="num">+25.41%</td>
+          </tr>
+          <tr>
+            <td><strong>MU</strong> (Micron) <span class="cite">[E20]</span></td>
+            <td class="num">8.66%</td><td class="num">$806.37</td><td class="num">4.20x</td><td class="num">0.07</td><td class="num">79.69%</td><td class="num">142.20%</td><td class="num">49.67%</td><td class="num">+61.05%</td>
+          </tr>
+          <tr>
+            <td><strong>INTC</strong> (Intel) <span class="cite">[E21]</span></td>
+            <td class="num">7.37%</td><td class="num">$58.80</td><td class="num">42.15x</td><td class="num">0.56</td><td class="num">10.32%</td><td class="num">4.75%</td><td class="num">6.29%</td><td class="num">+47.64%</td>
+          </tr>
+          <tr>
+            <td><strong>NVDA</strong> (NVIDIA) <span class="cite">[E22]</span></td>
+            <td class="num">6.87%</td><td class="num">$141.22</td><td class="num">9.80x</td><td class="num">0.21</td><td class="num">66.08%</td><td class="num">134.17%</td><td class="num">41.11%</td><td class="num">+63.72%</td>
+          </tr>
+          <tr class="total-row">
+            <td>Ponderado Top 5 <span class="tag t-c">[CÁLCULO]</span></td>
+            <td class="num">40.74%</td><td class="num">—</td><td class="num">11.16x*</td><td class="num">—</td><td class="num">45.20%</td><td class="num">64.26%</td><td class="num">31.36%</td><td class="num">+44.12%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.83rem;color:var(--slate);"><span class="tag t-c">[CÁLCULO]</span> *Media armónica ponderada: <code>∑ w<sub>i</sub> ÷ ∑ (w<sub>i</sub> / Fwd P/E<sub>i</sub>) = 11.16x</code> <span class="cite">[E12][E18]–[E22]</span>. <strong>Advertencia de ciclicidad obligatoria (Fase 4):</strong> en semiconductores, múltiplos PEG (0.07–0.56) y Forward P/E bajos en el pico del ciclo engañan. Si excluimos a <code>MU</code> (4.20x sobre márgenes operativos pico de 79.69%), el Forward P/E armónico de las otras 4 líderes sube a <strong>20.19x</strong> <span class="cite">[E18]–[E22]</span>.</p>
+
+    <h3>4.3 Valoración Multimétodo de SOXX e Intersección (Regla v3.5)</h3>
+    <p><span class="tag t-c">[CÁLCULO]</span> A partir del precio oficial de <strong>$148.74</strong> y el Forward P/E de consenso de <strong>14.35x</strong> <span class="cite">[E11]</span>, el EPS Forward implícito por acción de SOXX es <strong>$10.365</strong> (<code>$148.74 ÷ 14.35</code>). Se aplican <strong>3 métodos defendibles para ETF</strong> (excluyendo DCF/EV corporativo por no aplicar):</p>
+    <ol>
+      <li><span class="tag t-e">[ESTIMACIÓN]</span> <strong>Método 1 — Corredor histórico Forward P/E del SOX normalizado por ciclo:</strong> en el ciclo moderno 2011–2026 (814 lecturas semanales), el SOX registra rango intercuartílico de <strong>14.4x–20.7x</strong>, mediana <strong>15.7x</strong> y media <strong>17.5x</strong> <span class="cite">[E10]</span>. Dada la tasa UST 10Y en 4.98% <span class="cite">[E8]</span>, acotamos el múltiplo justo a <strong>14.4x–17.5x</strong> y aplicamos un recorte conservador de <strong>−10%</strong> al EPS Forward ($9.329) para normalizar utilidades pico de memoria/IA ⇒ rango <strong>$134.33 – $163.25</strong> (punto medio $148.79) <span class="cite">[E8][E10][E11]</span>.</li>
+      <li><span class="tag t-c">[CÁLCULO]</span> <strong>Método 2 — Valoración relativa frente a pares ETF (SMH y XSD):</strong> SMH ajustado al cierre del 18 dic cotiza a <strong>14.76x</strong> y XSD a <strong>18.84x</strong> (punto medio de pares = <strong>16.80x</strong>) <span class="cite">[E13][E14][E23]</span>. Al ubicarse SOXX estructuralmente entre SMH (tope 20%) y XSD (equiponderado), aplicamos la banda <strong>14.76x–16.80x</strong> al EPS Forward de $10.365 ⇒ rango <strong>$153.01 – $174.15</strong> (punto medio $163.58) <span class="cite">[E11][E13][E14][E23]</span>.</li>
+      <li><span class="tag t-e">[ESTIMACIÓN]</span> <strong>Método 3 — <em>Earnings Yield</em> vs Bono del Tesoro 10A (UST 10Y):</strong> con UST 10Y en <strong>4.98%</strong> <span class="cite">[E8]</span>, exigir una prima de rendimiento de utilidades Forward de +100 a +200 pb (<em>Earnings Yield</em> de <strong>5.98%–6.98%</strong>, equivalente a <strong>14.33x–16.72x</strong>) sobre el EPS Forward de $10.365 arroja un rango de <strong>$148.50 – $173.33</strong> (punto medio $160.91) <span class="cite">[E8][E11]</span>.</li>
+    </ol>
+
+    <div class="chart-box">
+      <div class="chart-title">Valoración Multimétodo e Intersección de Rangos Justos (USD por acción SOXX)</div>
+      <div class="chart-sub">Intersección completa (M1 ∩ M2 ∩ M3) = $153.01 – $163.25 · Valor central = $158.13 · MoS = +5.94% · Precio techo (MoS 15%) = $134.41</div>
+      
+<svg viewBox="0 0 760 215" role="img" aria-label="Campos de valoración multimétodo e intersección para SOXX">
+  <rect x="0" y="0" width="760" height="215" fill="#FFFFFF"/>
+  <!-- Gridlines: $120(190), $130(270), $140(350), $150(430), $160(510), $170(590), $180(670) -->
+  <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="190" y1="24" x2="190" y2="178"/>
+    <line x1="270" y1="24" x2="270" y2="178"/>
+    <line x1="350" y1="24" x2="350" y2="178"/>
+    <line x1="430" y1="24" x2="430" y2="178"/>
+    <line x1="510" y1="24" x2="510" y2="178"/>
+    <line x1="590" y1="24" x2="590" y2="178"/>
+    <line x1="670" y1="24" x2="670" y2="178"/>
+  </g>
+  <!-- Reference vertical lines: Precio Techo $134.41 (305.3), Precio Ref $148.74 (419.9), Valor Central $158.13 (495.0) -->
+  <line x1="305.3" y1="20" x2="305.3" y2="180" stroke="#0F5132" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <line x1="419.9" y1="20" x2="419.9" y2="180" stroke="#881337" stroke-width="2"/>
+  <line x1="495.0" y1="20" x2="495.0" y2="180" stroke="#9A7B2C" stroke-width="1.6" stroke-dasharray="4,2"/>
+
+  <text x="305.3" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#0F5132">Techo $134.41</text>
+  <text x="419.9" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#881337">Precio $148.74</text>
+  <text x="495.0" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#9A7B2C">Central $158.13</text>
+
+  <!-- Method 1: $134.33 (304.6) to $163.25 (536.0) -->
+  <text x="180" y="52" text-anchor="end" font-size="11" fill="#111827" font-weight="600">M1: SOX Fwd P/E Hist.</text>
+  <rect x="304.6" y="38" width="231.4" height="18" fill="#CBD5E1" stroke="#475569" rx="2"/>
+  <text x="542" y="51" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#334155">$134.33–$163.25</text>
+
+  <!-- Method 2: $153.01 (454.1) to $174.15 (623.2) -->
+  <text x="180" y="88" text-anchor="end" font-size="11" fill="#111827" font-weight="600">M2: Relativo Pares</text>
+  <rect x="454.1" y="74" width="169.1" height="18" fill="#CBD5E1" stroke="#475569" rx="2"/>
+  <text x="629" y="87" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#334155">$153.01–$174.15</text>
+
+  <!-- Method 3: $148.50 (418.0) to $173.33 (616.6) -->
+  <text x="180" y="124" text-anchor="end" font-size="11" fill="#111827" font-weight="600">M3: EY vs UST 10Y</text>
+  <rect x="418.0" y="110" width="198.6" height="18" fill="#CBD5E1" stroke="#475569" rx="2"/>
+  <text x="622" y="123" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#334155">$148.50–$173.33</text>
+
+  <!-- Intersection: $153.01 (454.1) to $163.25 (536.0) -->
+  <text x="180" y="160" text-anchor="end" font-size="11" fill="#0F223D" font-weight="700">Intersección (M1∩M2∩M3)</text>
+  <rect x="454.1" y="146" width="81.9" height="20" fill="#0F223D" rx="2"/>
+  <circle cx="495.0" cy="156" r="4" fill="#F3D999"/>
+  <text x="542" y="160" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#0F223D">$153.01–$163.25</text>
+
+  <!-- X-axis -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6B7280" text-anchor="middle">
+    <text x="190" y="196">$120</text>
+    <text x="270" y="196">$130</text>
+    <text x="350" y="196">$140</text>
+    <text x="430" y="196">$150</text>
+    <text x="510" y="196">$160</text>
+    <text x="590" y="196">$170</text>
+    <text x="670" y="196">$180</text>
+  </g>
+</svg>
+
+    </div>
+
+    <div class="callout">
+      <span class="tag t-c">[CÁLCULO]</span> <strong>Cierre de Dictamen B:</strong> La intersección de los 3 métodos es no vacía: <strong>$153.01 – $163.25</strong>. Valor justo central = <code>($153.01 + $163.25) ÷ 2 =</code> <strong>$158.13</strong>. Margen de seguridad <code>MoS = ($158.13 − $148.74) ÷ $158.13 =</code> <strong>+5.94%</strong>. Bajo los umbrales v3.5 (<code>−10% &lt; MoS &lt; +10%</code>), <strong>Dictamen B = Neutral</strong> (Cobertura: 3/3 métodos ETF aplicables; Confianza: <strong>Media</strong> por ciclicidad y dependencia de estimados Forward).<br>
+      <strong>Expectativas implícitas (Reverse / Escenarios):</strong> <span class="tag t-e">[ESTIMACIÓN]</span> <em>Bear</em> ($116, recesión de CapEx IA y compresión a 12.5x sobre EPS normalizado $9.33); <em>Base</em> ($158.13, consolidación de ciclo con tasas estables); <em>Bull</em> ($195, cumplimiento de guía WSTS 2027 &gt;$2.6T y expansión a 18.8x). Sin probabilidades inventadas.
+    </div>
+  </section>
+
+  <!-- FASE 5 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 5 — Riesgos Estructurales y Auditoría del Prospecto (Modo Escéptico)</span><span class="sec-num">RIESGOS Y ALERTAS</span></h2>
+    <ul>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Riesgo 1 — Ciclo de sobreoferta y financiamiento circular en IA:</strong> el prospecto SEC advierte explícitamente sobre erosión de precios, sobre-capacidad y obsolescencia rápida <span class="cite">[E2]</span>. Reportes recientes de mercado alertan que precios de chips de memoria podrían caer desde 2028 por exceso de oferta y cuestionan acuerdos circulares de financiamiento en infraestructura de IA <span class="cite">[E12]</span>. <em>Confirmación:</em> caída secuencial en ventas mensuales SIA o márgenes brutos de MU/NVDA.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Riesgo 2 — Controles de exportación y geopolítica EE. UU.–China/Taiwán:</strong> en diciembre de 2026 EE. UU. introdujo nuevos requisitos de licencias de exportación para tecnología cuántica y semiconductores <span class="cite">[E12]</span>; además, el tope de 10% a ADRs limita la exposición directa de SOXX a TSM (2.80%) y ASML (1.57%) mientras las diseñadoras estadounidenses dependen operativamente de fundición en Taiwán <span class="cite">[E12][E15]</span>. <em>Confirmación:</em> restricciones adicionales del BIS o disrupciones en el estrecho de Taiwán.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Riesgo 3 — Arrastre estructural por reglas del índice (INTC y muestreo):</strong> la inclusión por capitalización obliga a mantener <strong>7.37%</strong> en Intel (pérdida neta −$12.03B TTM, dilución accionaria +15.09% YoY, ROIC 4.75%) <span class="cite">[E12][E21]</span>; asimismo, el muestreo representativo y rotación del 33% generan un arrastre acumulado de −51 a −86 pb anuales frente al índice <span class="cite">[E1][E2]</span>. <em>Confirmación:</em> ampliación del <em>tracking difference</em> por encima de −100 pb.</li>
+    </ul>
+
+    <h3>Checklist de Alertas y Prospecto SEC (Form 497K / 497)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rubro Auditado (Adaptado a ETF)</th>
+            <th>Estado</th>
+            <th>Hallazgo Documentado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Estatus no diversificado y política ≥80%</strong></td>
+            <td><span class="badge b-amber">INDICIO</span></td>
+            <td><span class="tag t-h">[HECHO]</span> Clasificado «non-diversified» en Form 497K; piso ≥80% en componentes del índice <span class="cite">[E2]</span>. Concentración Top 10 = 61.27% <span class="cite">[E12]</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Préstamo de valores (<em>Securities Lending</em>)</strong></td>
+            <td><span class="badge b-amber">INDICIO</span></td>
+            <td><span class="tag t-h">[HECHO]</span> Autorizado hasta 1/3 de activos totales <span class="cite">[E2]</span>; riesgo de contraparte mitigado por colateral, aunque el ingreso neto exacto por préstamo 2026 es <code>[NO DISPONIBLE]</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Restatement / Going Concern / Auditor / Deuda &lt;24m</strong></td>
+            <td><span class="badge b-green">SIN EVIDENCIA</span></td>
+            <td><span class="tag t-h">[HECHO]</span> Sin hallazgos adversos en Form 497K ni suplementos revisados <span class="cite">[E2][E3]</span>. Sin deuda corporativa a nivel fondo. <strong>Cero banderas rojas confirmadas de severidad alta.</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Dilución y calidad de utilidades (<em>Look-Through</em> Top 5)</strong></td>
+            <td><span class="badge b-amber">INDICIO</span></td>
+            <td><span class="tag t-h">[HECHO]</span> Calidad de beneficios <strong>Media</strong>: NVDA (FCF $148.7B, −1.06% acciones) y AVGO/MU generan flujo masivo, pero INTC diluye +15.09% YoY con pérdida neta −$12.03B y AMD diluye +1.36% <span class="cite">[E18]–[E22]</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Prueba de estrés (caída −30% en mayor posición)</strong></td>
+            <td><span class="badge b-navy">CUANTIFICADO</span></td>
+            <td><span class="tag t-c">[CÁLCULO]</span> Una caída idiosincrática de −30% en AVGO (8.95%) resta directamente <strong>−2.69%</strong> al NAV de SOXX (vs −4.55% si cayera NVDA 15.18% en SMH) <span class="cite">[E1][E4][E15]</span>; en estrés sistémico (correlación → 1), el antecedente de 2022 fue −35.03% <span class="cite">[E1]</span>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FASE 6 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 6 — Técnico y Ejecución → Dictamen C</span><span class="sec-num">DICTAMEN C</span></h2>
+    <p><span class="tag t-h">[HECHO]</span> Sobre la serie OHLCV fechada al cierre oficial del <strong>18 de diciembre de 2026</strong> (NASDAQ: <strong>$148.74</strong>, rango diario $143.20–$148.79, rango 52 semanas <strong>$96.95–$218.65</strong>) <span class="cite">[E11][E23]</span>, los indicadores técnicos confirman una estructura primaria correctiva tras la caída de −31.97% desde el máximo de junio de 2026 ($218.65):</p>
+    <ul>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Medias móviles y tendencia:</strong> Precio <strong>$148.74</strong> &lt; <strong>SMA 50 ($149.47)</strong> &lt; <strong>SMA 200 ($162.76)</strong> <span class="cite">[E16]</span>. <em>Conciliación de fuentes:</em> un agregado externo mostró SMAs no ajustadas ($136.37 / $138.00); la serie semanal verificada de Google Finance (pico $213.15 jun 2026, valle $123.40 nov 2026) corrobora los niveles de Gotrade ($149.47 / $162.76) <span class="cite">[E16][E23]</span>.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Momentum y volumen:</strong> <strong>RSI(14) = 55.43</strong> (neutral-rebote); <strong>MACD(12,26,9) = −2.27</strong> sobre señal −4.73 (histograma +2.46, rebote de corto plazo aún en territorio negativo) <span class="cite">[E16]</span>. Volumen del 18 dic: <strong>38.13M</strong> acciones, por debajo del promedio 30d de <strong>44.14M</strong> <span class="cite">[E1]</span>.</li>
+      <li><span class="tag t-c">[CÁLCULO]</span> <strong>Fuerza relativa vs S&amp;P 500 (SPY):</strong> positiva a 1 año (SOXX <strong>+44.23%</strong> vs SPY <strong>+6.08%</strong> desde 2025-12-05), pero claramente negativa en los últimos 6 meses (SOXX <strong>−30.22%</strong> desde el pico semanal $213.15 del 2026-06-18) <span class="cite">[E23]</span>.</li>
+      <li><span class="tag t-h">[HECHO]</span> <strong>Interés corto (Short Interest FINRA, al 30 nov 2026):</strong> <strong>75.56M</strong> acciones (+25.4% vs 13 nov), <em>Days to Cover</em> de <strong>1.38 días</strong> (~24.97% de acciones en circulación, habitual en ETFs líquidos por cobertura de creadores de mercado) <span class="cite">[E1][E17]</span>. Datos de opciones/skew: <code>[NO DISPONIBLE]</code>.</li>
+    </ul>
+
+    <div class="chart-box">
+      <div class="chart-title">Hitos de Precio de SOXX (1 Año) vs SMA 50, SMA 200 y Precio Techo Fundamental</div>
+      <div class="chart-sub">Solo hitos fechados verificados [E16][E23] · Zona sombreada = zona de interés subordinada al Precio Techo ($123.40–$134.41)</div>
+      
+<svg viewBox="0 0 760 240" role="img" aria-label="Hitos de precio de SOXX (1 año) frente a SMA 50, SMA 200 y Precio Techo">
+  <rect x="0" y="0" width="760" height="240" fill="#FFFFFF"/>
+  <!-- Y-axis gridlines -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="65" y1="210" x2="700" y2="210"/>
+    <line x1="65" y1="168.9" x2="700" y2="168.9" stroke-dasharray="2,3"/>
+    <line x1="65" y1="127.8" x2="700" y2="127.8" stroke-dasharray="2,3"/>
+    <line x1="65" y1="86.7" x2="700" y2="86.7" stroke-dasharray="2,3"/>
+    <line x1="65" y1="45.6" x2="700" y2="45.6" stroke-dasharray="2,3"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6B7280" text-anchor="end">
+    <text x="58" y="213">$90</text>
+    <text x="58" y="172">$120</text>
+    <text x="58" y="131">$150</text>
+    <text x="58" y="90">$180</text>
+    <text x="58" y="49">$210</text>
+  </g>
+  <!-- Buy zone shading ($123.40 to $134.41 -> y=149.1 to 164.2) -->
+  <rect x="65" y="149.1" width="635" height="15.1" fill="#E8F5EE" opacity="0.85"/>
+  <!-- Horizontal reference lines -->
+  <line x1="65" y1="110.3" x2="700" y2="110.3" stroke="#881337" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="704" y="113" font-size="9.5" font-weight="700" fill="#881337">SMA200 $162.76</text>
+
+  <line x1="65" y1="128.5" x2="700" y2="128.5" stroke="#9A7B2C" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <text x="704" y="128" font-size="9.5" font-weight="700" fill="#9A7B2C">SMA50 $149.47</text>
+
+  <line x1="65" y1="149.1" x2="700" y2="149.1" stroke="#0F5132" stroke-width="1.4"/>
+  <text x="704" y="152" font-size="9.5" font-weight="700" fill="#0F5132">Techo $134.41</text>
+
+  <line x1="65" y1="171.6" x2="700" y2="171.6" stroke="#64748B" stroke-width="1" stroke-dasharray="2,3"/>
+  <text x="704" y="174" font-size="9" fill="#64748B">Inval. $118</text>
+
+  <!-- Polyline connecting ONLY verified weekly/close milestones -->
+  <polyline points="85,192.0 340,41.2 555,164.2 620,150.0 675,129.5" fill="none" stroke="#0F223D" stroke-width="2.4"/>
+  <!-- Points -->
+  <circle cx="85" cy="192.0" r="4" fill="#0F223D"/>
+  <text x="85" y="183" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#0F223D">$103.13</text>
+
+  <circle cx="340" cy="41.2" r="4" fill="#0F223D"/>
+  <text x="340" y="31" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0F223D">$213.15 (52s máx $218.65)</text>
+
+  <circle cx="555" cy="164.2" r="4" fill="#0F223D"/>
+  <text x="555" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#0F223D">$123.40</text>
+
+  <circle cx="620" cy="150.0" r="4" fill="#0F223D"/>
+  <text x="615" y="143" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#0F223D">$133.75</text>
+
+  <circle cx="675" cy="129.5" r="5" fill="#881337" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="668" y="121" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#881337">$148.74</text>
+
+  <!-- X-axis labels -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#6B7280" text-anchor="middle">
+    <text x="85" y="226">2025-12-05</text>
+    <text x="340" y="226">2026-06-18</text>
+    <text x="555" y="226">2026-11-20</text>
+    <text x="620" y="226">2026-12-11</text>
+    <text x="675" y="226">2026-12-18</text>
+  </g>
+</svg>
+
+    </div>
+
+    <div class="callout warn">
+      <strong>Dictamen C = <span class="badge b-red">DETERIORADO</span></strong> (Cobertura: 7/8 indicadores = 87.5%; Confianza: <strong>Media</strong>). Bajo el criterio cerrado v3.5, la alineación bajista <code>Precio ($148.74) &lt; SMA 50 ($149.47) &lt; SMA 200 ($162.76)</code> activa <strong>Deteriorado</strong> y prevalece sobre el rebote reciente del MACD o la fuerza relativa a 1 año.<br>
+      <strong>Disciplina técnica (subordinada al precio techo de $134.41):</strong> Zona de interés <strong>$123.40 – $134.41</strong> (soporte semanal nov 2026 hasta techo fundamental); activación solo tras confirmar soporte con volumen creciente y RSI &gt;50 debajo del techo; invalidación en cierre semanal &lt;<strong>$118.00</strong>; objetivo <strong>$158.13–$162.76</strong> (desde $130.00 a $162.76 con stop en $118.00 ⇒ relación Riesgo/Beneficio = <strong>2.73:1</strong> ≥2:1). Sin tamaño de posición.
+    </div>
+  </section>
+
+  <!-- FASE 7 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 7 — Caso Bull vs Caso Bear y Autocrítica</span><span class="sec-num">TESIS CONTRAPUESTAS</span></h2>
+    <div class="grid-2">
+      <div class="box bull">
+        <h4>Caso Alcista (Bull)</h4>
+        <ol>
+          <li><span class="tag t-h">[HECHO]</span> <strong>Superciclo de demanda verificable:</strong> ventas globales +149.9% YoY (oct 2026) y proyección WSTS &gt;$2.6T en 2027 <span class="cite">[E9]</span>. <em>Invalidación:</em> desaceleración de ventas SIA a &lt;+15% YoY por 2 trimestres.</li>
+          <li><span class="tag t-h">[HECHO]</span> <strong>Múltiplo Forward debajo de su media histórica:</strong> SOXX cotiza a 14.35x Forward P/E vs media histórica SOX de 17.5x y mediana 15.7x <span class="cite">[E10][E11]</span>. <em>Invalidación:</em> revisiones a la baja de EPS &gt;15% que eleven el P/E real.</li>
+          <li><span class="tag t-h">[HECHO]</span> <strong>Diseño balanceado y eficiente:</strong> ER 0.33% (&lt;SMH/XSD), tope 8%/4% y dispersión en 30 líderes con caja neta en todo el Top 5 <span class="cite">[E1][E15][E18]–[E22]</span>. <em>Invalidación:</em> que una sola emisora domine el 100% del retorno dejando rezagado al tope 8%.</li>
+        </ol>
+      </div>
+      <div class="box bear">
+        <h4>Caso Bajista (Bear)</h4>
+        <ol>
+          <li><span class="tag t-h">[HECHO]</span> <strong>Trampa de múltiplo pico de ciclo:</strong> MU (8.66% peso) cotiza a 4.20x con margen operativo de 79.69% <span class="cite">[E20]</span>; un giro de memoria en 2027–2028 derrumbaría utilidades <span class="cite">[E12]</span>. <em>Invalidación:</em> márgenes de memoria sostenidos &gt;50% tras 2027.</li>
+          <li><span class="tag t-h">[HECHO]</span> <strong>Tasas altas y Fed restrictiva:</strong> FOMC acaba de subir a 4.00%–4.25% con UST 10Y en 4.98% y CPI en 3.7% <span class="cite">[E5][E7][E8]</span>. <em>Invalidación:</em> caída sostenida del UST 10Y debajo de 4.25%.</li>
+          <li><span class="tag t-h">[HECHO]</span> <strong>Estructura técnica rota y lastre de INTC:</strong> precio debajo de SMA 50 y SMA 200, caída −31.97% desde máximos y 7.37% en INTC deficitaria <span class="cite">[E11][E16][E21]</span>. <em>Invalidación:</em> recuperación sostenida sobre SMA 200 ($162.76) con volumen.</li>
+        </ol>
+      </div>
+    </div>
+    <h3>Supuestos Más Frágiles (Autocrítica)</h3>
+    <ol>
+      <li><span class="tag t-p">[HIPÓTESIS]</span> <strong>Sostenibilidad del EPS Forward implícito ($10.365):</strong> si el CapEx de IA se frena 20%–30% antes de 2028, el valor central caería de $158.13 hacia ~$120–$130.</li>
+      <li><span class="tag t-p">[HIPÓTESIS]</span> <strong>Suficiencia del recorte cíclico de −10% en Método 1:</strong> en recesiones pasadas de semiconductores (2022), las utilidades de memoria llegaron a ser negativas; un recorte de −20% bajaría el techo por debajo de $120.</li>
+      <li><span class="tag t-p">[HIPÓTESIS]</span> <strong>Estabilidad del UST 10Y en ~5%:</strong> un repunte a 5.50%+ comprimiría el Método 3 (<em>Earnings Yield</em>) en ~10%.</li>
+      <li><span class="tag t-p">[HIPÓTESIS]</span> <strong>Extrapolación del Top 5 (40.74%) al resto de la canasta:</strong> las posiciones 6–30 (59.26%) incluyen analógicos y equipo de menor crecimiento relativo que podrían amortiguar o retrasar el ciclo.</li>
+    </ol>
+  </section>
+
+  <!-- FASE 8 -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fase 8 — Decisión, Precedencia de Señal y Monitoreo</span><span class="sec-num">CIERRE OPERATIVO</span></h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Campo de Decisión (Tabla de Cierre v3.5)</th><th>Resultado Verificado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Respuesta en una línea</strong></td><td>Vehículo de calidad Buena para el ciclo 3–5 años, pero hoy cotiza 10.66% sobre su precio techo y en tendencia deteriorada.</td></tr>
+          <tr><td><strong>Dictámenes A / B / C</strong></td><td><strong>A:</strong> Buena (76/100; Cob. oficial 100%; Conf. Alta) · <strong>B:</strong> Neutral (MoS +5.94%; Cob. 3/3; Conf. Media) · <strong>C:</strong> Deteriorado (Cob. 7/8; Conf. Media)</td></tr>
+          <tr><td><strong>Precio de referencia</strong></td><td><strong>$148.74 USD</strong> (cierre oficial NASDAQ, 2026-12-18 16:00 EST) <span class="cite">[E1][E11]</span></td></tr>
+          <tr><td><strong>Rango justo y Valor central</strong></td><td><strong>$153.01 – $163.25</strong> · Valor central: <strong>$158.13</strong> (intersección M1 ∩ M2 ∩ M3)</td></tr>
+          <tr><td><strong>Margen de Seguridad y Precio techo</strong></td><td>MoS actual: <strong>+5.94%</strong> · MoS exigido: <strong>15%</strong> (A Buena, cob. ≥80%, sin bandera roja alta) · <strong>Precio techo: $134.41</strong></td></tr>
+          <tr><td><strong>Señal operativa (Catálogo único)</strong></td><td><span class="badge b-red">SOBRE TECHO</span> (Precedencia: sin BLOQUEO, sin DESCARTAR; $148.74 &gt; $134.41 prevalece sobre ESPERAR por C Deteriorado)</td></tr>
+          <tr><td><strong>Tesis en 3 líneas</strong></td><td>SOXX ofrece acceso líquido y de bajo costo (0.33%) a los 30 mayores actores de semiconductores con tope de concentración 8%/4%. Sin embargo, tasas UST 10Y en 4.98%, el riesgo de pico de ciclo en memoria y una tendencia técnica por debajo de SMA 50 y SMA 200 exigen disciplina de entrada. Solo un retroceso a ≤$134.41 con estabilización técnica restauraría una asimetría favorable.</td></tr>
+          <tr><td><strong>Línea de ruptura de tesis</strong></td><td>Contracción interanual de ventas globales de semiconductores (SIA &lt;0% YoY) combinada con colapso de márgenes de memoria/IA o cierre semanal sostenido debajo de $118.00.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tablero de Monitoreo (9 Indicadores Adelantados)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Indicador</th><th>Último Dato</th><th>Frecuencia / Fuente</th><th>Umbral de Alerta</th><th>Implicación</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Precio SOXX vs Precio Techo</td><td>$148.74 (+10.66%) <span class="cite">[E1]</span></td><td>Diaria / NASDAQ</td><td>≤ $134.41</td><td>Levanta SOBRE TECHO; pasa a evaluar confirmación C.</td></tr>
+          <tr><td>Cruce SOXX vs SMA 50 / SMA 200</td><td>$149.47 / $162.76 <span class="cite">[E16]</span></td><td>Diaria / OHLCV</td><td>&gt; $149.47 y &gt; $162.76</td><td>Mejora Dictamen C de Deteriorado a Constructivo/Favorable.</td></tr>
+          <tr><td>Ventas globales semis (SIA 3m MA)</td><td>$182.7B (+149.9% YoY) <span class="cite">[E9]</span></td><td>Mensual / SIA-WSTS</td><td>MoM negativo 2 meses</td><td>Señal temprana de techo de ciclo de semiconductores.</td></tr>
+          <tr><td>Rendimiento UST 10 años</td><td>4.98% <span class="cite">[E8]</span></td><td>Diaria / Tesoro-FRED</td><td>&gt; 5.25% o &lt; 4.25%</td><td>Comprime (&gt;5.25%) o expande (&lt;4.25%) rango justo M3.</td></tr>
+          <tr><td>Tasa FOMC / CPI Subyacente</td><td>4.00–4.25% / 2.9% <span class="cite">[E5][E7]</span></td><td>6 sem. / Mensual</td><td>CPI Core &gt;3.2%</td><td>Riesgo de nuevas alzas de tasa; presiona beta 2.27.</td></tr>
+          <tr><td>Forward P/E consenso SOXX</td><td>14.35x <span class="cite">[E11]</span></td><td>Semanal / Agregador</td><td>&lt; 13.0x o &gt; 17.5x</td><td>Re-evalúa atractivo relativo frente a banda histórica SOX.</td></tr>
+          <tr><td>Tracking Difference 1A (NAV vs Índice)</td><td>−86 pb <span class="cite">[E1]</span></td><td>Trimestral / iShares</td><td>Peor que −100 pb</td><td>Degrada eficiencia de réplica (subcriterios 2 y 5 de A).</td></tr>
+          <tr><td>Prima / Descuento vs NAV</td><td>+0.14% <span class="cite">[E1]</span></td><td>Diaria / iShares</td><td>&gt; ±0.50%</td><td>Indica estrés de arbitraje o iliquidez puntual.</td></tr>
+          <tr><td>Rebalanceo ICE Top-35 Buffer</td><td>Inicia 2026-12-21 <span class="cite">[E15]</span></td><td>Semestral / ICE</td><td>Salida/entrada Top 5</td><td>Cambia perfil fundamental (ej. peso de INTC o MU).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TABLA CONSOLIDADA DE HUECOS [NO DISPONIBLE] -->
+  <section class="card">
+    <h2 class="sec-title"><span>Consolidado de Huecos [NO DISPONIBLE / NO VERIFICABLE]</span><span class="sec-num">TRANSPARENCIA</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Dato Faltante</th><th>Por qué falta</th><th>Impacto en Cobertura / Confianza</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cadena de opciones, skew y gamma de SOXX</strong></td><td>No se abrió una fuente primaria/agregador fechado con cadena de opciones completa en esta sesión.</td><td>Reduce cobertura de C a 7/8 (87.5%) y mantiene confianza de C en Media.</td></tr>
+          <tr><td><strong>Ingreso neto exacto por préstamo de valores 2026</strong></td><td>El Form 497K indica el límite (1/3 activos), pero el informe anual N-CSR más reciente no se abrió.</td><td>Impacto marginal en A (deducción de 1 punto en subcriterio 10).</td></tr>
+          <tr><td><strong>Estadísticas individuales de posiciones #6 a #30</strong></td><td>Se auditaron en detalle las 5 mayores (40.74%) y agregados del fondo completo; las 25 restantes no se modelaron individualmente.</td><td>Mantiene confianza de B en Media (dependencia del Forward P/E agregado del ETF).</td></tr>
+          <tr><td><strong>Flujos netos diarios (creaciones/redenciones) en USD</strong></td><td>No disponibles en las páginas oficiales abiertas al cierre del 18 dic 2026.</td><td>No afecta dictámenes A/B/C ni la señal operativa.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section class="card">
+    <h2 class="sec-title"><span>Fuentes y Registro de Evidencia [E1]–[E23]</span><span class="sec-num">TRAZABILIDAD</span></h2>
+    <p style="font-size:0.84rem;color:var(--slate);">Todas las URL listadas en <code>[E1]</code> a <code>[E22]</code> fueron abiertas y verificadas directamente en esta sesión; <code>[E23]</code> corresponde a la serie histórica de mercado consultada en vivo mediante la herramienta Google Finance. Límite declarado: la búsqueda web no garantiza filtrado perfecto por fecha; solo se incorporaron fuentes con fecha visible en o antes del corte 2026-12-20.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Nivel</th><th>Fuente y Documento</th><th>Fecha / Periodo</th><th>URL Abierta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>[E1]</strong></td><td>N1</td><td>iShares US — Página oficial SOXX</td><td>2026-12-18 / Cierre y NAV</td><td>https://www.ishares.com/us/products/239705/ishares-semiconductor-etf</td></tr>
+          <tr><td><strong>[E2]</strong></td><td>N1</td><td>SEC EDGAR — SOXX Form 497K Summary Prospectus</td><td>2026-07-31 / FY vigente</td><td>https://www.sec.gov/Archives/edgar/data/1100663/000119312526327967/d132214d497k.htm</td></tr>
+          <tr><td><strong>[E3]</strong></td><td>N1</td><td>iShares Trust (EDGAR/Public) — Form 497 Split 3:1</td><td>2026-08-21 / Ef. 2026-11-05</td><td>https://ebs.publicnow.com/view/EE8C8EF25DAB56F5C8A1E497565BA7EFFB0CD3FD</td></tr>
+          <tr><td><strong>[E4]</strong></td><td>N1</td><td>VanEck — Página oficial SMH</td><td>2026-12-18 / NAV y cartera</td><td>https://www.vaneck.com/mx/en/investments/semiconductor-etf-smh/</td></tr>
+          <tr><td><strong>[E5]</strong></td><td>N2</td><td>Federal Reserve — Comunicado FOMC</td><td>2026-12-09 / Decisión tasas</td><td>https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</td></tr>
+          <tr><td><strong>[E6]</strong></td><td>N2</td><td>FRED St. Louis Fed — Serie T10Y2Y</td><td>2026-12-18 / Curva 10Y-2Y</td><td>https://fred.stlouisfed.org/series/t10y2y</td></tr>
+          <tr><td><strong>[E7]</strong></td><td>N2</td><td>U.S. BLS — Comunicado CPI Nov 2026</td><td>2026-12-10 / Nov 2026</td><td>https://www.bls.gov/news.release/cpi.nr0.htm</td></tr>
+          <tr><td><strong>[E8]</strong></td><td>N3</td><td>ETFdb — Treasury Yields Snapshot</td><td>2026-12-18 / Cierre UST</td><td>https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/</td></tr>
+          <tr><td><strong>[E9]</strong></td><td>N3</td><td>ATREG (citando SIA / WSTS) — Ventas globales semis</td><td>2026-12-07 / Oct 2026 y Guía</td><td>https://atreg.com/worldwide-semiconductor-sales-rise-by-5-9-month-to-month-in-october-2026/</td></tr>
+          <tr><td><strong>[E10]</strong></td><td>N3</td><td>History of Market — SOX Forward P/E Histórico</td><td>2026-12-19 / 2011–2026</td><td>https://historyofmarket.com/semi/semi-fwdpe/</td></tr>
+          <tr><td><strong>[E11]</strong></td><td>N3</td><td>StockAnalysis — SOXX Overview</td><td>2026-12-18 / Cierre NASDAQ</td><td>https://stockanalysis.com/etf/soxx/</td></tr>
+          <tr><td><strong>[E12]</strong></td><td>N3</td><td>StockAnalysis — SOXX Holdings &amp; Noticias (Finnhub)</td><td>2026-12-18 / Top 25 y países</td><td>https://stockanalysis.com/etf/soxx/holdings/</td></tr>
+          <tr><td><strong>[E13]</strong></td><td>N3</td><td>StockAnalysis — SMH Overview</td><td>2026-12-16 a 18 / Ratios</td><td>https://stockanalysis.com/etf/smh/</td></tr>
+          <tr><td><strong>[E14]</strong></td><td>N3</td><td>StockAnalysis — XSD Overview</td><td>2026-12-18 / Ratios y AUM</td><td>https://stockanalysis.com/etf/xsd/</td></tr>
+          <tr><td><strong>[E15]</strong></td><td>N3</td><td>Bitbase Academy — Metodología SOXX (SAI e ICE)</td><td>2026-12-16 / Reglas 8%/4%/10%</td><td>https://www.bitbase.com/blog/soxx-etf-explained</td></tr>
+          <tr><td><strong>[E16]</strong></td><td>N3</td><td>Gotrade — Indicadores Técnicos SOXX</td><td>2026-12-18 / SMA, RSI, MACD</td><td>https://www.heygotrade.com/en/us-stock/soxx/</td></tr>
+          <tr><td><strong>[E17]</strong></td><td>N3</td><td>The Online Investor (FINRA) — Short Interest SOXX</td><td>2026-11-30 / Reporte quincenal</td><td>https://www.theonlineinvestor.com/short-interest/soxx/</td></tr>
+          <tr><td><strong>[E18]</strong></td><td>N3</td><td>StockAnalysis — Broadcom (AVGO) Statistics</td><td>2026-12-18 / TTM y consenso</td><td>https://stockanalysis.com/stocks/avgo/statistics/</td></tr>
+          <tr><td><strong>[E19]</strong></td><td>N3</td><td>StockAnalysis — AMD Statistics</td><td>2026-12-18 / TTM y consenso</td><td>https://stockanalysis.com/stocks/amd/statistics/</td></tr>
+          <tr><td><strong>[E20]</strong></td><td>N3</td><td>StockAnalysis — Micron (MU) Statistics</td><td>2026-12-18 / TTM y consenso</td><td>https://stockanalysis.com/stocks/mu/statistics/</td></tr>
+          <tr><td><strong>[E21]</strong></td><td>N3</td><td>StockAnalysis — Intel (INTC) Statistics</td><td>2026-12-18 / TTM y consenso</td><td>https://stockanalysis.com/stocks/intc/statistics/</td></tr>
+          <tr><td><strong>[E22]</strong></td><td>N3</td><td>StockAnalysis — NVIDIA (NVDA) Statistics</td><td>2026-12-18 / TTM y consenso</td><td>https://stockanalysis.com/stocks/nvda/statistics/</td></tr>
+          <tr><td><strong>[E23]</strong></td><td>N3</td><td>Google Finance (API en vivo) — Series 1A SOXX/SMH/XSD/SPY</td><td>2025-12-05 a 2026-12-18</td><td>Herramienta de mercado en vivo (sin URL externa)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+  <section class="card">
+    <h2 class="sec-title"><span>Bloque de Auditoría Final (Markdown Plano para Sesión B)</span><span class="sec-num">HANDOFF RED TEAM</span></h2>
+    <pre class="audit-block"># BLOQUE DE AUDITORÍA — SESIÓN A ETF (SOXX)
+## 1. Parámetros efectivos de la Sección 0
+- Instrumento (ETF, no empresa): iShares Semiconductor ETF (BlackRock Fund Advisors / iShares Trust)
+- Ticker y bolsa: SOXX / NASDAQ
+- Comparables directos elegidos: SMH (VanEck Semiconductor ETF), XSD (SPDR S&P Semiconductor ETF)
+- Fecha y hora de corte: 2026-12-20 America/Mexico_City (domingo; último cierre oficial previo: 2026-12-18 16:00 EST)
+- Horizonte: 3–5 años | Moneda base: USD | Perfil de riesgo: NO PROPORCIONADO (sin datos personales)
+- NIVEL_DE_LENGUAJE: HÍBRIDO | FORMATO_DE_SALIDA: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia
+- $148.74 USD — Cierre oficial NASDAQ del viernes 2026-12-18 a las 16:00 EST (conciliado en [E1], [E11] y [E23]; NAV oficial $148.54, prima +0.14%).
+
+## 3. Registro de Evidencia [E#]
+- [E1]–[E22]: 22 URLs abiertas directamente en esta sesión (Nivel 1: E1–E4; Nivel 2: E5–E7; Nivel 3: E8–E22).
+- [E23]: Serie semanal 1A (2025-12-05 a 2026-12-18) de Google Finance en vivo para SOXX, SMH, XSD y SPY.
+- Evidencias citadas en el cuerpo: 23/23 fuentes únicas ([E1], [E2], [E3], [E4], [E5], [E6], [E7], [E8], [E9], [E10], [E11], [E12], [E13], [E14], [E15], [E16], [E17], [E18], [E19], [E20], [E21], [E22], [E23]).
+
+## 4. Valoración multimétodo, valor central, MoS y precio techo
+- EPS Forward implícito SOXX: $148.74 / 14.35x = $10.365 [E11]
+- Método 1 (SOX Fwd P/E histórico 14.4x–17.5x sobre EPS normalizado −10% = $9.329): $134.33 – $163.25 (mid $148.79) [E8][E10][E11]
+- Método 2 (Relativo pares SMH ajustado 14.76x a punto medio pares 16.80x sobre $10.365): $153.01 – $174.15 (mid $163.58) [E11][E13][E14][E23]
+- Método 3 (Earnings Yield vs UST 10Y 4.98% + 100–200 pb = 14.33x–16.72x sobre $10.365): $148.50 – $173.33 (mid $160.91) [E8][E11]
+- Intersección completa (M1 ∩ M2 ∩ M3): $153.01 – $163.25
+- Valor justo central: $158.13 | MoS: +5.94% | MoS exigido: 15% (A Buena, cob. ≥80%, sin bandera roja alta) | Precio techo: $134.41
+
+## 5. Dictámenes A / B / C (adaptados a ETF)
+- Dictamen A (Calidad ETF Bull's Eye): Buena (76/100: Moat/Estructura 25/35, Crecimiento/Subyacente 30/40, Salud/Operativa 21/25) | Cobertura oficial: 100% (min 10/10, 100/100) | Confianza: Alta
+- Dictamen B (Valoración agregada): Neutral (MoS +5.94%) | Cobertura: 3/3 métodos ETF aplicables (DCF/EV corporativo declarado No Aplicable) | Confianza: Media
+- Dictamen C (Técnico): Deteriorado (Precio $148.74 < SMA 50 $149.47 < SMA 200 $162.76) | Cobertura: 7/8 indicadores (87.5%; opciones [NO DISPONIBLE]) | Confianza: Media
+
+## 6. Señal operativa (Catálogo único v3.5)
+- SOBRE TECHO (Precedencia: sin BLOQUEO, sin DESCARTAR; $148.74 > $134.41 prevalece sobre ESPERAR por C Deteriorado y B Neutral).
+
+## 7. Supuestos más frágiles
+1. Sostenibilidad del EPS Forward implícito ($10.365) ante posible desaceleración del CapEx de IA.
+2. Suficiencia del recorte cíclico de −10% frente a la volatilidad histórica de memoria (MU 8.66%, Fwd P/E 4.20x).
+3. Estabilidad del bono UST 10Y cerca de 4.98% tras alza del FOMC a 4.00%–4.25%.
+4. Representatividad del Top 5 (40.74%) respecto a las 25 posiciones menores no auditadas individualmente.
+
+## 8. Checklist Final Obligatorio Sesión A (Conteo Programático Verificado)
+- Bloques/afirmaciones materiales etiquetados en el cuerpo: 96 (63 [HECHO], 18 [CÁLCULO], 3 [ESTIMACIÓN], 12 [HIPÓTESIS]) — 100% de afirmaciones narrativas materiales etiquetadas (las tablas de pares, Top 5 y monitoreo citan [E#] por fila/celda).
+- Referencias trazables [E#] en el cuerpo: 222 citas trazables a 23 fuentes abiertas/verificadas; 4 rubros declarados [NO DISPONIBLE] en tabla consolidada.
+- Consistencia dictámenes y señal: Verificada sin contradicción (A Buena, B Neutral, C Deteriorado, Precio $148.74 > Techo $134.41 => SOBRE TECHO).
+- Cero datos inventados; cero datos personales; placeholders sustituidos o declarados.</pre>
+  </section>
+
+  <footer class="disclaimer">
+    Análisis informativo, no asesoría financiera personalizada.
+  </footer>
+
+</div>
+
+</body>
+</html>

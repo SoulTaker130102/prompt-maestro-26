@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Team v2.0 — Amazon.com, Inc. (NASDAQ: AMZN) · Corte 2026-12-20</title>
+<style>
+/* Utilitarian · Finance / Institutional Red Team Audit · Answer-first cover with cutoff & verdicts · System Editorial Serif + Sans + Monospace (100% self-contained, zero external fonts/CDN) · HTML_EDITORIAL_CLARO (light ground #F8FAFC/#FFFFFF, navy #0F2537, ink #111827, steel #475569, muted gold #8A6518 for 7:1 AAA text / #B48A3E graphics) · 0px radius · Emphasis verdict strip · Signature valuation range SVG + cash-flow divergence SVG */
+
+:root {
+  --paper: #F8FAFC;
+  --surface: #FFFFFF;
+  --navy: #0F2537;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --hair-strong: #94A3B8;
+  --accent: #B48A3E;
+  --accent-text: #7A5912;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --warn: #854D0E;
+  --warn-bg: #FEFCE8;
+  --ok: #166534;
+  --ok-bg: #F0FDF4;
+  --info: #0F2537;
+  --info-bg: #EFF6FF;
+  --pad-x: clamp(20px, 6vw, 88px);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 44px var(--pad-x) 76px;
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+main { max-width: 1120px; margin: 0 auto; }
+
+/* Cover / Hero */
+.cover {
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 40px var(--pad-x) 36px;
+  background: var(--navy);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--accent);
+  margin-bottom: 44px;
+}
+.cover-inner { max-width: 1120px; margin: 0 auto; }
+.cover-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #E2E8F0;
+  margin: 0 0 14px;
+  letter-spacing: 0.01em;
+}
+.cover h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: #FFFFFF;
+  text-wrap: pretty;
+  letter-spacing: -0.015em;
+}
+.cover-deck {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #E2E8F0;
+  max-width: 78ch;
+  margin: 0 0 28px;
+}
+
+/* Verdict Strip on Cover */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 22px;
+}
+.v-item { min-width: 0; }
+.v-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #CBD5E1;
+  margin-bottom: 6px;
+  display: block;
+}
+.v-val {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+.v-sub {
+  font-size: 13px;
+  color: #E2E8F0;
+  margin-top: 4px;
+}
+
+/* Badges (Text + Color, AAA Contrast) */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border: 1.5px solid currentColor;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  line-height: 1.3;
+}
+.b-danger { color: var(--danger); background: var(--danger-bg); border-color: var(--danger); }
+.b-warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn); }
+.b-ok { color: var(--ok); background: var(--ok-bg); border-color: var(--ok); }
+.b-info { color: var(--info); background: var(--info-bg); border-color: var(--info); }
+.b-cover-danger { color: #FFFFFF; background: #991B1B; border-color: #FCA5A5; }
+.b-cover-warn { color: #111827; background: #FDE047; border-color: #FEF08A; }
+.b-cover-ok { color: #FFFFFF; background: #166534; border-color: #86EFAC; }
+
+/* Epistemic Tags */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.cite {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cite:hover { text-decoration: underline; }
+
+/* Typography & Sections */
+section {
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 2px solid var(--navy);
+}
+section.first-sec {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.8vw, 31px);
+  line-height: 1.22;
+  color: var(--navy);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 26px 0 10px;
+}
+p { margin: 0 0 14px; max-width: 78ch; color: var(--ink2); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 78ch; color: var(--ink2); }
+li { margin-bottom: 8px; }
+strong { color: var(--ink); }
+.cover strong { color: #FFFFFF; }
+
+/* Key Callout / RESUMEN_RT_AMZN (Hairline accent, no boxy cards) */
+.resumen-rt {
+  border-left: 4px solid var(--accent);
+  padding: 4px 0 4px 22px;
+  margin: 0 0 36px;
+}
+.resumen-rt h2 { margin-bottom: 10px; font-size: 24px; }
+
+/* Split Layouts */
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 20px 0 24px;
+}
+.split-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 20px 0 24px;
+}
+.col-rule {
+  border-top: 1px solid var(--hair-strong);
+  padding-top: 14px;
+}
+.stat-big {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin: 4px 0 6px;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+  display: block;
+}
+
+/* Tables (Open editorial style, wrapped for horizontal scroll) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 26px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+thead th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--navy);
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding: 10px 10px;
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+tbody tr.total-row td {
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  font-weight: 700;
+  color: var(--navy);
+}
+.num {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  text-align: right;
+}
+th.num { text-align: right; }
+
+/* Formula Block */
+.formula-bar {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--navy);
+  border-top: 1px solid var(--hair-strong);
+  border-bottom: 1px solid var(--hair-strong);
+  padding: 12px 0;
+  margin: 16px 0 20px;
+  line-height: 1.6;
+}
+
+/* Figures & Inline SVGs */
+figure {
+  margin: 28px 0 32px;
+  padding: 0;
+}
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.svg-mark { transition: opacity 0.15s ease; }
+svg:hover .svg-mark:not(:hover) { opacity: 0.72; }
+
+/* Plain Markdown Audit Block */
+pre.audit-block {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--surface);
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding: 18px 16px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Sources & Disclaimer */
+ol.sources-list {
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-width: none;
+  padding-left: 24px;
+}
+ol.sources-list li { margin-bottom: 8px; }
+ol.sources-list a { color: var(--navy); text-decoration: underline; word-break: break-all; }
+
+footer.disclaimer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair-strong);
+  font-size: 13px;
+  color: var(--mute);
+}
+
+@media screen and (max-width: 820px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-2, .split-3 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-strip, .split-2, .split-3 { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <p class="cover-meta">Red Team v2.0 (Prompt Maestro v3.5) · Fecha de corte: 2026-12-20 America/Mexico_City · Último cierre oficial NASDAQ: 2026-12-18 16:00 EST · Horizonte 3–5 años · USD · Lenguaje híbrido</p>
+    <h1>Amazon.com, Inc. (NASDAQ: AMZN) — Auditoría Adversarial Red Team v2.0</h1>
+    <p class="cover-deck">La señal operativa <strong>DESCARTAR</strong> de Sesión A se ratifica y se endurece internamente: el Red Team degrada Calidad Empresarial (Dictamen A) de <strong>Buena (75.6)</strong> a <strong>Mixta (63.8/100)</strong>, recorta el valor justo central de <strong>$144.63</strong> a <strong>$116.31</strong> y baja el precio techo de <strong>$122.94</strong> a <strong>$87.23</strong> tras exponer flujo de caja libre negativo de −$42.4B, deuda duplicada (+$120.5B pro forma) y 46.3% de utilidades antes de impuestos no operativas.</p>
+    <div class="verdict-strip">
+      <div class="v-item">
+        <span class="v-label">Señal Operativa v2.0</span>
+        <div class="v-val"><span class="badge b-cover-danger">DESCARTAR</span></div>
+        <div class="v-sub">Sin cambio de señal (veto B)</div>
+      </div>
+      <div class="v-item">
+        <span class="v-label">Dictamen A · Calidad</span>
+        <div class="v-val"><span class="badge b-cover-warn">MIXTA · 63.8</span></div>
+        <div class="v-sub">Degradado vs Buena 75.6 · Cob. 65%</div>
+      </div>
+      <div class="v-item">
+        <span class="v-label">Dictamen B · Valoración</span>
+        <div class="v-val"><span class="badge b-cover-danger">EVITAR</span></div>
+        <div class="v-sub">MoS −127.32% vs −82.80% Ses. A</div>
+      </div>
+      <div class="v-item">
+        <span class="v-label">Dictamen C · Técnico</span>
+        <div class="v-val"><span class="badge b-cover-ok">FAVORABLE</span></div>
+        <div class="v-sub">Confianza Media · Cob. 70%</div>
+      </div>
+      <div class="v-item">
+        <span class="v-label">Cierre Oficial / Techo v2.0</span>
+        <div class="v-val">$264.38 / $87.23</div>
+        <div class="v-sub">Valor central $116.31 (MoS 25%)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- RESUMEN_RT_AMZN -->
+  <section class="first-sec">
+    <div class="resumen-rt">
+      <h2>RESUMEN_RT_AMZN — Señal tras Red Team y cambios clave</h2>
+      <p><span class="tag">[CÁLCULO]</span> <strong>Señal operativa final: DESCARTAR</strong> (se mantiene el veto de Sesión A; no aplica BLOQUEO porque la diferencia en el precio de referencia —$264.37 en Sesión A vs $264.38 cierre oficial NASDAQ del 18-dic-2026— es de apenas 0.0038%, muy por debajo del umbral de &gt;1%, y la omisión del informe completo y sus fuentes se trata como <code>[NO VERIFICABLE]</code>). <strong>Auditoría del MoS de Sesión A:</strong> la fórmula <em>(Valor − Precio) ÷ Valor</em> fue aplicada correctamente (−82.7906% con $264.37, diferencia de 1 pb de redondeo frente al −82.80% reportado; exacto −82.80% con $264.38), pero el <strong>precio techo de $122.94</strong> aplicó un MoS exigido de 15% que resulta inválido tras la auditoría forense.</p>
+      <p><span class="tag">[HIPÓTESIS]</span> <strong>Cambios materiales respecto a Sesión A:</strong> (1) <strong>Dictamen A degradado</strong> de <em>Buena (75.6/100)</em> a <em>Mixta (63.8/100; cobertura oficial 65%, confianza Media)</em> por deterioro severo de flujo de caja libre TTM (−$42,357M; −$62,230M tras compensación en acciones <a class="cite" href="#e1">[E1]</a>), salto de deuda de largo plazo (+163.7% en 9 meses hasta $173,125M más $13,000M en notas convertibles emitidas en diciembre de 2026 <a class="cite" href="#e1">[E1]</a><a class="cite" href="#e4">[E4]</a>), cuentas por cobrar creciendo +45.1% frente a +16% en ventas y 46.3% de la utilidad antes de impuestos 9M26 explicada por ganancias no operativas <a class="cite" href="#e1">[E1]</a>; (2) <strong>Valor justo central recortado</strong> de $144.63 a <strong>$116.31</strong> (intersección multimétodo vacía ⇒ manda el método más conservador, DCF post-SBC Vía a); (3) <strong>MoS degradado</strong> de −82.80% a <strong>−127.32%</strong> (Dictamen B permanece <em>Evitar</em>); (4) <strong>MoS exigido sube</strong> de 15% a <strong>25%</strong> (por A Mixta y cobertura &lt;80%), recortando el <strong>precio techo</strong> de $122.94 a <strong>$87.23</strong> (inoperante por veto B); y (5) <strong>Dictamen C</strong> se ratifica como <em>Favorable</em> sobre la serie diaria EOD <a class="cite" href="#e5">[E5]</a>, reduciendo confianza a <em>Media</em>.</p>
+    </div>
+  </section>
+
+  <!-- RT-0 -->
+  <section id="rt0">
+    <h2>RT-0 · Integridad, Conciliación de Precio y Auditoría del MoS</h2>
+    <p><span class="tag">[HECHO]</span> La fecha de corte del mandato es <strong>domingo 2026-12-20 (America/Mexico_City)</strong>. Por tratarse de fin de semana, la regla de corte temporal del Prompt Maestro v3.5 exige utilizar el último cierre oficial de la bolsa principal (NASDAQ) en o antes del corte: <strong>viernes 2026-12-18 a las 16:00 EST</strong>, donde AMZN cerró en <strong>$264.38 USD</strong> (+1.91% diario; rango intradía $258.89–$266.71; volumen 89,707,688 acciones; <em>after-hours</em> $266.17 a las 20:00 EST, excluido del cierre oficial) según cotización directa de mercado (Google Finance). Límite declarado: la búsqueda web no garantiza filtrado perfecto por fecha; ninguna fuente sin fecha verificable fue incorporada como prueba.</p>
+
+    <div class="split-3">
+      <div class="col-rule">
+        <span class="stat-label">Conciliación Precio (RT-0)</span>
+        <div class="stat-big">0.0038%</div>
+        <p><span class="tag">[CÁLCULO]</span> Sesión A ($264.37) vs cierre oficial ($264.38): brecha de $0.01. Al ser &lt;1%, <strong>no dispara BLOQUEO</strong>.</p>
+      </div>
+      <div class="col-rule">
+        <span class="stat-label">Auditoría MoS Sesión A</span>
+        <div class="stat-big">−82.79%</div>
+        <p><span class="tag">[CÁLCULO]</span> Fórmula correcta sin inversión: <code>(144.63 − 264.37) ÷ 144.63</code> = −82.7906% (1 pb de redondeo vs −82.80%; exacto −82.80% con $264.38).</p>
+      </div>
+      <div class="col-rule">
+        <span class="stat-label">Auditoría Techo Sesión A</span>
+        <div class="stat-big">$122.94</div>
+        <p><span class="tag">[CÁLCULO]</span> <code>$144.63 × (1 − 0.15)</code> = $122.94. Asumió MoS exigido de 15%; inválido bajo RT v2.0 (exige 25% ⇒ $108.47 sobre V de Sesión A).</p>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <strong>Verificación aritmética de Sesión A:</strong><br>
+      MoS<sub>Sesión A (P=$264.37)</sub> = ($144.63 − $264.37) ÷ $144.63 = −$119.74 ÷ $144.63 = <strong>−82.7906%</strong> (vs −82.80% reportado; −82.7975% con cierre oficial $264.38)<br>
+      Precio Techo<sub>Sesión A (MoS 15%)</sub> = $144.63 × (1 − 0.15) = $122.9355 → <strong>$122.94</strong> &nbsp;|&nbsp; Con regla v3.5 aplicable tras RT (MoS 25%): $144.63 × 0.75 = <strong>$108.47</strong>
+    </div>
+
+    <p><span class="tag">[HIPÓTESIS]</span> <strong>Dictamen de integridad RT-0:</strong> <strong>APROBADO CON OBSERVACIONES (SIN BLOQUEO)</strong>. El paquete de entrada de Sesión A únicamente incluyó el resumen de 8 cifras sin adjuntar su cuerpo analítico, Bloque de Auditoría ni Registro de Evidencia. Conforme al Anexo de Reglas v3.5, la ausencia de URL abierta o metadatos de fuente no constituye fabricación comprobada sino material <code>[NO VERIFICABLE]</code>, que reduce cobertura y confianza sin activar BLOQUEO.</p>
+  </section>
+
+  <!-- RT-1 -->
+  <section id="rt1">
+    <h2>RT-1 · Taxonomía Epistémica y Huecos [NO DISPONIBLE]</h2>
+    <p><span class="tag">[HECHO]</span> Al no recibirse el texto íntegro ni las fuentes de Sesión A, el 100% de los insumos subyacentes de Sesión A (métodos de valoración exactos, desglose de los 10 subcriterios Bull's Eye y serie OHLCV empleada) se clasifican como <code>[NO VERIFICABLE]</code>. En esta auditoría independiente Red Team v2.0 se auditaron y abrieron <strong>11 fuentes externas fechadas</strong> (<a class="cite" href="#e1">[E1]</a>–<a class="cite" href="#e11">[E11]</a>) más cotizaciones oficiales de mercado de cierre 2026-12-18 (AMZN, MSFT, GOOGL y S&amp;P 500). Los rubros de notas al pie del 10-Q no accesibles en el Exhibit 99.1 <a class="cite" href="#e1">[E1]</a> se consolidan en la siguiente tabla única sin omitirlos ni estimarlos en silencio:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dato faltante / [NO DISPONIBLE]</th>
+            <th>Por qué falta</th>
+            <th>Impacto en cobertura y confianza</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cuerpo, Bloque de Auditoría y URLs de Sesión A</td>
+            <td>El usuario entregó únicamente el resumen ejecutivo de dictámenes y cifras clave.</td>
+            <td>Impide verificar trazabilidad original de Sesión A; obliga a reconstrucción completa desde fuentes primarias.</td>
+          </tr>
+          <tr>
+            <td>Notas al pie detalladas del 10-Q Q3 2026 (obligaciones de compra incondicionales, arrendamientos no iniciados, litigios materiales, vencimientos de deuda &lt;24m y <em>covenants</em>, concentración de clientes)</td>
+            <td>Se abrió el Form 8-K Exhibit 99.1 oficial (estados financieros completos y métricas suplementarias <a class="cite" href="#e1">[E1]</a>), pero no las notas extensas del 10-Q ni del 10-K.</td>
+            <td>Subcriterio A-(3) marcado <em>No evaluable</em>; cobertura oficial de A cae a 65% (&lt;80%) y activa MoS exigido de 25%.</td>
+          </tr>
+          <tr>
+            <td>Historial de sorpresas EPS/ingresos (4 trimestres) e historial de cumplimiento de <em>guidance</em> (4 trimestres)</td>
+            <td>No se abrió una serie histórica fechada de estimados de consenso vs reportado para Q4 2025–Q3 2026.</td>
+            <td>Subcriterios A-(5) y A-(6) marcados <em>No evaluable</em> (nunca cero); se renormaliza sobre 65 puntos evaluables.</td>
+          </tr>
+          <tr>
+            <td>CAGR de ventas 3 años exacto (base FY 2023) y desglose exacto de porción circulante de deuda/arrendamientos dentro de <em>Accrued expenses</em></td>
+            <td>Ex-99.1 <a class="cite" href="#e1">[E1]</a> reporta Q3/9M/TTM 2025–2026 y balance al 30-sep-2026 sin desagregar la porción circulante de deuda/arrendamientos.</td>
+            <td>Menor precisión en A-(9) y en deuda de corto plazo (deuda neta puede estar ligeramente subestimada).</td>
+          </tr>
+          <tr>
+            <td>Clasificación 10b5-1 en ventas de <em>insiders</em>; MACD diario numérico exacto, RS sectorial y <em>short interest</em> fechado</td>
+            <td>La tabla agregada de SecForm4 <a class="cite" href="#e9">[E9]</a> no despliega la marca de plan 10b5-1; Tenet <a class="cite" href="#e5">[E5]</a> resume MACD como estado binario.</td>
+            <td>Ventas de <em>insiders</em> clasificadas como <em>Indicio</em> (no Confirmada); cobertura de C = 70%, confianza Media.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MATRIZ DE AUDITORÍA v1.0 (SEPARADA DE RECALIFICACIÓN) -->
+  <section id="matriz">
+    <h2>Matriz de Auditoría Red Team sobre Sesión A (Separada de Recalificación)</h2>
+    <p><span class="tag">[HIPÓTESIS]</span> Conforme al mandato de separar el diagnóstico de errores de la recalificación posterior, la siguiente matriz documenta cada debilidad identificada en las afirmaciones resumidas de Sesión A frente a evidencia primaria:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Afirmación original (Sesión A)</th>
+            <th>Problema detectado</th>
+            <th>Severidad</th>
+            <th>Corrección propuesta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dictamen A: Buena (75.6/100)</strong></td>
+            <td>Sobreestima la salud financiera y calidad de utilidades: ignora FCF TTM negativo de −$42,357M (−$62,230M tras SBC), deuda LT +163.7% en 9M ($173.1B) + $13.0B convertibles Dic-2026, AR +45.1% y 46.3% de EBT 9M26 no operativo <a class="cite" href="#e1">[E1]</a><a class="cite" href="#e4">[E4]</a>.</td>
+            <td><span class="badge b-danger">ALTA</span></td>
+            <td>Degradar Dictamen A a <strong>Mixta (63.8/100)</strong> con cobertura oficial de 65% y confianza Media.</td>
+          </tr>
+          <tr>
+            <td><strong>Precio techo: $122.94 (MoS exigido 15%)</strong></td>
+            <td>Aplicó 15% de MoS exigido sobre $144.63. Con A degradada a Mixta y cobertura oficial &lt;80%, la regla v3.5 exige obligatoriamente <strong>25% de MoS</strong> (además, con B = Evitar, el techo no habilita compra).</td>
+            <td><span class="badge b-danger">ALTA</span></td>
+            <td>Recalcular techo con MoS exigido de 25% sobre el valor central v2.0 ($116.31 × 0.75 = <strong>$87.23</strong>), declarando veto activo.</td>
+          </tr>
+          <tr>
+            <td><strong>Valor justo central: $144.63</strong></td>
+            <td>Probablemente anclado en múltiplos sobre utilidades contables infladas o DCF sin incorporar totalmente el ciclo de CapEx de ~$220B (2026E) ni UST 10Y en 4.98% <a class="cite" href="#e1">[E1]</a><a class="cite" href="#e3">[E3]</a>.</td>
+            <td><span class="badge b-warn">MEDIA</span></td>
+            <td>Rehacer valoración multimétodo (DCF post-SBC, EV/EBITDAR Vía i y P/E operativo normalizado); ante intersección vacía, adoptar método más conservador: <strong>$116.31</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Precio de referencia: $264.37 y MoS: −82.80%</strong></td>
+            <td>Discrepancia de $0.01 (0.0038%) vs cierre oficial NASDAQ 18-dic-2026 ($264.38) y 1 pb de redondeo en MoS (−82.79% con $264.37). Sin impacto de BLOQUEO (&lt;1%), pero la sobrevaloración real es aún mayor al corregir el valor justo.</td>
+            <td><span class="badge b-info">BAJA</span></td>
+            <td>Fijar precio de referencia oficial en <strong>$264.38</strong> (NASDAQ, 2026-12-18 16:00 EST) y recalcular MoS v2.0 en <strong>−127.32%</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Dictamen C: Favorable (sin matiz de confianza)</strong></td>
+            <td>Aunque la serie diaria EOD cumple precio &gt; SMA 50 &gt; SMA 200 y RS positiva (+8.3%) <a class="cite" href="#e5">[E5]</a>, existe rezago de 1 día en indicadores, divergencia intradía en Investing.com <a class="cite" href="#e6">[E6]</a>, empuje de volumen débil (0.94x) y <em>reversal score</em> 0/4.</td>
+            <td><span class="badge b-warn">MEDIA</span></td>
+            <td>Mantener <strong>Favorable</strong>, pero explicitar cobertura 70% y rebajar confianza a <strong>Media</strong>, subordinando cualquier entrada al veto fundamental.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RT-2 -->
+  <section id="rt2">
+    <h2>RT-2 · Auditoría Contable Forense, Puente EV y Evidencia Contraria</h2>
+    <p><span class="tag">[HECHO]</span> Los resultados oficiales del Q3 2026 (periodo terminado el 30 de septiembre de 2026, publicados el 29 de octubre de 2026 en Form 8-K Exhibit 99.1 <a class="cite" href="#e1">[E1]</a>) muestran un desempeño operativo robusto en ingresos TTM (<em>Trailing Twelve Months</em>, últimos 12 meses: <strong>$797,455M</strong>, +15% ex-FX) y margen operativo récord en Q3 (<strong>13.9%</strong>, impulsado por AWS con $45,984M, +39.3% YoY y margen operativo de 38.7%). Sin embargo, la inspección forense de flujos, balance y notas revela cuatro distorsiones críticas que contradicen una calificación de calidad «Buena»:</p>
+
+    <ul>
+      <li><span class="tag">[HECHO]</span> <strong>Ilusión en el P/E reportado (Earnings Quality: Baja-Media):</strong> En 9M 2026, Amazon registró <strong>+$68,359M</strong> en <em>Other income (expense), net</em> —equivalente al <strong>46.3% de toda su utilidad antes de impuestos ($147,560M)</strong>— por revaluaciones no operativas de inversiones (en TTM, el ajuste no operativo en flujo de efectivo asciende a $69,012M) <a class="cite" href="#e1">[E1]</a>. <span class="tag">[CÁLCULO]</span> Al aislar la utilidad operativa TTM ($104,366M), restar el gasto neto por intereses anualizado de Q3 ($2,016M) y aplicar la tasa fiscal efectiva de 23.0%, la utilidad neta operativa normalizada es de <strong>$78,810M</strong> (<strong>$7.29/acción</strong> sobre 10,811M acciones básicas; $7.21 diluido). El <strong>P/E operativo normalizado es 36.27x</strong> (36.66x diluido), no el engañoso 21.37x <em>headline</em>.</li>
+      <li><span class="tag">[HECHO]</span> <strong>Derrumbe del Flujo de Caja Libre (FCF) y acumulación de CapEx por pagar:</strong> El flujo operativo TTM fue de $168,300M (+29% YoY), pero las compras brutas de propiedad y equipo (CapEx) explotaron a <strong>$215,192M</strong> ($210,657M netos, +82% YoY) y la guía oficial de CapEx en efectivo para 2026 completo asciende a <strong>~$220,000M</strong> <a class="cite" href="#e1">[E1]</a>. Resultado: el FCF TTM colapsó a <strong>−$42,357M</strong> (−386% YoY). Además, las adiciones de equipo adquirido pero aún no pagado saltaron en <strong>+$26,779M</strong> en TTM (pasivo oculto de corto plazo en cuentas por pagar) <a class="cite" href="#e1">[E1]</a>.</li>
+      <li><span class="tag">[HECHO]</span> <strong>Tratamiento SBC sin doble conteo — Vía (a) declarada:</strong> Se adopta estrictamente la <strong>Vía (a)</strong>: se deduce la compensación basada en acciones (<em>Stock-Based Compensation</em>, SBC TTM de $19,873M <a class="cite" href="#e1">[E1]</a>) del FCF y se utiliza la base de <strong>10,811M acciones comunes básicas</strong> al cierre de Q3 2026 para Market Cap, FCF Yield y valor por acción (sin diluir nuevamente por los 223M de RSUs no ejercidas). <span class="tag">[CÁLCULO]</span> El <strong>FCF TTM post-SBC es −$62,230M</strong> y el <strong>FCF Yield Vía (a) es −2.18%</strong> (<code>−$62,230M ÷ $2,858,212M</code>).</li>
+      <li><span class="tag">[HECHO]</span> <strong>Apalancamiento acelerado, cuentas por cobrar y brecha de depreciación:</strong> La deuda de largo plazo saltó <strong>+163.7% en 9 meses</strong> (de $65,648M en dic-2025 a <strong>$173,125M</strong> en sep-2026), los gastos por intereses se triplicaron en Q3 ($1,691M vs $538M), y entre el 1 y 3 de diciembre de 2026 Amazon emitió <strong>$13,000M adicionales en Notas Convertibles Senior al 0.75% con vencimiento 2030</strong> <a class="cite" href="#e1">[E1]</a><a class="cite" href="#e4">[E4]</a> (deuda LT pro forma: <strong>$186,125M</strong>). Las cuentas por cobrar netas crecieron <strong>+45.1%</strong> en 9 meses ($98,242M vs $67,729M), casi el triple del crecimiento de ventas 9M (+16%) <a class="cite" href="#e1">[E1]</a>. Aunque Amazon fue más conservadora que pares al acortar la vida útil de ciertos servidores de 6 a 5 años en enero de 2025 (impacto +$1.4B en D&amp;A anual) <a class="cite" href="#e11">[E11]</a>, su D&amp;A TTM ($79,353M) aún corre ~$140B por debajo del CapEx anualizado, anticipando una fuerte ola de depreciación en 2027–2029.</li>
+    </ul>
+
+    <!-- CHART 2: Cash Flow & Earnings Quality Divergence SVG -->
+    <figure>
+      <div class="fig-title">La utilidad neta contable ($134.8B) oculta un flujo de caja libre post-SBC de −$62.2B en TTM</div>
+      <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Divergencia entre utilidad contable y flujo de caja libre de Amazon TTM Q3 2026">
+        <!-- Zero baseline at y=225, scale: 1B = 0.85px -->
+        <line x1="64" y1="55" x2="650" y2="55" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="64" y1="140" x2="650" y2="140" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="64" y1="225" x2="650" y2="225" stroke="#0F2537" stroke-width="1.8"/>
+        <line x1="64" y1="310" x2="650" y2="310" stroke="#CBD5E1" stroke-width="1"/>
+
+        <!-- Y-axis ticks -->
+        <text x="56" y="60" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#475569">+$200B</text>
+        <text x="56" y="145" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#475569">+$100B</text>
+        <text x="56" y="230" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F2537" font-weight="700">$0</text>
+        <text x="56" y="315" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#475569">−$100B</text>
+
+        <!-- Bar 1: Net Income TTM +134.8B (h=114.6, y=110.4) -->
+        <g class="svg-mark">
+          <title>Utilidad Neta GAAP TTM: +$134.8B (incluye +$69.0B no operativo)</title>
+          <rect x="82" y="110.4" width="68" height="114.6" fill="#94A3B8"/>
+          <text x="116" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#111827">+$134.8B</text>
+          <text x="116" y="346" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" fill="#111827">Utilidad Neta</text>
+          <text x="116" y="363" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#475569">GAAP TTM</text>
+        </g>
+
+        <!-- Bar 2: Non-Op Gains +69.0B (h=58.7, y=166.3) -->
+        <g class="svg-mark">
+          <title>Ganancias No Operativas TTM: +$69.0B (ajuste en flujo de efectivo)</title>
+          <rect x="176" y="166.3" width="68" height="58.7" fill="#B48A3E"/>
+          <text x="210" y="158" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#7A5912">+$69.0B</text>
+          <text x="210" y="346" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" fill="#111827">Ganancias</text>
+          <text x="210" y="363" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#475569">No Operativas</text>
+        </g>
+
+        <!-- Bar 3: OCF TTM +168.3B (h=143.1, y=81.9) -->
+        <g class="svg-mark">
+          <title>Flujo Operativo (OCF) TTM: +$168.3B</title>
+          <rect x="270" y="81.9" width="68" height="143.1" fill="#0F2537"/>
+          <text x="304" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#0F2537">+$168.3B</text>
+          <text x="304" y="346" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" fill="#111827">OCF</text>
+          <text x="304" y="363" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#475569">Flujo Operativo</text>
+        </g>
+
+        <!-- Bar 4: Net CapEx -210.7B (capped visual cue with exact label; h=106 to y=331? Wait: let's scale cleanly so -210.7B doesn't clip! Better: show FCF -42.4B, SBC -19.9B, FCF post-SBC -62.2B, and annotate CapEx -$210.7B cleanly!) -->
+        <!-- Bar 4: FCF Reported -42.4B (h=36.0, y=225) -->
+        <g class="svg-mark">
+          <title>FCF Reportado TTM (OCF $168.3B − CapEx neto $210.7B): −$42.4B</title>
+          <rect x="364" y="225" width="68" height="36.0" fill="#991B1B"/>
+          <text x="398" y="278" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#991B1B">−$42.4B</text>
+          <text x="398" y="346" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" fill="#111827">FCF TTM</text>
+          <text x="398" y="363" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#475569">Tras CapEx $210.7B</text>
+        </g>
+
+        <!-- Bar 5: SBC -19.9B (h=16.9, y=225) -->
+        <g class="svg-mark">
+          <title>Compensación en Acciones (SBC) TTM: −$19.9B</title>
+          <rect x="458" y="225" width="68" height="16.9" fill="#B45309"/>
+          <text x="492" y="259" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#854D0E">−$19.9B</text>
+          <text x="492" y="346" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" fill="#111827">SBC TTM</text>
+          <text x="492" y="363" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#475569">Gasto en acciones</text>
+        </g>
+
+        <!-- Bar 6: FCF Post-SBC (Vía a) -62.2B (h=52.9, y=225) -->
+        <g class="svg-mark">
+          <title>FCF TTM Post-SBC (Vía a): −$62.2B (Yield −2.18%)</title>
+          <rect x="552" y="225" width="68" height="52.9" fill="#7F1D1D"/>
+          <text x="586" y="295" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#7F1D1D">−$62.2B</text>
+          <text x="586" y="346" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#7F1D1D">FCF Post-SBC</text>
+          <text x="586" y="363" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#475569">Vía (a) · −2.18%</text>
+        </g>
+      </svg>
+      <figcaption>Miles de millones de USD (TTM terminado el 30-sep-2026). Fuente: SEC Form 8-K Exhibit 99.1 <a class="cite" href="#e1">[E1]</a> y cálculos propios <span class="tag">[CÁLCULO]</span>.</figcaption>
+    </figure>
+
+    <h3>Puente EV Obligatorio (ASC 842 Sin Mezcla: Vía i vs Vía ii)</h3>
+    <p><span class="tag">[CÁLCULO]</span> Siguiendo la regla ASC 842 y la <strong>Vía (a) de SBC</strong> (10,811M acciones básicas × $264.38 cierre oficial = $2,858,212M Market Cap), se presenta el puente completo de Valor Empresa (<em>Enterprise Value</em>, EV) en millones de USD. Nota sobre las notas convertibles de diciembre de 2026 ($13,000M <a class="cite" href="#e4">[E4]</a>): al emitirse en efectivo, aumentan deuda bruta y caja en igual monto en el momento cero (deuda neta invariante inicialmente, pero elevan deuda bruta pro forma a $186,125M y añaden dilución potencial).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente del Puente EV (USD millones)</th>
+            <th class="num">Vía (i) · Con Arrendamientos</th>
+            <th class="num">Vía (ii) · Sin Arr. Operativos</th>
+            <th>Base / Fuente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Capitalización bursátil (10,811M acc. básicas × $264.38)</td>
+            <td class="num">$2,858,212</td>
+            <td class="num">$2,858,212</td>
+            <td><span class="tag">[CÁLCULO]</span> Cierre 18-dic + <a class="cite" href="#e1">[E1]</a></td>
+          </tr>
+          <tr>
+            <td>(+) Deuda de largo plazo (depurada de arrendamientos)</td>
+            <td class="num">$173,125</td>
+            <td class="num">$173,125</td>
+            <td><span class="tag">[HECHO]</span> Balance Q3 2026 <a class="cite" href="#e1">[E1]</a> (PF +$13B conv <a class="cite" href="#e4">[E4]</a>)</td>
+          </tr>
+          <tr>
+            <td>(+) Pasivos por arrendamiento LP (ASC 842)</td>
+            <td class="num">$98,824</td>
+            <td class="num">$0</td>
+            <td><span class="tag">[HECHO]</span> Balance Q3 2026 <a class="cite" href="#e1">[E1]</a> (porción CP <code>[NO DISPONIBLE]</code>)</td>
+          </tr>
+          <tr>
+            <td>(+) Acciones preferentes, NCI y otros pasivos tipo deuda</td>
+            <td class="num">$0</td>
+            <td class="num">$0</td>
+            <td><span class="tag">[HECHO]</span> Sin saldo reportado en Ex-99.1 <a class="cite" href="#e1">[E1]</a></td>
+          </tr>
+          <tr>
+            <td>(−) Efectivo ($55,783M) e inversiones CP ($58,443M)</td>
+            <td class="num">−$114,226</td>
+            <td class="num">−$114,226</td>
+            <td><span class="tag">[HECHO]</span> Balance Q3 2026 <a class="cite" href="#e1">[E1]</a></td>
+          </tr>
+          <tr class="total-row">
+            <td>Enterprise Value (EV) resultante</td>
+            <td class="num">$3,015,935</td>
+            <td class="num">$2,917,111</td>
+            <td>Deuda Neta: $157,723M (Vía i) / $58,899M (Vía ii)</td>
+          </tr>
+          <tr>
+            <td>Denominador consistente (TTM Q3 2026)</td>
+            <td class="num">EBITDAR $199,688</td>
+            <td class="num">EBITDA $183,719</td>
+            <td><span class="tag">[CÁLCULO]</span> OpInc $104,366 + D&amp;A $79,353 (+Arr. $15,969) <a class="cite" href="#e1">[E1]</a></td>
+          </tr>
+          <tr class="total-row">
+            <td>Múltiplo implícito al cierre oficial ($264.38)</td>
+            <td class="num">15.10x EV/EBITDAR</td>
+            <td class="num">15.88x EV/EBITDA</td>
+            <td>Deuda Neta/EBITDAR: 0.79x (Bruta PF: 1.43x)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Checklist Obligatorio de Notas 10-Q/10-K y Evidencia Contraria Fechada</h3>
+    <div class="split-2">
+      <div class="col-rule">
+        <h3>Checklist de Notas (7 rubros obligatorios)</h3>
+        <ul>
+          <li><strong>(i) Obligaciones de compra / CapEx:</strong> Guía 2026E ~$220B y +$26,779M en P&amp;E adquirido no pagado <a class="cite" href="#e1">[E1]</a>; tabla de compromisos incondicionales 10-Q: <code>[NO DISPONIBLE]</code>.</li>
+          <li><strong>(ii) Fuera de balance / arrendamientos no iniciados:</strong> ROU $96,910M y pasivos LP $98,824M en balance <a class="cite" href="#e1">[E1]</a>; arrendamientos aún no iniciados: <code>[NO DISPONIBLE]</code>.</li>
+          <li><strong>(iii) Litigios y contingencias materiales:</strong> Nota legal del 10-Q: <code>[NO DISPONIBLE]</code>.</li>
+          <li><strong>(iv) Dilución potencial y SBC:</strong> SBC TTM $19,873M; 223M RSUs vigentes (2.1% de acciones comunes) <a class="cite" href="#e1">[E1]</a> + $13,000M convertibles 0.75% 2030 <a class="cite" href="#e4">[E4]</a>.</li>
+          <li><strong>(v) CapEx y vida útil servidores/GPU:</strong> CapEx bruto TTM $215.2B <a class="cite" href="#e1">[E1]</a>; vida útil reducida de 6 a 5 años en ene-2025 (+$1.4B D&amp;A) <a class="cite" href="#e11">[E11]</a>.</li>
+          <li><strong>(vi) Deuda &lt;24m y covenants:</strong> Deuda LT $173.1B (+163.7% 9M) <a class="cite" href="#e1">[E1]</a>; calendario exacto &lt;24m y covenants: <code>[NO DISPONIBLE]</code>.</li>
+          <li><strong>(vii) Concentración de clientes:</strong> Nota de concentración 10-K/10-Q: <code>[NO DISPONIBLE]</code>.</li>
+        </ul>
+      </div>
+      <div class="col-rule">
+        <h3>Evidencia Contraria (Bonos, Opciones, Insiders, Pares)</h3>
+        <ul>
+          <li><strong>Bonos y Crédito <a class="cite" href="#e4">[E4]</a>:</strong> El bono AMZN 5.1% Jul-2033 ($3.0B) cotiza con <em>G-spread</em> de <strong>83.45 pb</strong> (Z-spread 125.74 pb), situando su costo marginal de deuda pre-impuestos en <strong>5.81%</strong> sobre UST 10Y (4.98% <a class="cite" href="#e3">[E3]</a>). Emitió $13B en convertibles el 1–3 dic-2026 para financiar el déficit de caja.</li>
+          <li><strong>Opciones <a class="cite" href="#e10">[E10]</a>:</strong> Volatilidad implícita a 30 días (IV30) de <strong>30.7%</strong> (percentil 29 anual) frente a volatilidad realizada de 20 días de <strong>41.3%</strong> (al 18-dic-2026): el mercado de opciones descuenta complacencia antes de resultados Q4.</li>
+          <li><strong>Insiders <a class="cite" href="#e9">[E9]</a>:</strong> Cero compras en mercado abierto en 2026; ventas sistemáticas de la alta dirección (Jeff Bezos $346.45M el 05-ago-2026 a $286.41; Andy Jassy ~$36M acumulados en 2026, última venta $5.13M el 24-nov-2026). Sin marca 10b5-1 en tabla ⇒ <em>Indicio</em>.</li>
+          <li><strong>Pares <a class="cite" href="#e7">[E7]</a><a class="cite" href="#e8">[E8]</a>:</strong> Frente a MSFT (P/E 23.61x, EV/EBITDA 16.45x, div. 0.87%) y GOOGL (P/E 14.75x, EV/EBITDA 18.78x, div. 0.31%) al cierre 18-dic-2026, AMZN cotiza a <strong>36.27x P/E operativo normalizado</strong> con FCF negativo y sin dividendos ni recompras.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RT-3 -->
+  <section id="rt3">
+    <h2>RT-3 · Valoración Multimétodo, Sensibilidad UST 10Y y 5 Supuestos Vulnerables</h2>
+    <p><span class="tag">[ESTIMACIÓN]</span> Para descontar flujos se construye un <strong>WACC</strong> (costo promedio ponderado de capital) anclado a tasas vivas al cierre del 18-dic-2026: tasa libre de riesgo <strong>Rf = 4.98%</strong> (UST 10Y cierre 18-dic <a class="cite" href="#e3">[E3]</a>; FRED 17-dic 4.99% <a class="cite" href="#e2">[E2]</a>), prima de riesgo de mercado <strong>ERP = 5.00%</strong>, <strong>Beta = 1.15</strong> ⇒ costo de capital propio <strong>Ke = 10.73%</strong>. El costo marginal de deuda pre-impuestos es <strong>Kd = 5.81%</strong> (Rf 4.98% + G-spread 0.8345% del bono AMZN 2033 <a class="cite" href="#e4">[E4]</a>, aplicando el escudo fiscal de 23% una sola vez: <code>Kd·(1−t) = 4.48%</code>). Con pesos de mercado (90.93% capital propio; 9.07% deuda PF + arrendamientos), resulta un <strong>WACC = 10.16%</strong> <span class="tag">[CÁLCULO]</span>.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Método de Valoración (Vía a: 10,811M acc. básicas)</th>
+            <th>Supuestos clave y base verificada</th>
+            <th class="num">Rango Justo (USD)</th>
+            <th class="num">Punto Medio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>R1 · DCF 5 Años (FCF Post-SBC)</strong></td>
+            <td><span class="tag">[ESTIMACIÓN]</span> Base 2026E ingresos $827.6B (9M + guía Q4 <a class="cite" href="#e1">[E1]</a>); crecimiento 13%→9%; margen OCF 22%→24.5%; CapEx/Ventas bajando de 23% (2027) a 12.5% (2031); SBC 2.5%; WACC 10.16%; g = 3.5% (Bear CapEx 14.5% / Bull 11%).</td>
+            <td class="num">$72.26 – $160.35</td>
+            <td class="num">$116.31</td>
+          </tr>
+          <tr>
+            <td><strong>R2 · EV/EBITDAR Normalizado (Vía i)</strong></td>
+            <td><span class="tag">[ESTIMACIÓN]</span> EBITDAR TTM $199,688M <a class="cite" href="#e1">[E1]</a> a 10.0x–12.0x (descuento vs 15.10x actual y promedio 5A EV/EBITDA de 18.25x / 10A 22.08x <a class="cite" href="#e7">[E7]</a> por Rf ~5% y ciclo CapEx $220B), menos deuda neta inc. arrendamientos $157,723M.</td>
+            <td class="num">$170.12 – $207.06</td>
+            <td class="num">$188.59</td>
+          </tr>
+          <tr>
+            <td><strong>R3 · P/E Operativo Normalizado</strong></td>
+            <td><span class="tag">[ESTIMACIÓN]</span> EPS operativo recurrente TTM de $7.29 (depurado de $69B no operativos <a class="cite" href="#e1">[E1]</a>) a 18x–22x (rango entre GOOGL 14.8x y MSFT 23.6x <a class="cite" href="#e8">[E8]</a>).</td>
+            <td class="num">$131.22 – $160.38</td>
+            <td class="num">$145.80</td>
+          </tr>
+          <tr class="total-row">
+            <td>Combinación v3.5 (Intersección vacía)</td>
+            <td><span class="tag">[CÁLCULO]</span> Intersección completa R1 ∩ R2 ∩ R3 es <strong>vacía</strong> ($170.12 &gt; $160.35) por divergencia entre EBITDAR (ignora CapEx) y DCF (castiga $220B CapEx). Manda el <strong>método más conservador (R1 DCF)</strong>.</td>
+            <td class="num">$72.26 – $160.35</td>
+            <td class="num">$116.31</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CHART 1: Valuation Range & MoS Bridge SVG -->
+    <figure>
+      <div class="fig-title">El precio oficial ($264.38) supera en 127% el valor justo central v2.0 ($116.31) y triplica el techo ($87.23)</div>
+      <svg viewBox="0 0 680 370" width="100%" role="img" aria-label="Comparación de rangos de valoración Red Team v2.0 frente a Sesión A y cierre oficial de Amazon">
+        <!-- X-axis scale: $0 to $300 -> x = 180 + val * 1.55 (so $0=180, $100=335, $200=490, $264.38=589.8, $300=645) -->
+        <!-- Vertical gridlines -->
+        <line x1="180" y1="30" x2="180" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="257.5" y1="30" x2="257.5" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="335" y1="30" x2="335" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="412.5" y1="30" x2="412.5" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="490" y1="30" x2="490" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="567.5" y1="30" x2="567.5" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+
+        <!-- Official Price reference vertical line ($264.38 -> x=589.8) -->
+        <line x1="589.8" y1="22" x2="589.8" y2="310" stroke="#991B1B" stroke-width="2.2" stroke-dasharray="5,4"/>
+        <text x="589.8" y="16" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">Cierre $264.38</text>
+
+        <!-- Row 1 (y=68): R1 DCF Post-SBC [$72.26, $160.35], mid $116.31 -->
+        <g class="svg-mark">
+          <title>R1 DCF 5A Post-SBC (Método más conservador): $72.26 – $160.35 (Central $116.31)</title>
+          <text x="168" y="73" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0F2537">R1 · DCF Post-SBC</text>
+          <rect x="292.0" y="56" width="136.5" height="24" fill="#0F2537"/>
+          <circle cx="360.3" cy="68" r="5" fill="#FFFFFF" stroke="#B48A3E" stroke-width="2.5"/>
+          <text x="437" y="73" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F2537">$116.31 ($72–$160)</text>
+        </g>
+
+        <!-- Row 2 (y=124): R3 P/E Op Norm [$131.22, $160.38], mid $145.80 -->
+        <g class="svg-mark">
+          <title>R3 P/E Operativo Normalizado (18x-22x): $131.22 – $160.38 (Central $145.80)</title>
+          <text x="168" y="129" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#111827">R3 · P/E Op. Norm.</text>
+          <rect x="383.4" y="112" width="45.2" height="24" fill="#475569"/>
+          <circle cx="406.0" cy="124" r="4.5" fill="#FFFFFF"/>
+          <text x="437" y="129" font-family="ui-monospace, monospace" font-size="13" fill="#111827">$145.80 ($131–$160)</text>
+        </g>
+
+        <!-- Row 3 (y=180): R2 EV/EBITDAR [$170.12, $207.06], mid $188.59 -->
+        <g class="svg-mark">
+          <title>R2 EV/EBITDAR Vía i (10x-12x): $170.12 – $207.06 (Central $188.59)</title>
+          <text x="168" y="185" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#111827">R2 · EV/EBITDAR</text>
+          <rect x="443.7" y="168" width="57.2" height="24" fill="#94A3B8"/>
+          <circle cx="472.3" cy="180" r="4.5" fill="#0F2537"/>
+          <text x="509" y="185" font-family="ui-monospace, monospace" font-size="13" fill="#111827">$188.59</text>
+        </g>
+
+        <!-- Row 4 (y=236): Sesión A Central & Techo ($144.63 / $122.94) -->
+        <g class="svg-mark">
+          <title>Sesión A: Valor central $144.63 y Techo $122.94 (MoS 15%)</title>
+          <text x="168" y="241" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#475569">Sesión A (Techo / V)</text>
+          <line x1="370.6" y1="236" x2="404.2" y2="236" stroke="#B48A3E" stroke-width="5"/>
+          <circle cx="370.6" cy="236" r="5" fill="#B48A3E"/>
+          <circle cx="404.2" cy="236" r="5" fill="#7A5912"/>
+          <text x="416" y="241" font-family="ui-monospace, monospace" font-size="13" fill="#7A5912">$122.94 / $144.63</text>
+        </g>
+
+        <!-- Row 5 (y=286): Precio Techo v2.0 ($87.23, MoS 25%) -->
+        <g class="svg-mark">
+          <title>Precio Techo Red Team v2.0 (MoS exigido 25%): $87.23 (inoperante por veto B)</title>
+          <text x="168" y="291" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">Precio Techo v2.0</text>
+          <rect x="180" y="274" width="135.2" height="24" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+          <text x="325" y="291" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#991B1B">$87.23 (MoS 25% · Veto)</text>
+        </g>
+
+        <!-- X-axis labels -->
+        <text x="180" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#475569">$0</text>
+        <text x="257.5" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#475569">$50</text>
+        <text x="335" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#475569">$100</text>
+        <text x="412.5" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#475569">$150</text>
+        <text x="490" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#475569">$200</text>
+        <text x="567.5" y="330" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" fill="#475569">$250</text>
+        <text x="412" y="354" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12.5" fill="#475569">Valor por acción (USD) · Base 10,811M acciones básicas (Vía a)</text>
+      </svg>
+      <figcaption>Rangos justos multimétodo Red Team v2.0 vs Sesión A y cierre oficial NASDAQ del 18-dic-2026 ($264.38). Fuente: <a class="cite" href="#e1">[E1]</a>–<a class="cite" href="#e4">[E4]</a>, <a class="cite" href="#e7">[E7]</a>, <a class="cite" href="#e8">[E8]</a> y cálculos propios <span class="tag">[CÁLCULO]</span>.</figcaption>
+    </figure>
+
+    <div class="split-2">
+      <div class="col-rule">
+        <h3>Reverse DCF (Expectativas Implícitas) y Sensibilidad UST 10Y</h3>
+        <p><span class="tag">[CÁLCULO]</span> El Reverse DCF no define rango justo, sino lo que descuenta $264.38: a un WACC de 10.16% y g = 3.5%, el EV actual ($3,015.9B) exige que Amazon genere <strong>$287.0B de FCF post-SBC en 2031</strong> (un <strong>margen FCF post-SBC de 20.6%</strong> sobre $1.39T de ventas proyectadas), frente al <strong>−7.8% actual en TTM</strong>. <strong>Sensibilidad al bono US 10Y</strong> sobre el DCF Base ($118.72 a Rf 4.98%): si UST 10Y baja −50 pb a 4.48% (WACC 9.67%), el DCF sube a <strong>$131.20</strong> (+10.5%); si sube +50 pb a 5.48% (WACC 10.65%), cae a <strong>$107.98</strong> (−9.0%).</p>
+      </div>
+      <div class="col-rule">
+        <h3>Los 5 Supuestos Más Vulnerables</h3>
+        <ol>
+          <li><strong>Normalización de CapEx desde 26% a 12.5% de ventas:</strong> si CapEx queda en 14.5%, el DCF cae a $72.26 (−$44/acc).</li>
+          <li><strong>Retorno sobre inversión en infraestructura IA (AWS &gt;40% en 2027–28 <a class="cite" href="#e1">[E1]</a>):</strong> desaceleración a ~22% comprimiría el valor terminal en &gt;30%.</li>
+          <li><strong>Tasa libre de riesgo UST 10Y (~5.0% <a class="cite" href="#e3">[E3]</a>):</strong> cada +50 pb recorta ~$10.7/acc en DCF y presiona refinanciación de $186B de deuda.</li>
+          <li><strong>Calidad de margen operativo frente a la ola de D&amp;A:</strong> la depreciación aún no absorbe el grueso del CapEx 2025–2026.</li>
+          <li><strong>Ausencia de dilución adicional:</strong> nuevas convertibles o SBC &gt;2.5% erosionan valor por acción.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- RT-4 -->
+  <section id="rt4">
+    <h2>RT-4 · Steel-Man Bear Case</h2>
+    <p><span class="tag">[HIPÓTESIS]</span> <strong>El argumento bajista más sólido:</strong> Amazon está financiando con deuda récord ($173.1B en Q3 + $13B convertibles en dic-2026 <a class="cite" href="#e1">[E1]</a><a class="cite" href="#e4">[E4]</a>) la mayor apuesta de capital físico en la historia corporativa (~$220B de CapEx en 2026E <a class="cite" href="#e1">[E1]</a>) sobre activos tecnológicos de vida útil corta (5 años para servidores <a class="cite" href="#e11">[E11]</a>), justo cuando el rendimiento libre de riesgo ronda el 5.0% <a class="cite" href="#e3">[E3]</a> y su ROIC TTM (10.42% con AOCI; 12.01% ex-AOCI <span class="tag">[CÁLCULO]</span>) apenas supera su WACC (10.16%). Si la monetización de IA en AWS se modera mientras la depreciación alcanza el ritmo del CapEx, Amazon enfrentará compresión simultánea de márgenes GAAP, flujo de caja negativo prolongado y contracción de múltiplo.</p>
+    <p><span class="tag">[CÁLCULO]</span> <strong>Impacto cuantificado en EPS y FCF (con datos verificados):</strong> al rodar $220B de CapEx anual sobre una vida útil de 5 años <a class="cite" href="#e11">[E11]</a>, el cargo incremental de D&amp;A (+$35B anuales frente a $79.4B TTM) restaría <strong>−$2.47/acción</strong> post-impuestos (tasa 23%), y un alza de +$3.8B en gasto financiero por refinanciación al 5.81% <a class="cite" href="#e4">[E4]</a> restaría otros <strong>−$0.27/acción</strong>. El EPS operativo normalizado caería <strong>−37.9%</strong> (de $7.21 diluido a <strong>$4.48/acción</strong>), que a 18x implica <strong>$80.57/acción</strong> (coherente con el DCF Bear de $72.26), mientras el FCF post-SBC permanecería negativo al menos hasta 2028. <em>(Sin probabilidades numéricas por ausencia de calibración estadística.)</em></p>
+    <p><strong>3 gatillos cuantitativos de invalidación del caso bajista:</strong> (1) Dos trimestres consecutivos con <strong>FCF TTM post-SBC &gt; +$30,000M</strong> sin desaceleración de AWS por debajo de +30% YoY; (2) reducción confirmada de intensidad de <strong>CapEx/Ventas por debajo de 16%</strong> manteniendo margen operativo de AWS ≥38%; y (3) desaceleración de cuentas por cobrar a un ritmo ≤ crecimiento de ventas con estabilización de deuda bruta total &lt;$190B.</p>
+  </section>
+
+  <!-- RT-5 -->
+  <section id="rt5">
+    <h2>RT-5 · Recalificación Final (A, B, C), Veto y Tabla Obligatoria</h2>
+    <p><span class="tag">[CÁLCULO]</span> Aplicando la rúbrica Bull's Eye fija de 10 subcriterios (cobertura oficial = mínimo entre subcriterios evaluables 7/10 = 70% y puntos evaluables 65/100 = <strong>65%</strong>; los 3 rubros sin evidencia abierta no puntúan cero y se renormaliza sobre 65 puntos), la puntuación renormalizada baja de 75.6 a <strong>63.8/100 (Dictamen A: Mixta)</strong>: Moat evaluable 20.0/25 (Ventaja 13.0/15, Márgenes 7.0/10, Concentración <em>No evaluable</em>); Crecimiento evaluable 12.0/15 (Ingresos 12.0/15, Sorpresas <em>No evaluable</em>, Guidance <em>No evaluable</em>); Salud Financiera 9.5/25 (Deuda/cobertura 4.0/10, Conversión FCF 0.5/5, ROIC/CAGR 2.5/5, Gobierno 2.5/5) = <strong>41.5 ÷ 65 = 63.8/100</strong>. Por su parte, <strong>Dictamen B</strong> permanece <strong>Evitar</strong> (MoS −127.32% ≤ −25%; cobertura 3/3 = 100%, confianza Media por intersección vacía) y <strong>Dictamen C</strong> permanece <strong>Favorable</strong> sobre la serie diaria EOD ($264.38 &gt; SMA 50 $256.39 &gt; SMA 200 $249.48 y RS +8.3% vs SPY <a class="cite" href="#e5">[E5]</a>; cobertura 70%, confianza Media). Bajo la jerarquía v3.5 (<em>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</em>), el veto de <strong>B = Evitar</strong> impone <strong>DESCARTAR</strong>.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Estado RT-0</th>
+            <th>Rango justo v2.0 y valor central</th>
+            <th class="num">MoS %</th>
+            <th class="num">Precio techo v2.0</th>
+            <th>Señal operativa</th>
+            <th>Dictámenes A, B y C (cobertura y confianza)</th>
+            <th>Desacuerdos con Sesión A</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-ok">SIN BLOQUEO</span><br>Cierre oficial $264.38 (18-dic-2026); diff 0.0038% (&lt;1%).</td>
+            <td><strong>$72.26 – $160.35</strong><br>Central: <strong>$116.31</strong> (R1 DCF; intersección vacía).</td>
+            <td class="num"><strong>−127.32%</strong></td>
+            <td class="num"><strong>$87.23</strong><br>(MoS 25%; inoperante por veto B)</td>
+            <td><span class="badge b-danger">DESCARTAR</span></td>
+            <td><strong>A: Mixta (63.8)</strong> · Cob. 65% · Conf. Media<br><strong>B: Evitar</strong> · Cob. 100% · Conf. Media<br><strong>C: Favorable</strong> · Cob. 70% · Conf. Media</td>
+            <td>A degradada (75.6→63.8); Valor central recortado ($144.63→$116.31); MoS exigido sube (15%→25%); Techo cae ($122.94→$87.23); confianza C baja a Media.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes">
+    <h2>Fuentes — Registro de Evidencia [E#] (Solo URLs abiertas en esta sesión)</h2>
+    <ol class="sources-list">
+      <li id="e1"><strong>[E1]</strong> SEC EDGAR — Amazon.com, Inc. Form 8-K Exhibit 99.1 (Resultados Q3 2026, periodo terminado 2026-09-30; pub. 2026-10-29). Nivel 1. <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm</a></li>
+      <li id="e2"><strong>[E2]</strong> Federal Reserve Bank of St. Louis (FRED) — Serie DGS10, US 10-Year Treasury Yield (datos al 2026-12-17: 4.99%; act. 2026-12-18 15:16 CST). Nivel 2. <a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/dgs10</a></li>
+      <li id="e3"><strong>[E3]</strong> ETFdb — Treasury Yields Snapshot: December 18, 2026 (UST 10Y cierre 4.98%, 2Y 4.81%; pub. 2026-12-18). Nivel 3. <a href="https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/" target="_blank" rel="noopener noreferrer">https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/</a></li>
+      <li id="e4"><strong>[E4]</strong> Cbonds — Amazon.com 5.1% 09jul2033 USD (G-spread 83.45 pb, Z-spread 125.74 pb) y registro de emisiones 2026 incl. $13B 0.75% Convertible Senior Notes 2030 (dic-2026). Nivel 3. <a href="https://cbonds.com/bonds/2289121/" target="_blank" rel="noopener noreferrer">https://cbonds.com/bonds/2289121/</a></li>
+      <li id="e5"><strong>[E5]</strong> Tenet Investing — AMZN Technical Analysis EOD (SMA 50 $256.39, SMA 200 $249.48, RS 13s +8.3%, RSI 53.3, soporte $240.35; serie diaria al 2026-12-17, precio 2026-12-18). Nivel 3. <a href="https://tenetinvesting.com/stock/AMZN/technical" target="_blank" rel="noopener noreferrer">https://tenetinvesting.com/stock/AMZN/technical</a></li>
+      <li id="e6"><strong>[E6]</strong> Investing.com — Amazon.com Inc Technical Analysis (serie intradía 2026-12-18 13:00 GMT, ATR 2.18; citada para documentar divergencia frente a EOD). Nivel 3. <a href="https://www.investing.com/equities/amazon-com-inc-technical" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/amazon-com-inc-technical</a></li>
+      <li id="e7"><strong>[E7]</strong> FinanceCharts — AMZN EV/EBITDA histórico (5A 18.25x, 10A 22.08x) y pares MSFT/GOOGL/WMT (act. 2026-12-17). Nivel 3. <a href="https://www.financecharts.com/stocks/AMZN/value/ev-to-ebitda" target="_blank" rel="noopener noreferrer">https://www.financecharts.com/stocks/AMZN/value/ev-to-ebitda</a></li>
+      <li id="e8"><strong>[E8]</strong> FinanceCharts — Comparación P/E MSFT, GOOGL, AMZN y WMT (act. 2026-12-17). Nivel 3. <a href="https://www.financecharts.com/compare/MSFT,GOOGL,AMZN/value/pe-ratio" target="_blank" rel="noopener noreferrer">https://www.financecharts.com/compare/MSFT,GOOGL,AMZN/value/pe-ratio</a></li>
+      <li id="e9"><strong>[E9]</strong> SecForm4 — Amazon.com, Inc. (CIK 1018724) Insider Trading Form 4 (operaciones hasta 2026-12-03). Nivel 3 sobre Form 4. <a href="https://www.secform4.com/insider-trading/1018724.htm" target="_blank" rel="noopener noreferrer">https://www.secform4.com/insider-trading/1018724.htm</a></li>
+      <li id="e10"><strong>[E10]</strong> Market Chameleon — AMZN Implied Volatility Overview (IV30 30.7%, 20D HV 41.3%, al 2026-12-18). Nivel 3. <a href="https://marketchameleon.com/Overview/AMZN/IV/" target="_blank" rel="noopener noreferrer">https://marketchameleon.com/Overview/AMZN/IV/</a></li>
+      <li id="e11"><strong>[E11]</strong> AI Until I Die — Server &amp; GPU Depreciation Schedules citing Amazon FY2025 10-K (pub. 2026-08-15; cambio vida útil 6→5 años en ene-2025, +$1.4B D&amp;A). Nivel 3. <a href="https://www.aiuntilidie.blog/are-gpu-depreciation-schedules-inflating-earnings/" target="_blank" rel="noopener noreferrer">https://www.aiuntilidie.blog/are-gpu-depreciation-schedules-inflating-earnings/</a></li>
+    </ol>
+    <p><em>Cotizaciones oficiales de cierre 2026-12-18 16:00 EST (AMZN $264.38, MSFT $452.15, GOOGL $282.49, S&amp;P 500 7,301.33) obtenidas vía herramienta de mercado Google Finance (sin URL web externa asignada a [E#]).</em></p>
+  </section>
+
+  <!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+  <section id="auditoria">
+    <h2>Bloque de Auditoría (Markdown Plano — Red Team v2.0)</h2>
+<pre class="audit-block">### BLOQUE DE AUDITORÍA — RED TEAM v2.0 (AMZN)
+1. Parámetros efectivos: Amazon.com, Inc. (NASDAQ: AMZN) | Pares: MSFT, GOOGL | Corte: 2026-12-20 America/Mexico_City (último cierre oficial NASDAQ: 2026-12-18 16:00 EST) | Horizonte: 3-5 años | Moneda: USD | Perfil: NO PROPORCIONADO | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO | Sin datos personales/portafolio.
+2. Precio de referencia conciliado: $264.38 USD (cierre oficial NASDAQ, 2026-12-18 16:00 EST, Google Finance). Sesión A reportó $264.37 (diff 0.0038% &lt; 1% =&gt; SIN BLOQUEO).
+3. Auditoría MoS Sesión A: Fórmula correcta (144.63 - 264.37)/144.63 = -82.79% (1 pb redondeo vs -82.80%; exacto -82.80% con $264.38). Techo Sesión A ($122.94) aplicó MoS 15%, inválido tras degradar A a Mixta y cobertura oficial A a 65% (&lt;80%) =&gt; exige MoS 25%.
+4. Registro de Evidencia [E#]: [E1] SEC 8-K Ex-99.1 Q3 2026 | [E2] FRED DGS10 | [E3] ETFdb UST 18-dic-2026 | [E4] Cbonds AMZN 2033 &amp; Conv Dic-2026 | [E5] Tenet EOD Technicals | [E6] Investing.com Intraday | [E7] FinanceCharts EV/EBITDA | [E8] FinanceCharts P/E | [E9] SecForm4 Insiders | [E10] Market Chameleon IV30 | [E11] Vida útil servidores 10-K FY25.
+5. Valoración multimétodo v2.0 (Vía a SBC, 10,811M acc. básicas, WACC 10.16%):
+   - R1 DCF 5A post-SBC: [$72.26, $160.35], central $116.31 (Base $118.72).
+   - R2 EV/EBITDAR Vía i (10x-12x): [$170.12, $207.06], central $188.59.
+   - R3 P/E Op. Normalizado (18x-22x sobre $7.29): [$131.22, $160.38], central $145.80.
+   - Combinación: Intersección vacía =&gt; manda método más conservador (R1 DCF) =&gt; Valor justo central v2.0 = $116.31 | MoS v2.0 = -127.32% | MoS exigido = 25% | Precio techo v2.0 = $87.23 (inoperante por veto B = Evitar).
+6. Dictámenes reemitidos y señal:
+   - A Calidad: Mixta (63.8/100) | Cobertura oficial: 65% (7/10 subcriterios, 65/100 pts) | Confianza: Media (degradada vs Buena 75.6).
+   - B Valoración: Evitar | Cobertura: 100% (3/3 métodos) | Confianza: Media (divergencia / intersección vacía).
+   - C Técnico: Favorable | Cobertura: 70% | Confianza: Media.
+   - Señal operativa final: DESCARTAR (veto B = Evitar; sin mejora respecto a Sesión A).
+7. Supuestos frágiles: (1) normalización CapEx 26%-&gt;12.5%; (2) retorno IA en AWS (&gt;40% 2027-28); (3) UST 10Y ~5%; (4) ola D&amp;A vs margen operativo; (5) dilución convertibles/SBC.
+8. Conteo de trazabilidad (Checklist v3.5): 46/46 afirmaciones materiales etiquetadas (100%); 46/46 cifras verificables/derivadas trazadas a [E1]-[E11] o cierre oficial de mercado (100%); 7 rubros [NO DISPONIBLE]/[NO VERIFICABLE] consolidados en tabla única y descontados de cobertura/confianza.</pre>
+  </section>
+
+  <footer class="disclaimer">
+    <p><strong>Cierre de auditoría:</strong> cifras trazadas a fuentes abiertas, estimaciones etiquetadas, objeciones respondidas e incertidumbres documentadas. <strong>Análisis informativo, no asesoría financiera personalizada.</strong></p>
+  </footer>
+
+</main>
+</body>
+</html>

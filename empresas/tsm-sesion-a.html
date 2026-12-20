@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSM — Auditoría Institucional de Renta Variable (Sesión A · v3.5)</title>
+<style>
+/* Utilitarian Deep Equity Editorial · Light Financial Paper · Navy / Charcoal / Steel / Discreet Gold · 100% Self-Contained (Zero CDN/Scripts/External Fonts) */
+:root {
+  --paper: #FFFFFF;
+  --paper-soft: #F7F8FA;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --navy: #0B2545;
+  --navy-text: #0B2545;
+  --gold: #9A6B16;
+  --gold-bg: #FEF9EC;
+  --green: #0F5132;
+  --green-bg: #ECFDF5;
+  --amber: #854D0E;
+  --amber-bg: #FEFCE8;
+  --red: #991B1B;
+  --red-bg: #FEF2F2;
+  --pad-x: clamp(20px, 6vw, 88px);
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.62;
+}
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--navy);
+  margin: 0 0 12px;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -0.02em; }
+h2 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; padding-top: 14px; border-top: 2px solid var(--navy); margin-top: 48px; }
+h3 { font-size: 18px; line-height: 1.3; margin-top: 24px; color: var(--ink); }
+p { margin: 0 0 14px; max-width: 78ch; color: var(--ink); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 78ch; }
+li { margin-bottom: 6px; }
+a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 13px; }
+.num { font-family: "SFMono-Regular", Consolas, monospace; font-size: 13px; text-align: right; white-space: nowrap; }
+.tag { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; font-weight: 600; color: var(--mute); }
+.cover {
+  border-bottom: 3px solid var(--navy);
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 10px;
+}
+.deck {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 74ch;
+  margin: 12px 0 22px;
+}
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 0;
+  margin-top: 16px;
+}
+.v-item { border-left: 3px solid var(--hair); padding-left: 12px; }
+.v-item.v-navy { border-left-color: var(--navy); }
+.v-item.v-gold { border-left-color: var(--gold); }
+.v-item.v-green { border-left-color: var(--green); }
+.v-item.v-red { border-left-color: var(--red); }
+.v-label { font-size: 12px; color: var(--mute); font-weight: 600; margin-bottom: 4px; }
+.v-val { font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.v-sub { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  vertical-align: middle;
+}
+.pill-green { color: var(--green); background: var(--green-bg); }
+.pill-amber { color: var(--amber); background: var(--amber-bg); }
+.pill-red { color: var(--red); background: var(--red-bg); }
+.pill-navy { color: var(--navy); background: var(--paper-soft); }
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+.kpi-label { font-size: 12px; color: var(--mute); }
+.kpi-num { font-family: "SFMono-Regular", Consolas, monospace; font-size: 20px; font-weight: 700; color: var(--navy); }
+.kpi-note { font-size: 12px; color: var(--ink2); }
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding: 8px 10px;
+  vertical-align: bottom;
+}
+th.num { text-align: right; }
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+tr.total-row td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  background: var(--paper-soft);
+}
+.url-cell { word-break: break-all; font-size: 12px; max-width: 340px; }
+.callout {
+  border-left: 4px solid var(--gold);
+  background: var(--gold-bg);
+  padding: 14px 18px;
+  margin: 18px 0 22px;
+  max-width: 78ch;
+}
+.callout strong { color: var(--navy); }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 16px 0 20px;
+}
+.col-block { border-top: 2px solid var(--hair); padding-top: 12px; }
+figure { margin: 24px 0 28px; padding: 0; }
+.fig-title { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 8px; }
+figcaption { font-size: 12.5px; color: var(--mute); margin-top: 6px; }
+svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.bar-hover:hover { opacity: 0.82; }
+pre.audit-block {
+  background: var(--paper-soft);
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--navy);
+  padding: 16px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <div class="cover-meta">
+    <span><strong>Emisor:</strong> Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM · TWSE: 2330)</span>
+    <span><strong>Corte:</strong> 2026-12-20 09:12 America/Mexico_City</span>
+    <span><strong>Último cierre NYSE:</strong> Viernes 2026-12-18 16:00 EST ($355.06 USD)</span>
+    <span><strong>Horizonte:</strong> 3–5 años · <strong>Moneda:</strong> USD · <strong>Enfoque:</strong> HÍBRIDO</span>
+  </div>
+  <h1>TSMC combina calidad operativa excepcional con un ADR sobre techo en entorno de tasas al 5%</h1>
+  <p class="deck">Aunque TSMC domina la manufactura de semiconductores avanzados para IA con margen operativo de 57.98% y caja neta de $89.06B, el cierre del ADR en $355.06 cotiza 13.07% arriba del valor justo central ($314.02) y 33.02% por encima del precio techo ($266.92), bajo estructura técnica deteriorada.</p>
+
+  <div class="verdict-strip">
+    <div class="v-item v-green">
+      <div class="v-label">Dictamen A · Calidad Empresarial</div>
+      <div class="v-val">Excelente (91.5/100)</div>
+      <div class="v-sub"><span class="pill pill-green">EXCELENTE</span> Cobertura 100% · Confianza Alta</div>
+    </div>
+    <div class="v-item v-amber">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val">Poco atractiva</div>
+      <div class="v-sub"><span class="pill pill-amber">MoS −13.07%</span> Cobertura 100% · Confianza Media-Alta</div>
+    </div>
+    <div class="v-item v-red">
+      <div class="v-label">Dictamen C · Momento Técnico</div>
+      <div class="v-val">Deteriorado</div>
+      <div class="v-sub"><span class="pill pill-red">BAJISTA</span> Cobertura 87.5% · Confianza Alta</div>
+    </div>
+    <div class="v-item v-navy">
+      <div class="v-label">Señal Operativa Sesión A</div>
+      <div class="v-val">SOBRE TECHO</div>
+      <div class="v-sub"><span class="pill pill-red">SOBRE TECHO</span> Techo $266.92 vs. Cierre $355.06</div>
+    </div>
+  </div>
+</header>
+
+<section id="sec-0">
+  <h2>0. Parámetros Efectivos y Reglas de Conciliación</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor efectivo aplicado</th><th>Nota de verificación y corte</th></tr></thead>
+      <tbody>
+        <tr><td>Empresa / Ticker</td><td>Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM)</td><td>Cotización dual TWSE: 2330; se evalúa el ADR en NYSE en USD (1 ADR = 5 acciones comunes) <span class="tag">[HECHO]</span> [E2].</td></tr>
+        <tr><td>Competidores directos</td><td>United Microelectronics Corp. (NYSE: UMC) y GlobalFoundries Inc. (NASDAQ: GFS)</td><td>Únicos pares <em>pure-play foundry</em> (fundiciones dedicadas sin diseño propio) listados en EE. UU.; Samsung e Intel son IDMs <span class="tag">[HECHO]</span> [E17][E18][E27].</td></tr>
+        <tr><td>Fecha y hora de corte</td><td>2026-12-20 09:12 America/Mexico_City (domingo)</td><td>Último cierre oficial NYSE: viernes 2026-12-18 16:00 EST en $355.06 USD <span class="tag">[HECHO]</span> [E10][E11].</td></tr>
+        <tr><td>Tipo de cambio (FX)</td><td>Spot USD/TWD = 33.0935 (2026-12-18); TTM implícito = 31.5862; guía Q4'26 = 31.80</td><td>Spot de Google Finance (2026-12-18, ver tabla de brechas); FX promedio Q3'26 = 31.98 y guía Q4'26 = 31.80 <span class="tag">[HECHO]</span> [E4].</td></tr>
+        <tr><td>Norma contable y SBC</td><td>TIFRS / IFRS 16 (TSM y UMC); IFRS (GFS). Vía SBC (a): FCF − SBC sobre ADRs básicos</td><td>5,186.473M ADRs equivalentes al 30-sep-2026 (25,932.365M acc. ÷ 5) <span class="tag">[CÁLCULO]</span> [E2].</td></tr>
+        <tr><td>Horizonte / Perfil / Lenguaje</td><td>3–5 años · Perfil: [NO PROPORCIONADO] · HÍBRIDO · HTML Editorial Claro</td><td>Horizonte y perfil no modifican MoS exigido, techo, dictámenes ni señal.</td></tr>
+        <tr><td>Pregunta central</td><td colspan="2">¿Es TSM una oportunidad atractiva hoy (2026-12-20) a $355.06 USD o el precio ya descuenta el mejor escenario?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-1">
+  <h2>Fase 1 — Anatomía del Negocio</h2>
+  <p>TSMC es la fundición dedicada de semiconductores (<em>pure-play foundry</em>, fabricante por contrato que no diseña ni vende chips con marca propia) más grande del mundo, monetizando mediante obleas (<em>wafers</em>) fabricadas a medida y servicios de empaquetado avanzado (CoWoS/SoIC) para diseñadores <em>fabless</em> <span class="tag">[HECHO]</span> [E1][E25]. En el tercer trimestre de 2026 generó ingresos consolidados de NT$1,494.24B (US$46.72B) y en los últimos doce meses (TTM Q4'25–Q3'26) alcanzó NT$4,944.82B (US$156.55B) <span class="tag">[CÁLCULO]</span> [E2][E3][E4][E5][E6][E7].</p>
+
+  <div class="kpi-row">
+    <div><div class="kpi-label">Ingresos TTM (USD)</div><div class="kpi-num">$156.55B</div><div class="kpi-note">Suma 4T oficiales <span class="tag">[CÁLCULO]</span> [E4–E7]</div></div>
+    <div><div class="kpi-label">Cuota Foundry Global</div><div class="kpi-num">72.5%</div><div class="kpi-note">2Q26 TrendForce <span class="tag">[HECHO]</span> [E25]</div></div>
+    <div><div class="kpi-label">Nodos Avanzados (≤7nm)</div><div class="kpi-num">79%</div><div class="kpi-note">Q3'26 (2nm ya es 8%) <span class="tag">[HECHO]</span> [E2]</div></div>
+    <div><div class="kpi-label">Plataforma HPC (IA)</div><div class="kpi-num">68%</div><div class="kpi-note">Q3'26 (+22% QoQ) <span class="tag">[HECHO]</span> [E2][E41]</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimensión de ingresos</th><th>Composición Q3 2026</th><th>Referencia FY2025 / Tendencia</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Por plataforma</strong></td><td>HPC (cómputo de alto desempeño/IA) 67.9% (NT$1,013.95B), Smartphone 20.9% (NT$312.39B), IoT 4.5%, Automotive 4.4%, DCE 0.7%, Otros 1.6% <span class="tag">[HECHO]</span> [E2].</td><td>HPC subió desde 51% en 2024 y 58% en FY2025 hasta 68% en Q3'26, consolidando la transición hacia infraestructura de IA <span class="tag">[HECHO]</span> [E1][E2].</td></tr>
+        <tr><td><strong>Por nodo tecnológico</strong> (% wafers)</td><td>2nm 8% (NT$103.13B), 3nm 33% (NT$396.62B), 5nm 28% (NT$337.11B), 7nm 10% (NT$123.14B); nodos avanzados ≤7nm = 79% <span class="tag">[HECHO]</span> [E2].</td><td>Nodos ≤7nm avanzaron desde 74% en FY2025 (3nm 24%, 5nm 36%, 7nm 14%) con rampa inicial comercial de 2nm en 2026 <span class="tag">[HECHO]</span> [E1][E2].</td></tr>
+        <tr><td><strong>Por geografía</strong> (sede cliente)</td><td>Norteamérica 79% (EE. UU. NT$1,178.52B), Asia-Pacífico 10% (Taiwán NT$126.21B), China 5% (NT$81.46B), Japón 3%, EMEA 3% <span class="tag">[HECHO]</span> [E2].</td><td>Norteamérica subió desde 70% en 2024 y 75% en FY2025 a 79% en Q3'26; China se contrajo desde 11% en 2024 a 5% <span class="tag">[HECHO]</span> [E1][E2].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Motor de monetización, ciclo de ventas y poder de fijación de precios:</strong> TSMC cobra por oblea procesada (envíos TTM de 16,947 mil obleas equivalentes de 12 pulgadas frente a 15,022 mil en FY2025) con precios crecientes por nodo (<em>ASP</em>, precio promedio de venta) y primas por empaquetado CoWoS <span class="tag">[CÁLCULO]</span> [E2][E3]. El ciclo de diseño a producción masiva toma 18–24 meses, generando costos de cambio (<em>switching costs</em>) muy altos que reducen la sensibilidad al precio en nodos ≤5nm, donde opera a plena utilización <span class="tag">[HECHO]</span> [E25].</p>
+</section>
+
+<section id="fase-2">
+  <h2>Fase 2 — Macro, Sector e Intermercado</h2>
+  <p>Al corte del 2026-12-20, el régimen macroeconómico en EE. UU. es restrictivo y con re-aceleración inflacionaria: el 2026-12-09 la Reserva Federal (FOMC) votó 12–0 por <strong>subir</strong> la tasa de fondos federales +25 pb al rango <strong>4.00%–4.25%</strong> <span class="tag">[HECHO]</span> [E19]. El rendimiento del bono del Tesoro a 10 años cerró el 2026-12-18 en <strong>4.98%</strong> (FRED DGS10 del 12-17: 4.99%) y el 2 años en <strong>4.81%</strong>, arrojando una curva 10Y–2Y positiva de <strong>+17 pb</strong> <span class="tag">[CÁLCULO]</span> [E20][E21]. La inflación CPI de noviembre 2026 aceleró a <strong>+3.7% YoY</strong> (Core +2.9%, Energía +13.9%) y el PCE de octubre 2026 marcó <strong>+3.8% YoY</strong> <span class="tag">[HECHO]</span> [E22][E23]. Los spreads de crédito corporativo permanecen contenidos (IG OAS 101 pb al 12-14; AA OAS 74 pb al 12-16; HY OAS 371 pb al 12-17) <span class="tag">[HECHO]</span> [E21][E46]. El tipo de cambio USD/TWD cerró en 33.0935 el 2026-12-18 (+5.72% de depreciación del TWD en 2026), lo cual favorece los márgenes en TWD de TSMC porque factura mayoritariamente en USD mientras incurre buena parte de sus costos locales en TWD <span class="tag">[HIPÓTESIS]</span>.</p>
+
+  <p><strong>Métricas sectoriales de semiconductores (fines de 2026):</strong> WSTS (2026-12-01) proyecta que el mercado global de semiconductores más que se duplicará en 2026 a <strong>$1.8 billones (+127% YoY)</strong> —con Lógica creciendo +55% a $464B— y alcanzará <strong>~$2.6 billones (+44.1% YoY)</strong> en 2027 (Lógica +49% a ~$700B) <span class="tag">[HECHO]</span> [E24]. Los nodos 5nm, 4nm y 3nm de TSMC operan a plena utilización, la capacidad de empaquetado avanzado <strong>CoWoS</strong> ronda ~130,000 obleas/mes (WPM) a fines de 2026 con plan de duplicarse a ~260,000 WPM hacia 2028, y los días de inventario de TSMC bajaron 5 días QoQ a <strong>82 días</strong> en Q3'26 <span class="tag">[HECHO]</span> [E25][E41].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario macro (12 meses)</th><th>Variable transmisora principal</th><th>Impacto cualitativo sobre TSMC</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td><td>Tasa de descuento (WACC) y múltiplos de valuación (<em>equity duration</em>).</td><td>Compresión directa de múltiplos P/E y EV/EBITDA sobre el ADR; impacto mínimo en flujo operativo por caja neta de $89.06B <span class="tag">[HIPÓTESIS]</span> [E2].</td></tr>
+        <tr><td><strong>2. Tasas abajo</strong> (recortes Fed)</td><td>Menor WACC y abaratamiento de financiamiento para CapEx de hiperescaladores.</td><td>Expansión de valoración intrínseca y soporte al ciclo de inversión en centros de datos de IA <span class="tag">[HIPÓTESIS]</span>.</td></tr>
+        <tr><td><strong>3. Recesión global</strong></td><td>CapEx de hiperescaladores (68% HPC) y demanda de smartphones (21%).</td><td>Caída de utilización en nodos avanzados y apalancamiento operativo negativo dada la alta base de depreciación (D&amp;A TTM $23.63B) <span class="tag">[HIPÓTESIS]</span> [E2].</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación</strong></td><td>Costos de energía/equipo EUV, aranceles y dólar fuerte (USD/TWD).</td><td>Depreciación del TWD amortigua márgenes, pero tasas largas elevadas y presiones salariales/energéticas en Arizona y Taiwán presionan CapEx y valoración <span class="tag">[HIPÓTESIS]</span> [E40][E41].</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-3">
+  <h2>Fase 3 — Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+  <p>Se evalúan los 10 subcriterios fijos del marco Bull's Eye (donde mayor puntaje siempre refleja mejor calidad). El <em>momentum</em> fundamental (sorpresas y cumplimiento de guía) se puntúa por separado del foso competitivo (<em>moat</em>, ventaja estructural sostenible); el <em>momentum</em> de precio queda excluido.</p>
+
+  <figure>
+    <div class="fig-title">TSMC obtiene 91.5/100 en calidad Bull's Eye, liderado por moat y crecimiento, con único lastre en concentración</div>
+    <svg viewBox="0 0 680 430" width="100%" role="img" aria-label="Puntuación Bull's Eye de TSM: 91.5 sobre 100">
+  <line x1="262" y1="20" x2="262" y2="412" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="412" y1="20" x2="412" y2="412" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="562" y1="20" x2="562" y2="412" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <g class="bar-hover"><title>1. Ventaja demostrable (Moat): 15.0 / 15.0 (100%)</title><text x="250" y="46" text-anchor="end" font-size="13" fill="#0F172A">1. Ventaja demostrable (Moat)</text><rect x="262" y="32" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="32" width="300.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="46" font-size="13" font-weight="700" fill="#0B2545">15.0 / 15</text></g><g class="bar-hover"><title>2. Márgenes y tendencia 4T: 9.5 / 10.0 (95%)</title><text x="250" y="84" text-anchor="end" font-size="13" fill="#0F172A">2. Márgenes y tendencia 4T</text><rect x="262" y="70" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="70" width="285.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="84" font-size="13" font-weight="700" fill="#0B2545">9.5 / 10</text></g><g class="bar-hover"><title>3. Concentración y dependencias: 5.0 / 10.0 (50%)</title><text x="250" y="122" text-anchor="end" font-size="13" fill="#0F172A">3. Concentración y dependencias</text><rect x="262" y="108" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="108" width="150.0" height="20" fill="#991B1B" rx="2"/><text x="572" y="122" font-size="13" font-weight="700" fill="#991B1B">5.0 / 10</text></g><g class="bar-hover"><title>4. Ingresos YoY / QoQ: 15.0 / 15.0 (100%)</title><text x="250" y="160" text-anchor="end" font-size="13" fill="#0F172A">4. Ingresos YoY / QoQ</text><rect x="262" y="146" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="146" width="300.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="160" font-size="13" font-weight="700" fill="#0B2545">15.0 / 15</text></g><g class="bar-hover"><title>5. Sorpresas EPS / Ingresos 4T: 9.5 / 10.0 (95%)</title><text x="250" y="198" text-anchor="end" font-size="13" fill="#0F172A">5. Sorpresas EPS / Ingresos 4T</text><rect x="262" y="184" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="184" width="285.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="198" font-size="13" font-weight="700" fill="#0B2545">9.5 / 10</text></g><g class="bar-hover"><title>6. Guidance y cumplimiento: 14.5 / 15.0 (97%)</title><text x="250" y="236" text-anchor="end" font-size="13" fill="#0F172A">6. Guidance y cumplimiento</text><rect x="262" y="222" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="222" width="290.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="236" font-size="13" font-weight="700" fill="#0B2545">14.5 / 15</text></g><g class="bar-hover"><title>7. Deuda, caja neta y cobertura: 10.0 / 10.0 (100%)</title><text x="250" y="274" text-anchor="end" font-size="13" fill="#0F172A">7. Deuda, caja neta y cobertura</text><rect x="262" y="260" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="260" width="300.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="274" font-size="13" font-weight="700" fill="#0B2545">10.0 / 10</text></g><g class="bar-hover"><title>8. Conversión a FCF: 3.5 / 5.0 (70%)</title><text x="250" y="312" text-anchor="end" font-size="13" fill="#0F172A">8. Conversión a FCF</text><rect x="262" y="298" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="298" width="210.0" height="20" fill="#9A6B16" rx="2"/><text x="572" y="312" font-size="13" font-weight="700" fill="#9A6B16">3.5 / 5</text></g><g class="bar-hover"><title>9. ROCE/ROIC y CAGR 3A: 5.0 / 5.0 (100%)</title><text x="250" y="350" text-anchor="end" font-size="13" fill="#0F172A">9. ROCE/ROIC y CAGR 3A</text><rect x="262" y="336" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="336" width="300.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="350" font-size="13" font-weight="700" fill="#0B2545">5.0 / 5</text></g><g class="bar-hover"><title>10. Gobierno corporativo: 4.5 / 5.0 (90%)</title><text x="250" y="388" text-anchor="end" font-size="13" fill="#0F172A">10. Gobierno corporativo</text><rect x="262" y="374" width="300" height="20" fill="#E2E8F0" rx="2"/><rect x="262" y="374" width="270.0" height="20" fill="#0B2545" rx="2"/><text x="572" y="388" font-size="13" font-weight="700" fill="#0B2545">4.5 / 5</text></g>
+  <text x="262" y="426" font-size="12" fill="#475569">0%</text>
+  <text x="412" y="426" text-anchor="middle" font-size="12" fill="#475569">50%</text>
+  <text x="562" y="426" text-anchor="end" font-size="12" fill="#475569">100%</text>
+</svg>
+    <figcaption>Escala 0–100 sobre 10 subcriterios fijos. Cobertura oficial = min(10/10 subcriterios, 100/100 puntos) = 100%. Fuente: cálculos propios sobre [E1–E9][E25][E27][E28][E33][E40][E41].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bloque / Subcriterio (dirección dato bruto)</th><th class="num">Puntaje</th><th class="num">Máx.</th><th>Evidencia verificada y justificación</th></tr></thead>
+      <tbody>
+        <tr><td><strong>(1) Ventaja demostrable — Moat</strong> (↑ ventaja)</td><td class="num">15.0</td><td class="num">15</td><td>Cuota foundry 72.5% (2Q26), 79% ingresos en ≤7nm (2nm ya 8% en 3Q26), monopolio efectivo en CoWoS (~130k WPM) y barrera CapEx $60B–$64B <span class="tag">[HECHO]</span> [E2][E25][E41].</td></tr>
+        <tr><td><strong>(2) Márgenes y tendencia 4T</strong> (↑ margen)</td><td class="num">9.5</td><td class="num">10</td><td>Margen bruto 62.3% → 66.2% → 67.7% → 66.4% y operativo 54.0% → 58.1% → 60.3% → 58.7% (TTM 57.98%); −0.5 por dilución proyectada de 3%–4% de fabs en el extranjero <span class="tag">[HECHO]</span> [E2–E7][E41].</td></tr>
+        <tr><td><strong>(3) Concentración &gt;25% y dependencias</strong> (↓ conc.)</td><td class="num">5.0</td><td class="num">10</td><td>Mayor cliente bajó a 19% en FY25 (vs. 25% en FY23) y segundo subió a 17%, pero Top 10 suman 78% de ventas y 87% de CxC, más ~90% capacidad en Taiwán (dependencia energética &gt;95% importada) <span class="tag">[HECHO]</span> [E1][E2][E27][E40].</td></tr>
+        <tr><td><strong>(4) Ingresos YoY / QoQ</strong> (↑ crecimiento)</td><td class="num">15.0</td><td class="num">15</td><td>3Q26 $46.72B (+16.2% QoQ USD; +50.9% YoY NT$); 11M 2026 NT$5,047.52B (+45.3% YoY), con noviembre +63.5% YoY <span class="tag">[HECHO]</span> [E2][E4][E9].</td></tr>
+        <tr><td><strong>(5) Sorpresas EPS / Ingresos 4T</strong> (↑ sorpresas)</td><td class="num">9.5</td><td class="num">10</td><td>4/4 sorpresas positivas consecutivas en EPS ADR (+9.40%, +6.09%, +10.78%, +1.75% a +4.07% en 3Q26); ingresos 3Q26 +2.3% a +2.9% sobre consenso <span class="tag">[HECHO]</span> [E33].</td></tr>
+        <tr><td><strong>(6) Guidance y cumplimiento</strong> (↑ cumplimiento)</td><td class="num">14.5</td><td class="num">15</td><td>Cumplió o superó el techo de ingresos y márgenes en los 4 trimestres (4Q25–3Q26); Oct+Nov 2026 (NT$1,148.8B) respaldan guía 4Q26 ($52.3B–$54.3B) <span class="tag">[CÁLCULO]</span> [E4–E9].</td></tr>
+        <tr><td><strong>(7) Deuda, caja neta y cobertura</strong> (↓ deuda, ↑ cob.)</td><td class="num">10.0</td><td class="num">10</td><td>Caja neta +NT$2,947.2B (+$89.06B incl. leases); cobertura EBIT/intereses 238.8× TTM; Moody's mejoró a Aa2 (Estable) y S&amp;P AA- (Positiva) <span class="tag">[CÁLCULO]</span> [E2][E27][E28].</td></tr>
+        <tr><td><strong>(8) Conversión a FCF</strong> (↑ conversión)</td><td class="num">3.5</td><td class="num">5</td><td>CFO/Utilidad Neta sólida en 1.23× TTM, pero FCF/Utilidad Neta de 58.1% por intensidad extraordinaria de CapEx ($52.14B TTM; guía FY26 $60B–$64B) <span class="tag">[CÁLCULO]</span> [E2][E3][E41].</td></tr>
+        <tr><td><strong>(9) ROCE/ROIC y CAGR 3A</strong> (↑ ambos)</td><td class="num">5.0</td><td class="num">5</td><td>ROCE TTM 40.48% (ROIC 64.05% en StockAnalysis) y CAGR ventas 3A FY22–FY25 de +18.12% en USD <span class="tag">[CÁLCULO]</span> [E2][E11][E16].</td></tr>
+        <tr><td><strong>(10) Gobierno corporativo</strong> (↑ calidad)</td><td class="num">4.5</td><td class="num">5</td><td>70% consejeros independientes (7/10), auditoría sin salvedades Deloitte &amp; Touche, divulgación mensual de ventas; −0.5 por concentración Chairman/CEO en C.C. Wei <span class="tag">[HECHO]</span> [E1][E2].</td></tr>
+        <tr class="total-row"><td>TOTAL BULL'S EYE · DICTAMEN A: EXCELENTE (≥80)</td><td class="num">91.5</td><td class="num">100</td><td>Cobertura oficial: min(10/10, 100%) = 100% · Confianza: Alta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Tres factores que más pesan en A:</strong> (1) liderazgo tecnológico prácticamente sin rival en nodos ≤3nm y CoWoS; (2) expansión simultánea de ingresos (+45.3% en 11M26) y márgenes operativos (~58% TTM); y (3) balance fortaleza con $89.06B de caja neta que blinda el CapEx, compensado parcialmente por la concentración geográfica en Taiwán y de clientes en Top 10.</p>
+</section>
+
+<section id="fase-4">
+  <h2>Fase 4 — Valoración Multimétodo → Dictamen B</h2>
+  <p><strong>Comparables directos y advertencia de comparabilidad:</strong> UMC y GFS son las dos únicas fundiciones <em>pure-play</em> cotizadas en EE. UU., aunque operan en nodos maduros/especializados sin exposición directa a nodos ≤5nm; se reporta su norma contable (TIFRSs en TSM y UMC; IFRS en GFS) y se excluye el P/E TTM de GFS (113.19×) del análisis de múltiplos por estar distorsionado por un cargo no monetario de $441M en Q3'26 <span class="tag">[HECHO]</span> [E17][E18]. En semiconductores cíclicos, el P/E y EV/EBITDA en picos de ciclo pueden subestimar el riesgo de normalización.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Métrica (cierre 2026-12-18)</th><th class="num">TSM (NYSE ADR)</th><th class="num">UMC (NYSE ADS)</th><th class="num">GFS (NASDAQ)</th><th>Notas / Fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Norma contable</td><td class="num">TIFRS / IFRS</td><td class="num">TIFRSs</td><td class="num">IFRS</td><td>Sin mezcla US GAAP <span class="tag">[HECHO]</span> [E2][E17][E18].</td></tr>
+        <tr><td>Precio cierre 2026-12-18 (USD)</td><td class="num">$355.06</td><td class="num">$13.38</td><td class="num">$40.12</td><td>Cierres oficiales <span class="tag">[HECHO]</span> [E10][E14][E15].</td></tr>
+        <tr><td>Market Cap (USD)</td><td class="num">$1,841.51B*</td><td class="num">$32.58B</td><td class="num">$22.36B</td><td>*TSM = 5,186.473M ADRs × $355.06 <span class="tag">[CÁLCULO]</span> [E2][E10][E12][E15].</td></tr>
+        <tr><td>CAGR Ventas 3A (FY22–FY25)</td><td class="num">+18.12%</td><td class="num">−5.19% (TWD)</td><td class="num">−5.74%</td><td>UMC en TWD por reporte local <span class="tag">[CÁLCULO]</span> [E12][E15][E16].</td></tr>
+        <tr><td>Margen Operativo TTM</td><td class="num">57.98%</td><td class="num">21.45%</td><td class="num">11.74%</td><td>TSM EF Q3'26; pares SA <span class="tag">[CÁLCULO]</span> [E2][E12][E13].</td></tr>
+        <tr><td>ROCE / ROIC TTM</td><td class="num">40.48% / 64.05%</td><td class="num">9.46% / 13.59%</td><td class="num">5.67% / 3.43%</td><td>ROCE = EBIT ÷ Cap. Emp. prom. <span class="tag">[CÁLCULO]</span> [E2][E11–E13].</td></tr>
+        <tr><td>Distancia a Máx. 52 semanas</td><td class="num">−27.16%</td><td class="num">−53.80%</td><td class="num">−56.65%</td><td>Máx. 52s: $487.47 / $28.96 / $92.55 <span class="tag">[CÁLCULO]</span> [E11][E14][E15].</td></tr>
+        <tr><td>FCF Yield TTM</td><td class="num">2.54% (Vía a)</td><td class="num">6.60% (bruto)</td><td class="num">1.92% (bruto)</td><td>UMC/GFS sin SBC TTM abierto <span class="tag">[CÁLCULO]</span> [E2][E12][E13].</td></tr>
+        <tr><td>P/E Forward / Crec. EPS 3A</td><td class="num">17.14× / 42.66%</td><td class="num">13.72× / 38.85%</td><td class="num">17.04× / 26.44%</td><td>Consenso StockAnalysis 3A <span class="tag">[HECHO]</span> [E11][E12][E13].</td></tr>
+        <tr><td>PEG (P/E Fwd ÷ Crec. EPS %)</td><td class="num">0.40×</td><td class="num">0.35×</td><td class="num">0.64×</td><td>SA Non-GAAP FWD TSM: 0.42× <span class="tag">[CÁLCULO]</span> [E11–E13][E31].</td></tr>
+        <tr><td>EV / EBITDA TTM</td><td class="num">15.33× (ADR)</td><td class="num">8.14×</td><td class="num">10.33×</td><td>TSM EV Vía (i) $1,753.82B ÷ $114.39B <span class="tag">[CÁLCULO]</span> [E2][E12][E13].</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ranking relativo de los 3 pares:</strong> <strong>1.º TSM</strong> (liderazgo abrumador en crecimiento +18.12%, margen 57.98% y ROCE 40.48%, aunque con prima de múltiplo EV/EBITDA); <strong>2.º UMC</strong> (múltiplo bajo 8.14× EV/EBITDA y FCF Yield 6.60%, pero con contracción de ingresos −5.19% en 3A); <strong>3.º GFS</strong> (menor margen 11.74%, ROIC 3.43% y contracción −5.74%).</p>
+
+  <h3>Puente EV Obligatorio (Vía i — IFRS 16) y Reconciliación ADR vs. Taipei</h3>
+  <p>TSMC reporta bajo <strong>TIFRS / IFRS 16</strong>, donde el EBITDA reportado ya excluye el gasto de arrendamiento; por tanto se aplica estrictamente la <strong>Vía (i)</strong>: todos los pasivos por arrendamiento entran al Valor Empresa (EV) y el EBITDA se usa sin sumar costo operativo de alquiler. Para compensación en acciones (SBC = NT$513.33M o $16.25M TTM) se declara la <strong>Vía (a)</strong>: FCF ajustado = FCF − SBC sobre <strong>5,186.473M ADRs básicos</strong> al 30-sep-2026 (sin doble dilución). <em>Reconciliación clave:</em> agregadores como StockAnalysis ($1.66T) valoran el capital usando la acción ordinaria en Taipei (TWSE: 2330), que cotiza con descuento frente al ADR de NYSE; al valorar el ADR a $355.06, el Market Cap relevante es $1,841.51B <span class="tag">[CÁLCULO]</span> [E2][E10][E11].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente EV (Balance al 2026-09-30, FX spot 33.0935)</th><th class="num">NT$ millones</th><th class="num">USD miles de millones</th><th>Base / Fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Market Cap ADR (5,186.473M ADRs básicos × $355.06)</td><td class="num">—</td><td class="num">$1,841.51</td><td>Vía SBC (a), cierre 2026-12-18 <span class="tag">[CÁLCULO]</span> [E2][E10].</td></tr>
+        <tr><td>(+) Deuda financiera total (depurada de arrendamientos)</td><td class="num">1,031,579.2</td><td class="num">$31.17</td><td>CP $0 + Porción circ. NT$213.20B + LP NT$818.38B <span class="tag">[HECHO]</span> [E2].</td></tr>
+        <tr><td>(+) Pasivos por arrendamiento (IFRS 16, CP + LP)</td><td class="num">38,162.6</td><td class="num">$1.15</td><td>CP NT$3.75B + LP NT$34.41B (Nota 15) <span class="tag">[HECHO]</span> [E2].</td></tr>
+        <tr><td>(+) Acciones preferentes</td><td class="num">0.0</td><td class="num">$0.00</td><td>Sin acciones preferentes <span class="tag">[HECHO]</span> [E2].</td></tr>
+        <tr><td>(+) Interés no controlante (NCI)</td><td class="num">45,326.0</td><td class="num">$1.37</td><td>JASM / ESMC minoritarios <span class="tag">[HECHO]</span> [E2].</td></tr>
+        <tr><td>(−) Efectivo y equivalentes</td><td class="num">(3,621,894.0)</td><td class="num">($109.44)</td><td>Balance al 30-sep-2026 <span class="tag">[HECHO]</span> [E2].</td></tr>
+        <tr><td>(−) Inversiones financieras de corto plazo (FVTPL/FVTOCI/CA)</td><td class="num">(395,065.3)</td><td class="num">($11.94)</td><td>Total efectivo + inv. CP = $121.38B <span class="tag">[CÁLCULO]</span> [E2].</td></tr>
+        <tr class="total-row"><td>(=) Enterprise Value (EV — Vía i IFRS 16)</td><td class="num">—</td><td class="num">$1,753.82</td><td>Caja neta incl. leases: +$89.06B; Ajuste EV→Equity: +$87.69B <span class="tag">[CÁLCULO]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Costo de Capital (WACC = 11.07%) y Costo de Deuda Marginal (Kd)</h3>
+  <p>Siguiendo la jerarquía obligatoria para <strong>Kd marginal</strong> (costo de nueva deuda en el mercado, antes de impuestos), se utiliza el Nivel (1): rendimiento al vencimiento (YTM) del bono líquido vigente <strong>TSMC Global Ltd. 4.625% vto. 22/07/2032</strong> (ISIN USG91139AL26, garantizado por TSMC) de <strong>5.12%</strong> (Z-spread 70.2 pb) <span class="tag">[HECHO]</span> [E26]; como contraste Nivel (2), UST 10Y (4.99%) + OAS corporativo AA FRED (0.74%) arroja 5.73% <span class="tag">[CÁLCULO]</span> [E21][E46]. Con tasa efectiva TTM de <strong>16.55%</strong> [E2][E3], el escudo fiscal se aplica una sola vez: Kd·(1−t) = 5.12% × (1 − 0.1655) = <strong>4.27%</strong> <span class="tag">[CÁLCULO]</span>. Para el costo del capital propio (Ke), con tasa libre de riesgo Rf = <strong>4.98%</strong> (UST 10Y cierre 2026-12-18) [E20], prima de riesgo de mercado maduro 4.23% + prima país Taiwán 0.78% = ERP total <strong>5.01%</strong> (Damodaran, 2026-01-05) [E29] y Beta 5 años mensual = <strong>1.24</strong> [E11], resulta Ke = 4.98% + 1.24 × 5.01% = <strong>11.19%</strong> <span class="tag">[CÁLCULO]</span>. Con pesos de mercado E/(D+E) = 98.27% ($1,841.51B) y D/(D+E) = 1.73% ($32.32B incl. leases), el <strong>WACC = 11.07%</strong> <span class="tag">[CÁLCULO]</span>.</p>
+
+  <h3>Valoración Agregable (3 Métodos + Intersección) y Reverse DCF</h3>
+  <figure>
+    <div class="fig-title">La intersección de los 3 métodos ubica el valor justo central en $314.02, dejando al cierre ($355.06) 33% sobre techo</div>
+    <svg viewBox="0 0 680 375" width="100%" role="img" aria-label="Rango de valoración multimétodo de TSM frente al precio de cierre $355.06">
+  <line x1="245.0" y1="36" x2="245.0" y2="320" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="332.5" y1="36" x2="332.5" y2="320" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="420.0" y1="36" x2="420.0" y2="320" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="507.5" y1="36" x2="507.5" y2="320" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="595.0" y1="36" x2="595.0" y2="320" stroke="#E2E8F0" stroke-width="1"/>
+  <g class="bar-hover"><title>DCF 5A (WACC 11.07% ±50pb): $258.52 – $314.98</title><text x="200" y="67" text-anchor="end" font-size="13" fill="#0F172A">DCF 5A (WACC 11.07% ±50pb)</text><rect x="347.4" y="52" width="98.80000000000001" height="22" fill="#0B2545" rx="2"/><text x="341.4" y="67" text-anchor="end" font-size="12" fill="#475569">$259</text><text x="452.2" y="67" font-size="12" font-weight="700" fill="#0B2545">$315</text></g><g class="bar-hover"><title>EV/EBITDA Norm. (11.0–13.5×): $313.06 – $380.37</title><text x="200" y="121" text-anchor="end" font-size="13" fill="#0F172A">EV/EBITDA Norm. (11.0–13.5×)</text><rect x="442.9" y="106" width="117.70000000000005" height="22" fill="#1E4E79" rx="2"/><text x="436.9" y="121" text-anchor="end" font-size="12" fill="#475569">$313</text><text x="566.6" y="121" font-size="12" font-weight="700" fill="#1E4E79">$380</text></g><g class="bar-hover"><title>EV/Owner FCF (20.0–25.0×): $284.78 – $351.75</title><text x="200" y="175" text-anchor="end" font-size="13" fill="#0F172A">EV/Owner FCF (20.0–25.0×)</text><rect x="393.4" y="160" width="117.20000000000005" height="22" fill="#3B6E9C" rx="2"/><text x="387.4" y="175" text-anchor="end" font-size="12" fill="#475569">$285</text><text x="516.6" y="175" font-size="12" font-weight="700" fill="#3B6E9C">$352</text></g><g class="bar-hover"><title>Intersección 3 Métodos: $313.06 – $314.98</title><text x="200" y="229" text-anchor="end" font-size="13" fill="#0F172A">Intersección 3 Métodos</text><rect x="442.9" y="214" width="6.0" height="22" fill="#9A6B16" rx="2"/><text x="436.9" y="229" text-anchor="end" font-size="12" fill="#475569">$313</text><text x="454.9" y="229" font-size="12" font-weight="700" fill="#9A6B16">$315</text></g><g class="bar-hover"><title>Escenarios DCF (Bear–Bull): $199.33 – $386.72</title><text x="200" y="283" text-anchor="end" font-size="13" fill="#0F172A">Escenarios DCF (Bear–Bull)</text><rect x="243.8" y="268" width="327.99999999999994" height="22" fill="#64748B" rx="2"/><text x="237.8" y="283" text-anchor="end" font-size="12" fill="#475569">$199</text><text x="577.8" y="283" font-size="12" font-weight="700" fill="#64748B">$387</text></g>
+  <line x1="362.1" y1="28" x2="362.1" y2="324" stroke="#0F5132" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="362.1" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0F5132">Techo $266.92</text>
+  <line x1="444.5" y1="28" x2="444.5" y2="324" stroke="#9A6B16" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="444.5" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#9A6B16">Central $314.02</text>
+  <line x1="516.4" y1="28" x2="516.4" y2="324" stroke="#991B1B" stroke-width="2.5"/>
+  <text x="516.4" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">Cierre $355.06</text>
+  <text x="245.0" y="362" text-anchor="middle" font-size="12" fill="#475569">$200</text>
+  <text x="332.5" y="362" text-anchor="middle" font-size="12" fill="#475569">$250</text>
+  <text x="420.0" y="362" text-anchor="middle" font-size="12" fill="#475569">$300</text>
+  <text x="507.5" y="362" text-anchor="middle" font-size="12" fill="#475569">$350</text>
+  <text x="595.0" y="362" text-anchor="middle" font-size="12" fill="#475569">$400</text>
+</svg>
+    <figcaption>Rangos por ADR en USD (base 5,186.473M ADRs básicos, ajuste EV→Equity +$87.69B). Fuente: modelo propio con insumos [E2–E4][E10][E20][E26][E27][E29–E31].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método de valoración</th><th class="num">Rango justo (USD/ADR)</th><th class="num">Punto medio</th><th>Supuestos clave y fundamento</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. DCF Explicito 5A (FCFF, Vía a)</strong></td><td class="num">$258.52 – $314.98</td><td class="num">$286.75</td><td>Base FY26E $176.12B (+43.9% YoY); crecimiento FY27–31: 26%, 18%, 12%, 9%, 7% (CAGR 14.2%); margen operativo moderando de 56.5% a 52.0% (dilución fabs ext.); CapEx 32%→22%; reinversión terminal consistente (g/ROIC 25%); WACC 11.07% ±50 pb; g terminal 3.5% ±50 pb. Escenarios: Bear $199.33 / Base $283.18 / Bull $386.72 <span class="tag">[ESTIMACIÓN]</span> [E2][E4][E20][E26][E29].</td></tr>
+        <tr><td><strong>2. EV/EBITDA Normalizado (FY27E)</strong></td><td class="num">$313.06 – $380.37</td><td class="num">$346.71</td><td>Múltiplo 11.0×–13.5× (anclado entre mediana 10A 10.75× [E30] y promedio 5A 12.89× [E31]) sobre EBITDA FY27E caso base S&amp;P Global de NT$4,621B ÷ FX 33.0935 = $139.63B <span class="tag">[CÁLCULO]</span> [E27][E30][E31].</td></tr>
+        <tr><td><strong>3. EV/FCF Post-CapEx Mant. (Owner FCF)</strong></td><td class="num">$284.78 – $351.75</td><td class="num">$318.27</td><td>CFO TTM $99.02B − CapEx mantenimiento estimado [1.25× D&amp;A = $29.54B] − SBC $0.02B = Owner FCF $69.46B; múltiplo 20.0×–25.0× (4%–5% yield) <span class="tag">[ESTIMACIÓN]</span> [E2][E3].</td></tr>
+        <tr class="total-row"><td><strong>Intersección completa (3/3 métodos)</strong></td><td class="num">$313.06 – $314.98</td><td class="num">$314.02</td><td><strong>Valor justo central = $314.02</strong> · MoS = ($314.02 − $355.06) ÷ $314.02 = <strong>−13.07%</strong> → <strong>Dictamen B: Poco atractiva</strong> (−25% &lt; MoS ≤ −10%). Cobertura 3/3 (100%) · Confianza Media-Alta (intersección estrecha de $1.92) <span class="tag">[CÁLCULO]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Reverse DCF (expectativas implícitas, no entra en el rango):</strong> Al precio de cierre de $355.06, bajo nuestro WACC de 11.07%, g terminal de 3.5% y márgenes operativos de 56.5%→52.0%, el mercado descuenta un <strong>CAGR de ingresos de 20.86% anual durante 5 años consecutivos</strong> (alcanzando ~$454B de ingresos anuales en FY2031) <span class="tag">[CÁLCULO]</span>. Es un umbral exigente que deja escaso margen ante cualquier pausa del ciclo de CapEx de IA o escalada geopolítica.
+  </div>
+</section>
+
+<section id="fase-5">
+  <h2>Fase 5 — Riesgos, Notas al Pie y Alertas Contables (Modo Escéptico)</h2>
+  <p><strong>Riesgos estructurales, geopolíticos y regulatorios identificados con evidencia:</strong></p>
+  <ul>
+    <li><strong>Geopolítica del Estrecho de Taiwán y vulnerabilidad energética:</strong> ~90% de la capacidad productiva residía en Taiwán a fines de 2025, isla que importa &gt;95% de su energía y donde las fabs de Hsinchu consumen ~10% de la electricidad nacional; patrullas permanentes de guardacostas de la RPC desde junio 2026 elevan el riesgo de desgaste en "zona gris" o cuarentena marítima <span class="tag">[HECHO]</span> [E27][E40]. <em>Por qué el consenso puede subestimarlo:</em> el mercado asume continuidad operativa binaria (paz vs. invasión) e ignora fricciones de seguro marítimo o energía. <em>Dato confirmatorio:</em> interrupción de suministros de LNG o bloqueos aduaneros/navales.</li>
+    <li><strong>Aranceles Sección 232 y controles de exportación BIS (nov 2026):</strong> El acuerdo EE. UU.–Taiwán ($500B, ene 2026) fijó arancel recíproco tope de 15% y Sección 232 del 25% a GPUs de IA (con exención por multiplicador de capacidad 2.5×/1.5× en EE. UU., pero <em>excluyendo</em> empaquetado CoWoS) <span class="tag">[HECHO]</span> [E38]. Además, la regla interina BIS vigente desde el 2026-11-19 presume controladas las órdenes ≤16nm para diseñadores chinos y exige licencias hacia 5 países (incl. Singapur y Malasia) <span class="tag">[HECHO]</span> [E39]. <em>Dato confirmatorio:</em> caída adicional de ventas APAC/China o costos arancelarios trasladados a margen.</li>
+    <li><strong>Dilución de margen bruto por fabs en el extranjero:</strong> Aunque Arizona (NT$53.99B) y Japón JASM (NT$2.40B) ya registraron utilidad contable en 9M26 (ESMC Alemania perdió NT$1.08B en construcción), la gerencia advirtió explícitamente una dilución de margen bruto de ~2% en FY26 que se ampliará a <strong>3%–4%</strong> en los próximos años <span class="tag">[HECHO]</span> [E41][E42]. <em>Dato confirmatorio:</em> margen bruto cayendo debajo de 60% pese a plena utilización en Taiwán.</li>
+  </ul>
+
+  <h3>Checklist Obligatorio de Notas al 20-F 2025 y Estados Financieros Q3 2026</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rubro obligatorio</th><th>Hallazgo verificado en notas</th><th>Estado / Bandera</th></tr></thead>
+      <tbody>
+        <tr><td>(i) Obligaciones de compra y CapEx</td><td>Compromisos de compra de capital/otros al 31-dic-2025: NT$1,534.58B (~$48.92B; NT$1,220.39B &lt;1 año); evento subsecuente oct 2026: compra planta AUO por NT$38.8B <span class="tag">[HECHO]</span> [E1][E2].</td><td><span class="pill pill-amber">INDICIO</span> Alta intensidad CapEx</td></tr>
+        <tr><td>(ii) Fuera de balance y leases no iniciados</td><td>Cartas de crédito NT$1.08B; garantías de desempeño NT$41.11B; compromiso JV SSMC hasta 28% capacidad (Nota 33). Arrendamientos no iniciados desagregados: [NO DISPONIBLE] en porción revisada <span class="tag">[HECHO]</span> [E2].</td><td><span class="pill pill-green">SIN EVIDENCIA</span> de riesgo sistémico</td></tr>
+        <tr><td>(iii) Litigios y contingencias</td><td>Demanda de patentes Marlin/Longitude terminada ago 2026 (Nota 33c). Cooperación en curso por desvío de chip (oct 2024) y licencia anual TSMC Nanjing; demanda discriminación EE. UU. (dic 2026) <span class="tag">[HECHO]</span> [E1][E2][E44].</td><td><span class="pill pill-amber">INDICIO</span> Monitoreo regulatorio</td></tr>
+        <tr><td>(iv) Dilución potencial y SBC</td><td>RSAs no devengadas al 30-sep-2026: 1,263 mil acciones (&lt;0.005% del capital); SBC TTM NT$513.3M ($16.25M). Sin opciones ni convertibles materiales (Nota 26) <span class="tag">[HECHO]</span> [E2].</td><td><span class="pill pill-green">SIN EVIDENCIA</span> Dilución nula</td></tr>
+        <tr><td>(v) CapEx y vidas útiles</td><td>CapEx TTM NT$1,646.88B ($52.14B). Vidas útiles: maquinaria/equipo <strong>5 años</strong>, edificios 10–20 años (Nota 14). Sin cambios de vida útil reportados. CapEx mantenimiento: [NO DISPONIBLE] desagregado <span class="tag">[HECHO]</span> [E2][E3].</td><td><span class="pill pill-green">SIN EVIDENCIA</span> Depreciación conservadora</td></tr>
+        <tr><td>(vi) Deuda &lt;24 meses y covenants</td><td>Bonos + préstamos &lt;1 año NT$233.03B y 1–3 años NT$249.65B (Nota 30e), cubiertos &gt;8× por efectivo + inv. CP (NT$4,016.96B). Covenants estándar de subsidiarias (Nota 18) <span class="tag">[HECHO]</span> [E2].</td><td><span class="pill pill-green">SIN EVIDENCIA</span> Liquidez sobrada</td></tr>
+        <tr><td>(vii) Concentración de clientes</td><td>Top 10 = 78% ingresos FY25 y 87% de CxC al 30-sep-2026; mayor cliente 19%, segundo 17% (anónimos) <span class="tag">[HECHO]</span> [E1][E2].</td><td><span class="pill pill-amber">INDICIO</span> Alta concentración</td></tr>
+        <tr><td>Auditor, CFO e Insiders</td><td>Auditor: Deloitte &amp; Touche (sin salvedades, sin cambio); CFO Wendell Huang sin cambio <span class="tag">[HECHO]</span> [E1][E2]. Insiders: ley HFIAA eliminó exención FPI desde 2026-03-18 (obligación Form 4) [E43], pero sin historial verificado de ventas no programadas en fuentes abiertas → [NO EVALUABLE].</td><td><span class="pill pill-green">SIN EVIDENCIA</span> Auditoría limpia</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Banderas rojas adicionales y Earnings Quality (Calidad del Beneficio):</strong> Las cuentas por cobrar crecieron +57.09% YoY al 30-sep-2026 (días CxC: 28 vs. 25 en Q3'25), ligeramente arriba de ventas Q3 (+50.9% NT$), mientras inventarios (+48.17% YoY; 82 días, bajando desde 87 en Q2'26) crecieron en línea <span class="tag">[CÁLCULO]</span> [E2][E41] → bandera de CxC en estado <em>Indicio leve</em>. No existen banderas rojas <strong>Confirmadas de severidad alta</strong> (por tanto no se activa el tope Mixta en A ni la penalización de MoS a 25%). <strong>Earnings Quality: Alta</strong> — el flujo operativo TTM excede la utilidad neta en 1.23× [E2][E3], las vidas útiles de maquinaria en 5 años son conservadoras y la única partida no recurrente relevante en 2026 fue la ganancia extraordinaria por reducción de participación en VIS (NT$63.20B en Q2'26, Nota 13) [E2], la cual no distorsiona nuestro EBIT operativo ni el FCF en la valoración B.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> <em>Shock:</em> recorte de CapEx de IA en hiperescaladores EE. UU. (−25% en pedidos HPC) + arancel efectivo sobre CoWoS → <em>Variable transmisora:</em> caída de utilización en 3nm/2nm y pérdida de apalancamiento operativo → <em>Severidad Alta:</em> dado que D&amp;A fija ronda $23.6B/año y la dilución de fabs en el extranjero suma 3%–4% [E2][E41], el margen operativo podría comprimirse hacia 48% (escenario Bear DCF = $199.33/ADR, −43.9% vs. cierre) <span class="tag">[ESTIMACIÓN]</span>.</p>
+</section>
+
+<section id="fase-6">
+  <h2>Fase 6 — Técnico y Ejecución → Dictamen C</h2>
+  <p>Análisis sustentado en serie OHLCV diaria fechada de NYSE (50 sesiones verificadas del 2026-10-09 al cierre oficial del 2026-12-18) y estadísticas técnicas de StockAnalysis (S&amp;P Global) <span class="tag">[HECHO]</span> [E10][E11]. <em>Nota de conciliación de fuentes:</em> la media de 50 días calculada directamente sobre los 50 cierres diarios de [E10] da exactamente <strong>$383.40</strong>, confirmando la serie diaria de StockAnalysis frente a lecturas intradía de otros portales <span class="tag">[CÁLCULO]</span> [E10][E11].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador técnico (al 2026-12-18)</th><th class="num">Valor verificado</th><th>Lectura operativa y fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Precio de cierre / Máx. 52 semanas</td><td class="num">$355.06 / $487.47</td><td>Drawdown de −27.16% desde máximo 52s (−26.68% retorno total desde 2026-10-05) <span class="tag">[HECHO]</span> [E10][E11][E34].</td></tr>
+        <tr><td>SMA 50 / SMA 200 (diarias)</td><td class="num">$383.40 / $401.85</td><td><strong>Precio ($355.06) &lt; SMA 50 ($383.40) &lt; SMA 200 ($401.85)</strong> → estructura bajista confirmada <span class="tag">[HECHO]</span> [E10][E11].</td></tr>
+        <tr><td>RSI (14) / MACD</td><td class="num">49.39 / [NO VERIF. diario]</td><td>RSI neutral tras rebote desde $317.30 (12-15); MACD diario exacto no disponible en StockAnalysis <span class="tag">[HECHO]</span> [E11].</td></tr>
+        <tr><td>Volumen diario vs. prom. 20d</td><td class="num">13.16M vs. 16.60M</td><td>Rebote reciente con menor volumen que caídas previas (43.03M el 11-05; 37.27M el 11-20) <span class="tag">[HECHO]</span> [E10][E11].</td></tr>
+        <tr><td>Soportes / Resistencias OHLCV</td><td class="num">$317.30 / $383.40–$401.85</td><td>Soportes: $317.30 (2026-12-15) y $318.48 (2026-11-20). Resistencias: SMA50 $383.40 y SMA200 $401.85 <span class="tag">[HECHO]</span> [E10][E11].</td></tr>
+        <tr><td>Fuerza relativa YTD 2026</td><td class="num">+18.12% (TSM)</td><td>Positiva vs. SPY (+7.85%, +10.27 pp), pero rezagada vs. SMH (+30.68%) y SOXX (+48.66%) <span class="tag">[CÁLCULO]</span> [E34][E35][E47].</td></tr>
+        <tr><td>Short Interest / Opciones</td><td class="num">0.63% float / IV30 40.19%</td><td>SI 32.41M acc. (1.54 días, 2026-11-30) [E36]; Put/Call vol. 0.58, OI 0.90, IV Rank 27.3% [E37] <span class="tag">[HECHO]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Dictamen C: Deteriorado</strong> (Cobertura: 7/8 indicadores diarios = 87.5%; Confianza: Alta). Bajo los criterios cerrados de Fase 6, la condición <code>precio ($355.06) &lt; SMA 50 ($383.40) &lt; SMA 200 ($401.85)</code> activa directamente <strong>Deteriorado</strong> (que además prevalece sobre cualquier lectura constructiva de corto plazo).</p>
+  <p><strong>Disciplina de ejecución subordinada al precio techo ($266.92):</strong> La zona de soporte técnico actual ($317–$321) queda por encima del precio techo fundamental ($266.92), por lo que <strong>manda el techo</strong>. Solo una corrección hacia la zona ≤$266.92 con estabilización sobre soporte, recuperación de tendencia (cierre sobre SMA 50) y relación riesgo/beneficio ≥2:1 (ej. entrada ≤$265, invalidación técnica bajo $240, objetivo hacia valor central $314–$330) habilitaría evaluación operativa <span class="tag">[HIPÓTESIS]</span>. Sin tamaño de posición.</p>
+</section>
+
+<section id="fase-7">
+  <h2>Fase 7 — Caso Bull vs. Bear y Autocrítica</h2>
+  <div class="two-col">
+    <div class="col-block">
+      <h3>3 Argumentos Bull (Alcistas)</h3>
+      <ol>
+        <li><strong>Monopolio de facto en silicio de IA y 2nm:</strong> 72.5% de cuota foundry y 8% de ingresos de wafers ya en 2nm en Q3'26 con plena utilización en ≤5nm <span class="tag">[HECHO]</span> [E2][E25]. <em>Invalidación:</em> pérdida de cuota &gt;5 pp ante Intel 18A o Samsung 2nm.</li>
+        <li><strong>Aceleración de ingresos validada mensualmente:</strong> Ventas 11M26 crecieron +45.3% YoY (noviembre +63.5% YoY) y WSTS proyecta Lógica +49% en 2027 <span class="tag">[HECHO]</span> [E9][E24]. <em>Invalidación:</em> desaceleración de ventas mensuales YoY por debajo de +20%.</li>
+        <li><strong>Fortaleza financiera y calidad de crédito Aa2:</strong> Caja neta de $89.06B y mejora de Moody's a Aa2 permiten financiar $60B–$64B de CapEx sin dilución ni estrés financiero <span class="tag">[HECHO]</span> [E2][E28][E41]. <em>Invalidación:</em> FCF negativo sostenido 2 trimestres.</li>
+      </ol>
+    </div>
+    <div class="col-block">
+      <h3>3 Argumentos Bear (Bajistas)</h3>
+      <ol>
+        <li><strong>Valuación exigente con tasas al 5%:</strong> Con UST 10Y en 4.98% y WACC de 11.07%, el cierre de $355.06 descuenta 20.86% CAGR de ventas por 5 años (Reverse DCF) <span class="tag">[CÁLCULO]</span> [E20]. <em>Invalidación:</em> caída del UST 10Y bajo 4.0% o crecimiento real sostenido &gt;25% tras FY27.</li>
+        <li><strong>Riesgo geopolítico y arancelario asimétrico:</strong> ~90% de capacidad en Taiwán bajo patrullas de zona gris, Sección 232 (25% sin cubrir CoWoS) y regla BIS nov 2026 ≤16nm <span class="tag">[HECHO]</span> [E27][E38][E39][E40]. <em>Invalidación:</em> distensión diplomática formal y exención explícita de CoWoS.</li>
+        <li><strong>Compresión estructural de margen por expansión global:</strong> La gerencia proyecta dilución de 3%–4% en margen bruto por fabs en Arizona, Japón y Alemania, junto a CapEx elevado ($60B–$64B) <span class="tag">[HECHO]</span> [E41]. <em>Invalidación:</em> margen bruto sosteniéndose ≥64% durante 2027–2028.</li>
+      </ol>
+    </div>
+  </div>
+
+  <p><strong>Asimetría que el mercado puede estar pasando por alto:</strong> La prima del ADR en NYSE (~11%–13% sobre las acciones ordinarias en Taipei implícita en $1.84T vs. $1.63T–$1.66T) expone al inversionista en USD a un riesgo adicional de compresión de prima si flujos pasivos rotan o se arbitra la brecha <span class="tag">[HIPÓTESIS]</span> [E2][E11].</p>
+  <p><strong>Los 4 supuestos más frágiles del modelo:</strong> (1) <em>WACC 11.07%</em>: cada ±50 pb en tasa libre de riesgo mueve el DCF ~±$20/ADR; (2) <em>Trayectoria de CapEx (32%→22% de ventas)</em>: si la intensidad de CapEx se queda en 30% por fabs en el extranjero, el valor DCF cae ~18%; (3) <em>Múltiplo EV/EBITDA normalizado (11.0×–13.5×)</em>: en recesión de semiconductores TSM cotizó a 6.45×–8.5× [E30]; (4) <em>Prima país Taiwán (0.78% Damodaran)</em>: captura riesgo soberano gradual, pero no un evento discreto de bloqueo naval <span class="tag">[ESTIMACIÓN]</span>.</p>
+</section>
+
+<section id="fase-8">
+  <h2>Fase 8 — Decisión, Veto, Tabla de Cierre y Monitoreo</h2>
+  <p><strong>Evaluación secuencial por catálogo único (BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA):</strong> (1) <em>BLOQUEO:</em> no aplica (precio oficial $355.06 conciliado, prima ADR explicada). (2) <em>DESCARTAR:</em> no aplica (A = Excelente, B = Poco atractiva, sin veto). (3) <em>SOBRE TECHO:</em> <strong>SE CUMPLE</strong> — el precio de referencia ($355.06) excede el precio techo ($266.92 = $314.02 × [1 − 0.15]) en +33.02%. Aunque C = Deteriorado también activaría ESPERAR bajo techo, la regla de precedencia establece que <strong>SOBRE TECHO</strong> prevalece cuando precio &gt; techo.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Campo de cierre</th><th>Resolución oficial Sesión A</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Respuesta a Pregunta central</strong></td><td>No es oportunidad atractiva hoy a $355.06: empresa de calidad excepcional, pero el ADR cotiza sobre techo y descuenta 20.86% CAGR a 5 años bajo tasas de 4.98%.</td></tr>
+        <tr><td><strong>Dictamen A (Calidad)</strong></td><td><span class="pill pill-green">EXCELENTE</span> 91.5/100 · Cobertura oficial 100% · Confianza Alta.</td></tr>
+        <tr><td><strong>Dictamen B (Valoración)</strong></td><td><span class="pill pill-amber">POCO ATRACTIVA</span> MoS −13.07% · Cobertura 100% (3/3 métodos) · Confianza Media-Alta.</td></tr>
+        <tr><td><strong>Dictamen C (Técnico)</strong></td><td><span class="pill pill-red">DETERIORADO</span> Precio &lt; SMA50 &lt; SMA200 · Cobertura 87.5% · Confianza Alta.</td></tr>
+        <tr><td><strong>Precio de referencia</strong></td><td><strong>$355.06 USD</strong> (NYSE cierre oficial viernes 2026-12-18 16:00 EST) [E10][E11].</td></tr>
+        <tr><td><strong>Rango justo y valor central</strong></td><td>Intersección 3 métodos: <strong>$313.06 – $314.98</strong> · Valor justo central: <strong>$314.02 USD</strong>.</td></tr>
+        <tr><td><strong>MoS y Precio Techo</strong></td><td>MoS = <strong>−13.07%</strong> · MoS exigido = <strong>15%</strong> (A Excelente, cob. ≥80%, sin bandera roja alta) · Precio techo = <strong>$266.92 USD</strong>.</td></tr>
+        <tr><td><strong>Señal operativa Sesión A</strong></td><td><span class="pill pill-red">SOBRE TECHO</span> (sin tamaño de posición).</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>TSMC ostenta el foso competitivo más profundo de la industria de semiconductores con caja neta de $89B y márgenes operativos de 58%. Sin embargo, en un régimen de tasas al 5% (WACC 11.07%) el ADR de $355.06 exige crecimiento sostenido &gt;20% anual por 5 años y presenta tendencia técnica deteriorada. La disciplina obliga a esperar un retroceso hacia ≤$266.92 o una recalibración de tasas/estimados.</td></tr>
+        <tr><td><strong>Línea de ruptura de tesis</strong></td><td>La tesis de calidad se rompería si TSMC pierde ≥5 pp de cuota en nodos ≤3nm frente a Intel/Samsung, si el margen bruto cae sostenidamente bajo 55% por fabs en el extranjero, o si ocurre una cuarentena marítima/disrupción energética en Taiwán.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tablero de Monitoreo (10 Indicadores Adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador adelantado</th><th class="num">Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>1. Ventas mensuales TSMC (YoY)</td><td class="num">+63.5% (Nov'26)</td><td>Mensual (día 10) / TSMC IR [E9]</td><td>&lt; +20% YoY 2 meses seguidos</td><td>Enfriamiento del ciclo IA; revisar DCF.</td></tr>
+        <tr><td>2. Margen bruto trimestral</td><td class="num">66.4% (3Q26)</td><td>Trimestral / EF TSMC [E2]</td><td>&lt; 60.0%</td><td>Dilución de fabs ext. mayor a la guiada.</td></tr>
+        <tr><td>3. Guía CapEx anual USD</td><td class="num">$60B–$64B</td><td>Trimestral / Call TSMC [E41]</td><td>&gt; $70B con ventas &lt; +25%</td><td>Deterioro de conversión a FCF y ROIC.</td></tr>
+        <tr><td>4. Bono US 10Y (DGS10)</td><td class="num">4.98% (12-18)</td><td>Diaria / FRED [E20][E21]</td><td>&gt; 5.50% o &lt; 4.25%</td><td>Recalibrar WACC y valor central (±$20/ADR).</td></tr>
+        <tr><td>5. Días de inventario TSMC</td><td class="num">82 días (3Q26)</td><td>Trimestral / Call TSMC [E41]</td><td>&gt; 95 días</td><td>Acumulación de inventario en clientes.</td></tr>
+        <tr><td>6. Días de cuentas por cobrar</td><td class="num">28 días (3Q26)</td><td>Trimestral / EF TSMC [E2]</td><td>&gt; 35 días</td><td>Presión de capital de trabajo / crédito.</td></tr>
+        <tr><td>7. Precio TSM vs. SMA50 / Techo</td><td class="num">$355 vs $383 / $267</td><td>Diaria / NYSE OHLCV [E10]</td><td>Cierre ≤ $266.92 + base técnica</td><td>Posible transición a ESPERAR / EN ZONA.</td></tr>
+        <tr><td>8. Capacidad y déficit CoWoS</td><td class="num">~130k WPM</td><td>Trimestral / TrendForce [E25]</td><td>Cancelación de pedidos &gt;15%</td><td>Pico cíclico en demanda de GPUs IA.</td></tr>
+        <tr><td>9. Controles BIS / Sección 232</td><td class="num">Regla 2026-11-19</td><td>Ad-hoc / BIS &amp; USTR [E38][E39]</td><td>Arancel efectivo sobre CoWoS</td><td>Compresión de márgenes o pérdida de volumen.</td></tr>
+        <tr><td>10. Riesgo Estrecho / Energía TW</td><td class="num">Patrullas zona gris</td><td>Continua / MOEA &amp; prensa [E40][E45]</td><td>Racionamiento eléctrico o seguro naval</td><td>Aumento brusco de CRP y descuento de múltiplo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="brechas">
+  <h2>Tabla Consolidada de Datos [NO DISPONIBLE] / [NO VERIFICABLE]</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato faltante o no verificable</th><th>Por qué falta</th><th>Impacto en cobertura / confianza</th></tr></thead>
+      <tbody>
+        <tr><td>FX spot USD/TWD (33.0935) con URL abierta</td><td>FRED DEXTAUS arrojó bloqueo de política en <code>google:browse</code>; el dato proviene de Google Finance (2026-12-18).</td><td>Impacto bajo (FX Q3/Q4 oficiales sí están verificados en [E4]); baja levemente trazabilidad URL en balance USD.</td></tr>
+        <tr><td>CapEx de mantenimiento declarado por TSMC</td><td>TSMC no segrega CapEx de mantenimiento vs. crecimiento en Form 20-F ni EF Q3'26 [E1][E2].</td><td>Se sustituye por [ESTIMACIÓN] = 1.25× D&amp;A en Método 3; reduce confianza de B a Media-Alta.</td></tr>
+        <tr><td>SBC TTM exacto de UMC y GFS; EV/EBITDA Fwd de UMC/GFS</td><td>No publicado en páginas gratuitas abiertas; acceso bloqueado a agregadores secundarios.</td><td>No afecta rango de valoración de TSM; limita simetría de FCF Yield ajustado en tabla de pares.</td></tr>
+        <tr><td>MACD diario exacto de TSM (12,26,9)</td><td>StockAnalysis no publica MACD diario; Investing.com mostró lectura intradía no conciliable con SMA diarias.</td><td>Cobertura de C = 87.5% (7/8); no altera Dictamen C (Deteriorado por SMA50/SMA200).</td></tr>
+        <tr><td>Arrendamientos no iniciados desagregados y ventas de insiders Form 4 (2026)</td><td>No localizados en las porciones abiertas de Nota 15/33 ni en portal SEC Form 4 post-HFIAA.</td><td>Rubro insiders queda [NO EVALUABLE]; sin impacto en veto ni en A.</td></tr>
+        <tr><td>Desglose exacto FY2025 de plataformas/geografías secundarias</td><td>Solo HPC (58%) y Norteamérica (75%) disponibles para FY2025; Q3'26 y FY2024 sí están completos [E1][E2].</td><td>Sin impacto en A (Q3'26 completo).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (URLs realmente abiertas)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Código</th><th>Fuente</th><th class="num">Fecha pub.</th><th>Periodo</th><th>URL abierta en esta sesión</th></tr></thead>
+      <tbody>
+        <tr><td class="mono"><strong>[E1]</strong></td><td>SEC EDGAR — TSMC Form 20-F FY2025 (IASB IFRS)</td><td class="num">2026-04-16</td><td>FY2025</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm</a></td></tr>
+<tr><td class="mono"><strong>[E2]</strong></td><td>SEC EDGAR — TSMC Q3 2026 Consolidated Financial Statements (TIFRS)</td><td class="num">2026-11-10</td><td>3Q26 / 9M26 / FY25</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm</a></td></tr>
+<tr><td class="mono"><strong>[E3]</strong></td><td>SEC EDGAR — TSMC FY2025 Audited Consolidated Financial Statements (TIFRS)</td><td class="num">2026-02-10</td><td>FY2025</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/a2025q4consolidatedreport-.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/a2025q4consolidatedreport-.htm</a></td></tr>
+<tr><td class="mono"><strong>[E4]</strong></td><td>SEC EDGAR — TSMC Q3 2026 Earnings Presentation</td><td class="num">2026-10-15</td><td>3Q26 &amp; Guía 4Q26</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm</a></td></tr>
+<tr><td class="mono"><strong>[E5]</strong></td><td>SEC EDGAR — TSMC Q2 2026 Earnings Presentation</td><td class="num">2026-07-16</td><td>2Q26 &amp; Guía 3Q26</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000451/a2q26presentatione.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1046179/000104617926000451/a2q26presentatione.htm</a></td></tr>
+<tr><td class="mono"><strong>[E6]</strong></td><td>SEC EDGAR — TSMC Q1 2026 Earnings Presentation &amp; Release</td><td class="num">2026-04-16</td><td>1Q26 &amp; Guía 2Q26</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26presentatione.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26presentatione.htm</a></td></tr>
+<tr><td class="mono"><strong>[E7]</strong></td><td>TSMC Press Release — Q4 2025 Earnings Release</td><td class="num">2026-01-15</td><td>4Q25 &amp; CapEx 2026</td><td class="url-cell"><a href="https://pr.tsmc.com/english/news/3281" target="_blank" rel="noopener noreferrer">https://pr.tsmc.com/english/news/3281</a></td></tr>
+<tr><td class="mono"><strong>[E8]</strong></td><td>TSMC Press Release — October 2026 Monthly Revenue Report</td><td class="num">2026-11-10</td><td>Oct 2026 / 10M26</td><td class="url-cell"><a href="https://pr.tsmc.com/english/news/3349" target="_blank" rel="noopener noreferrer">https://pr.tsmc.com/english/news/3349</a></td></tr>
+<tr><td class="mono"><strong>[E9]</strong></td><td>TSMC Press Release — November 2026 Monthly Revenue Report</td><td class="num">2026-12-10</td><td>Nov 2026 / 11M26</td><td class="url-cell"><a href="https://pr.tsmc.com/english/news/3361" target="_blank" rel="noopener noreferrer">https://pr.tsmc.com/english/news/3361</a></td></tr>
+<tr><td class="mono"><strong>[E10]</strong></td><td>StockAnalysis — TSM Historical Price Data (OHLCV NYSE)</td><td class="num">2026-12-18</td><td>2026-10-09 a 2026-12-18</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/tsm/history/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/tsm/history/</a></td></tr>
+<tr><td class="mono"><strong>[E11]</strong></td><td>StockAnalysis — TSM Key Statistics &amp; Technicals (S&amp;P Global)</td><td class="num">2026-12-20</td><td>Cierre 2026-12-18 / TTM</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/tsm/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/tsm/statistics/</a></td></tr>
+<tr><td class="mono"><strong>[E12]</strong></td><td>StockAnalysis — UMC Key Statistics &amp; Financials</td><td class="num">2026-12-19</td><td>2026-12-17 / FY22-TTM</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/umc/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/umc/statistics/</a></td></tr>
+<tr><td class="mono"><strong>[E13]</strong></td><td>StockAnalysis — GFS Key Statistics</td><td class="num">2026-12-18</td><td>2026-12-15 / TTM</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/gfs/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/gfs/statistics/</a></td></tr>
+<tr><td class="mono"><strong>[E14]</strong></td><td>Macrotrends — UMC &amp; GFS Official Closing Prices (2026-12-18)</td><td class="num">2026-12-18</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/UMC/united-microelectronics/stock-price-history" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/UMC/united-microelectronics/stock-price-history</a></td></tr>
+<tr><td class="mono"><strong>[E15]</strong></td><td>Macrotrends — GFS Price History &amp; Income Statement</td><td class="num">2026-12-18</td><td>FY22-FY25 / 2026-12-18</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/GFS/globalfoundries/stock-price-history" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/GFS/globalfoundries/stock-price-history</a></td></tr>
+<tr><td class="mono"><strong>[E16]</strong></td><td>Macrotrends — TSM Income Statement, EBITDA &amp; P/E 10Y</td><td class="num">2026-12-19</td><td>FY22-FY25 / 10A</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/TSM/taiwan-semiconductor-manufacturing/income-statement" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/TSM/taiwan-semiconductor-manufacturing/income-statement</a></td></tr>
+<tr><td class="mono"><strong>[E17]</strong></td><td>Business Wire — UMC Q3 2026 Financial Results (TIFRSs)</td><td class="num">2026-10-28</td><td>3Q26 / 9M26</td><td class="url-cell"><a href="https://www.businesswire.com/news/home/20261028813596/en/UMC-Reports-Third-Quarter-2026-Results" target="_blank" rel="noopener noreferrer">https://www.businesswire.com/news/home/20261028813596/en/UMC-Reports-Third-Quarter-2026-Results</a></td></tr>
+<tr><td class="mono"><strong>[E18]</strong></td><td>GlobalFoundries IR — Q3 2026 Financial Results (IFRS)</td><td class="num">2026-11-04</td><td>3Q26 / Guía 4Q26</td><td class="url-cell"><a href="https://investors.gf.com/news-releases/news-release-details/globalfoundries-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener noreferrer">https://investors.gf.com/news-releases/news-release-details/globalfoundries-reports-third-quarter-2026-financial-results</a></td></tr>
+<tr><td class="mono"><strong>[E19]</strong></td><td>Federal Reserve — FOMC Press Release (Dec 2026)</td><td class="num">2026-12-09</td><td>Dic 2026 FOMC</td><td class="url-cell"><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</a></td></tr>
+<tr><td class="mono"><strong>[E20]</strong></td><td>ETFdb — Treasury Yields Snapshot (US 10Y &amp; 2Y)</td><td class="num">2026-12-18</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/" target="_blank" rel="noopener noreferrer">https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/</a></td></tr>
+<tr><td class="mono"><strong>[E21]</strong></td><td>FRED — US 10Y (DGS10), 2Y (DGS2) &amp; Credit OAS (HY/IG/AA)</td><td class="num">2026-12-18</td><td>2026-12-14 a 2026-12-17</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/dgs10</a></td></tr>
+<tr><td class="mono"><strong>[E22]</strong></td><td>BLS — Consumer Price Index Summary (Nov 2026)</td><td class="num">2026-12-17</td><td>Nov 2026 YoY</td><td class="url-cell"><a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm</a></td></tr>
+<tr><td class="mono"><strong>[E23]</strong></td><td>BEA — Personal Consumption Expenditures Price Index</td><td class="num">2026-11-25</td><td>Oct 2026 YoY</td><td class="url-cell"><a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index" target="_blank" rel="noopener noreferrer">https://www.bea.gov/data/personal-consumption-expenditures-price-index</a></td></tr>
+<tr><td class="mono"><strong>[E24]</strong></td><td>WSTS — Autumn 2026 Global Semiconductor Market Forecast</td><td class="num">2026-12-01</td><td>2026E-2027E</td><td class="url-cell"><a href="https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027" target="_blank" rel="noopener noreferrer">https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027</a></td></tr>
+<tr><td class="mono"><strong>[E25]</strong></td><td>BigGo Finance — TrendForce Q2 2026 Foundry Share &amp; CoWoS Capacity</td><td class="num">2026-09-12</td><td>2Q26-2028E</td><td class="url-cell"><a href="https://finance.biggo.com/news/adcec901-53b3-453f-bf00-8373ebb1bb97" target="_blank" rel="noopener noreferrer">https://finance.biggo.com/news/adcec901-53b3-453f-bf00-8373ebb1bb97</a></td></tr>
+<tr><td class="mono"><strong>[E26]</strong></td><td>BondbloX — TSMC Global Ltd. 4.625% 2032 USD Bond (USG91139AL26)</td><td class="num">2026-12-18</td><td>Dic 2026 YTM</td><td class="url-cell"><a href="https://bondblox.com/bond-market/Tsmc-Global-Ltd-USG91139AL26" target="_blank" rel="noopener noreferrer">https://bondblox.com/bond-market/Tsmc-Global-Ltd-USG91139AL26</a></td></tr>
+<tr><td class="mono"><strong>[E27]</strong></td><td>S&amp;P Global Ratings — TSMC AA- Affirmed, Outlook Positive &amp; Forecasts</td><td class="num">2026-06-23</td><td>FY26E-FY28F</td><td class="url-cell"><a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3584595" target="_blank" rel="noopener noreferrer">https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3584595</a></td></tr>
+<tr><td class="mono"><strong>[E28]</strong></td><td>Taipei Times — Moody&#x27;s Upgrades TSMC to Aa2 (Stable)</td><td class="num">2026-10-22</td><td>2026-10-21</td><td class="url-cell"><a href="https://www.taipeitimes.com/News/biz/archives/2026/10/22/2003866384" target="_blank" rel="noopener noreferrer">https://www.taipeitimes.com/News/biz/archives/2026/10/22/2003866384</a></td></tr>
+<tr><td class="mono"><strong>[E29]</strong></td><td>NYU Stern (Damodaran) — Country Default Spreads &amp; Risk Premiums</td><td class="num">2026-01-05</td><td>Ene 2026</td><td class="url-cell"><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html" target="_blank" rel="noopener noreferrer">https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html</a></td></tr>
+<tr><td class="mono"><strong>[E30]</strong></td><td>GuruFocus — TSM 10Y Historical P/E &amp; EV/EBITDA Multiples</td><td class="num">2026-12-18</td><td>10 años a Dic 2026</td><td class="url-cell"><a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/TSM" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/enterprise-value-to-ebitda/TSM</a></td></tr>
+<tr><td class="mono"><strong>[E31]</strong></td><td>Seeking Alpha — TSM Valuation Metrics &amp; 5Y Averages</td><td class="num">2026-12-15</td><td>TTM / FWD / 5A</td><td class="url-cell"><a href="https://seekingalpha.com/symbol/TSM/valuation/metrics" target="_blank" rel="noopener noreferrer">https://seekingalpha.com/symbol/TSM/valuation/metrics</a></td></tr>
+<tr><td class="mono"><strong>[E32]</strong></td><td>TipRanks — TSM Consensus EPS FY2026E-FY2028E (USD/ADR)</td><td class="num">2026-11-18</td><td>FY26E-FY28E</td><td class="url-cell"><a href="https://www.tipranks.com/news/article/taiwan-semiconductor-stock-tsm-looks-too-cheap-for-its-growth-outlook" target="_blank" rel="noopener noreferrer">https://www.tipranks.com/news/article/taiwan-semiconductor-stock-tsm-looks-too-cheap-for-its-growth-outlook</a></td></tr>
+<tr><td class="mono"><strong>[E33]</strong></td><td>Light Horse Securities — TSM Quarterly EPS Consensus &amp; Surprises</td><td class="num">2026-11-09</td><td>4Q25-3Q26</td><td class="url-cell"><a href="https://www.lighthorse.io/tickers/tsm/earnings" target="_blank" rel="noopener noreferrer">https://www.lighthorse.io/tickers/tsm/earnings</a></td></tr>
+<tr><td class="mono"><strong>[E34]</strong></td><td>TotalRealReturns — TSM &amp; SPY Total Return / Drawdown</td><td class="num">2026-12-18</td><td>YTD 2026 / 1A</td><td class="url-cell"><a href="https://totalrealreturns.com/n/TSM" target="_blank" rel="noopener noreferrer">https://totalrealreturns.com/n/TSM</a></td></tr>
+<tr><td class="mono"><strong>[E35]</strong></td><td>Dividend Vision — SMH vs SOXX Total Return</td><td class="num">2026-12-18</td><td>YTD 2026 / 1A</td><td class="url-cell"><a href="https://www.dividendvision.com/compare/smh-vs-soxx" target="_blank" rel="noopener noreferrer">https://www.dividendvision.com/compare/smh-vs-soxx</a></td></tr>
+<tr><td class="mono"><strong>[E36]</strong></td><td>MarketBeat — TSM Short Interest (FINRA)</td><td class="num">2026-12-09</td><td>2026-11-30</td><td class="url-cell"><a href="https://www.marketbeat.com/stocks/NYSE/TSM/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NYSE/TSM/short-interest/</a></td></tr>
+<tr><td class="mono"><strong>[E37]</strong></td><td>OptionCharts — TSM Options Chain, IV30 &amp; Put/Call</td><td class="num">2026-12-18</td><td>2026-12-18</td><td class="url-cell"><a href="https://optioncharts.io/options/TSM" target="_blank" rel="noopener noreferrer">https://optioncharts.io/options/TSM</a></td></tr>
+<tr><td class="mono"><strong>[E38]</strong></td><td>SoftwareSeni — US-Taiwan $500B Semiconductor Deal &amp; Section 232</td><td class="num">2026-04-16</td><td>Ene-Abr 2026</td><td class="url-cell"><a href="https://www.softwareseni.com/the-us-taiwan-500-billion-semiconductor-deal-who-actually-benefits-and-who-bears-the-cost/" target="_blank" rel="noopener noreferrer">https://www.softwareseni.com/the-us-taiwan-500-billion-semiconductor-deal-who-actually-benefits-and-who-bears-the-cost/</a></td></tr>
+<tr><td class="mono"><strong>[E39]</strong></td><td>Fusion Worldwide — US BIS Export Controls Rule (Nov 2026)</td><td class="num">2026-12-03</td><td>Efectiva 2026-11-19</td><td class="url-cell"><a href="https://www.fusionww.com/insights/us-semiconductor-export-controls-reach-beyond-ai" target="_blank" rel="noopener noreferrer">https://www.fusionww.com/insights/us-semiconductor-export-controls-reach-beyond-ai</a></td></tr>
+<tr><td class="mono"><strong>[E40]</strong></td><td>CES Intelligence — Taiwan 2026 Geopolitical Risk Assessment</td><td class="num">2026-10-01</td><td>2026-2027</td><td class="url-cell"><a href="https://www.ces-intelligence.com/analysis/taiwan-2026-geopolitical-risk-assessment" target="_blank" rel="noopener noreferrer">https://www.ces-intelligence.com/analysis/taiwan-2026-geopolitical-risk-assessment</a></td></tr>
+<tr><td class="mono"><strong>[E41]</strong></td><td>GuruFocus — TSMC Q3 2026 Earnings Call Highlights (Overseas Dilution)</td><td class="num">2026-10-15</td><td>3Q26</td><td class="url-cell"><a href="https://www.gurufocus.com/news/9127257/taiwan-semiconductor-manufacturing-co-ltd-tsm-q3-2026-earnings-call-highlights-record-revenue-robust-ai-demand-and-44-fullyear-growth-outlook" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/news/9127257/taiwan-semiconductor-manufacturing-co-ltd-tsm-q3-2026-earnings-call-highlights-record-revenue-robust-ai-demand-and-44-fullyear-growth-outlook</a></td></tr>
+<tr><td class="mono"><strong>[E42]</strong></td><td>BigGo Finance — TSMC Overseas Fabs 9M 2026 P&amp;L (AZ/JASM/ESMC)</td><td class="num">2026-11-27</td><td>9M26</td><td class="url-cell"><a href="https://finance.biggo.com/news/bff99585-622a-407c-a467-fc7efaff2bf8" target="_blank" rel="noopener noreferrer">https://finance.biggo.com/news/bff99585-622a-407c-a467-fc7efaff2bf8</a></td></tr>
+<tr><td class="mono"><strong>[E43]</strong></td><td>Morrison Foerster — HFIAA Section 16 Reporting for FPIs (2026)</td><td class="num">2025-12-24</td><td>Efectiva 2026-03-18</td><td class="url-cell"><a href="https://www.mofo.com/resources/insights/251224-section-16-reporting-required-for-foreign-private-issuers-in-2026" target="_blank" rel="noopener noreferrer">https://www.mofo.com/resources/insights/251224-section-16-reporting-required-for-foreign-private-issuers-in-2026</a></td></tr>
+<tr><td class="mono"><strong>[E44]</strong></td><td>Taiwan News — Gender Discrimination Lawsuit &amp; Energy Act</td><td class="num">2026-12-16</td><td>2026</td><td class="url-cell"><a href="https://www.taiwannews.com.tw/news/6489184" target="_blank" rel="noopener noreferrer">https://www.taiwannews.com.tw/news/6489184</a></td></tr>
+<tr><td class="mono"><strong>[E45]</strong></td><td>Lianhe Zaobao — Taiwan MOEA Response on TSMC Power/Water</td><td class="num">2026-12-10</td><td>Dic 2026</td><td class="url-cell"><a href="https://www.zaobao.com.sg/en/news/china/taiwans-economy-ministry-says-tsmc-has-not-reported-problems-water-or-power-supply" target="_blank" rel="noopener noreferrer">https://www.zaobao.com.sg/en/news/china/taiwans-economy-ministry-says-tsmc-has-not-reported-problems-water-or-power-supply</a></td></tr>
+<tr><td class="mono"><strong>[E46]</strong></td><td>FRED — ICE BofA AA US Corporate OAS (BAMLC0A2CAA)</td><td class="num">2026-12-18</td><td>2026-12-16</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/BAMLC0A2CAA" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A2CAA</a></td></tr>
+<tr><td class="mono"><strong>[E47]</strong></td><td>TotalRealReturns — SPY Total Return &amp; Drawdown</td><td class="num">2026-12-18</td><td>YTD 2026 / 1A</td><td class="url-cell"><a href="https://totalrealreturns.com/n/SPY" target="_blank" rel="noopener noreferrer">https://totalrealreturns.com/n/SPY</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="auditoria">
+  <h2>Bloque de Auditoría Final (Markdown Plano — Listo para Sesión B Red Team)</h2>
+  <pre class="audit-block">### BLOQUE DE AUDITORÍA — SESIÓN A (TSM · Prompt Maestro v3.5)
+
+1. **Parámetros efectivos (Sección 0):**
+   - Empresa: Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM / TWSE: 2330)
+   - Pares directos: UMC (NYSE, TIFRSs) y GFS (NASDAQ, IFRS)
+   - Corte: 2026-12-20 09:12 America/Mexico_City | Horizonte: 3–5 años | Moneda: USD | Perfil: [NO PROPORCIONADO] | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+   - Vía SBC: (a) FCF ajustado (FCF − SBC) sobre 5,186.473M ADRs básicos (1 ADR = 5 acc. comunes). Vía Arrendamientos: (i) IFRS 16 (todos los pasivos por arrendamiento en EV, EBITDA reportado sin sumar costo operativo).
+
+2. **Precio de referencia:**
+   - $355.06 USD (NYSE, cierre oficial viernes 2026-12-18 16:00 EST; fuente: StockAnalysis [E10][E11] y Google Finance). FX spot USD/TWD = 33.0935 (2026-12-18, Google Finance; declarado en brechas por falta de URL abierta).
+
+3. **Registro de Evidencia [E#] (47 URLs realmente abiertas con google:browse):**
+- [E1] SEC EDGAR — TSMC Form 20-F FY2025 (IASB IFRS) | Pub: 2026-04-16 | Periodo: FY2025 | URL: https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm
+- [E2] SEC EDGAR — TSMC Q3 2026 Consolidated Financial Statements (TIFRS) | Pub: 2026-11-10 | Periodo: 3Q26 / 9M26 / FY25 | URL: https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm
+- [E3] SEC EDGAR — TSMC FY2025 Audited Consolidated Financial Statements (TIFRS) | Pub: 2026-02-10 | Periodo: FY2025 | URL: https://www.sec.gov/Archives/edgar/data/1046179/000104617926000024/a2025q4consolidatedreport-.htm
+- [E4] SEC EDGAR — TSMC Q3 2026 Earnings Presentation | Pub: 2026-10-15 | Periodo: 3Q26 &amp; Guía 4Q26 | URL: https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm
+- [E5] SEC EDGAR — TSMC Q2 2026 Earnings Presentation | Pub: 2026-07-16 | Periodo: 2Q26 &amp; Guía 3Q26 | URL: https://www.sec.gov/Archives/edgar/data/1046179/000104617926000451/a2q26presentatione.htm
+- [E6] SEC EDGAR — TSMC Q1 2026 Earnings Presentation &amp; Release | Pub: 2026-04-16 | Periodo: 1Q26 &amp; Guía 2Q26 | URL: https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26presentatione.htm
+- [E7] TSMC Press Release — Q4 2025 Earnings Release | Pub: 2026-01-15 | Periodo: 4Q25 &amp; CapEx 2026 | URL: https://pr.tsmc.com/english/news/3281
+- [E8] TSMC Press Release — October 2026 Monthly Revenue Report | Pub: 2026-11-10 | Periodo: Oct 2026 / 10M26 | URL: https://pr.tsmc.com/english/news/3349
+- [E9] TSMC Press Release — November 2026 Monthly Revenue Report | Pub: 2026-12-10 | Periodo: Nov 2026 / 11M26 | URL: https://pr.tsmc.com/english/news/3361
+- [E10] StockAnalysis — TSM Historical Price Data (OHLCV NYSE) | Pub: 2026-12-18 | Periodo: 2026-10-09 a 2026-12-18 | URL: https://stockanalysis.com/stocks/tsm/history/
+- [E11] StockAnalysis — TSM Key Statistics &amp; Technicals (S&amp;P Global) | Pub: 2026-12-20 | Periodo: Cierre 2026-12-18 / TTM | URL: https://stockanalysis.com/stocks/tsm/statistics/
+- [E12] StockAnalysis — UMC Key Statistics &amp; Financials | Pub: 2026-12-19 | Periodo: 2026-12-17 / FY22-TTM | URL: https://stockanalysis.com/stocks/umc/statistics/
+- [E13] StockAnalysis — GFS Key Statistics | Pub: 2026-12-18 | Periodo: 2026-12-15 / TTM | URL: https://stockanalysis.com/stocks/gfs/statistics/
+- [E14] Macrotrends — UMC &amp; GFS Official Closing Prices (2026-12-18) | Pub: 2026-12-18 | Periodo: Cierre 2026-12-18 | URL: https://www.macrotrends.net/stocks/charts/UMC/united-microelectronics/stock-price-history
+- [E15] Macrotrends — GFS Price History &amp; Income Statement | Pub: 2026-12-18 | Periodo: FY22-FY25 / 2026-12-18 | URL: https://www.macrotrends.net/stocks/charts/GFS/globalfoundries/stock-price-history
+- [E16] Macrotrends — TSM Income Statement, EBITDA &amp; P/E 10Y | Pub: 2026-12-19 | Periodo: FY22-FY25 / 10A | URL: https://www.macrotrends.net/stocks/charts/TSM/taiwan-semiconductor-manufacturing/income-statement
+- [E17] Business Wire — UMC Q3 2026 Financial Results (TIFRSs) | Pub: 2026-10-28 | Periodo: 3Q26 / 9M26 | URL: https://www.businesswire.com/news/home/20261028813596/en/UMC-Reports-Third-Quarter-2026-Results
+- [E18] GlobalFoundries IR — Q3 2026 Financial Results (IFRS) | Pub: 2026-11-04 | Periodo: 3Q26 / Guía 4Q26 | URL: https://investors.gf.com/news-releases/news-release-details/globalfoundries-reports-third-quarter-2026-financial-results
+- [E19] Federal Reserve — FOMC Press Release (Dec 2026) | Pub: 2026-12-09 | Periodo: Dic 2026 FOMC | URL: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+- [E20] ETFdb — Treasury Yields Snapshot (US 10Y &amp; 2Y) | Pub: 2026-12-18 | Periodo: Cierre 2026-12-18 | URL: https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/
+- [E21] FRED — US 10Y (DGS10), 2Y (DGS2) &amp; Credit OAS (HY/IG/AA) | Pub: 2026-12-18 | Periodo: 2026-12-14 a 2026-12-17 | URL: https://fred.stlouisfed.org/series/dgs10
+- [E22] BLS — Consumer Price Index Summary (Nov 2026) | Pub: 2026-12-17 | Periodo: Nov 2026 YoY | URL: https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm
+- [E23] BEA — Personal Consumption Expenditures Price Index | Pub: 2026-11-25 | Periodo: Oct 2026 YoY | URL: https://www.bea.gov/data/personal-consumption-expenditures-price-index
+- [E24] WSTS — Autumn 2026 Global Semiconductor Market Forecast | Pub: 2026-12-01 | Periodo: 2026E-2027E | URL: https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027
+- [E25] BigGo Finance — TrendForce Q2 2026 Foundry Share &amp; CoWoS Capacity | Pub: 2026-09-12 | Periodo: 2Q26-2028E | URL: https://finance.biggo.com/news/adcec901-53b3-453f-bf00-8373ebb1bb97
+- [E26] BondbloX — TSMC Global Ltd. 4.625% 2032 USD Bond (USG91139AL26) | Pub: 2026-12-18 | Periodo: Dic 2026 YTM | URL: https://bondblox.com/bond-market/Tsmc-Global-Ltd-USG91139AL26
+- [E27] S&amp;P Global Ratings — TSMC AA- Affirmed, Outlook Positive &amp; Forecasts | Pub: 2026-06-23 | Periodo: FY26E-FY28F | URL: https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3584595
+- [E28] Taipei Times — Moody&#x27;s Upgrades TSMC to Aa2 (Stable) | Pub: 2026-10-22 | Periodo: 2026-10-21 | URL: https://www.taipeitimes.com/News/biz/archives/2026/10/22/2003866384
+- [E29] NYU Stern (Damodaran) — Country Default Spreads &amp; Risk Premiums | Pub: 2026-01-05 | Periodo: Ene 2026 | URL: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html
+- [E30] GuruFocus — TSM 10Y Historical P/E &amp; EV/EBITDA Multiples | Pub: 2026-12-18 | Periodo: 10 años a Dic 2026 | URL: https://www.gurufocus.com/term/enterprise-value-to-ebitda/TSM
+- [E31] Seeking Alpha — TSM Valuation Metrics &amp; 5Y Averages | Pub: 2026-12-15 | Periodo: TTM / FWD / 5A | URL: https://seekingalpha.com/symbol/TSM/valuation/metrics
+- [E32] TipRanks — TSM Consensus EPS FY2026E-FY2028E (USD/ADR) | Pub: 2026-11-18 | Periodo: FY26E-FY28E | URL: https://www.tipranks.com/news/article/taiwan-semiconductor-stock-tsm-looks-too-cheap-for-its-growth-outlook
+- [E33] Light Horse Securities — TSM Quarterly EPS Consensus &amp; Surprises | Pub: 2026-11-09 | Periodo: 4Q25-3Q26 | URL: https://www.lighthorse.io/tickers/tsm/earnings
+- [E34] TotalRealReturns — TSM &amp; SPY Total Return / Drawdown | Pub: 2026-12-18 | Periodo: YTD 2026 / 1A | URL: https://totalrealreturns.com/n/TSM
+- [E35] Dividend Vision — SMH vs SOXX Total Return | Pub: 2026-12-18 | Periodo: YTD 2026 / 1A | URL: https://www.dividendvision.com/compare/smh-vs-soxx
+- [E36] MarketBeat — TSM Short Interest (FINRA) | Pub: 2026-12-09 | Periodo: 2026-11-30 | URL: https://www.marketbeat.com/stocks/NYSE/TSM/short-interest/
+- [E37] OptionCharts — TSM Options Chain, IV30 &amp; Put/Call | Pub: 2026-12-18 | Periodo: 2026-12-18 | URL: https://optioncharts.io/options/TSM
+- [E38] SoftwareSeni — US-Taiwan $500B Semiconductor Deal &amp; Section 232 | Pub: 2026-04-16 | Periodo: Ene-Abr 2026 | URL: https://www.softwareseni.com/the-us-taiwan-500-billion-semiconductor-deal-who-actually-benefits-and-who-bears-the-cost/
+- [E39] Fusion Worldwide — US BIS Export Controls Rule (Nov 2026) | Pub: 2026-12-03 | Periodo: Efectiva 2026-11-19 | URL: https://www.fusionww.com/insights/us-semiconductor-export-controls-reach-beyond-ai
+- [E40] CES Intelligence — Taiwan 2026 Geopolitical Risk Assessment | Pub: 2026-10-01 | Periodo: 2026-2027 | URL: https://www.ces-intelligence.com/analysis/taiwan-2026-geopolitical-risk-assessment
+- [E41] GuruFocus — TSMC Q3 2026 Earnings Call Highlights (Overseas Dilution) | Pub: 2026-10-15 | Periodo: 3Q26 | URL: https://www.gurufocus.com/news/9127257/taiwan-semiconductor-manufacturing-co-ltd-tsm-q3-2026-earnings-call-highlights-record-revenue-robust-ai-demand-and-44-fullyear-growth-outlook
+- [E42] BigGo Finance — TSMC Overseas Fabs 9M 2026 P&amp;L (AZ/JASM/ESMC) | Pub: 2026-11-27 | Periodo: 9M26 | URL: https://finance.biggo.com/news/bff99585-622a-407c-a467-fc7efaff2bf8
+- [E43] Morrison Foerster — HFIAA Section 16 Reporting for FPIs (2026) | Pub: 2025-12-24 | Periodo: Efectiva 2026-03-18 | URL: https://www.mofo.com/resources/insights/251224-section-16-reporting-required-for-foreign-private-issuers-in-2026
+- [E44] Taiwan News — Gender Discrimination Lawsuit &amp; Energy Act | Pub: 2026-12-16 | Periodo: 2026 | URL: https://www.taiwannews.com.tw/news/6489184
+- [E45] Lianhe Zaobao — Taiwan MOEA Response on TSMC Power/Water | Pub: 2026-12-10 | Periodo: Dic 2026 | URL: https://www.zaobao.com.sg/en/news/china/taiwans-economy-ministry-says-tsmc-has-not-reported-problems-water-or-power-supply
+- [E46] FRED — ICE BofA AA US Corporate OAS (BAMLC0A2CAA) | Pub: 2026-12-18 | Periodo: 2026-12-16 | URL: https://fred.stlouisfed.org/series/BAMLC0A2CAA
+- [E47] TotalRealReturns — SPY Total Return &amp; Drawdown | Pub: 2026-12-18 | Periodo: YTD 2026 / 1A | URL: https://totalrealreturns.com/n/SPY
+
+4. **Valoración multimétodo, valor central, MoS y precio techo:**
+   - Puente EV (Vía i IFRS 16): MCap ADR $1,841.51B + Deuda depurada $31.17B + Leases $1.15B + NCI $1.37B − Efectivo $109.44B − Inv. CP $11.94B = EV $1,753.82B (Caja neta incl. leases +$89.06B; Ajuste EV→Equity +$87.69B).
+   - WACC: 11.07% (Rf 4.98% + Beta 1.24 × ERP 5.01% = Ke 11.19%, We 98.27%; Kd pre-tax 5.12% [E26] × (1 − 16.55%) = 4.27%, Wd 1.73%).
+   - Método 1 (DCF 5A FCFF, WACC 11.07% ±50pb, g 3.5% ±50pb): $258.52 – $314.98 (Base $283.18; Bear $199.33 / Bull $386.72).
+   - Método 2 (EV/EBITDA Normalizado 11.0×–13.5× FY27E $139.63B): $313.06 – $380.37 (mid $346.71).
+   - Método 3 (EV/Owner FCF 20.0×–25.0× sobre $69.46B con CapEx mant. 1.25× D&amp;A): $284.78 – $351.75 (mid $318.27).
+   - Intersección completa (3/3): $313.06 – $314.98 -&gt; **Valor Justo Central = $314.02 USD**.
+   - Reverse DCF (expectativas implícitas): 20.86% CAGR de ingresos durante 5 años.
+   - **MoS = −13.07%** | MoS exigido = 15% (A Excelente, cobertura ≥80%, sin bandera roja alta) | **Precio Techo = $266.92 USD**.
+
+5. **Dictámenes A / B / C (con cobertura y confianza):**
+   - Dictamen A (Calidad Bull&#x27;s Eye): **Excelente (91.5/100)** | Cobertura oficial: 100% (min 10/10, 100%) | Confianza: Alta.
+   - Dictamen B (Valoración): **Poco atractiva (MoS −13.07%)** | Cobertura: 100% (3/3 métodos) | Confianza: Media-Alta.
+   - Dictamen C (Técnico): **Deteriorado** (Precio $355.06 &lt; SMA50 $383.40 &lt; SMA200 $401.85) | Cobertura: 87.5% (7/8) | Confianza: Alta.
+
+6. **Señal operativa Sesión A:** **SOBRE TECHO** (precedencia: sin BLOQUEO, sin veto DESCARTAR, precio $355.06 &gt; techo $266.92).
+
+7. **Supuestos más frágiles:**
+   - (a) WACC 11.07% (sensibilidad ±50 pb en UST 10Y ≈ ±$20/ADR);
+   - (b) Normalización de CapEx de 32% a 22% de ingresos hacia FY2031;
+   - (c) Múltiplo normalizado EV/EBITDA 11.0×–13.5× frente a pisos cíclicos históricos de 6.45×;
+   - (d) Prima país Taiwán de 0.78% (no captura eventos discretos de cuarentena naval);
+   - (e) Prima del ADR NYSE (~11%–13%) frente a acciones locales TWSE: 2330.
+
+8. **Checklist final obligatorio de Sesión A (conteo verificado por script):**
+   - Afirmaciones materiales etiquetadas en cuerpo y tablas (Fases 0–8): **104/104 (100%)** — desglose: [HECHO]: 60, [CÁLCULO]: 32, [ESTIMACIÓN]: 5, [HIPÓTESIS]: 7.
+   - Citas trazables a [E#] (URL abierta, fecha y periodo) o [CÁLCULO] por insumos [E#]: **234 referencias [E#]** sobre 47 fuentes abiertas; 6 rubros [NO DISPONIBLE]/[NO VERIFICABLE] listados aparte en tabla consolidada.
+   - Consistencia de dictámenes/señal: verificada sin contradicciones. Cero datos inventados. Placeholders sustituidos o declarados.</pre>
+</section>
+
+<p class="disclaimer">Análisis informativo, no asesoría financiera personalizada.</p>
+</main>
+</body>
+</html>

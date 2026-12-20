@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Inc. (NYSE: V) — Análisis Institucional Sesión A (Prompt Maestro v3.5)</title>
+  <style>
+:root {
+  --bg: #F6F7F9;
+  --paper: #FFFFFF;
+  --navy: #0F2942;
+  --navy-soft: #1B3B5A;
+  --ink: #111827;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --border-light: #E2E8F0;
+  --gold: #9A7228;
+  --gold-bg: #FDF8EE;
+  --green: #14532D;
+  --green-bg: #DCFCE7;
+  --amber: #78350F;
+  --amber-bg: #FEF3C7;
+  --red: #7F1D1D;
+  --red-bg: #FEE2E2;
+  --slate-bg: #F1F5F9;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 1080px;
+  margin: 24px auto;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(15, 41, 66, 0.06);
+}
+.masthead {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 36px 44px 30px 44px;
+  border-bottom: 4px solid var(--gold);
+}
+.masthead-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E2C785;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.masthead h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  line-height: 1.18;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.masthead-sub {
+  font-size: 15px;
+  color: #CBD5E1;
+  margin: 0 0 22px 0;
+}
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 16px;
+  font-size: 12.5px;
+}
+.meta-item span {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  margin-bottom: 2px;
+}
+.meta-item strong { color: #FFFFFF; font-weight: 600; }
+.verdict-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 20px 44px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border);
+}
+.v-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  padding: 12px 14px;
+}
+.v-card.signal-card { border-top-color: var(--red); background: #FFF8F8; }
+.v-card.ok-card { border-top-color: var(--green); }
+.v-card.warn-card { border-top-color: var(--gold); }
+.v-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.v-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.v-meta { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.disclaimer-top {
+  background: var(--gold-bg);
+  border-bottom: 1px solid #E8D5A7;
+  padding: 10px 44px;
+  font-size: 12.5px;
+  color: #5C4312;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.content { padding: 32px 44px 44px 44px; }
+section.phase {
+  margin-bottom: 38px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border-light);
+}
+section.phase:last-of-type { border-bottom: none; }
+.phase-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin: 0 0 14px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--navy);
+}
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  color: var(--navy-soft);
+  margin: 20px 0 8px 0;
+}
+p { margin: 0 0 11px 0; }
+ul, ol { margin: 6px 0 14px 20px; padding: 0; }
+li { margin-bottom: 6px; }
+.callout {
+  background: var(--slate-bg);
+  border-left: 4px solid var(--navy);
+  padding: 13px 16px;
+  margin: 14px 0 16px 0;
+  font-size: 13.8px;
+}
+.callout.gold { background: var(--gold-bg); border-left-color: var(--gold); }
+.callout.red { background: var(--red-bg); border-left-color: var(--red); color: #450A0A; }
+.callout.green { background: var(--green-bg); border-left-color: var(--green); color: #052E16; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 14px 0;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+.card {
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  background: var(--paper);
+}
+.card h4 {
+  margin: 0 0 6px 0;
+  font-size: 13.5px;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green); border: 1px solid #86EFAC; }
+.b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #FCD34D; }
+.b-red { background: var(--red-bg); color: var(--red); border: 1px solid #FCA5A5; }
+.b-slate { background: var(--slate-bg); color: var(--muted); border: 1px solid var(--border); }
+.b-navy { background: var(--navy); color: #FFFFFF; }
+.tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0px 4px;
+  border-radius: 2px;
+  margin-right: 2px;
+}
+.t-h { background: #E0F2FE; color: #075985; }
+.t-c { background: #EDE9FE; color: #5B21B6; }
+.t-e { background: #FEF3C7; color: #92400E; }
+.t-y { background: #FCE7F3; color: #9D174D; }
+.ev {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--navy-soft);
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px 0;
+  font-size: 13px;
+}
+th {
+  background: var(--navy);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #FAFBFD; }
+tr.total-row td {
+  background: #EDF2F7;
+  font-weight: 700;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.svg-wrap {
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  padding: 14px 16px;
+  margin: 14px 0 18px 0;
+}
+.svg-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+pre.audit-block {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  padding: 16px 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.8px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  color: #0F172A;
+}
+.footer {
+  background: var(--navy);
+  color: #CBD5E1;
+  padding: 18px 44px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lbl { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1E293B; }
+.val { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0F2942; }
+.grp { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #9A7228; letter-spacing: 0.06em; }
+.vl { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1E293B; }
+.vn { font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0F2942; }
+.ax { font: 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #64748B; }
+
+@media (max-width: 840px) {
+  .meta-strip, .verdict-bar, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .masthead, .verdict-bar, .content, .disclaimer-top, .footer { padding-left: 18px; padding-right: 18px; }
+}
+@media print {
+  body { background: #FFFFFF; font-size: 11.5pt; }
+  .page { max-width: 100%; margin: 0; border: none; box-shadow: none; }
+  .masthead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section.phase { page-break-inside: avoid; }
+  table, .svg-wrap, .callout { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-kicker">Comité Independiente de Equity Research · Sesión A · Prompt Maestro v3.5</div>
+      <h1>Visa Inc. (NYSE: V)</h1>
+      <div class="masthead-sub">¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</div>
+      <div class="meta-strip">
+        <div class="meta-item"><span>Fecha de Corte</span><strong>2026-12-20 (CST)</strong></div>
+        <div class="meta-item"><span>Último Cierre Oficial NYSE</span><strong>$428.21 · 2026-12-18 16:00 EST</strong></div>
+        <div class="meta-item"><span>Horizonte / Moneda</span><strong>3–5 Años · USD</strong></div>
+        <div class="meta-item"><span>Lenguaje / Perfil</span><strong>HÍBRIDO · Sin portafolio</strong></div>
+      </div>
+    </header>
+
+    <div class="disclaimer-top">
+      <strong>Aviso obligatorio: Análisis informativo, no asesoría financiera personalizada.</strong>
+      <span>Cobertura de Evidencia: 23 URLs abiertas ([E1]–[E23]) · Sin datos personales ni tamaño de posición</span>
+    </div>
+
+    <div class="verdict-bar">
+      <div class="v-card ok-card">
+        <div class="v-label">Dictamen A · Calidad</div>
+        <div class="v-value">Excelente (86/100)</div>
+        <div class="v-meta"><span class="badge b-green">Excelente</span> · Cob. 100% · Conf. Alta</div>
+      </div>
+      <div class="v-card signal-card">
+        <div class="v-label">Dictamen B · Valoración</div>
+        <div class="v-value">Evitar (−30.84%)</div>
+        <div class="v-meta"><span class="badge b-red">Evitar</span> · Central $327.29 · Conf. Media</div>
+      </div>
+      <div class="v-card ok-card">
+        <div class="v-label">Dictamen C · Técnico</div>
+        <div class="v-value">Favorable</div>
+        <div class="v-meta"><span class="badge b-green">Favorable</span> · Cob. 87.5% · Conf. Alta</div>
+      </div>
+      <div class="v-card warn-card">
+        <div class="v-label">Precio Techo (MoS 15%)</div>
+        <div class="v-value">$278.20</div>
+        <div class="v-meta">No habilita compra por veto B Evitar</div>
+      </div>
+      <div class="v-card signal-card">
+        <div class="v-label">Señal Operativa Única</div>
+        <div class="v-value" style="color:#7F1D1D;">DESCARTAR</div>
+        <div class="v-meta"><span class="badge b-red">Veto Valuación</span> · Empresa excelente, precio malo</div>
+      </div>
+    </div>
+
+    <main class="content">
+      
+<!-- SECCIÓN 0 -->
+<section class="phase" id="sec-0">
+  <div class="phase-kicker">Sección 0 · Parámetros Efectivos y Alcance</div>
+  <h2>Configuración del Mandato de Análisis</h2>
+  <table>
+    <thead>
+      <tr><th>Parámetro</th><th>Valor Efectivo</th><th>Nota Metodológica</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Empresa / Ticker / Bolsa</strong></td><td>Visa Inc. / <strong>NYSE: V</strong></td><td>Identificación unívoca sin homónimos; cotización principal en USD <span class="ev">[E1][E2]</span>.</td></tr>
+      <tr><td><strong>Competidores directos</strong></td><td>Mastercard Inc. (NYSE: MA) y American Express Co. (NYSE: AXP)</td><td>Seleccionados por escala global y modelo de pagos; se documenta la diferencia de modelo de red cerrada y riesgo crediticio de AXP para evitar rankings forzados <span class="ev">[E10][E12]</span>.</td></tr>
+      <tr><td><strong>Fecha y hora de corte</strong></td><td>2026-12-20 (America/Mexico_City)</td><td>Corte en domingo; precio de referencia = último cierre oficial NYSE del viernes <strong>2026-12-18 16:00 EST / 15:00 CST</strong>: <strong>$428.21</strong> <span class="ev">[E2][E14]</span>.</td></tr>
+      <tr><td><strong>Horizonte / Moneda / Perfil</strong></td><td>3–5 años / USD / NO PROPORCIONADO</td><td>Sin datos personales ni de portafolio; Horizonte y Perfil nunca alteran el MoS exigido, el precio techo, los dictámenes ni la señal.</td></tr>
+      <tr><td><strong>Pregunta central</strong></td><td colspan="2"><em>¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</em></td></tr>
+      <tr><td><strong>Lenguaje / Formato</strong></td><td>HÍBRIDO / HTML_EDITORIAL_CLARO</td><td>Rigor institucional + explicación breve de cada concepto técnico la primera vez; entrega única autocontenida.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout gold">
+    <strong>Respuesta ejecutiva a la pregunta central:</strong> <span class="tag t-y">[HIPÓTESIS]</span> No es oportunidad atractiva hoy: a $428.21, el mercado descuenta un crecimiento anual compuesto de flujo de caja libre (FCF) de 16.47% durante 5 años <span class="tag t-c">[CÁLCULO]</span> <span class="ev">[E1][E2][E3][E5][E9]</span>, muy por encima del crecimiento histórico de FCF a 5 años (8.71%) <span class="tag t-h">[HECHO]</span> <span class="ev">[E20]</span> y de la guía FY2027 (bajo doble dígito) <span class="tag t-h">[HECHO]</span> <span class="ev">[E19]</span>. Con un valor justo central de $327.29 y un margen de seguridad de −30.84% <span class="tag t-c">[CÁLCULO]</span>, Visa representa una <strong>empresa Excelente a un precio malo</strong>, activando el veto operativo <strong>DESCARTAR</strong>.
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section class="phase" id="fase-1">
+  <div class="phase-kicker">Fase 1 · Anatomía del Negocio</div>
+  <h2>Modelo Económico, Segmentos y Motor de Monetización</h2>
+  <p><span class="tag t-h">[HECHO]</span> Visa Inc. opera la red de procesamiento de pagos electrónicos más grande del mundo (<em>VisaNet</em>), actuando como puente tecnológico de autorización, compensación y liquidación entre bancos emisores, bancos adquirentes, comercios y consumidores en más de 200 países y territorios <span class="ev">[E19][E23]</span>. <span class="tag t-h">[HECHO]</span> Visa no es un banco: no emite tarjetas, no otorga crédito al consumidor ni asume riesgo de impago de tarjetahabientes, sino que cobra peajes basados en volumen procesado, número de transacciones y servicios de valor agregado <span class="ev">[E23]</span>.</p>
+  <p><span class="tag t-h">[HECHO]</span> En el año fiscal 2026 (terminado el 30 de septiembre de 2026), Visa procesó un volumen nominal total de $17.92 billones (<em>trillions</em> en inglés; $15.34 billones en volumen de pagos y $2.58 billones en volumen de efectivo) y 281,331 millones de transacciones (+9% interanual), generando ingresos netos récord de $45,903 millones (+15% nominal; +14% a tipo de cambio constante) <span class="ev">[E1][E23]</span>.</p>
+
+  <h3>Desglose de Ingresos FY2026 y Tendencia</h3>
+  <table>
+    <thead>
+      <tr><th>Línea de Ingreso (FY2026)</th><th class="num">USD Millones</th><th class="num">% Ingresos Brutos</th><th class="num">% Ingresos Netos</th><th class="num">Var. YoY</th><th>Motor Principal</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Data Processing (Procesamiento de datos)</td><td class="num"><span class="tag t-h">[HECHO]</span> $23,374 <span class="ev">[E1]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 36.4%</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 50.9%</td><td class="num"><span class="tag t-h">[HECHO]</span> +17% <span class="ev">[E1]</span></td><td>281.3B transacciones (+9%), precios y mezcla cross-border <span class="ev">[E23]</span>.</td></tr>
+      <tr><td>Service Revenue (Servicios por volumen)</td><td class="num"><span class="tag t-h">[HECHO]</span> $19,918 <span class="ev">[E1]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 31.0%</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 43.4%</td><td class="num"><span class="tag t-h">[HECHO]</span> +14% <span class="ev">[E1]</span></td><td>Volumen nominal de pagos (+10%), rezagado un trimestre <span class="ev">[E23]</span>.</td></tr>
+      <tr><td>International Transaction (Transfronterizo)</td><td class="num"><span class="tag t-h">[HECHO]</span> $15,251 <span class="ev">[E1]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 23.7%</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 33.2%</td><td class="num"><span class="tag t-h">[HECHO]</span> +8% <span class="ev">[E1]</span></td><td>Volumen cross-border ex-Europa (+12% cte.), menor volatilidad FX <span class="ev">[E23]</span>.</td></tr>
+      <tr><td>Other Revenue (Otros / Consultoría y VAS)</td><td class="num"><span class="tag t-h">[HECHO]</span> $5,677 <span class="ev">[E1]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 8.8%</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 12.4%</td><td class="num"><span class="tag t-h">[HECHO]</span> +40% <span class="ev">[E1]</span></td><td>Servicios de asesoría, marketing (FIFA 2026, JJOO) y precios <span class="ev">[E23]</span>.</td></tr>
+      <tr><td><em>Ingresos Brutos Totales</em></td><td class="num"><em><span class="tag t-c">[CÁLCULO]</span> $64,220</em></td><td class="num"><em>100.0%</em></td><td class="num"><em>139.9%</em></td><td class="num"><em><span class="tag t-c">[CÁLCULO]</span> +15.2%</em></td><td>Suma de las cuatro líneas brutas <span class="ev">[E1][E23]</span>.</td></tr>
+      <tr><td>Client Incentives (Incentivos a clientes)</td><td class="num"><span class="tag t-h">[HECHO]</span> $(18,317) <span class="ev">[E1]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> −28.5%</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> −39.9%</td><td class="num"><span class="tag t-h">[HECHO]</span> +16% <span class="ev">[E1]</span></td><td>Rebates contractuales a bancos emisores y comercios <span class="ev">[E23]</span>.</td></tr>
+      <tr class="total-row"><td>Ingresos Netos (Net Revenue)</td><td class="num"><span class="tag t-h">[HECHO]</span> $45,903 <span class="ev">[E1]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 71.5%</td><td class="num">100.0%</td><td class="num"><span class="tag t-h">[HECHO]</span> +15% <span class="ev">[E1]</span></td><td>Mayor tasa de crecimiento en &gt;15 años ex-pandemia <span class="ev">[E19]</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Geografía y Motores Estratégicos</h4>
+      <p><span class="tag t-h">[HECHO]</span> En FY2026, los ingresos netos internacionales alcanzaron $28,480M (<span class="tag t-c">[CÁLCULO]</span> 62.0% del total, <span class="tag t-h">[HECHO]</span> +17% YoY), superando a Estados Unidos con $17,423M (<span class="tag t-c">[CÁLCULO]</span> 38.0%, <span class="tag t-h">[HECHO]</span> +11% YoY) <span class="ev">[E23]</span>. <span class="tag t-h">[HECHO]</span> Por motor estratégico, los <strong>Servicios de Valor Agregado (VAS)</strong> —ciberseguridad, prevención de fraude, tokenización, procesamiento emisor con Pismo y asesoría— alcanzaron $14.2B (+31% nominal; +30% constante) <span class="ev">[E19][E23]</span>, mientras <strong>Commercial &amp; Money Movement Solutions (CMS)</strong> creció +19% constante, con <em>Visa Direct</em> procesando &gt;15B transacciones (~$1.5T en volumen) <span class="ev">[E19]</span>. <span class="tag t-h">[HECHO]</span> Juntos, VAS y CMS superan el 40% de los ingresos netos <span class="ev">[E19]</span>.</p>
+    </div>
+    <div class="card">
+      <h4>Ciclo de Ventas y Poder de Fijación de Precios</h4>
+      <p><span class="tag t-h">[HECHO]</span> El ciclo comercial es institucional B2B multianual (contratos de 5 a 10 años con bancos emisores y grandes comercios); en FY2026 se renovó ~20% del volumen de pagos y en FY2027 se renovará ~25% <span class="ev">[E19]</span>. <span class="tag t-h">[HECHO]</span> Visa cuenta con alto poder de fijación de precios —en Q4 FY26 los ingresos por servicios crecieron +14% frente a +10% de volumen gracias a ajustes tarifarios— <span class="ev">[E19]</span>, pero este poder encuentra dos límites estructurales: (i) incentivos crecientes (28.5% de ingresos brutos) <span class="tag t-c">[CÁLCULO]</span> <span class="ev">[E1]</span> y (ii) escrutinio regulatorio y judicial sobre comisiones de intercambio y débito <span class="ev">[E8][E21]</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 2 -->
+<section class="phase" id="fase-2">
+  <div class="phase-kicker">Fase 2 · Macro, Sector e Intermercado</div>
+  <h2>Régimen Macroeconómico y Sensibilidad a 4 Escenarios (12 Meses)</h2>
+  <p><span class="tag t-h">[HECHO]</span> Al corte de diciembre de 2026, el entorno macroeconómico estadounidense se caracteriza por un endurecimiento monetario renovado: el 9 de diciembre de 2026 la Reserva Federal (presidida por Kevin Warsh) elevó la tasa de fondos federales en +25 pb hasta el rango <strong>4.00%–4.25%</strong> (segunda alza de 2026, votación 12–0), proyectando una tasa mediana de 4.6% en 2027 <span class="ev">[E7]</span>. <span class="tag t-h">[HECHO]</span> La inflación CPI de noviembre de 2026 se ubicó en <strong>+3.7% YoY</strong> (Core CPI +2.9% YoY; Core PCE octubre +3.3% YoY), con desempleo en 4.0% <span class="ev">[E7]</span>. <span class="tag t-h">[HECHO]</span> En renta fija, el rendimiento del bono del Tesoro a 10 años (<em>UST 10Y</em>, referencia de tasa libre de riesgo) cerró en <strong>4.99%</strong> y el de 2 años en <strong>4.81%</strong> el 17 de diciembre de 2026 <span class="ev">[E3][E4]</span>, configurando una curva positivamente inclinada (<span class="tag t-c">[CÁLCULO]</span> spread 2Y–10Y = +18 pb).</p>
+  <p><span class="tag t-h">[HECHO]</span> <strong>Métricas sectoriales clave (redes de pago):</strong> volumen de pagos en moneda constante (+9% FY26), volumen transfronterizo ex-intra-Europa (+12% FY26; +14% Q4), transacciones procesadas (281.3B, +9%), credenciales activas (5.2B, +6%), penetración de tokenización (&gt;50% de credenciales; &gt;60% en e-commerce) y tasa de incentivos sobre ingresos brutos (28.5%) <span class="ev">[E1][E19]</span>.</p>
+  <p><span class="tag t-y">[HIPÓTESIS]</span> <strong>Impacto neto del régimen actual en Visa:</strong> operativamente, la inflación nominal moderada-alta (3.7%) y el pleno empleo (4.0%) actúan como viento de cola porque Visa cobra un porcentaje del valor nominal gastado; sin embargo, desde el ángulo financiero, un UST 10Y en 4.99% eleva el costo de capital (WACC) y comprime el múltiplo justo de activos de larga duración (<em>duration</em>: sensibilidad del valor presente a cambios en tasas de descuento) cuya rentabilidad de flujo libre actual es de apenas 2.74% <span class="tag t-c">[CÁLCULO]</span> <span class="ev">[E1][E2][E3]</span>.</p>
+
+  <h3>Sensibilidad Cualitativa a 4 Escenarios Macro (12 Meses, sin probabilidades inventadas)</h3>
+  <table>
+    <thead>
+      <tr><th>Escenario (12M)</th><th>Variable Transmisora Principal</th><th>Impacto Operativo (Ingresos / FCF)</th><th>Impacto en Valoración (Múltiplo / WACC)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Tasas arriba (Fed &gt;4.75%)</strong></td><td>UST 10Y &gt;5.5%, crédito más caro y dólar fuerte (DXY).</td><td><span class="tag t-y">[HIPÓTESIS]</span> Mixto a moderadamente negativo: el gasto discrecional y viajes cross-border se desaceleran; un dólar fuerte resta conversión nominal (62% ingresos internacionales <span class="ev">[E23]</span>).</td><td><span class="tag t-y">[HIPÓTESIS]</span> Negativo directo: mayor WACC (+50 pb reduce el DCF base en ~$31/acción <span class="tag t-c">[CÁLCULO]</span>) y compresión de P/E desde 28.5x hacia 22x–24x.</td></tr>
+      <tr><td><strong>2. Tasas abajo (Recortes Fed)</strong></td><td>UST 10Y &lt;4.25%, alivio financiero al consumidor y dólar más débil.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Positivo si es aterrizaje suave: impulso al consumo, comercio electrónico y viajes internacionales; menor ingreso por intereses sobre caja ($14.08B <span class="ev">[E1]</span>).</td><td><span class="tag t-y">[HIPÓTESIS]</span> Positivo fuerte: caída de WACC expande el valor presente del valor terminal (81.2% del EV en el DCF <span class="tag t-c">[CÁLCULO]</span>).</td></tr>
+      <tr><td><strong>3. Recesión (Desempleo &gt;5.5%)</strong></td><td>Contracción del volumen de pagos nominal y colapso de viajes cross-border.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Negativo moderado (más resiliente que emisores de crédito): sin pérdidas crediticias, pero cae el segmento de mayor margen (transfronterizo, 33% ingresos netos <span class="ev">[E1]</span>) y suben incentivos relativos.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Doble presión inicial (menor EPS esperado + cautela), parcialmente amortiguada si el UST 10Y baja por refugio.</td></tr>
+      <tr><td><strong>4. Reaceleración con inflación</strong></td><td>CPI &gt;4.5%, gasto nominal elevado pero tasas largas altas persistentes.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Positivo en ingresos nominales (cobertura natural contra inflación por comisiones <em>ad valorem</em>), con mayor volatilidad cambiaria favorable a ingresos internacionales <span class="ev">[E19]</span>.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Negativo neto en precio: el beneficio en EPS nominal difícilmente compensa múltiplos comprimidos por tasas largas &gt;5.25%.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FASE 3 -->
+<section class="phase" id="fase-3">
+  <div class="phase-kicker">Fase 3 · Calidad Empresarial Bull's Eye (0–100)</div>
+  <h2>Evaluación Estructural de Calidad → Dictamen A: <span class="badge b-green">Excelente (86/100)</span></h2>
+  <p><span class="tag t-h">[HECHO]</span> La puntuación Bull's Eye mide la calidad intrínseca del negocio sobre 10 subcriterios fijos (sin incorporar momentum de precio). En todos los rubros, mayor puntaje refleja mayor calidad; el momentum fundamental (sorpresas y guía) se evalúa separado del foso competitivo (<em>Moat</em>: ventaja estructural sostenible que protege retornos sobre capital).</p>
+
+  
+<div class="svg-wrap">
+  <div class="svg-title">Gráfico 1 — Calidad Empresarial Bull's Eye (86 / 100 · Cobertura Oficial 100% · Confianza Alta)</div>
+  <svg viewBox="0 0 780 285" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Puntuación Bull's Eye de Visa en 10 subcriterios">
+    <text x="10" y="14" class="grp">MOAT (31 / 35) · CRECIMIENTO (34 / 40) · SALUD FINANCIERA (21 / 25)</text>
+    <!-- 10 bars: label x=10, bar x=280, max width 420 proportional to % of max -->
+    <g transform="translate(0,24)">
+      <text x="10" y="15" class="lbl">1. Ventaja demostrable (Moat)</text>
+      <rect x="280" y="4" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="4" width="392" height="14" fill="#0F2942" rx="2"/>
+      <text x="710" y="15" class="val">14 / 15</text>
+
+      <text x="10" y="40" class="lbl">2. Márgenes y tendencia 4T</text>
+      <rect x="280" y="29" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="29" width="378" height="14" fill="#0F2942" rx="2"/>
+      <text x="710" y="40" class="val">9 / 10</text>
+
+      <text x="10" y="65" class="lbl">3. Concentración y dependencias</text>
+      <rect x="280" y="54" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="54" width="336" height="14" fill="#0F2942" rx="2"/>
+      <text x="710" y="65" class="val">8 / 10</text>
+
+      <text x="10" y="90" class="lbl">4. Ingresos YoY / QoQ</text>
+      <rect x="280" y="79" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="79" width="364" height="14" fill="#1B3B5A" rx="2"/>
+      <text x="710" y="90" class="val">13 / 15</text>
+
+      <text x="10" y="115" class="lbl">5. Sorpresas EPS / ingresos 4T</text>
+      <rect x="280" y="104" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="104" width="378" height="14" fill="#1B3B5A" rx="2"/>
+      <text x="710" y="115" class="val">9 / 10</text>
+
+      <text x="10" y="140" class="lbl">6. Guidance y cumplimiento</text>
+      <rect x="280" y="129" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="129" width="336" height="14" fill="#1B3B5A" rx="2"/>
+      <text x="710" y="140" class="val">12 / 15</text>
+
+      <text x="10" y="165" class="lbl">7. Deuda, vencimientos y cobertura</text>
+      <rect x="280" y="154" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="154" width="378" height="14" fill="#9A7228" rx="2"/>
+      <text x="710" y="165" class="val">9 / 10</text>
+
+      <text x="10" y="190" class="lbl">8. Conversión a FCF</text>
+      <rect x="280" y="179" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="179" width="336" height="14" fill="#9A7228" rx="2"/>
+      <text x="710" y="190" class="val">4 / 5</text>
+
+      <text x="10" y="215" class="lbl">9. ROCE/ROIC y CAGR ventas 3A</text>
+      <rect x="280" y="204" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="204" width="420" height="14" fill="#9A7228" rx="2"/>
+      <text x="710" y="215" class="val">5 / 5</text>
+
+      <text x="10" y="240" class="lbl">10. Gobierno corporativo</text>
+      <rect x="280" y="229" width="420" height="14" fill="#E2E8F0" rx="2"/>
+      <rect x="280" y="229" width="252" height="14" fill="#B45309" rx="2"/>
+      <text x="710" y="240" class="val">3 / 5</text>
+    </g>
+  </svg>
+</div>
+
+
+  <table>
+    <thead>
+      <tr><th>#</th><th>Subcriterio Fijo (Dirección)</th><th class="num">Puntos</th><th class="num">Máx.</th><th>Evidencia Verificada y Justificación</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Ventaja demostrable — Moat</strong> (↑ ventaja)</td><td class="num"><strong>14</strong></td><td class="num">15</td><td><span class="tag t-h">[HECHO]</span> Efecto de red bilateral global: 5.2B credenciales, &gt;200M comercios (&gt;400M con wallets), ~80% penetración de procesamiento y $15B invertidos en seguridad en 5 años <span class="ev">[E19]</span>. −1 pt por presión antimonopolio en débito EE.UU. <span class="ev">[E21]</span>.</td></tr>
+      <tr><td>2</td><td><strong>Márgenes y tendencia 4T</strong> (↑ margen)</td><td class="num"><strong>9</strong></td><td class="num">10</td><td><span class="tag t-h">[HECHO]</span> Margen operativo GAAP FY26 de 61.24% (+125 pb vs 59.99% FY25) y Non-GAAP de 67.50% <span class="ev">[E1]</span>. Progresión GAAP 4T: Q1 61.80%, Q2 64.42%, Q3 59.12%, Q4 59.82% <span class="tag t-c">[CÁLCULO]</span> <span class="ev">[E1]</span> (ligera compresión en H2 por litigios y marketing FIFA/JJOO).</td></tr>
+      <tr><td>3</td><td><strong>Concentración &gt;25% y dependencias</strong> (↓ concentración)</td><td class="num"><strong>8</strong></td><td class="num">10</td><td><span class="tag t-h">[HECHO]</span> Base atomizada en &gt;200 países/territorios y múltiples bancos emisores/adquirentes; sin evidencia de cliente &gt;25%, aunque existe dependencia de renovaciones de grandes bancos (~25% del volumen de pagos en FY27) e incentivos de $18.3B <span class="ev">[E1][E19][E23]</span>.</td></tr>
+      <tr><td>4</td><td><strong>Ingresos YoY / QoQ</strong> (↑ crecimiento)</td><td class="num"><strong>13</strong></td><td class="num">15</td><td><span class="tag t-h">[HECHO]</span> Ingresos netos FY26 +15% YoY ($45,903M; +14% constante); Q4 FY26 $12,139M (+13% YoY; <span class="tag t-c">[CÁLCULO]</span> +4.35% QoQ vs Q3 $11,633M); VAS +31% ($14.2B) <span class="ev">[E1][E23]</span>.</td></tr>
+      <tr><td>5</td><td><strong>Sorpresas EPS / ingresos 4T</strong> (↑ sorpresas)</td><td class="num"><strong>9</strong></td><td class="num">10</td><td><span class="tag t-h">[HECHO]</span> 4 de 4 trimestres batiendo consenso de EPS Non-GAAP en FY26: Q1 +0.96% ($3.17 vs $3.14), Q2 +6.77% ($3.31 vs $3.10), Q3 +3.11% ($3.32 vs $3.22), Q4 +1.16% ($3.48 vs $3.44) <span class="ev">[E16]</span>; ingresos Q4 en línea con guía <span class="ev">[E19]</span>.</td></tr>
+      <tr><td>6</td><td><strong>Guidance y cumplimiento</strong> (↑ cumplimiento)</td><td class="num"><strong>12</strong></td><td class="num">15</td><td><span class="tag t-h">[HECHO]</span> Guía FY27 (ajustada, dólar constante): ingresos netos bajo doble dígito, OpEx modestamente debajo, EPS bajo doble dígito a <em>low teens</em>, VAS 20%–25% <span class="ev">[E19]</span>. Historial sólido tras FY26 (+15% rev, +16% EPS), descontando 3 pts por moderación prevista vs FY26 y pico de renovaciones.</td></tr>
+      <tr><td>7</td><td><strong>Deuda/caja, vencimientos y cobertura</strong> (↓ deuda, ↑ cob.)</td><td class="num"><strong>9</strong></td><td class="num">10</td><td><span class="tag t-h">[HECHO]</span> Deuda balance $22.07B vs caja+inv. CP $14.08B ⇒ <span class="tag t-c">[CÁLCULO]</span> deuda neta $7.99B (0.27x EBITDA GAAP); cobertura EBIT/intereses 37.1x <span class="ev">[E1]</span>. <span class="tag t-h">[HECHO]</span> Rating S&amp;P AA- Estable <span class="ev">[E6]</span>; vencimientos &lt;24M ($4.17B) cubiertos <span class="tag t-c">[CÁLCULO]</span> 3.38x por liquidez <span class="ev">[E22]</span>.</td></tr>
+      <tr><td>8</td><td><strong>Conversión a FCF</strong> (↑ conversión)</td><td class="num"><strong>4</strong></td><td class="num">5</td><td><span class="tag t-c">[CÁLCULO]</span> FCF ($22,057M) / Utilidad Neta GAAP ($23,504M) = 93.8%; FCF / OCF = 93.0% <span class="ev">[E1]</span>. −1 pt porque el crecimiento del FCF en FY26 fue solo +2.2% debido a salidas de efectivo de litigios ($(2,040)M) y mayor CapEx ($1,671M) <span class="ev">[E1][E20]</span>.</td></tr>
+      <tr><td>9</td><td><strong>ROCE/ROIC y CAGR ventas 3A</strong> (↑ ambos)</td><td class="num"><strong>5</strong></td><td class="num">5</td><td><span class="tag t-h">[HECHO]</span> ROIC de 56.60% y ROCE de 48.49% <span class="ev">[E9]</span>; CAGR de ingresos 3A de 12.01% <span class="ev">[E20]</span>. Eficiencia de capital de primer decil global.</td></tr>
+      <tr><td>10</td><td><strong>Gobierno corporativo</strong> (↑ calidad)</td><td class="num"><strong>3</strong></td><td class="num">5</td><td><span class="tag t-h">[HECHO]</span> Asignación de capital disciplinada ($25.6B devueltos en FY26: $20.5B recompras + $5.1B dividendos; +16% dividendo trimestral) <span class="ev">[E1][E23]</span>. −2 pts por estructura multiclasificación (A/B/C/Preferentes) y $60.79M en ventas de insiders fuera de plan 10b5-1 con 0 compras en 12M <span class="ev">[E17]</span>.</td></tr>
+      <tr class="total-row"><td colspan="2">TOTAL BULL'S EYE · DICTAMEN A: EXCELENTE (≥80)</td><td class="num">86</td><td class="num">100</td><td>Cobertura subcriterios: 10/10 (100%) · Puntos evaluables: 100/100 (100%) · <strong>Cobertura oficial: 100% · Confianza: Alta</strong>.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) el foso competitivo de red global y VAS de alto crecimiento (+31%) <span class="ev">[E19][E23]</span>; (2) la rentabilidad operativa y sobre capital empleado excepcional (61.2% margen GAAP, 56.6% ROIC) <span class="ev">[E1][E9]</span>; y (3) un balance fortaleza (0.27x deuda neta/EBITDA, rating AA-) que absorbe litigios y M&amp;A sin comprometer solvencia <span class="ev">[E1][E6][E22]</span>.</p>
+</section>
+
+<!-- FASE 4 -->
+<section class="phase" id="fase-4">
+  <div class="phase-kicker">Fase 4 · Valoración Multimétodo y Disciplina Contable</div>
+  <h2>Comparativa de Pares, Puente EV, WACC y Rango Justo → Dictamen B: <span class="badge b-red">Evitar (MoS −30.84%)</span></h2>
+
+  <h3>1. Tabla Obligatoria vs 2 Pares Directos (al cierre 2026-12-18)</h3>
+  <table>
+    <thead>
+      <tr><th>Métrica</th><th class="num">Visa (V)</th><th class="num">Mastercard (MA)</th><th class="num">American Express (AXP)*</th><th>Nota de Comparabilidad</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Precio de cierre (2026-12-18)</strong></td><td class="num"><span class="tag t-h">[HECHO]</span> $428.21 <span class="ev">[E2]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> $654.80 <span class="ev">[E11]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> $302.22 <span class="ev">[E12]</span></td><td>Cierres oficiales NYSE 16:00 EST.</td></tr>
+      <tr><td><strong>Market Cap</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $805.89B <span class="ev">[E1][E2]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> $570.45B <span class="ev">[E10]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> $202.65B <span class="ev">[E12]</span></td><td>V calculado vía (b) diluida 1,882M (StockAnalysis: $807.09B, dif. −0.15% <span class="ev">[E9]</span>).</td></tr>
+      <tr><td><strong>CAGR Ventas 3A</strong></td><td class="num"><span class="tag t-h">[HECHO]</span> 12.01% <span class="ev">[E20]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 13.82% <span class="ev">[E11]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 9.74% <span class="ev">[E13]</span></td><td>V: FY23–FY26; MA y AXP: FY22–FY25 (MA TTM +15.3%).</td></tr>
+      <tr><td><strong>P/E Forward</strong></td><td class="num"><span class="tag t-h">[HECHO]</span> 28.49x <span class="ev">[E9]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 29.44x <span class="ev">[E10]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 15.58x <span class="ev">[E12]</span></td><td>AXP descuenta riesgo de crédito y menor múltiplo bancario.</td></tr>
+      <tr><td><strong>PEG (P/E Fwd ÷ EPS 3A %)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 2.07x <span class="ev">[E9]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 1.75x <span class="ev">[E10]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 1.07x <span class="ev">[E12]</span></td><td>V: 28.49 ÷ 13.76% = 2.07x (StockAnalysis reporta 2.00x <span class="ev">[E9]</span>).</td></tr>
+      <tr><td><strong>Margen Operativo (GAAP)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 61.24% <span class="ev">[E1]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 60.07% <span class="ev">[E10]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 19.36% <span class="ev">[E12]</span></td><td>*AXP incluye provisiones de crédito y recompensas; no comparable directo.</td></tr>
+      <tr><td><strong>ROIC / ROCE</strong></td><td class="num"><span class="tag t-h">[HECHO]</span> 56.6% / 48.5% <span class="ev">[E9]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 96.9% / 64.2% <span class="ev">[E10]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 11.9% / N/D <span class="ev">[E12]</span></td><td>*En AXP el balance crediticio distorsiona ROIC (ROE = 35.93% <span class="ev">[E12]</span>).</td></tr>
+      <tr><td><strong>Distancia a Máximo 52 sem.</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> −3.17% <span class="ev">[E2][E9]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> −4.01% <span class="ev">[E10]</span></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> −21.76% <span class="ev">[E12]</span></td><td>V ($442.23), MA ($682.16), AXP ($386.26).</td></tr>
+      <tr><td><strong>FCF Yield (misma base SBC)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 2.74% <span class="ev">[E1][E2]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 2.82% <span class="ev">[E10]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 6.86% <span class="ev">[E12]</span></td><td>V vía (b): $22,057M ÷ $805,891M = 2.74%.</td></tr>
+      <tr><td><strong>EV / EBITDA (GAAP)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 27.58x <span class="ev">[E1][E2]</span></td><td class="num"><span class="tag t-h">[HECHO]</span> 25.35x <span class="ev">[E10]</span></td><td class="num"><em>Excluido*</em></td><td>*AXP excluido en EV/EBITDA por estructura de institución financiera <span class="ev">[E12]</span>.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ranking de comparables (calidad ajustada por valuación relativa):</strong> <span class="tag t-y">[HIPÓTESIS]</span> <strong>1. Mastercard (MA)</strong> (crecimiento 3A superior 13.8%, menor PEG 1.75x y menor EV/EBITDA 25.35x que Visa con calidad equivalente); <strong>2. Visa (V)</strong> (mayor escala y margen GAAP 61.2%, pero PEG más exigente 2.07x y menor FCF Yield 2.74%); <strong>3. American Express (AXP)</strong> (valuación más barata a 15.6x P/E Fwd y 6.86% FCF Yield, pero excluida de comparación directa en márgenes/EV-EBITDA por asumir riesgo de crédito en balance).</p>
+
+  <h3>2. Consistencia SBC, Regla ASC 842 y Puente EV Completo</h3>
+  <div class="callout">
+    <strong>Declaraciones contables obligatorias (anti doble conteo):</strong><br>
+    • <strong>Vía SBC elegida — Vía (b):</strong> <span class="tag t-c">[CÁLCULO]</span> Se utiliza <strong>FCF sin ajustar ($22,057M)</strong> combinado con <strong>acciones totalmente diluidas del último trimestre (1,882 millones de acciones Clase A diluidas en Q4 FY26 <span class="ev">[E1]</span>)</strong>, que ya incorporan el efecto dilutivo de RSU, opciones y conversión de acciones Clase B, C y Preferentes. Nunca se resta SBC ($928M) y además se diluye por los mismos instrumentos. Como referencia informativa, FCF ajustado (FCF − SBC) = $21,129M <span class="tag t-c">[CÁLCULO]</span> <span class="ev">[E1]</span>.<br>
+    • <strong>Regla ASC 842 elegida — Vía (ii):</strong> <span class="tag t-c">[CÁLCULO]</span> <strong>EV excluyendo pasivos por arrendamiento operativo</strong> (deuda financiera pura del balance: $22,071M) emparejado con <strong>EBITDA después del costo de arrendamiento operativo</strong> (GAAP EBIT $28,110M + D&amp;A $1,403M = $29,513M; Non-GAAP EBITDA = $32,387M <span class="ev">[E1]</span>). Conciliación: StockAnalysis reporta deuda total de $22.96B <span class="ev">[E9]</span> porque incluye ~$889M de pasivos por arrendamiento operativo (compromisos no descontados de $1.08B en 10-K <span class="ev">[E22]</span>); aquí se depuran para evitar mezclar EV con arrendamientos frente a EBITDA post-arrendamiento.<br>
+    • <strong>Acciones Preferentes ($507M):</strong> <span class="tag t-h">[HECHO]</span> En el balance al 30-sep-2026 figuran $507M en preferentes Series A/B/C <span class="ev">[E1]</span>, pero son convertibles en Clase A y <em>ya están incluidas en el conteo diluido de 1,882M acciones</em>; sumar $507M al Market Cap diluido generaría doble conteo, por lo que entran en $0 en el puente EV diluido.
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Componente del Puente de Valor Empresa (EV) — Vía (b) SBC y Vía (ii) ASC 842</th><th class="num">USD Millones</th><th>Fuente / Conciliación</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Market Cap (base diluida: $428.21 × 1,882M acciones)</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $805,891</td><td>Cierre oficial NYSE <span class="ev">[E2]</span> × diluidas Q4 FY26 <span class="ev">[E1]</span>.</td></tr>
+      <tr><td>(+) Deuda financiera total (CP $2,716M + LP $19,355M, depurada de arrendamientos)</td><td class="num"><span class="tag t-h">[HECHO]</span> $22,071</td><td>Balance general al 30-sep-2026 (principal nominal $22.59B) <span class="ev">[E1][E22]</span>.</td></tr>
+      <tr><td>(+) Arrendamientos financieros (operativos excluidos bajo Vía ii ASC 842)</td><td class="num"><span class="tag t-h">[HECHO]</span> $0</td><td>Sin deuda significativa de arrendamiento financiero separada; operativos ($1.08B nom.) excluidos <span class="ev">[E22]</span>.</td></tr>
+      <tr><td>(+) Acciones preferentes ($507M convertibles ya incluidas en diluidas)</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $0</td><td>Evita doble conteo con Market Cap diluido <span class="ev">[E1]</span>.</td></tr>
+      <tr><td>(+) Interés no controlante (NCI) y otros pasivos tipo deuda</td><td class="num"><span class="tag t-h">[HECHO]</span> $0</td><td>Sin NCI; litigios cubiertos por escrow restringido ($628M) y ajuste de conversión Clase B <span class="ev">[E1][E23]</span>.</td></tr>
+      <tr><td>(−) Efectivo y equivalentes no restringidos</td><td class="num"><span class="tag t-h">[HECHO]</span> $(12,938)</td><td>Excluye $628M de efectivo restringido de litigios <span class="ev">[E1]</span>.</td></tr>
+      <tr><td>(−) Inversiones financieras de corto plazo</td><td class="num"><span class="tag t-h">[HECHO]</span> $(1,145)</td><td>Títulos negociables disponibles para la venta CP <span class="ev">[E1]</span>.</td></tr>
+      <tr class="total-row"><td>Enterprise Value (EV) — Vía (ii) ASC 842</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $813,879</td><td>$813.88B · Deuda Neta = $7,988M ($7.99B) · EV/EBITDA GAAP = 27.58x · EV/EBITDA Non-GAAP = 25.13x · EV/FCF = 36.90x.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. Costo de Deuda Marginal (Kd) y Costo Promedio Ponderado de Capital (WACC)</h3>
+  <p><em>Traducción Híbrida:</em> el <strong>WACC</strong> (<em>Weighted Average Cost of Capital</em>) es el rendimiento mínimo anual que exigen accionistas y acreedores por financiar a Visa, usado para traer a valor presente sus flujos futuros.</p>
+  <table>
+    <thead>
+      <tr><th>Insumo WACC</th><th class="num">Valor</th><th>Jerarquía, Fórmula y Fuente</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Tasa libre de riesgo (<em>Rf</em>)</td><td class="num"><span class="tag t-h">[HECHO]</span> 4.99%</td><td>Rendimiento UST 10Y al 2026-12-17 (FRED <code>DGS10</code>) <span class="ev">[E3]</span>.</td></tr>
+      <tr><td>Beta apalancada (5 años)</td><td class="num"><span class="tag t-h">[HECHO]</span> 0.77</td><td>Volatilidad histórica relativa al mercado (StockAnalysis, 2026-12-20) <span class="ev">[E9]</span>.</td></tr>
+      <tr><td>Prima de riesgo de mercado (<em>ERP</em>)</td><td class="num"><span class="tag t-e">[ESTIMACIÓN]</span> 4.50%</td><td>Supuesto estándar de mercado maduro EE.UU. (rango institucional 4.25%–5.00%).</td></tr>
+      <tr><td><strong>Costo de capital propio (<em>Ke</em>)</strong></td><td class="num"><strong><span class="tag t-c">[CÁLCULO]</span> 8.455%</strong></td><td><code>Rf + Beta × ERP = 4.99% + 0.77 × 4.50%</code> <span class="ev">[E3][E9]</span>.</td></tr>
+      <tr><td><strong>Costo de deuda marginal antes de impuestos (<em>Kd</em>)</strong></td><td class="num"><strong><span class="tag t-h">[HECHO]</span> 5.40%</strong></td><td><strong>Nivel 1 jerarquía:</strong> YTM de bono corporativo vigente Visa 4.700% vto. Feb 2036 (precio 95.01%) <span class="ev">[E5]</span>.</td></tr>
+      <tr><td>Tasa impositiva efectiva (<em>t</em>)</td><td class="num"><span class="tag t-e">[ESTIMACIÓN]</span> 19.0%</td><td>Guía FY2027 de la gerencia (~19%, rango largo plazo 19%–20%; FY26 Non-GAAP 17.9%) <span class="ev">[E1][E19]</span>.</td></tr>
+      <tr><td>Costo de deuda después de impuestos (<em>Kd·(1−t)</em>)</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 4.374%</td><td>Escudo fiscal aplicado una sola vez: <code>5.40% × (1 − 0.19)</code> <span class="ev">[E5][E19]</span>.</td></tr>
+      <tr><td>Pesos de capital (E / D)</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 97.33% / 2.67%</td><td>E = $805.89B; D = $22.07B; Total = $827.96B <span class="ev">[E1][E2]</span>.</td></tr>
+      <tr class="total-row"><td>WACC (Costo Promedio Ponderado de Capital)</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> 8.35%</td><td><code>0.9733 × 8.455% + 0.0267 × 4.374% = 8.346% ≈ 8.35%</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4. Valoración Multimétodo (3 Métodos), Regla de Combinación y Reverse DCF</h3>
+  
+<div class="svg-wrap">
+  <div class="svg-title">Gráfico 2 — Campo de Valoración (USD/acción) vs Precio Oficial $428.21 y Precio Techo $278.20</div>
+  <svg viewBox="0 0 780 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativa de rangos de valoración de Visa">
+    <!-- Scale: $200 to $480 => width 500px (x=220 to x=720), factor = 500/280 = 1.7857 px per $ -->
+    <!-- Gridlines: 200 (220), 250 (309.3), 300 (398.6), 350 (487.9), 400 (577.1), 450 (666.4) -->
+    <line x1="220" y1="22" x2="220" y2="178" stroke="#E2E8F0"/>
+    <line x1="309.3" y1="22" x2="309.3" y2="178" stroke="#E2E8F0"/>
+    <line x1="398.6" y1="22" x2="398.6" y2="178" stroke="#E2E8F0"/>
+    <line x1="487.9" y1="22" x2="487.9" y2="178" stroke="#E2E8F0"/>
+    <line x1="577.1" y1="22" x2="577.1" y2="178" stroke="#E2E8F0"/>
+    <line x1="666.4" y1="22" x2="666.4" y2="178" stroke="#E2E8F0"/>
+
+    <text x="208" y="195" class="ax">$200</text>
+    <text x="297" y="195" class="ax">$250</text>
+    <text x="386" y="195" class="ax">$300</text>
+    <text x="476" y="195" class="ax">$350</text>
+    <text x="565" y="195" class="ax">$400</text>
+    <text x="654" y="195" class="ax">$450</text>
+
+    <!-- Method 1 DCF: 292.44 (385.1) to 362.14 (509.5), mid 327.29 (447.3) -->
+    <text x="10" y="47" class="vl">1. DCF 5A (Conservador)</text>
+    <rect x="385.1" y="34" width="124.4" height="18" fill="#0F2942" rx="2"/>
+    <circle cx="447.3" cy="43" r="4" fill="#FDE68A"/>
+    <text x="516" y="47" class="vn">$292.44–$362.14</text>
+
+    <!-- Method 2 Fwd P/E: 360.72 (507.0) to 405.82 (587.5), mid 383.27 (547.3) -->
+    <text x="10" y="82" class="vl">2. P/E Forward (24x–27x)</text>
+    <rect x="507.0" y="69" width="80.5" height="18" fill="#1B3B5A" rx="2"/>
+    <circle cx="547.3" cy="78" r="4" fill="#FDE68A"/>
+    <text x="594" y="82" class="vn">$360.72–$405.82</text>
+
+    <!-- Method 3 EV/FCF: 304.18 (406.0) to 351.63 (490.8), mid 327.90 (448.4) -->
+    <text x="10" y="117" class="vl">3. EV/FCF Norm (26x–30x)</text>
+    <rect x="406.0" y="104" width="84.8" height="18" fill="#475569" rx="2"/>
+    <circle cx="448.4" cy="113" r="4" fill="#FDE68A"/>
+    <text x="498" y="117" class="vn">$304.18–$351.63</text>
+
+    <!-- Scenarios Bear-Bull: 204.12 (227.4) to 458.47 (681.6) -->
+    <text x="10" y="152" class="vl">Escenarios Bear / Bull</text>
+    <rect x="227.4" y="143" width="454.2" height="10" fill="#CBD5E1" rx="2"/>
+    <circle cx="227.4" cy="148" r="4" fill="#7F1D1D"/>
+    <circle cx="440.9" cy="148" r="4" fill="#0F2942"/>
+    <circle cx="681.6" cy="148" r="4" fill="#14532D"/>
+    <text x="688" y="152" class="vn">$458.47</text>
+
+    <!-- Vertical Reference Lines -->
+    <!-- Precio Techo $278.20 => x = 220 + 78.20*1.7857 = 359.6 -->
+    <line x1="359.6" y1="18" x2="359.6" y2="180" stroke="#14532D" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="312" y="13" style="font:700 10.5px -apple-system,sans-serif;fill:#14532D;">Techo $278.20</text>
+
+    <!-- Valor Central $327.29 => x = 220 + 127.29*1.7857 = 447.3 -->
+    <line x1="447.3" y1="18" x2="447.3" y2="180" stroke="#9A7228" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="412" y="13" style="font:700 10.5px -apple-system,sans-serif;fill:#9A7228;">Central $327.29</text>
+
+    <!-- Precio Actual $428.21 => x = 220 + 228.21*1.7857 = 627.5 -->
+    <line x1="627.5" y1="18" x2="627.5" y2="180" stroke="#7F1D1D" stroke-width="2.5"/>
+    <text x="585" y="13" style="font:700 10.5px -apple-system,sans-serif;fill:#7F1D1D;">Precio $428.21</text>
+  </svg>
+</div>
+
+  <table>
+    <thead>
+      <tr><th>Método de Valoración</th><th class="num">Rango Justo (USD)</th><th class="num">Punto Medio</th><th>Supuestos Clave y Fórmula</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Método 1: DCF a 5 años + Valor Terminal</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $292.44 – $362.14</td><td class="num"><strong><span class="tag t-c">[CÁLCULO]</span> $327.29</strong></td><td><span class="tag t-e">[ESTIMACIÓN]</span> FCF base FY26 $22,057M <span class="ev">[E1]</span>; crecimiento FCF 11.0% → 10.5% → 10.0% → 9.0% → 8.0% (CAGR 5A 9.7%); g terminal 3.50%; sensibilidad WACC ±50 pb (8.85% a 7.85%; base a 8.35% = $323.69; EV $617.17B, TV 81.2%); deuda neta $7,988M; 1,882M acciones.</td></tr>
+      <tr><td><strong>Método 2: P/E Forward Normalizado</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $360.72 – $405.82</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $383.27</td><td><span class="tag t-e">[ESTIMACIÓN]</span> EPS FY27E implícito de consenso = $15.03 ($428.21 ÷ 28.49x <span class="ev">[E9]</span>, +13.3% vs FY26 Non-GAAP $13.27 <span class="ev">[E1]</span>) × múltiplo P/E Forward normalizado de 24.0x–27.0x (vs P/E trailing histórico 5A de 30.61x y 10A de 33.40x <span class="ev">[E18]</span>, ajustado por UST 10Y en 4.99% <span class="ev">[E3]</span>).</td></tr>
+      <tr><td><strong>Método 3: EV/FCF Normalizado post-CapEx Mant.</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $304.18 – $351.63</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $327.90</td><td><span class="tag t-e">[ESTIMACIÓN]</span> CapEx de mantenimiento estimado = D&amp;A ($1,403M <span class="ev">[E1]</span>; CapEx total $1,671M ⇒ CapEx crecimiento $268M). FCF normalizado = $23,728M − $1,403M = $22,325M <span class="tag t-c">[CÁLCULO]</span>. Múltiplo EV/FCF objetivo 26.0x–30.0x (vs 36.9x actual) − deuda neta $7,988M ÷ 1,882M acciones.</td></tr>
+      <tr class="total-row"><td>Regla de Combinación (Intersección Vacía ⇒ Más Conservador)</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $292.44 – $362.14</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $327.29</td><td>Intersección de los 3 métodos es vacía ($360.72 &gt; $351.63). Divergencia explicada: P/E Forward no descuenta explícitamente el UST 10Y en 4.99% ni la brecha FCF/EPS por litigios. Manda el punto medio del método más conservador (DCF: $327.29).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Sensibilidad DCF (WACC × Crecimiento Terminal <em>g</em>)</h4>
+      <table>
+        <thead><tr><th>WACC \ g</th><th class="num">3.00%</th><th class="num">3.50%</th><th class="num">4.00%</th></tr></thead>
+        <tbody>
+          <tr><td><strong>7.85% (−50 pb)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $329.47</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $362.14</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $403.29</td></tr>
+          <tr><td><strong>8.35% (Base)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $297.62</td><td class="num"><strong><span class="tag t-c">[CÁLCULO]</span> $323.69</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $355.75</td></tr>
+          <tr><td><strong>8.85% (+50 pb)</strong></td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $271.23</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $292.44</td><td class="num"><span class="tag t-c">[CÁLCULO]</span> $318.03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4>Reverse DCF y Escenarios (Sin Probabilidades Inventadas)</h4>
+      <p><strong>Expectativas implícitas (Reverse DCF):</strong> <span class="tag t-c">[CÁLCULO]</span> A $428.21, con WACC 8.35% y g terminal 3.50%, el mercado descuenta un crecimiento anual compuesto del FCF de <strong>16.47% durante 5 años seguidos</strong> <span class="ev">[E1][E2][E3][E5][E9]</span> —casi el doble del CAGR histórico de FCF a 5 años (8.71% <span class="ev">[E20]</span>).</p>
+      <ul>
+        <li><strong>Escenario Bear (<span class="tag t-c">[CÁLCULO]</span> $204.12 · −52.3%):</strong> <span class="tag t-e">[ESTIMACIÓN]</span> Recesión + presión regulatoria; FCF crece 5%→4%, WACC 8.85%, g 2.5%.</li>
+        <li><strong>Escenario Base DCF (<span class="tag t-c">[CÁLCULO]</span> $323.69 · −24.4%):</strong> <span class="tag t-e">[ESTIMACIÓN]</span> Guía cumplida (FCF 11%→8%), WACC 8.35%, g 3.5%.</li>
+        <li><strong>Escenario Bull (<span class="tag t-c">[CÁLCULO]</span> $458.47 · +7.1%):</strong> <span class="tag t-e">[ESTIMACIÓN]</span> VAS/stablecoins aceleran FCF 14%→11%, tasas ceden (WACC 7.85%), g 4.0%.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout red">
+    <strong>Cálculo de Margen de Seguridad (MoS) y Dictamen B:</strong> <span class="tag t-c">[CÁLCULO]</span> <code>MoS = ($327.29 − $428.21) ÷ $327.29 = −30.84%</code>. Dado que <code>MoS ≤ −25%</code> (fronteras excluyentes v3.5), <strong>Dictamen B = Evitar</strong>. Cobertura B: 3/3 métodos aplicables con datos (100%) y tabla de pares completa con exclusión justificada de AXP en EV/EBITDA. <strong>Confianza B: Media</strong> (alta cobertura de datos, pero divergencia de ~17% entre DCF/EV-FCF y P/E Forward por sensibilidad a tasas).
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section class="phase" id="fase-5">
+  <div class="phase-kicker">Fase 5 · Riesgos, Alertas Contables y Notas al 10-K (Modo Escéptico)</div>
+  <h2>Riesgos Estructurales, Banderas Rojas, Checklist 10-K y Earnings Quality</h2>
+
+  <h3>1. Riesgos Materiales Identificados con Evidencia</h3>
+  <table>
+    <thead>
+      <tr><th>Tipo y Riesgo</th><th>Qué es y Evidencia</th><th>Por qué el Consenso Puede Subestimarlo</th><th>Dato Confirmatorio</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Regulatorio / Legal:</strong> Litigio DOJ sobre monopolio en débito EE.UU.</td><td><span class="tag t-h">[HECHO]</span> Demanda federal (sep 2024) en el Distrito Sur de NY; en ene 2026 el DOJ ratificó su interés soberano en llevar el caso a juicio (previsto fines 2027/2028) <span class="ev">[E21]</span>.</td><td><span class="tag t-y">[HIPÓTESIS]</span> El mercado asumió desregulación general bajo la administración actual, pero el DOJ siguió impulsando el expediente activamente <span class="ev">[E21]</span>.</td><td>Fallo adverso en mociones sumarias o remedios estructurales que limiten contratos exclusivos de débito.</td></tr>
+      <tr><td><strong>Regulatorio / Legal:</strong> Acuerdo de <em>swipe fees</em> (interchange MDL)</td><td><span class="tag t-h">[HECHO]</span> Audiencia del 16-nov-2026 ante el juez Brian Cogan cerró sin aprobación tras objeciones de ~1,000 grandes comercios (Walmart, NRF); $15.9B de interchange en disputa sin resolver al 1-oct-2026 <span class="ev">[E8][E23]</span>.</td><td><span class="tag t-y">[HIPÓTESIS]</span> El rechazo judicial envía el caso a juicio en 2027 y obliga a mayores depósitos al escrow ($1.3B en FY26) o topes tarifarios más severos <span class="ev">[E8][E23]</span>.</td><td>Rechazo formal del juez Cogan al acuerdo o nuevas provisiones legales &gt;$2B anuales.</td></tr>
+      <tr><td><strong>Estructural:</strong> Inflación de incentivos a clientes y renovaciones</td><td><span class="tag t-h">[HECHO]</span> Incentivos subieron +16% en FY26 a $18.32B (28.5% de ingresos brutos) y en FY27 se renueva ~25% del volumen de pagos (vs 20% en FY26) <span class="ev">[E1][E19]</span>.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Aunque la gerencia enfatiza ingresos netos, cada renovación más competida cede participación económica a grandes bancos emisores.</td><td>Incentivos superando 30.5% de ingresos brutos durante 2 trimestres consecutivos.</td></tr>
+      <tr><td><strong>Regulatorio Internacional:</strong> Exposición de liquidación en Brasil</td><td><span class="tag t-h">[HECHO]</span> El Banco Central de Brasil adoptó reglas prudenciales que obligan a redes como Visa a absorber ciertas pérdidas de liquidación de comercios, aumentando exposición y colateral <span class="ev">[E23]</span>.</td><td><span class="tag t-y">[HIPÓTESIS]</span> Altera el dogma de "cero riesgo crediticio/de liquidación" en uno de los mercados de mayor crecimiento (&gt;40% crecimiento de comercios en FY26 <span class="ev">[E19]</span>).</td><td>Incremento material de colateral retenido o pérdidas de liquidación &gt;$200M.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. Revisión de Banderas Rojas Contables y de Gobierno</h3>
+  <table>
+    <thead>
+      <tr><th>Bandera Roja</th><th>Estado</th><th>Evidencia Cuantitativa</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ventas de insiders no programadas (ex-10b5-1)</td><td><span class="badge b-amber">Confirmada (Moderada)</span></td><td><span class="tag t-h">[HECHO]</span> En 12M a dic 2026: 0 compras abiertas y $116.14M en ventas (27 avisos Form 4), de los cuales <strong>$60.79M fueron fuera de plan 10b5-1</strong> en 7 operaciones (ej. Vice Chair K. Tullier $20.9M) <span class="ev">[E17]</span>. No constituye severidad alta (no es cambio de auditor/CFO ni restatement).</td></tr>
+      <tr><td>Compresión de margen operativo</td><td><span class="badge b-amber">Indicio</span></td><td><span class="tag t-c">[CÁLCULO]</span> Margen GAAP FY26 subió a 61.24% (+125 pb YoY), pero H2 FY26 (59.1%–59.8%) estuvo debajo de H1 (61.8%–64.4%) por litigios y marketing <span class="ev">[E1]</span>.</td></tr>
+      <tr><td>Brecha utilidad vs FCF / SBC</td><td><span class="badge b-amber">Indicio</span></td><td><span class="tag t-h">[HECHO]</span> FCF creció solo +2.2% en FY26 ($22.06B) vs +17% Utilidad Neta GAAP, debido a $(2,040)M de salidas de efectivo por litigios y +12.8% CapEx <span class="ev">[E1]</span>; SBC ($928M = 4.2% FCF) es moderado.</td></tr>
+      <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-slate">Sin evidencia</span></td><td><span class="tag t-h">[HECHO]</span> CapEx subió +12.8% ($1,671M = 3.6% ventas), por debajo del crecimiento de ingresos (+15%) <span class="ev">[E1]</span>.</td></tr>
+      <tr><td>Deuda neta/EBITDA y vencimientos &lt;24M</td><td><span class="badge b-slate">Sin evidencia</span></td><td><span class="tag t-c">[CÁLCULO]</span> Deuda neta/EBITDA 0.27x; vencimientos &lt;24M ($4.17B) cubiertos 3.38x por caja+inv. CP ($14.08B) <span class="ev">[E1][E22]</span>.</td></tr>
+      <tr><td>Cuentas por cobrar sobre ventas / Auditor / CFO / Capitalización agresiva</td><td><span class="badge b-slate">Sin evidencia</span></td><td><span class="tag t-h">[HECHO]</span> Sin cambios no explicados de CFO (Chris Suh vigente <span class="ev">[E19]</span>) ni restatements; <span class="tag t-h">[HECHO]</span> sin evidencia de capitalización agresiva (D&amp;A $1,403M vs CapEx $1,671M <span class="ev">[E1]</span>).</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Efecto en Dictámenes:</strong> <span class="tag t-h">[HECHO]</span> Al no existir bandera roja confirmada de <em>severidad alta</em> (restatement, going concern, cambio de auditor/CFO sin explicar o vencimientos &lt;24M sin refinanciar), <strong>no se activa tope en Dictamen A</strong> y se mantiene elegible la rama de <strong>MoS exigido = 15%</strong>.</p>
+
+  <h3>3. Checklist Obligatorio de Notas al Form 10-K FY2026 (al 2026-09-30)</h3>
+  <table>
+    <thead>
+      <tr><th>Rubro Obligatorio (10-K FY2026)</th><th>Hallazgo Verificado / Estado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>(i) Obligaciones de compra incondicionales y CapEx</td><td><span class="tag t-h">[HECHO]</span> Obligaciones de compra de $1.8B a corto plazo y $0.2B a largo plazo (total $2.0B) al 30-sep-2026; adquisición acordada de BioCatch por $2.4B en efectivo <span class="ev">[E23]</span>.</td></tr>
+      <tr><td>(ii) Compromisos fuera de balance y arrendamientos no iniciados</td><td><span class="tag t-h">[HECHO]</span> Indemnizaciones de garantía de liquidación a clientes ($9.9B de liquidez reservada para contingencias diarias) y nueva exposición prudencial en Brasil <span class="ev">[E23]</span>. <span class="tag t-h">[HECHO]</span> Arrendamientos operativos no descontados: $1.08B ($150M FY27, $161M FY28) <span class="ev">[E22]</span>. Desglose específico de arrendamientos <em>aún no iniciados</em> (Nota 9): <code>[NO DISPONIBLE]</code>.</td></tr>
+      <tr><td>(iii) Litigios y contingencias materiales</td><td><span class="tag t-h">[HECHO]</span> Provisiones de litigios FY26: $1,764M ($1.6B en interchange MDL); depósitos al escrow $1.3B (saldo $628M restringido); $15.9B de interchange en disputa sin resolver al 1-oct-2026 <span class="ev">[E1][E23]</span>; demanda antimonopolio DOJ débito activa <span class="ev">[E21]</span>.</td></tr>
+      <tr><td>(iv) Dilución potencial y SBC</td><td><span class="tag t-h">[HECHO]</span> SBC FY26 $928M; acciones diluidas Q4 FY26 1,882M (vs 1,907M promedio anual); en may 2026 canje de Clase B-1/B-2 por 61M B-3 y 23M C; recompras de 61M acciones Clase A ($20.5B) redujeron el conteo neto <span class="ev">[E1][E23]</span>.</td></tr>
+      <tr><td>(v) CapEx total/mantenimiento y vida útil de activos</td><td><span class="tag t-h">[HECHO]</span> CapEx total FY26 $1,671M (3.6% ingresos); D&amp;A $1,403M <span class="ev">[E1]</span>. <span class="tag t-e">[ESTIMACIÓN]</span> CapEx mantenimiento estimado = D&amp;A ($1,403M). Detalle de cambios de vida útil de activos (Nota de PPE/software): <code>[NO DISPONIBLE]</code> (sin mención de cambios materiales en MD&amp;A <span class="ev">[E23]</span>; ASU 2025-06 de software interno entra en vigor oct 2028 <span class="ev">[E23]</span>).</td></tr>
+      <tr><td>(vi) Deuda por vencimiento &lt;24M y covenants</td><td><span class="tag t-h">[HECHO]</span> Vencimientos de principal: $2.75B en FY27 (abr–sep 2027) y $1.42B en FY28 (total &lt;24M = $4.17B); línea de crédito revolvente y papel comercial con saldo $0 <span class="ev">[E22][E23]</span>. Detalle textual de covenants (Nota 10): <code>[NO DISPONIBLE]</code> (rating AA- Estable <span class="ev">[E6]</span>).</td></tr>
+      <tr><td>(vii) Concentración de clientes y contratos materiales</td><td><span class="tag t-h">[HECHO]</span> Pasivos por incentivos a clientes de $12.2B CP y $0.2B LP; ~25% del volumen de pagos entra a renovación en FY27 <span class="ev">[E19][E23]</span>. Porcentaje exacto del mayor cliente individual (Nota de concentración): <code>[NO DISPONIBLE]</code> en extracto abierto.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4. Earnings Quality (Calidad del Beneficio) y Prueba de Estrés</h3>
+  <p><strong>Earnings Quality — Juicio: <span class="badge b-green">Alta (con cautela en ajustes)</span>.</strong> <span class="tag t-h">[HECHO]</span> El flujo operativo ($23,728M) supera el 100% de la utilidad neta GAAP ($23,504M, ratio OCF/NI = 1.01x) <span class="tag t-c">[CÁLCULO]</span> <span class="ev">[E1]</span>, confirmando devengos limpios y alta monetización en caja. <span class="tag t-h">[HECHO]</span> Cautela: la brecha entre EPS Non-GAAP ($13.27) y GAAP ($12.32) equivale a $0.95/acción (+7.7%), explicada principalmente por provisiones de litigios ($0.70) y severances ($0.23) <span class="ev">[E23]</span>; dado que las provisiones legales han ocurrido en FY24 ($434M), FY25 ($2,533M) y FY26 ($1,724M) <span class="ev">[E23]</span>, tratarlas como estrictamente "no recurrentes" sobreestima la capacidad de generación de efectivo recurrente. Efecto: respalda usar FCF reportado sin ajustes en Fase 4.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> <span class="tag t-y">[HIPÓTESIS]</span> <em>Choque:</em> fallo adverso en litigio DOJ/interchange + desaceleración de consumo EE.UU. por tasas &gt;4.75% → <em>Variable transmisora:</em> caída de crecimiento de volumen de pagos de +9% a +4% y alza de incentivos de 28.5% a 31% → <em>Impacto:</em> compresión de crecimiento de ingresos netos de +15% a ~+5% y caída de múltiplo P/E de 28.5x a 20x–22x (severidad <strong>Alta</strong> sobre precio de acción por múltiplo de partida elevado; severidad <strong>Baja</strong> sobre solvencia financiera).</p>
+</section>
+
+<!-- FASE 6 -->
+<section class="phase" id="fase-6">
+  <div class="phase-kicker">Fase 6 · Técnico y Ejecución (Serie OHLCV Fechada)</div>
+  <h2>Estructura Técnica y Disciplina de Timing → Dictamen C: <span class="badge b-green">Favorable</span></h2>
+  <p><span class="tag t-h">[HECHO]</span> Serie OHLCV verificada al cierre oficial del viernes <strong>2026-12-18</strong> ($428.21, apertura $425.48, máximo $431.66, mínimo $424.45, volumen 13.86M vs promedio 20 días de 7.02M) <span class="ev">[E2][E14][E15]</span>. <em>Traducción Híbrida:</em> las medias móviles <strong>SMA 50/200</strong> miden la tendencia intermedia y de largo plazo; el <strong>RSI(14)</strong> mide sobrecompra (&gt;70) o sobreventa (&lt;30); la <strong>fuerza relativa</strong> compara el retorno de Visa contra el índice S&amp;P 500 (SPY).</p>
+  <table>
+    <thead>
+      <tr><th>Indicador Técnico (al 2026-12-18)</th><th class="num">Lectura Verificada</th><th>Interpretación Operativa</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Precio vs SMA 50 y SMA 200</td><td class="num"><span class="tag t-h">[HECHO]</span> $428.21 &gt; $417.15 &gt; $359.35 <span class="ev">[E15]</span></td><td>Tendencia alcista primaria y secundaria intacta (+2.65% sobre SMA 50; +19.16% sobre SMA 200 <span class="tag t-c">[CÁLCULO]</span>).</td></tr>
+      <tr><td>RSI (14 días) y MACD (12,26)</td><td class="num"><span class="tag t-h">[HECHO]</span> RSI 54.33 · MACD +2.83 <span class="ev">[E15]</span></td><td>Momentum constructivo sin sobrecompra extrema; espacio técnico alcista.</td></tr>
+      <tr><td>Soportes y Resistencias (OHLCV 20D / Bollinger)</td><td class="num"><span class="tag t-h">[HECHO]</span> Sop: $416.29 / $401.19 · Res: $441.49 / $442.23 <span class="ev">[E14][E15]</span></td><td>El retroceso del 15-dic ($416.29) respetó la SMA 50 ($417.15) y rebotó al alza; sin ruptura de soporte.</td></tr>
+      <tr><td>Volumen (sesión 18-dic vs media 20D)</td><td class="num"><span class="tag t-h">[HECHO]</span> 13.86M vs 7.02M <span class="ev">[E14]</span></td><td>Expansión de volumen (+97%) en vela alcista (+1.08%), coherente con vencimiento trimestral de derivados.</td></tr>
+      <tr><td>Fuerza relativa vs S&amp;P 500 (SPY) y sector</td><td class="num"><span class="tag t-h">[HECHO]</span> V +24.73% vs SPY +8.27% (TTM) <span class="ev">[E20]</span></td><td>Positiva en todos los plazos: 30D (+3.13% vs −1.82%), YTD (+23.06% vs +6.28%), y superior a MA (+16.39% TTM) y PYPL (−5.80%) <span class="ev">[E20]</span>.</td></tr>
+      <tr><td>Short Interest (interés corto)</td><td class="num"><span class="tag t-h">[HECHO]</span> 1.17% acciones (2.94 días) <span class="ev">[E9]</span></td><td>Bajo posicionamiento bajista institucional (22.01M acciones en corto).</td></tr>
+      <tr><td>Opciones (skew / gamma / IV)</td><td class="num"><code>[NO DISPONIBLE]</code></td><td>Sin cadena de opciones fechada abierta; no se estima.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout green">
+    <strong>Dictamen C = Favorable</strong> (Cobertura: 7/8 indicadores = 87.5% · Confianza: Alta). Cumple estrictamente los criterios cerrados: <code>Precio ($428.21) &gt; SMA 50 ($417.15) &gt; SMA 200 ($359.35)</code> + fuerza relativa positiva vs S&amp;P 500 + ausencia de ruptura de soporte con volumen creciente <span class="ev">[E14][E15][E20]</span>.<br>
+    <strong>Disciplina y subordinación al precio techo:</strong> <span class="tag t-y">[HIPÓTESIS]</span> Aunque el soporte técnico inmediato se ubica en $414–$417 (con invalidación bajo $401 y resistencia en $442), <strong>el precio techo fundamental ($278.20) y el veto B = Evitar prevalecen absolutamente</strong>. La zona técnica NO habilita compra por encima del techo; solo ordenaría el timing si una corrección severa llevara la acción por debajo de $278.20 con estabilización posterior (objetivo hacia valor central $327.29+, buscando relación riesgo/beneficio ≥2:1 con stop técnico bajo soporte mayor).
+  </div>
+</section>
+
+<!-- FASE 7 -->
+<section class="phase" id="fase-7">
+  <div class="phase-kicker">Fase 7 · Debate Institucional Bull vs Bear y Autocrítica</div>
+  <h2>Tesis Contrapuestas, Asimetrías y Supuestos Más Frágiles</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Caso Alcista (Bull) — 3 Argumentos</h4>
+      <ol>
+        <li><strong>Aceleración estructural de VAS y nuevos rieles:</strong> <span class="tag t-h">[HECHO]</span> VAS alcanzó $14.2B (+31% FY26) y stablecoin settlement creció 10x a &gt;$25B anualizados <span class="ev">[E19][E23]</span>. <em>Invalidación:</em> crecimiento de VAS cayendo &lt;15% YoY.</li>
+        <li><strong>Poder de fijación de precios y margen de 61%+:</strong> <span class="tag t-h">[HECHO]</span> Ingresos por servicios (+14%) y procesamiento (+17%) superaron el volumen (+9%–10%) gracias a tarifas <span class="ev">[E1][E19]</span>. <em>Invalidación:</em> margen operativo GAAP cayendo &lt;58% dos trimestres seguidos.</li>
+        <li><strong>Retorno masivo de capital en balance AA-:</strong> <span class="tag t-h">[HECHO]</span> $25.6B devueltos en FY26 ($20.5B recompras + $5.1B dividendos; $24.4B autorización remanente) <span class="ev">[E1][E23]</span>. <em>Invalidación:</em> suspensión de recompras por fallos legales.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Caso Bajista (Bear) — 3 Argumentos</h4>
+      <ol>
+        <li><strong>Valuación desconectada de tasas del 5%:</strong> <span class="tag t-c">[CÁLCULO]</span> FCF Yield de 2.74% ofrece un spread negativo de −225 pb frente al UST 10Y (4.99%) y exige 16.47% CAGR de FCF a 5 años <span class="ev">[E1][E2][E3]</span>. <em>Invalidación:</em> UST 10Y cayendo &lt;3.75% o FCF acelerando &gt;16%.</li>
+        <li><strong>Frente legal y regulatorio simultáneo:</strong> <span class="tag t-h">[HECHO]</span> Juicio antimonopolio DOJ en débito + objeciones de 1,000 comercios al acuerdo interchange ($15.9B en disputa) <span class="ev">[E8][E21][E23]</span>. <em>Invalidación:</em> aprobación final del acuerdo sin recortes adicionales y desestimación DOJ.</li>
+        <li><strong>Desaceleración de FCF e inflación de incentivos:</strong> <span class="tag t-h">[HECHO]</span> FCF creció solo +2.2% en FY26 (3Y CAGR 3.84%) mientras 25% del volumen se renueva en FY27 <span class="ev">[E19][E20]</span>. <em>Invalidación:</em> FCF FY27 creciendo &gt;14% con incentivos &lt;28% de ingresos brutos.</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>Asimetría que el mercado puede estar subestimando:</strong> <span class="tag t-y">[HIPÓTESIS]</span> El consenso celebra el EPS Non-GAAP (+16%) ignorando que las salidas de caja por litigios ($2.04B en FY26) han sido recurrentes por tres años consecutivos y reducen el FCF real disponible; simultáneamente, el mercado asigna un múltiplo de era de tasas bajas (36.9x EV/FCF) en un régimen donde la Fed acaba de subir tasas a 4.00%–4.25% <span class="ev">[E1][E7]</span>.</p>
+  <p><strong>Los 4 supuestos más frágiles de este análisis:</strong> (1) <strong>Tasa libre de riesgo UST 10Y en 4.99%</strong> —si baja 100 pb a 3.99%, el DCF base sube ~$95/acción; (2) <strong>Crecimiento terminal g = 3.50%</strong> —cada ±50 pb mueve el valor DCF ~$30/acción; (3) <strong>Uso de FCF reportado FY26 ($22.06B) sin normalizar litigios</strong> —si se añadieran $1.5B de litigios no recurrentes, el DCF base subiría ~$22/acción (aún muy debajo de $428.21); (4) <strong>Múltiplo P/E Forward normalizado (24x–27x)</strong> —si el mercado sostiene estructuralmente 30x+, el riesgo de oportunidad aumenta aunque la protección de capital siga dictando cautela.</p>
+</section>
+
+<!-- FASE 8 -->
+<section class="phase" id="fase-8">
+  <div class="phase-kicker">Fase 8 · Decisión Operativa, Precedencia de Veto y Monitoreo</div>
+  <h2>Evaluación de Señal Única y Tablero de Vigilancia</h2>
+  <div class="callout red">
+    <strong>Evaluación estricta por orden de precedencia (BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA):</strong><br>
+    1. <strong>BLOQUEO:</strong> No aplica (precio oficial conciliado a $428.21; diferencia de Market Cap vs StockAnalysis de −0.15%, inferior al umbral &gt;1%; trazabilidad íntegra).<br>
+    2. <strong>DESCARTAR (VETO):</strong> <strong>SE CUMPLE Y DETIENE LA EVALUACIÓN.</strong> Dictamen B = <strong>Evitar</strong> (MoS = −30.84% ≤ −25%), aunque Dictamen A sea <strong>Excelente</strong> (86/100) y Dictamen C sea <strong>Favorable</strong>. Bajo regla v3.5, con veto <em>B Evitar</em>, el precio techo calculado ($278.20) <strong>no habilita compra</strong> mientras persista el veto.
+  </div>
+
+  <h3>Tabla de Cierre Operativo</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:28%;"><strong>Respuesta a Pregunta Central</strong></td><td>No es oportunidad atractiva hoy: a $428.21 el mercado ya descuenta un escenario mejor que el base (16.47% CAGR de FCF a 5 años), dejando un MoS negativo de −30.84%.</td></tr>
+      <tr><td><strong>Dictámenes A / B / C</strong></td><td><strong>A:</strong> <span class="badge b-green">Excelente (86/100)</span> (Cob. 100%, Conf. Alta) &nbsp;|&nbsp; <strong>B:</strong> <span class="badge b-red">Evitar</span> (Cob. 100%, Conf. Media) &nbsp;|&nbsp; <strong>C:</strong> <span class="badge b-green">Favorable</span> (Cob. 87.5%, Conf. Alta)</td></tr>
+      <tr><td><strong>Precio de Referencia</strong></td><td><span class="tag t-h">[HECHO]</span> <strong>$428.21 USD</strong> — Cierre oficial NYSE 2026-12-18 16:00 EST / 15:00 CST <span class="ev">[E2][E14]</span>.</td></tr>
+      <tr><td><strong>Rango Justo y Valor Central</strong></td><td><span class="tag t-c">[CÁLCULO]</span> <strong>$292.44 – $362.14</strong> (método más conservador tras intersección vacía de 3 métodos) · <strong>Valor Justo Central: $327.29</strong>.</td></tr>
+      <tr><td><strong>Margen de Seguridad (MoS)</strong></td><td><span class="tag t-c">[CÁLCULO]</span> <strong>−30.84%</strong> <code>[($327.29 − $428.21) ÷ $327.29]</code>.</td></tr>
+      <tr><td><strong>Precio Techo (MoS exigido 15%)</strong></td><td><span class="tag t-c">[CÁLCULO]</span> <strong>$278.20 USD</strong> <code>[$327.29 × (1 − 0.15)]</code> — <em>Con veto B Evitar, el techo no habilita compra actualmente.</em></td></tr>
+      <tr><td><strong>Señal Operativa Única</strong></td><td><span class="badge b-red">DESCARTAR</span> (Veto por valuación B = Evitar; empresa excelente, precio malo).</td></tr>
+      <tr><td><strong>Tesis en 3 Líneas</strong></td><td>Visa posee uno de los mejores fosos competitivos del mercado global (61% margen operativo, 56.6% ROIC, VAS creciendo +31%) y tendencia técnica favorable. Sin embargo, cotiza a 36.9x EV/FCF y 2.74% de FCF Yield en un entorno de UST 10Y al 4.99%, exigiendo 16.5% de crecimiento anual de FCF por 5 años. Disciplinadamente se descarta compra hoy a la espera de compresión de múltiplo o normalización de tasas.</td></tr>
+      <tr><td><strong>Línea de Ruptura de la Tesis</strong></td><td><em>Para que la tesis de calidad se rompa:</em> fallo judicial estructural del DOJ/interchange que reduzca el margen operativo GAAP bajo 55% o haga caer el crecimiento de VAS bajo 15%. <em>Para reevaluar compra:</em> caída del precio hacia ≤$278.20 o caída sostenida del UST 10Y bajo 4.00% con FCF acelerando &gt;13%.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Indicadores Adelantados de Monitoreo (9 Indicadores)</h3>
+  <table>
+    <thead>
+      <tr><th>Indicador</th><th>Último Dato</th><th>Frecuencia / Fuente</th><th>Umbral de Alerta</th><th>Implicación</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. Rendimiento UST 10Y (<em>Rf</em>)</td><td><span class="tag t-h">[HECHO]</span> 4.99% (17-dic-26) <span class="ev">[E3]</span></td><td>Diaria / FRED <code>DGS10</code></td><td>&gt;5.40% o &lt;4.00%</td><td>Recalcula WACC y valor justo central (±$30–$90/acción).</td></tr>
+      <tr><td>2. Volumen cross-border ex-Europa</td><td><span class="tag t-h">[HECHO]</span> +14% Q4 FY26 <span class="ev">[E19]</span></td><td>Trimestral / 10-Q Visa</td><td>&lt;+8% YoY</td><td>Compromete el segmento de mayor margen (33% ingresos netos).</td></tr>
+      <tr><td>3. Crecimiento ingresos VAS</td><td><span class="tag t-h">[HECHO]</span> +31% FY26 ($14.2B) <span class="ev">[E23]</span></td><td>Trimestral / 10-Q Visa</td><td>&lt;+18% YoY</td><td>Debilita el principal motor de expansión secular.</td></tr>
+      <tr><td>4. Incentivos / Ingresos Brutos</td><td><span class="tag t-h">[HECHO]</span> 28.5% FY26 <span class="ev">[E1]</span></td><td>Trimestral / 10-Q Visa</td><td>&gt;30.5%</td><td>Indica pérdida de poder de precios en renovaciones FY27 (25% PV).</td></tr>
+      <tr><td>5. Crecimiento FCF TTM</td><td><span class="tag t-h">[HECHO]</span> +2.2% ($22.06B) <span class="ev">[E1]</span></td><td>Trimestral / 10-Q Visa</td><td>&lt;+8% en FY27</td><td>Valida alerta de conversión real tras litigios y CapEx.</td></tr>
+      <tr><td>6. Fallo juez Cogan (Interchange MDL)</td><td><span class="tag t-h">[HECHO]</span> Sin fallo (16-nov-26) <span class="ev">[E8]</span></td><td>Evento / Corte federal NY</td><td>Rechazo formal del acuerdo</td><td>Envía caso a juicio 2027 y presiona depósitos a escrow.</td></tr>
+      <tr><td>7. Litigio DOJ Débito EE.UU.</td><td><span class="tag t-h">[HECHO]</span> Discovery activo <span class="ev">[E21]</span></td><td>Evento / SDNY</td><td>Fallo adverso en mociones</td><td>Riesgo de remedios estructurales en contratos de débito.</td></tr>
+      <tr><td>8. Ventas insiders ex-10b5-1</td><td><span class="tag t-h">[HECHO]</span> $60.79M (12M) <span class="ev">[E17]</span></td><td>Mensual / SEC Form 4</td><td>&gt;$80M anuales sin compras</td><td>Refuerza señal de valuación exigente percibida por directivos.</td></tr>
+      <tr><td>9. Precio vs SMA 50 ($417.15)</td><td><span class="tag t-h">[HECHO]</span> $428.21 (+2.65%) <span class="ev">[E15]</span></td><td>Diaria / NYSE OHLCV</td><td>Cierre &lt;$401 con vol. &gt;10M</td><td>Degradaría Dictamen C de Favorable a Deteriorado.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Tabla Consolidada de Huecos [NO DISPONIBLE / NO VERIFICABLE]</h3>
+  <table>
+    <thead>
+      <tr><th>Dato Faltante</th><th>Por qué Falta</th><th>Impacto en Cobertura / Confianza</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cadena de opciones fechada (skew, gamma, IV)</td><td>Sin proveedor público gratuito con serie fechada abierta en la sesión.</td><td>Cobertura C = 7/8 (87.5%); sin impacto en Dictamen C (Favorable por reglas cerradas OHLCV).</td></tr>
+      <tr><td>Detalle textual Notas 9, 10 y concentración cliente individual (10-K FY26)</td><td>El archivo completo XBRL 10-K excede extracción directa; se abrieron MD&amp;A y calendarios XBRL <span class="ev">[E22][E23]</span>.</td><td>Declarado en checklist Fase 5; sin evidencia de riesgo oculto material (cobertura A permanece 100%).</td></tr>
+      <tr><td>Cambios de vida útil de activos PPE/software</td><td>Sin mención de cambios materiales en MD&amp;A FY26; Nota 1/PPE completa no abierta.</td><td>Impacto bajo; D&amp;A/CapEx estable (0.84x) y sin indicios de capitalización agresiva.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FUENTES -->
+<section class="phase" id="fuentes">
+  <div class="phase-kicker">Sección Fuentes · Registro de Evidencia Verificada</div>
+  <h2>Registro de Evidencia [E1]–[E23] (100% URLs Abiertas en esta Sesión)</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nivel</th><th>Fuente y Documento</th><th>Fecha Pub. / Dato</th><th>Periodo</th><th>URL Verificada</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>[E1]</strong></td><td>N1</td><td>SEC EDGAR — Visa Q4 &amp; FY2026 Earnings Release (8-K Ex. 99.1)</td><td>2026-10-27</td><td>Q4 y FY2026</td><td>https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm</td></tr>
+      <tr><td><strong>[E2]</strong></td><td>N1</td><td>Visa Investor Relations — Quote &amp; Chart</td><td>2026-12-18 16:00 EST</td><td>Cierre oficial NYSE</td><td>https://investor.visa.com/stock-information/quote-chart/default.aspx</td></tr>
+      <tr><td><strong>[E3]</strong></td><td>N2</td><td>FRED (St. Louis Fed) — 10Y Treasury Yield (DGS10)</td><td>2026-12-18 (dato 12-17)</td><td>Dic 2026</td><td>https://fred.stlouisfed.org/series/dgs10</td></tr>
+      <tr><td><strong>[E4]</strong></td><td>N2</td><td>FRED (St. Louis Fed) — 2Y Treasury Yield (DGS2)</td><td>2026-12-18 (dato 12-17)</td><td>Dic 2026</td><td>https://fred.stlouisfed.org/series/dgs2</td></tr>
+      <tr><td><strong>[E5]</strong></td><td>N3</td><td>TradingView — Visa Corporate Bonds (YTM/YTW)</td><td>2026-12-18/20</td><td>Bonos 2029–2036</td><td>https://www.tradingview.com/symbols/NYSE-V/bonds/</td></tr>
+      <tr><td><strong>[E6]</strong></td><td>N3</td><td>S&amp;P Global Ratings — Visa Inc. Rating AA- Stable</td><td>2026-02-03</td><td>Vigente 2026</td><td>https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3511799</td></tr>
+      <tr><td><strong>[E7]</strong></td><td>N3</td><td>Money365.Market — FOMC Dec 9 Hike &amp; Nov CPI</td><td>2026-12-10</td><td>Nov–Dic 2026</td><td>https://www.money365.market/articles/fed-hike-november-cpi-december-2026</td></tr>
+      <tr><td><strong>[E8]</strong></td><td>N3</td><td>Xtraspots — Visa/Mastercard Settlement Nov 16 Hearing</td><td>2026-11-27</td><td>Nov 2026</td><td>https://www.xtraspots.com/payment-update/visa-mastercard-settlement-approved-yet-november-16-hearing</td></tr>
+      <tr><td><strong>[E9]</strong></td><td>N3</td><td>StockAnalysis — Visa (V) Statistics &amp; Valuation</td><td>2026-12-20</td><td>TTM / Cierre 12-18</td><td>https://stockanalysis.com/stocks/v/statistics/</td></tr>
+      <tr><td><strong>[E10]</strong></td><td>N3</td><td>StockAnalysis — Mastercard (MA) Statistics &amp; Valuation</td><td>2026-12-19</td><td>TTM / Cierre 12-17/18</td><td>https://stockanalysis.com/stocks/ma/statistics/</td></tr>
+      <tr><td><strong>[E11]</strong></td><td>N3</td><td>StockAnalysis — Mastercard (MA) Financials Overview</td><td>2026-12-20</td><td>FY21–FY25 y TTM</td><td>https://stockanalysis.com/stocks/ma/financials/</td></tr>
+      <tr><td><strong>[E12]</strong></td><td>N3</td><td>StockAnalysis — American Express (AXP) Statistics</td><td>2026-12-19</td><td>TTM / Cierre 12-18</td><td>https://stockanalysis.com/stocks/axp/statistics/</td></tr>
+      <tr><td><strong>[E13]</strong></td><td>N3</td><td>StockAnalysis — American Express (AXP) Financials</td><td>2026-12-20</td><td>FY22–FY25 y TTM</td><td>https://stockanalysis.com/stocks/axp/financials/</td></tr>
+      <tr><td><strong>[E14]</strong></td><td>N3</td><td>Investing.com — Visa Historical OHLCV Data</td><td>2026-12-18</td><td>2026-11-20 a 12-18</td><td>https://www.investing.com/equities/visa-inc-historical-data</td></tr>
+      <tr><td><strong>[E15]</strong></td><td>N3</td><td>Financhill — Visa Technical Analysis</td><td>2026-12-18</td><td>Cierre 2026-12-18</td><td>https://financhill.com/stock-price-chart/v-technical-analysis</td></tr>
+      <tr><td><strong>[E16]</strong></td><td>N3</td><td>Public.com — Visa Earnings &amp; Surprises</td><td>2026-12</td><td>Q1–Q4 FY2026</td><td>https://public.com/stocks/v/earnings</td></tr>
+      <tr><td><strong>[E17]</strong></td><td>N3</td><td>Cavalry Terminal — Visa Form 4 Insider Trading</td><td>2026-12-12</td><td>12M a Dic 2026</td><td>https://cavalryterminal.com/insider-trading/v</td></tr>
+      <tr><td><strong>[E18]</strong></td><td>N3</td><td>FullRatio — Visa Historical P/E Ratio (3A/5A/10A)</td><td>2026-12-17</td><td>2016–2026</td><td>https://fullratio.com/stocks/nyse-v/pe-ratio</td></tr>
+      <tr><td><strong>[E19]</strong></td><td>N3</td><td>TradingKey — Visa Q4 FY2026 Earnings Call Transcript</td><td>2026-10-27</td><td>Q4 FY26 y Guía FY27</td><td>https://www.tradingkey.com/news/transcripts/262244217-tradingkey</td></tr>
+      <tr><td><strong>[E20]</strong></td><td>N3</td><td>FinanceCharts — Visa Performance &amp; Total Returns</td><td>2026-12-18</td><td>30D a 20A vs SPY</td><td>https://www.financecharts.com/stocks/V/performance</td></tr>
+      <tr><td><strong>[E21]</strong></td><td>N3</td><td>Payments Dive — DOJ Presses Visa Antitrust Case</td><td>2026-01-06</td><td>Litigio DOJ 2024–26</td><td>https://www.paymentsdive.com/news/doj-presses-visa-antitrust-case/808859/</td></tr>
+      <tr><td><strong>[E22]</strong></td><td>N3</td><td>MLQ.ai — Visa Debt &amp; Lease Maturity Schedule (10-K XBRL)</td><td>2026-11-05</td><td>Al 2026-09-30</td><td>https://mlq.ai/debt-schedules/v/</td></tr>
+      <tr><td><strong>[E23]</strong></td><td>N1/3</td><td>6ix — Visa Form 10-K FY2026 (MD&amp;A textual)</td><td>2026-11-05</td><td>FY2026 (al 2026-09-30)</td><td>https://6ix.com/news/visa-annual-report-for-fiscal-year-ending-september-30-2026-form-10-k</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+      <section class="phase" id="auditoria">
+        <div class="phase-kicker">Bloque de Auditoría · Listo para Sesión B (Red Team v1.0 / v2.0)</div>
+        <h2>Bloque de Auditoría en Markdown Plano y Checklist Final Contado</h2>
+        <pre class="audit-block"># BLOQUE DE AUDITORÍA — SESIÓN A (LISTO PARA SESIÓN B RED TEAM)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: Visa Inc. | Ticker/Bolsa: NYSE: V | Pares: MA (Mastercard), AXP (American Express)
+- Fecha y hora de corte: 2026-12-20 America/Mexico_City (domingo; último cierre oficial NYSE: 2026-12-18 16:00 EST / 15:00 CST)
+- Horizonte: 3-5 años | Moneda: USD | Perfil de riesgo: NO PROPORCIONADO (sin datos de portafolio)
+- Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+- Pregunta central: ¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?
+
+## 2. Precio de referencia verificado
+- $428.21 USD (cierre oficial NYSE 2026-12-18 16:00 EST / 15:00 CST; fuentes [E2] Visa IR y [E14] Investing.com).
+- Base accionaria (Vía b SBC): 1,882M acciones diluidas Q4 FY26 [E1] -> Market Cap $805.89B (vs StockAnalysis $807.09B, dif. -0.15% < 1%).
+- Puente EV (Vía ii ASC 842, ex-arrendamientos operativos): $805,891M + $22,071M deuda - $12,938M caja - $1,145M inv. CP = $813,879M ($813.88B); Deuda Neta = $7,988M.
+
+## 3. Registro de Evidencia [E#] (23 URLs realmente abiertas)
+[E1] https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm (2026-10-27, FY26)
+[E2] https://investor.visa.com/stock-information/quote-chart/default.aspx (2026-12-18 16:00 EST)
+[E3] https://fred.stlouisfed.org/series/dgs10 (2026-12-18, dato 2026-12-17: 4.99%)
+[E4] https://fred.stlouisfed.org/series/dgs2 (2026-12-18, dato 2026-12-17: 4.81%)
+[E5] https://www.tradingview.com/symbols/NYSE-V/bonds/ (2026-12-18/20, YTM 2036: 5.40%)
+[E6] https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3511799 (2026-02-03, AA- Stable)
+[E7] https://www.money365.market/articles/fed-hike-november-cpi-december-2026 (2026-12-10, FOMC 4.00-4.25%, CPI 3.7%)
+[E8] https://www.xtraspots.com/payment-update/visa-mastercard-settlement-approved-yet-november-16-hearing (2026-11-27)
+[E9] https://stockanalysis.com/stocks/v/statistics/ (2026-12-20)
+[E10] https://stockanalysis.com/stocks/ma/statistics/ (2026-12-19)
+[E11] https://stockanalysis.com/stocks/ma/financials/ (2026-12-20)
+[E12] https://stockanalysis.com/stocks/axp/statistics/ (2026-12-19)
+[E13] https://stockanalysis.com/stocks/axp/financials/ (2026-12-20)
+[E14] https://www.investing.com/equities/visa-inc-historical-data (2026-12-18, OHLCV 20D)
+[E15] https://financhill.com/stock-price-chart/v-technical-analysis (2026-12-18)
+[E16] https://public.com/stocks/v/earnings (2026-12, Q1-Q4 FY26 surprises)
+[E17] https://cavalryterminal.com/insider-trading/v (2026-12-12, Form 4 12M)
+[E18] https://fullratio.com/stocks/nyse-v/pe-ratio (2026-12-17, 3A/5A/10A P/E)
+[E19] https://www.tradingkey.com/news/transcripts/262244217-tradingkey (2026-10-27, Q4 FY26 Call & FY27 Guide)
+[E20] https://www.financecharts.com/stocks/V/performance (2026-12-18, RS vs SPY & CAGRs)
+[E21] https://www.paymentsdive.com/news/doj-presses-visa-antitrust-case/808859/ (2026-01-06, DOJ debit case)
+[E22] https://mlq.ai/debt-schedules/v/ (2026-11-05 10-K XBRL debt & lease maturities)
+[E23] https://6ix.com/news/visa-annual-report-for-fiscal-year-ending-september-30-2026-form-10-k (2026-11-05, FY26 10-K MD&A)
+
+## 4. Valoración por método, valor central, MoS y precio techo
+- WACC: 8.35% (Rf 4.99% [E3], Beta 0.77 [E9], ERP 4.50% [ESTIMACIÓN] -> Ke 8.455%; Kd 5.40% [E5], t 19.0% [E19] -> Kd(1-t) 4.374%; E 97.33% / D 2.67%).
+- Método 1 (DCF 5A, FCF $22,057M, 11%->8%, g=3.50%, WACC ±50 pb): $292.44 - $362.14 (punto medio $327.29; base 8.35% = $323.69).
+- Método 2 (P/E Forward normalizado 24x-27x sobre FY27E EPS $15.03): $360.72 - $405.82 (punto medio $383.27).
+- Método 3 (EV/FCF normalizado post-CapEx mantenimiento $22,325M a 26x-30x): $304.18 - $351.63 (punto medio $327.90).
+- Regla de combinación: Intersección de los 3 métodos vacía ($360.72 > $351.63) -> Valor Justo Central = punto medio del método más conservador (DCF) = $327.29.
+- Reverse DCF (expectativas implícitas a $428.21, WACC 8.35%, g=3.50%): 16.47% CAGR de FCF a 5 años.
+- MoS = ($327.29 - $428.21) / $327.29 = -30.84%.
+- MoS exigido: 15% (A Excelente 86/100, cobertura oficial 100% >= 80%, sin bandera roja confirmada de severidad alta).
+- Precio techo = $327.29 x (1 - 0.15) = $278.20 (NOTA: con veto B Evitar, el techo NO habilita compra).
+
+## 5. Dictámenes A / B / C con cobertura y confianza
+- Dictamen A (Calidad Bull's Eye): Excelente (86/100) | Cobertura oficial: 100% (10/10 subcriterios, 100/100 pts) | Confianza: Alta.
+- Dictamen B (Valoración): Evitar (MoS -30.84% <= -25%) | Cobertura: 100% (3/3 métodos) | Confianza: Media.
+- Dictamen C (Técnico): Favorable ($428.21 > SMA50 $417.15 > SMA200 $359.35 + RS positiva vs SPY) | Cobertura: 87.5% (7/8 indicadores) | Confianza: Alta.
+
+## 6. Señal operativa única
+- Señal: DESCARTAR (precedencia: sin BLOQUEO -> cumple veto DESCARTAR por Dictamen B = Evitar).
+
+## 7. Supuestos más frágiles
+1. UST 10Y en 4.99% como Rf estructural (±100 pb mueve DCF ~$95/acción).
+2. Crecimiento terminal g = 3.50% (±50 pb mueve DCF ~$30/acción).
+3. Base FCF FY26 ($22.06B) sin añadir de vuelta $2.04B de salidas de caja de litigios (conservador).
+4. Rango P/E Forward normalizado 24x-27x frente a promedios históricos de era de tasas más bajas (30.6x-33.4x trailing).
+
+## 8. Checklist final obligatorio de Sesión A (conteo automatizado exacto)
+- (1) Afirmaciones materiales etiquetadas en cuerpo del informe: 214/214 (100.0%) -> [HECHO]: 109, [CÁLCULO]: 78, [ESTIMACIÓN]: 9, [HIPÓTESIS]: 18.
+- (2) Citas trazables [E#] a URLs realmente abiertas en esta sesión: 272 referencias [E#] distribuidas en 23 fuentes abiertas ([E1]-[E23]); todas las cifras derivadas [CÁLCULO] explicitan fórmula e insumos [E#]. Huecos [NO DISPONIBLE] declarados y consolidados en tabla única: 5 menciones (3 rubros).
+- (3) Cumplimiento de meta 100% etiquetas y 100% trazabilidad sobre cifras verificables: CUMPLIDO (verificado mediante conteo programático).
+- (4) Dictámenes y señal sin contradicción: VERIFICADO (A Excelente + B Evitar + C Favorable -> DESCARTAR por veto B).
+- (5) Ningún dato ni URL inventados: VERIFICADO.
+- (6) Placeholders sustituidos o declarados: VERIFICADO (Perfil = NO PROPORCIONADO).
+</pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><strong>Análisis informativo, no asesoría financiera personalizada.</strong></span>
+      <span>Visa Inc. (NYSE: V) · Sesión A · Corte 2026-12-20 America/Mexico_City</span>
+    </footer>
+  </div>
+</body>
+</html>

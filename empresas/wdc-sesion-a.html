@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Western Digital (NASDAQ: WDC) — Análisis Institucional v3.5 | Corte 2026-12-20</title>
+<style>
+/* Utilitarian Financial Editorial · HTML_EDITORIAL_CLARO · 100% Self-Contained (0 CDN, 0 JS, 0 External Fonts) · Palette: Navy #1B365D / Ink #0F172A / Steel #475569 / Discreet Gold #8A6518 on #F7F8FA */
+:root {
+  --paper: #F7F8FA;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1B365D;
+  --accent-text: #102542;
+  --gold: #8A6518;
+  --gold-text: #6E4F0E;
+  --green-bg: #DCFCE7;
+  --green-fg: #14532D;
+  --amber-bg: #FEF3C7;
+  --amber-fg: #78350F;
+  --red-bg: #FEE2E2;
+  --red-fg: #7F1D1D;
+  --slate-bg: #E2E8F0;
+  --slate-fg: #1E293B;
+  --pad-x: clamp(20px, 6vw, 88px);
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+body { padding: 48px var(--pad-x) 84px; }
+main { max-width: 1140px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-serif); color: var(--accent-text); text-wrap: pretty; margin-top: 0; }
+h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; font-weight: 700; }
+h2 { font-size: clamp(22px, 2.5vw, 29px); line-height: 1.22; margin-bottom: 14px; padding-top: 16px; border-top: 2px solid var(--accent); }
+h3 { font-size: 18px; line-height: 1.3; margin: 22px 0 8px; color: var(--ink); font-family: var(--font-sans); font-weight: 700; }
+p { margin: 0 0 14px; max-width: 78ch; color: var(--ink2); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink2); max-width: 78ch; }
+li { margin-bottom: 7px; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--gold-text); }
+.sec { margin-top: 56px; }
+.cover {
+  border-top: 5px solid var(--accent);
+  border-bottom: 2px solid var(--gold);
+  padding: 28px 0 32px;
+  margin-bottom: 44px;
+}
+.cover-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.deck {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 74ch;
+  margin-bottom: 26px;
+}
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+.verdict-col {
+  border-left: 3px solid var(--hair);
+  padding-left: 14px;
+}
+.verdict-col.v-signal { border-left-color: var(--red-fg); }
+.verdict-col.v-a { border-left-color: var(--green-fg); }
+.verdict-col.v-b { border-left-color: var(--red-fg); }
+.verdict-col.v-c { border-left-color: var(--amber-fg); }
+.v-label { font-size: 12px; font-weight: 700; color: var(--mute); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.v-val { font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 6px; }
+.v-sub { font-size: 13px; color: var(--ink2); line-height: 1.4; }
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+.kpi-item .k-name { font-size: 12px; color: var(--mute); margin-bottom: 3px; }
+.kpi-item .k-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent-text); white-space: nowrap; }
+.kpi-item .k-note { font-size: 12px; color: var(--mute); margin-top: 2px; }
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green-fg); }
+.b-amber { background: var(--amber-bg); color: var(--amber-fg); }
+.b-red { background: var(--red-bg); color: var(--red-fg); }
+.b-slate { background: var(--slate-bg); color: var(--slate-fg); }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.table-wrap { width: 100%; overflow-x: auto; margin: 18px 0 24px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  border-bottom: 2px solid var(--accent);
+  padding: 9px 10px;
+  vertical-align: bottom;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+td.num, th.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+tr.total-row td { font-weight: 700; color: var(--ink); border-top: 1.5px solid var(--ink); border-bottom: 2px solid var(--accent); }
+.callout {
+  border-left: 4px solid var(--gold);
+  padding: 4px 0 4px 18px;
+  margin: 20px 0 24px;
+  max-width: 76ch;
+}
+.callout p { margin-bottom: 6px; color: var(--ink); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 18px 0; }
+.eq-block {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: 10px 16px;
+  margin: 14px 0 18px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+figure { margin: 24px 0 28px; padding: 0; }
+.fig-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 10px; }
+figcaption { font-size: 12px; color: var(--mute); margin-top: 8px; line-height: 1.45; }
+.pt { transition: opacity 0.15s ease; cursor: default; }
+.pt:hover { opacity: 0.72; }
+pre.audit-block {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--accent);
+  padding: 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sources-list li { font-size: 13px; margin-bottom: 6px; word-break: break-word; }
+@media screen and (max-width: 860px) {
+  .verdict-strip, .kpi-strip, .two-col { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- PORTADA EDITORIAL -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>NASDAQ: WDC</span>
+    <span>Corte: 2026-12-20 09:32 America/Mexico_City</span>
+    <span>Cierre oficial: 2026-12-18 16:00 EST</span>
+    <span>Horizonte: 3–5 años · Moneda: USD</span>
+    <span>Sesión A · Prompt Maestro v3.5</span>
+  </div>
+  <h1>Western Digital (WDC): negocio excelente en auge cíclico, pero precio sobrevalorado por pico de ganancias</h1>
+  <p class="deck">Tras escindir Sandisk en febrero de 2025, Western Digital opera como líder puro en discos duros empresariales (HDD nearline) con márgenes récord y caja neta positiva. Sin embargo, a $365.10 por acción con tasas del Tesoro a 10 años en 4.98%, el mercado descuenta flujos de caja perpetuos de pico de ciclo y genera un margen de seguridad negativo de −35.76%, activando el veto de valoración.</p>
+
+  <div class="verdict-strip">
+    <div class="verdict-col v-a">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-val"><span class="badge b-green">EXCELENTE</span></div>
+      <div class="v-sub">Bull's Eye: 84.0 / 100<br>Cobertura oficial: 100% · Confianza: Alta</div>
+    </div>
+    <div class="verdict-col v-b">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val"><span class="badge b-red">EVITAR</span></div>
+      <div class="v-sub">MoS: −35.76% (≤ −25%)<br>Cobertura: 100% (3/3) · Confianza: Media</div>
+    </div>
+    <div class="verdict-col v-c">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-val"><span class="badge b-amber">CONSTRUCTIVO SIN CONF.</span></div>
+      <div class="v-sub">Precio &gt; SMA 50; SMA 50 &lt; SMA 200<br>Cobertura: 89% (8/9) · Confianza: Alta</div>
+    </div>
+    <div class="verdict-col v-signal">
+      <div class="v-label">Señal Operativa Única</div>
+      <div class="v-val"><span class="badge b-red">DESCARTAR (VETO)</span></div>
+      <div class="v-sub">Veto por Dictamen B = Evitar.<br>Techo $228.59 no habilita compra.</div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="k-name">Precio de referencia</div>
+      <div class="k-num">$365.10</div>
+      <div class="k-note">Cierre NASDAQ 18-dic-2026 [E36]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-name">Rango justo intersectado</div>
+      <div class="k-num">$251–$287</div>
+      <div class="k-note">Intersección 3 métodos [CÁLCULO]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-name">Valor justo central</div>
+      <div class="k-num">$268.93</div>
+      <div class="k-note">Punto medio intersectado [CÁLCULO]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-name">Margen de Seguridad</div>
+      <div class="k-num">−35.76%</div>
+      <div class="k-note">($268.93 − $365.10)/$268.93</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-name">Precio techo (MoS 15%)</div>
+      <div class="k-num">$228.59</div>
+      <div class="k-note">No habilita compra con veto B</div>
+    </div>
+  </div>
+</header>
+
+<!-- SECCIÓN 0: PARÁMETROS EFECTIVOS -->
+<section class="sec" id="parametros">
+  <h2>0. Parámetros efectivos y alcance del análisis</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor efectivo</th></tr></thead>
+      <tbody>
+        <tr><td>Empresa / Ticker / Bolsa</td><td>Western Digital Corporation / <strong>WDC</strong> / NASDAQ (Nasdaq Global Select Market) [E1].</td></tr>
+        <tr><td>Competidores directos elegidos</td><td><strong>Seagate Technology Holdings plc (STX)</strong> —par puro directo en el oligopolio de discos duros nearline— y <strong>Sandisk Corp. (SNDK)</strong> —negocio Flash/NAND escindido de WDC el 21 de febrero de 2025 que compite en almacenamiento Cloud, Client y Consumer, con diferencias cíclicas declaradas en Fase 4 [E26][E30].</td></tr>
+        <tr><td>Fecha y hora de corte</td><td>2026-12-20 09:32 America/Mexico_City. Al caer el corte en domingo, el precio de referencia es el cierre oficial previo de NASDAQ: <strong>viernes 2026-12-18 a las 16:00:01 EST ($365.10 USD)</strong> [E36][E11].</td></tr>
+        <tr><td>Horizonte / Moneda / Perfil</td><td>3–5 años / USD / Perfil de riesgo: [NO PROPORCIONADO] (sin datos personales). Horizonte y perfil no alteran el MoS exigido, el precio techo ni la señal.</td></tr>
+        <tr><td>Pregunta central</td><td>¿Es Western Digital (WDC) una oportunidad atractiva hoy a $365.10 con horizonte 3–5 años, o el precio ya descuenta el pico del ciclo de almacenamiento IA/Cloud?</td></tr>
+        <tr><td>Nivel de lenguaje y formato</td><td>HÍBRIDO (rigor institucional con traducción breve de conceptos técnicos clave la primera vez que aparecen) · HTML_EDITORIAL_CLARO autocontenido.</td></tr>
+        <tr><td>Límite temporal de búsqueda</td><td>La búsqueda web no garantiza filtrado perfecto por fecha; toda fuente sin fecha verificable fue excluida o marcada como [NO VERIFICABLE]. No se incluyó información posterior al 2026-12-20.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section class="sec" id="fase1">
+  <h2>Fase 1 — Anatomía del negocio: líder puro en almacenamiento masivo HDD para la nube</h2>
+  <p><span class="tag">[HECHO]</span> Tras completar la escisión (<em>spin-off</em>, separación en empresa independiente) de su división de memoria Flash Sandisk el 21 de febrero de 2025 y liquidar por completo su participación retenida en febrero de 2026, Western Digital opera como fabricante puro de unidades de disco duro (HDD, por sus siglas en inglés) bajo un único segmento reportable supervisado por el CEO Irving Tan [E1][E4]. La compañía monetiza principalmente la venta de capacidad masiva medida en exabytes (EB, mil millones de gigabytes) a centros de datos hiperescaladores, apoyada en tecnologías de densidad magnética como ePMR (grabación magnética asistida por energía), OptiNAND y UltraSMR, mientras prepara el escalamiento de 44 TB con tecnología HAMR (grabación asistida por calor) para el primer semestre calendario de 2027 [E1][E26].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mercado final / Región</th>
+          <th class="num">Q1 FY27 ($M)</th>
+          <th class="num">% Q1 FY27</th>
+          <th class="num">Var. YoY</th>
+          <th class="num">Q1 FY26 ($M)</th>
+          <th>Motor de volumen y precio (Q1 FY27)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cloud (Centros de datos)</strong></td><td class="num">$3,868</td><td class="num">88.3%</td><td class="num">+54.1%</td><td class="num">$2,510</td><td><span class="tag">[HECHO]</span> &gt;20% crecimiento en EB enviados y ~25% alza en precio promedio por EB (ASP/EB) [E1].</td></tr>
+        <tr><td><strong>Client (PC / OEM)</strong></td><td class="num">$320</td><td class="num">7.3%</td><td class="num">+119.2%</td><td class="num">$146</td><td><span class="tag">[HECHO]</span> ~15% alza en EB y ~90% incremento en ASP/EB [E1].</td></tr>
+        <tr><td><strong>Consumer (Retail)</strong></td><td class="num">$193</td><td class="num">4.4%</td><td class="num">+19.1%</td><td class="num">$162</td><td><span class="tag">[HECHO]</span> ~70% alza en ASP/EB compensando caída de ~30% en EB [E1].</td></tr>
+        <tr class="total-row"><td>Total Ingresos (Q1 FY27)</td><td class="num">$4,381</td><td class="num">100.0%</td><td class="num">+55.5%</td><td class="num">$2,818</td><td><span class="tag">[CÁLCULO]</span> Ingresos TTM (Q2 FY26–Q1 FY27): $14,482M [E1][E3][E4][E5].</td></tr>
+        <tr><td>Américas (ship-to)</td><td class="num">$2,081</td><td class="num">47.5%</td><td class="num">+89.2%</td><td class="num">$1,100</td><td><span class="tag">[HECHO]</span> Impulsado por centros de datos de hiperescaladores en EE.UU. [E1].</td></tr>
+        <tr><td>Asia (ship-to)</td><td class="num">$1,708</td><td class="num">39.0%</td><td class="num">+45.4%</td><td class="num">$1,175</td><td><span class="tag">[HECHO]</span> Base manufacturera y demanda cloud asiática [E1].</td></tr>
+        <tr><td>EMEA (ship-to)</td><td class="num">$592</td><td class="num">13.5%</td><td class="num">+9.0%</td><td class="num">$543</td><td><span class="tag">[HECHO]</span> Crecimiento moderado frente a Américas y Asia [E1].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><span class="tag">[HECHO]</span> En el plano comercial, WDC ha migrado hacia acuerdos de largo plazo (LTA, por sus siglas en inglés) con clientes hiperescaladores que extienden visibilidad de demanda hacia 2029–2031, reduciendo parcialmente la volatilidad histórica de precios trimestrales [E1][E26]. <span class="tag">[HIPÓTESIS]</span> No obstante, la sensibilidad al precio sigue siendo estructuralmente alta: el 88.3% de los ingresos depende de decisiones de inversión (CapEx) de un puñado de hiperescaladores, y la industria de HDD ha mostrado históricamente fuertes contracciones de margen cuando la capacidad instalada supera el crecimiento de exabytes demandados [E1][E26].</p>
+</section>
+
+<!-- FASE 2 -->
+<section class="sec" id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado: tasas restrictivas frente a escasez física de exabytes</h2>
+  <p><span class="tag">[HECHO]</span> Al cierre del 18 de diciembre de 2026, el entorno macroeconómico estadounidense opera en régimen monetario restrictivo tras un repunte inflacionario: la Reserva Federal elevó la tasa de fondos federales en +25 puntos base el 9 de diciembre de 2026 a un rango objetivo de <strong>4.00%–4.25%</strong> (tasa efectiva 4.14%) [E17][E18]. El rendimiento del bono del Tesoro a 10 años (UST 10Y) cerró en <strong>4.98%</strong> el 18 de diciembre (4.99% H.15 al 17 de diciembre) y el de 2 años en <strong>4.81%</strong>, dejando una pendiente 10Y–2Y apenas positiva de <strong>+17 puntos base</strong> [E18][E19]. La inflación general (IPC noviembre 2026) se ubicó en <strong>+3.7% YoY</strong> (subyacente +2.9% YoY) y el índice Core PCE de octubre 2026 aceleró a <strong>+3.3% YoY</strong> [E20][E21]. El índice dólar (DXY) cerró en <strong>106.29</strong> (+7.8% en 12 meses), mientras los diferenciales de crédito (<em>credit spreads</em>, prima exigida sobre bonos del Tesoro) se mantienen contenidos: <strong>371 bps</strong> en High Yield y <strong>128 bps</strong> en bonos corporativos grado de inversión BBB (rendimiento efectivo 6.10%) [E22][E23][E35].</p>
+
+  <p><span class="tag">[HECHO]</span> En el sector de almacenamiento masivo, WDC opera dentro de un oligopolio global de tres actores —WDC ~49%, Seagate (STX) ~41% y Toshiba ~10% de los ~1,415 EB nearline enviados en 2025— donde los discos nearline representan más del 85% de los ingresos de la industria [E26]. El déficit de oferta estimado alcanza un pico de ~258 EB en 2026 (~12% de la demanda) y se proyecta que se reduzca a ~6% en 2027 y ~4% en 2028, con una disciplina de CapEx sectorial de 4%–6% de los ingresos [E26]. Sin embargo, Toshiba anunció una expansión de ¥60,000 millones (~$380M) en Filipinas para duplicar su capacidad nearline hacia marzo de 2028, junto con ampliaciones de proveedores de cabezales y sustratos (TDK, Resonac, HOYA) hacia 2028 [E26].</p>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (horizonte 12 meses, sin probabilidades fabricadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario macro (12m)</th>
+          <th>Variable transmisora principal</th>
+          <th>Impacto sobre WDC (operativo y valoración)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td><td>Costo de capital (WACC) y múltiplos de valuación; costo de financiamiento de hiperescaladores.</td><td><span class="tag">[HIPÓTESIS]</span> Impacto <strong>negativo en múltiplo</strong>: WDC tiene caja neta (+$525M), por lo que su gasto financiero apenas sufre, pero una Beta elevada (1.90 ajustada) comprime fuertemente el valor presente de flujos largos.</td></tr>
+        <tr><td><strong>2. Tasas abajo</strong> (recortes Fed por desinflación)</td><td>Tasa libre de riesgo (Rf) y apetito por activos cíclicos tecnológicos.</td><td><span class="tag">[HIPÓTESIS]</span> Impacto <strong>positivo</strong>: alivia la tasa de descuento (WACC) y sostiene el CapEx en centros de datos IA sin deteriorar precios por exabyte.</td></tr>
+        <tr><td><strong>3. Recesión</strong> (contracción PIB y crédito)</td><td>Recorte abrupto de presupuestos CapEx de nube y acumulación de inventarios (DIO actual 87.7 días).</td><td><span class="tag">[HIPÓTESIS]</span> Impacto <strong>muy negativo</strong>: doble golpe por caída de volumen/ASP nearline y compresión de margen operativo desde 46.7% hacia niveles históricos de ciclo medio/bajo (20%–30%).</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación</strong></td><td>Dólar fuerte (DXY &gt; 108), inflación de insumos/energía y alzas adicionales de la Fed.</td><td><span class="tag">[HIPÓTESIS]</span> Impacto <strong>mixto a negativo</strong>: la demanda física de almacenamiento IA puede mantenerse fuerte y permitir traspaso de precios, pero tasas más altas limitan la expansión de múltiplos y encarecen costos manufactureros en Asia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section class="sec" id="fase3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A: Excelente (84.0 / 100)</h2>
+  <p><span class="tag">[HECHO]</span> La metodología Bull's Eye evalúa 10 subcriterios fijos donde mayor puntaje siempre refleja mejor calidad fundamental (el momentum de precio no entra aquí). El momentum fundamental (sorpresas y cumplimiento de guías) suma 23.0/25 puntos y se reporta separado del foso competitivo (<em>moat</em>, ventaja sostenible frente a rivales), que obtiene 26.0/35 puntos [E1][E2][E3][E33].</p>
+
+  <figure>
+    <div class="fig-title">WDC alcanza 84.0/100 en calidad Bull's Eye impulsado por crecimiento récord y expansión de márgenes</div>
+    <svg viewBox="0 0 700 480" width="100%" role="img" aria-label="Desglose de puntuación Bull's Eye de 10 subcriterios para WDC, total 84.0 sobre 100">
+  <text x="238" y="42" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">1. Ventaja competitiva (Moat)</text><rect x="250" y="28" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>1. Ventaja competitiva (Moat): 11.5 / 15 (77%)</title><rect x="250" y="28" width="272.2" height="20" fill="#1B365D" rx="2"/></g><text x="615" y="43" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">11.5/15</text><text x="238" y="86" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">2. Márgenes y tendencia 4T</text><rect x="250" y="72" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>2. Márgenes y tendencia 4T: 9.0 / 10 (90%)</title><rect x="250" y="72" width="319.5" height="20" fill="#1B365D" rx="2"/></g><text x="615" y="87" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">9.0/10</text><text x="238" y="130" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">3. Concentración clientes</text><rect x="250" y="116" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>3. Concentración clientes: 5.5 / 10 (55%)</title><rect x="250" y="116" width="195.3" height="20" fill="#8A6518" rx="2"/></g><text x="615" y="131" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">5.5/10</text><text x="238" y="174" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">4. Crecimiento ingresos YoY/QoQ</text><rect x="250" y="160" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>4. Crecimiento ingresos YoY/QoQ: 14.0 / 15 (93%)</title><rect x="250" y="160" width="331.3" height="20" fill="#14532D" rx="2"/></g><text x="615" y="175" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">14.0/15</text><text x="238" y="218" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">5. Sorpresas EPS/ingresos 4T</text><rect x="250" y="204" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>5. Sorpresas EPS/ingresos 4T: 9.5 / 10 (95%)</title><rect x="250" y="204" width="337.2" height="20" fill="#14532D" rx="2"/></g><text x="615" y="219" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">9.5/10</text><text x="238" y="262" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">6. Guidance y cumplimiento</text><rect x="250" y="248" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>6. Guidance y cumplimiento: 13.5 / 15 (90%)</title><rect x="250" y="248" width="319.5" height="20" fill="#14532D" rx="2"/></g><text x="615" y="263" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">13.5/15</text><text x="238" y="306" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">7. Deuda/caja y cobertura</text><rect x="250" y="292" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>7. Deuda/caja y cobertura: 8.5 / 10 (85%)</title><rect x="250" y="292" width="301.8" height="20" fill="#334155" rx="2"/></g><text x="615" y="307" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">8.5/10</text><text x="238" y="350" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">8. Conversión a FCF</text><rect x="250" y="336" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>8. Conversión a FCF: 4.5 / 5 (90%)</title><rect x="250" y="336" width="319.5" height="20" fill="#334155" rx="2"/></g><text x="615" y="351" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">4.5/5</text><text x="238" y="394" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">9. ROCE/ROIC y CAGR 3A</text><rect x="250" y="380" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>9. ROCE/ROIC y CAGR 3A: 4.5 / 5 (90%)</title><rect x="250" y="380" width="319.5" height="20" fill="#334155" rx="2"/></g><text x="615" y="395" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">4.5/5</text><text x="238" y="438" text-anchor="end" font-size="13" fill="#0F172A" font-family="sans-serif">10. Gobierno corporativo</text><rect x="250" y="424" width="355" height="20" fill="#E2E8F0" rx="2"/><g class="pt"><title>10. Gobierno corporativo: 3.5 / 5 (70%)</title><rect x="250" y="424" width="248.5" height="20" fill="#334155" rx="2"/></g><text x="615" y="439" font-size="13" font-weight="600" fill="#0F172A" font-family="monospace">3.5/5</text>
+</svg>
+    <figcaption>Puntaje obtenido frente al máximo por subcriterio (escala 0–100). Cobertura oficial = min(10/10 subcriterios, 100% puntos) = 100%. Fuente: [CÁLCULO] sobre [E1]–[E9], [E24], [E25], [E26], [E32], [E33].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># y Subcriterio (dirección mejora)</th>
+          <th class="num">Pts</th>
+          <th class="num">Máx</th>
+          <th>Evidencia verificada y justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Ventaja demostrable (↑ ventaja)</td><td class="num">11.5</td><td class="num">15</td><td><span class="tag">[HECHO]</span> ~49% participación en EB nearline dentro de un oligopolio de 3 jugadores, LTAs hasta 2029–2031 y tecnología ePMR/OptiNAND/UltraSMR [E26]. Descuento por carácter cíclico del hardware y adelanto de STX en HAMR [E26][E29].</td></tr>
+        <tr><td>2. Márgenes y tendencia 4T (↑ margen)</td><td class="num">9.0</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Margen bruto GAAP subió 4 trimestres seguidos: 45.7% (Q2 FY26) → 50.2% (Q3) → 54.1% (Q4) → 57.8% (Q1 FY27); margen operativo GAAP pasó de 30.1% a 46.7% (49.1% Non-GAAP) [E1][E3][E4][E5].</td></tr>
+        <tr><td>3. Concentración clientes &gt;25% y dependencias (↓ concentración)</td><td class="num">5.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Ningún cliente supera 25% de ingresos en Q1 FY27 (dos clientes ≥10%: 14% y 13%), pero el Top 10 aporta 64% de ingresos, Cloud concentra 88.3% y 3 clientes concentran 47% de cuentas por cobrar (21%, 14%, 12%) [E1].</td></tr>
+        <tr><td>4. Ingresos YoY / QoQ (↑ crecimiento)</td><td class="num">14.0</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Q1 FY27 $4,381M (+55.5% YoY vs $2,818M; +16.9% QoQ vs $3,747M en Q4 FY26); FY26 $12,919M (+35.7% YoY vs $9,520M) [E1][E3].</td></tr>
+        <tr><td>5. Sorpresas EPS / ingresos 4T (↑ sorpresas)</td><td class="num">9.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> 4 de 4 trimestres superando consenso en ingresos y EPS Non-GAAP: Q2 FY26 +$0.20, Q3 +$0.33, Q4 +$0.25 y Q1 FY27 +$0.53 (actual $4.64 vs est. $4.11) [E2][E33].</td></tr>
+        <tr><td>6. Guidance e historial de cumplimiento (↑ cumplimiento)</td><td class="num">13.5</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Superó el extremo superior de su propia guía en Q3 FY26, Q4 FY26 y Q1 FY27; guía Q2 FY27 proyecta $5.1B ± $100M, margen bruto NG 60%–61% y EPS NG $5.80 ± $0.20 [E2][E3][E4]. Descuento menor por guiar solo Non-GAAP.</td></tr>
+        <tr><td>7. Deuda/caja neta, vencimientos y cobertura (↓ deuda/venc., ↑ cob.)</td><td class="num">8.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Caja $1,314M vs deuda $789M carrying → caja neta +$525M (+$392M incl. arrendamientos $133M); cobertura de intereses Q1 FY27 186x ($2,046M/$11M); grado de inversión Fitch BBB- y nuevo revólver $1.5B a 5 años (nov 2026) que cubre el vencimiento corriente de ene 2027 [E1][E24][E25].</td></tr>
+        <tr><td>8. Conversión a FCF (↑ conversión)</td><td class="num">4.5</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> FCF TTM $4,289M (29.6% sobre ingresos TTM $14,482M; 75.2% del ingreso operativo GAAP TTM $5,707M); Q1 FY27 FCF $1,377M (31.4% margen) [E1][E3].</td></tr>
+        <tr><td>9. ROCE/ROIC y CAGR ventas 3A (↑ ambos)</td><td class="num">4.5</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> ROCE TTM 57.74% ($5,707M EBIT / $9,884M capital empleado promedio) [E1][E3]; ROIC TTM 60.46% [E32]; CAGR ventas 3A (FY23–FY26 ops. continuas) +27.35% [E25].</td></tr>
+        <tr><td>10. Gobierno corporativo (↑ calidad)</td><td class="num">3.5</td><td class="num">5</td><td><span class="tag">[HECHO]</span> Una sola clase de acciones (1 voto/acción), acciones preferentes eliminadas en feb 2026, liderazgo estable (CEO Irving Tan, CFO Kris Sennesael), ventas del CEO bajo plan 10b5-1 [E1][E6][E7][E8]. Descuento por falta de verificación 10b5-1 en ventas de otros insiders y auditor no verificado directamente en Proxy abierto.</td></tr>
+        <tr class="total-row"><td>TOTAL BULL'S EYE (Dictamen A: Excelente ≥80)</td><td class="num">84.0</td><td class="num">100</td><td><span class="tag">[CÁLCULO]</span> Moat 26.0/35 · Crecimiento 37.0/40 · Salud 21.0/25 · Cobertura oficial: 100% (10/10 subcriterios y 100% puntos) · Confianza: Alta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) Aceleración excepcional de ingresos (+55.5% YoY) y expansión de margen operativo GAAP a 46.7% por escasez de oferta nearline [E1]; (2) Transformación del balance a caja neta positiva (+$525M) con grado de inversión BBB- tras monetizar Sandisk [E1][E24]; y (3) Alta concentración en hiperescaladores (88.3% Cloud; 64% Top 10), que amplifica el riesgo si cambia el ciclo de CapEx [E1].</p>
+  </div>
+</section>
+
+<!-- FASE 4 -->
+<section class="sec" id="fase4">
+  <h2>Fase 4 — Valoración → Dictamen B: Evitar (MoS −35.76%)</h2>
+  <p><span class="tag">[HIPÓTESIS]</span> Al ser WDC un fabricante de hardware cíclico en plena fase expansiva, los múltiplos sobre ganancias de pico (P/E forward 15.0x o PEG 0.68x) pueden inducir a error: en industrias cíclicas, los múltiplos suelen lucir más bajos justo cerca del techo de márgenes. Por ello normalizamos EBITDA y FCF a condiciones de ciclo medio y declaramos explícitamente las reglas contables antes de valorar.</p>
+
+  <h3>Reglas contables declaradas: Anti doble conteo SBC y consistencia ASC 842</h3>
+  <ul>
+    <li><strong>Vía SBC elegida — Vía (a):</strong> <span class="tag">[CÁLCULO]</span> Usamos <strong>FCF ajustado = FCF − SBC</strong> ($4,289M − $230M = <strong>$4,059M</strong> TTM) sobre <strong>acciones actuales/básicas</strong> (<strong>374.323M</strong> acciones al 15 de octubre de 2026 según portada del 10-Q [E1]). Esta misma base fija la capitalización de mercado ($136,665.4M, coincidente al centavo con Google Finance [E36]), el FCF Yield ajustado (<strong>2.97%</strong>) y el valor por acción en todos los métodos, evitando restar SBC y además diluir por los mismos instrumentos.</li>
+    <li><strong>Regla ASC 842 (arrendamientos) — Vía (ii) principal:</strong> <span class="tag">[CÁLCULO]</span> Excluimos los $133M de pasivos por arrendamientos operativos del Valor Empresa (EV = $136,140.4M) y los emparejamos con el <strong>EBITDA después del costo de arrendamiento operativo</strong> ($5,707M EBIT GAAP + $391M D&amp;A = $6,098M ⇒ EV/EBITDA TTM = 22.33x) [E1][E3]. Para transparencia completa, la Vía (i) consistente (EV $136,273.4M con arrendamientos operativos / EBITDAR $6,137M sumando ~$39M de gasto operativo anual estimado de arrendamientos) arroja 22.21x [E1][E4][E5]. Cero mezcla entre vías.</li>
+    <li><strong>CapEx de mantenimiento:</strong> <span class="tag">[ESTIMACIÓN]</span> WDC no desglosa CapEx de mantenimiento en sus notas [E1]; estimamos como proxy su depreciación y amortización (D&amp;A TTM = $391M, proyectada en $450M–$500M en ciclo medio, dentro de la guía corporativa de CapEx total de 4%–6% de ingresos [E1]).</li>
+  </ul>
+
+  <h3>Puente de Valor Empresa (EV) completo (al cierre 2026-12-18 y balance 2026-10-02)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente EV</th><th class="num">Monto ($M)</th><th>Fuente y nota contable</th></tr></thead>
+      <tbody>
+        <tr><td>Capitalización de mercado (Vía a: 374.323M × $365.10)</td><td class="num">$136,665.4</td><td><span class="tag">[CÁLCULO]</span> Portada 10-Q [E1] × cierre NASDAQ 2026-12-18 [E36].</td></tr>
+        <tr><td>(+) Deuda financiera total depurada de arrendamientos</td><td class="num">$789.0</td><td><span class="tag">[HECHO]</span> Deuda corriente carrying ($791M principal: $650M revólver + $141M convertibles); deuda LP = $0 [E1].</td></tr>
+        <tr><td>(+) Arrendamientos operativos y financieros (ASC 842)</td><td class="num">$133.0</td><td><span class="tag">[HECHO]</span> Nota 6 del 10-Q: $31M corriente + $102M no corriente; financieros = $0 [E1].</td></tr>
+        <tr><td>(+) Acciones preferentes / NCI / Otros pasivos deuda</td><td class="num">$0.0</td><td><span class="tag">[HECHO]</span> Serie A preferente convertida y eliminada en feb 2026; NCI = $0 [E1][E4].</td></tr>
+        <tr><td>(−) Efectivo y equivalentes / Inversiones corto plazo</td><td class="num">($1,314.0)</td><td><span class="tag">[HECHO]</span> Efectivo y equivalentes $1,314M; inversiones CP = $0 [E1].</td></tr>
+        <tr class="total-row"><td>EV Vía (i) — Con arrendamientos operativos (para EBITDAR)</td><td class="num">$136,273.4</td><td><span class="tag">[CÁLCULO]</span> EV/EBITDAR TTM = 22.21x sobre EBITDAR est. $6,137M [E1][E3][E4][E5].</td></tr>
+        <tr class="total-row"><td>EV Vía (ii) — Sin arrendamientos operativos (base principal)</td><td class="num">$136,140.4</td><td><span class="tag">[CÁLCULO]</span> Caja neta depurada = +$525.0M; EV/EBITDA TTM = 22.33x sobre $6,098M [E1][E3].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Comparación obligatoria frente a 2 pares directos (cierre 2026-12-18)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica</th>
+          <th class="num">WDC (HDD)</th>
+          <th class="num">STX (HDD)</th>
+          <th class="num">SNDK (NAND)*</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Market Cap ($B) <span class="tag">[HECHO]</span></td><td class="num">$136.67B</td><td class="num">$140.85B</td><td class="num">$108.14B</td></tr>
+        <tr><td>CAGR Ventas 3A (FY23–FY26) <span class="tag">[CÁLCULO]</span></td><td class="num">+27.35%</td><td class="num">+18.24%</td><td class="num">Excluido*</td></tr>
+        <tr><td>P/E Forward (FY27E) <span class="tag">[CÁLCULO]</span></td><td class="num">15.01x</td><td class="num">16.16x</td><td class="num">[NO DISP.]</td></tr>
+        <tr><td>PEG (P/E Fwd ÷ crec. EPS %) <span class="tag">[CÁLCULO]</span></td><td class="num">0.68x</td><td class="num">0.22x</td><td class="num">[NO DISP.]</td></tr>
+        <tr><td>Margen Operativo (Q1 FY27) <span class="tag">[HECHO]</span></td><td class="num">46.7% GAAP / 49.1% NG</td><td class="num">50.7% NG</td><td class="num">79.6% GAAP</td></tr>
+        <tr><td>ROCE / ROIC (TTM) <span class="tag">[CÁLCULO]</span></td><td class="num">57.7% / 60.5%</td><td class="num">[NO DISP.]</td><td class="num">73.2% ROIC</td></tr>
+        <tr><td>Distancia a máximo 52 semanas <span class="tag">[CÁLCULO]</span></td><td class="num">−54.36%</td><td class="num">−46.41%</td><td class="num">−68.63%</td></tr>
+        <tr><td>FCF Yield (base declarada) <span class="tag">[CÁLCULO]</span></td><td class="num">2.97% (adj. Vía a)</td><td class="num">2.79% (adj.)</td><td class="num">10.8% (dic 7)</td></tr>
+        <tr><td>EV / EBITDA TTM <span class="tag">[CÁLCULO]</span></td><td class="num">22.33x</td><td class="num">24.20x</td><td class="num">[NO DISP.]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><em>*Limitación de comparabilidad declarada:</em> <span class="tag">[HECHO]</span> SNDK (escindida en feb 2025; split 8:1 en nov 2026) opera en memoria NAND/Flash con márgenes de pico extremo (79.6% GAAP) y sin historial independiente de 3 años (su CAGR pro forma de 49.0% [E31] se excluye del ranking de pares por contabilidad <em>carve-out</em>; fuentes pares: [E27][E28][E29][E30][E31][E36]). <strong>Ranking de las 3 (calidad-precio relativo):</strong> 1° <strong>WDC</strong> (mejor balance con caja neta y menor múltiplo EV/EBITDA TTM 22.3x vs STX 24.2x), 2° <strong>STX</strong> (margen operativo NG ligeramente superior 50.7% y ventaja en HAMR, pero con deuda neta y múltiplo más alto), 3° <strong>SNDK</strong> (extrema ciclicidad NAND y menor trazabilidad de consenso abierto).</p>
+
+  <h3>Costo de Capital (WACC) y Costo de Deuda marginal (Kd)</h3>
+  <div class="eq-block">
+    Rf = 4.98% (UST 10Y, 2026-12-18 [E19]) · ERP = 4.50% [ESTIMACIÓN] · Beta Blume = 0.67×2.34 + 0.33×1.0 = 1.90 (sobre Beta 1Y 2.34 [E16])<br>
+    Ke = 4.98% + 1.90 × 4.50% = <strong>13.52%</strong> [CÁLCULO]<br>
+    Kd marginal (jerarquía nivel 2: Fitch BBB- [E24] + ICE BofA BBB OAS 128 bps [E23] + UST 10Y 4.98% [E19]) = <strong>6.26%</strong> antes de impuestos<br>
+    Escudo fiscal (t = 17.0%, guía Q2 FY27 [E2]): Kd·(1 − t) = 6.26% × (1 − 0.17) = <strong>5.20%</strong> (aplicado una sola vez)<br>
+    Pesos de mercado: E/(D+E) = 99.43% ($136,665M) · D/(D+E) = 0.57% ($789M)<br>
+    <strong>WACC = 0.9943 × 13.52% + 0.0057 × 5.20% = 13.47%</strong> [CÁLCULO]
+  </div>
+
+  <h3>Valoración agregable por 3 métodos e intersección</h3>
+  <figure>
+    <div class="fig-title">Los tres métodos de valoración convergen entre $251 y $287, muy por debajo del cierre de $365.10</div>
+    <svg viewBox="0 0 700 340" width="100%" role="img" aria-label="Campo de valoración multimétodo de WDC frente al precio actual de $365.10 y precio techo de $228.59">
+  <line x1="221.7" y1="36" x2="221.7" y2="288" stroke="#CBD5E1" stroke-width="1"/><text x="221.7" y="316" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">$150</text><line x1="305.0" y1="36" x2="305.0" y2="288" stroke="#CBD5E1" stroke-width="1"/><text x="305.0" y="316" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">$200</text><line x1="388.3" y1="36" x2="388.3" y2="288" stroke="#CBD5E1" stroke-width="1"/><text x="388.3" y="316" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">$250</text><line x1="471.7" y1="36" x2="471.7" y2="288" stroke="#CBD5E1" stroke-width="1"/><text x="471.7" y="316" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">$300</text><line x1="555.0" y1="36" x2="555.0" y2="288" stroke="#CBD5E1" stroke-width="1"/><text x="555.0" y="316" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">$350</text><line x1="638.3" y1="36" x2="638.3" y2="288" stroke="#CBD5E1" stroke-width="1"/><text x="638.3" y="316" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">$400</text>
+  <text x="193" y="68" text-anchor="end" font-size="13" font-weight="500" fill="#0F172A" font-family="sans-serif">DCF Base (WACC ±1%)</text><g class="pt"><title>DCF Base (WACC ±1%): $222.55 – $286.67 (punto medio $250.12)</title><rect x="342.6" y="50" width="106.9" height="26" fill="#1B365D" fill-opacity="0.88" rx="3"/></g><circle cx="388.5" cy="63" r="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/><text x="456.5" y="68" font-size="12" font-weight="600" fill="#0F172A" font-family="monospace">$223–$287</text><text x="193" y="126" text-anchor="end" font-size="13" font-weight="500" fill="#0F172A" font-family="sans-serif">EV/EBITDA Norm. (10-13x)</text><g class="pt"><title>EV/EBITDA Norm. (10-13x): $241.84 – $313.97 (punto medio $277.90)</title><rect x="374.7" y="108" width="120.2" height="26" fill="#334155" fill-opacity="0.88" rx="3"/></g><circle cx="434.8" cy="121" r="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/><text x="502.0" y="126" font-size="12" font-weight="600" fill="#0F172A" font-family="monospace">$242–$314</text><text x="193" y="184" text-anchor="end" font-size="13" font-weight="500" fill="#0F172A" font-family="sans-serif">EV/FCF adj. Norm. (11-14x)</text><g class="pt"><title>EV/FCF adj. Norm. (11-14x): $251.19 – $319.31 (punto medio $285.25)</title><rect x="390.3" y="166" width="113.5" height="26" fill="#475569" fill-opacity="0.88" rx="3"/></g><circle cx="447.1" cy="179" r="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/><text x="510.8" y="184" font-size="12" font-weight="600" fill="#0F172A" font-family="monospace">$251–$319</text><text x="193" y="242" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A" font-family="sans-serif">Intersección 3 Métodos</text><g class="pt"><title>Intersección 3 Métodos: $251.19 – $286.67 (punto medio $268.93)</title><rect x="390.3" y="224" width="59.1" height="26" fill="#8A6518" fill-opacity="0.88" rx="3"/></g><circle cx="419.9" cy="237" r="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/><text x="456.5" y="242" font-size="12" font-weight="600" fill="#0F172A" font-family="monospace">$251–$287</text>
+  <line x1="352.6" y1="28" x2="352.6" y2="288" stroke="#14532D" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="352.6" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#14532D" font-family="monospace">Techo $228.59</text>
+  <line x1="580.2" y1="28" x2="580.2" y2="288" stroke="#991B1B" stroke-width="2.5"/>
+  <text x="580.2" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" font-family="monospace">Precio $365.10</text>
+</svg>
+    <figcaption>Valor justo por acción en USD sobre base Vía (a) (374.323M acciones básicas, caja neta +$525M). Fuente: [CÁLCULO] sobre [E1], [E2], [E3], [E16], [E19], [E23], [E24], [E25], [E36].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Método aplicado</th>
+          <th class="num">Rango justo ($/acc)</th>
+          <th class="num">Punto medio</th>
+          <th>Supuestos clave declarados</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. DCF 5 años (FY27–FY31)</strong></td><td class="num">$222.55 – $286.67</td><td class="num">$250.12</td><td><span class="tag">[ESTIMACIÓN]</span> FCF_adj Base: FY27 $6,994M (consenso FCF $7,314M [E25] − SBC $320M), FY28 $12,595M, FY29 $13,110M, FY30 $10,100M (normalización cíclica), FY31 $10,780M; WACC 13.47% ±100 bps, g = 3.0% ±50 bps. Escenarios: Bear $146.00 / Base $250.12 / Bull $385.26.</td></tr>
+        <tr><td><strong>2. EV/EBITDA normalizado</strong></td><td class="num">$241.84 – $313.97</td><td class="num">$277.90</td><td><span class="tag">[ESTIMACIÓN]</span> Múltiplo de ciclo medio 10x–13x sobre EBITDA normalizado de $9,000M (~$25B ingresos × 34% margen op. + $500M D&amp;A, Vía ii) + caja neta $525M.</td></tr>
+        <tr><td><strong>3. EV/FCF_adj normalizado</strong></td><td class="num">$251.19 – $319.31</td><td class="num">$285.25</td><td><span class="tag">[ESTIMACIÓN]</span> Múltiplo 11x–14x (7.1%–9.1% FCF Yield normalizado) sobre FCF_adj de ciclo medio $8,500M (post-CapEx mantenimiento y SBC, Vía a) + caja neta $525M.</td></tr>
+        <tr class="total-row"><td>Intersección completa (3/3)</td><td class="num">$251.19 – $286.67</td><td class="num">$268.93</td><td><span class="tag">[CÁLCULO]</span> Valor justo central = $268.93 · MoS = ($268.93 − $365.10) ÷ $268.93 = <strong>−35.76%</strong> ⇒ <strong>Dictamen B: Evitar</strong> (≤ −25%).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Reverse DCF (expectativas implícitas en el precio actual, no entra en el rango):</strong> <span class="tag">[CÁLCULO]</span> A $365.10 (EV $136,140M), con WACC de 13.47% y crecimiento terminal de 3.0%, el mercado descuenta un flujo de caja libre ajustado perpetuo de estado estacionario de <strong>$13,842M anuales</strong> —3.4 veces el FCF ajustado TTM actual ($4,059M) y por encima del pico de consenso de FY28 ($12,595M)—, equivalente a un crecimiento compuesto de <strong>36.3% anual durante 5 años</strong> desde la base TTM [E1][E3][E25][E36]. Cobertura de B: <strong>100%</strong> (3/3 métodos defendibles). Confianza de B: <strong>Media</strong>, debido a la alta sensibilidad al WACC y a la ausencia de un ciclo bajista completo post-escisión.</p>
+</section>
+
+<!-- FASE 5 -->
+<section class="sec" id="fase5">
+  <h2>Fase 5 — Riesgos, alertas contables y checklist de notas (modo escéptico)</h2>
+  <p><span class="tag">[HIPÓTESIS]</span> El riesgo central que el consenso suele subestimar en hardware de almacenamiento es la reversión a la media de márgenes: hoy WDC exhibe un margen operativo GAAP de 46.7% porque la oferta de discos nearline tiene un déficit de ~12%, pero el aumento de capacidad de Toshiba hacia marzo de 2028 y la digestión de CapEx de hiperescaladores podrían comprimir márgenes hacia 30%–35% justo cuando los contratos LTA se renueven [E1][E26]. En el frente geopolítico/regulatorio, el 39.0% de los ingresos se despacha a Asia y la manufactura clave de cabezales y discos reside en Asia (Tailandia/Malasia/Japón), exponiendo a WDC a aranceles comerciales estadounidenses y restricciones tecnológicas [E1]. En lo interno, el crecimiento acelerado de inventarios (DIO de 75.0 días en Q2 FY26 a <strong>87.7 días</strong> en Q1 FY27) y las contingencias fiscales por $626M–$635M merecen vigilancia estrecha [E1].</p>
+
+  <h3>Banderas rojas forenses</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera roja</th><th>Clasificación</th><th>Evidencia verificada</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen</td><td><span class="badge b-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> Margen bruto GAAP subió de 45.7% a 57.8% y operativo de 30.1% a 46.7% en 4 trimestres [E1][E5].</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> CapEx subió a $227M (5.2% ventas en Q1 FY27), pero ingresos aceleran +55.5% YoY [E1].</td></tr>
+        <tr><td>Ventas de insiders no programadas</td><td><span class="badge b-slate">No evaluable</span></td><td><span class="tag">[HECHO]</span> CEO Irving Tan vendió 20,000 acciones en feb 2026 bajo plan 10b5-1 [E8]; otras ventas de insiders en 2026 no muestran bandera 10b5-1 verificable en fuentes abiertas.</td></tr>
+        <tr><td>Cuentas por cobrar / inventarios &gt; ventas</td><td><span class="badge b-amber">Indicio</span></td><td><span class="tag">[CÁLCULO]</span> Inventarios subieron +17.9% QoQ ($1,511M → $1,781M) y DIO escaló +12.7 días (75.0d → 87.7d), aunque DSO bajó a 46.4 días [E1][E5].</td></tr>
+        <tr><td>Brecha utilidad vs FCF por SBC</td><td><span class="badge b-green">Sin evidencia</span></td><td><span class="tag">[CÁLCULO]</span> SBC TTM es solo $230M (1.6% ventas); la brecha NI GAAP ($10,021M) vs FCF ($4,289M) provino de la ganancia MTM no monetaria de Sandisk ($5,887M) [E1][E3].</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24m</td><td><span class="badge b-amber">Indicio</span></td><td><span class="tag">[HECHO]</span> Al 2-oct-2026 los $789M de deuda vencían en &lt;12 meses, pero con caja de $1,314M (caja neta +$525M) y nueva línea revólver $1.5B a 5 años firmada en nov 2026 [E1][E25]. <strong>No activa tope de severidad alta.</strong></td></tr>
+        <tr><td>Cambios de auditor / CFO / Restatement</td><td><span class="badge b-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> Sin <em>restatement</em> ni dudas de negocio en marcha; CFO Kris Sennesael nombrado en may 2025 tras la escisión planificada de Sandisk [E7].</td></tr>
+        <tr><td>Capitalización agresiva</td><td><span class="badge b-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> PP&amp;E neto ($2,586M) representa 18.2% de activos totales; CapEx contenido en 3.2%–5.2% de ventas [E1].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q Q1 FY2027 (y 10-Q Q3 FY2026)</h3>
+  <ol>
+    <li><strong>(i) Obligaciones de compra incondicionales y compromisos de CapEx:</strong> <span class="tag">[HECHO]</span> Compromisos mínimos de largo plazo con proveedores por <strong>$304M</strong> (resto FY27 $48M; FY28 $31M; FY29 $56M; FY30 $98M; FY31 $71M), frente a $77M en abr 2026 (Q1 FY27 10-Q Nota 6 [E1]; Q3 FY26 10-Q Nota 8 [E4]). Tabla separada de compromisos incondicionales de CapEx: <em>sin hallazgo en notas revisadas</em> (Nota 6 [E1]).</li>
+    <li><strong>(ii) Compromisos fuera de balance y arrendamientos no iniciados:</strong> <span class="tag">[HECHO]</span> Activos por derecho de uso $119M; pasivos por arrendamiento operativo $133M ($31M corriente, $102M no corriente; plazo promedio 5.5 años; tasa descuento 5.0%; gasto Q1 FY27 $10M) (Nota 6 [E1]). Arrendamientos financieros y arrendamientos no iniciados: <em>sin hallazgo en notas revisadas</em> (Nota 6 y MD&amp;A confirman ausencia de VIEs/financiamiento fuera de balance [E1]).</li>
+    <li><strong>(iii) Litigios y contingencias materiales:</strong> <span class="tag">[HECHO]</span> (a) Patente SPEX Technologies: veredicto inicial de $316M fue revocado en jun 2025 a $1 nominal; apelaciones mutuas pendientes, $0 provisionado (Nota 12 [E1]); (b) Patente MR Technologies: liquidada en abr 2025 por $130M (Q3 FY26 10-Q Nota 14 [E4]); (c) Contingencias fiscales IRS: beneficios fiscales no reconocidos por <strong>$626M</strong> en Nota 7 (<strong>$635M</strong> en MD&amp;A —discrepancia interna menor de $9M señalada—) más $126M de intereses/multas; ~$351M podrían implicar salidas de efectivo en 12 meses; $90M provisionados por impuesto mínimo global Pillar Two (Nota 7 [E1]).</li>
+    <li><strong>(iv) Dilución potencial y SBC:</strong> <span class="tag">[HECHO]</span> SBC Q1 FY27 $79M ($230M TTM); SBC no amortizada $615M ($604M en 5.5M RSUs/PSUs a amortizar en 1.8 años); $141M remanentes de notas convertibles 3.00% 2028 llamadas a redención el 16 nov 2026 con <em>capped calls</em> ($37.70–$50.38); acciones preferentes eliminadas en feb 2026; remanente de recompra $2,259M (Notas 5, 10 y 11 [E1]).</li>
+    <li><strong>(v) CapEx total, de mantenimiento y vida útil de activos:</strong> <span class="tag">[HECHO]</span> CapEx total FY26 $418M (3.2% ventas) y Q1 FY27 $227M (5.2% ventas), guía 4%–6% a 5 años [E1][E3]. CapEx de mantenimiento: <em>sin hallazgo en notas revisadas</em> (Nota 6/MD&amp;A [E1]). Vida útil de maquinaria y equipo y cambios en el periodo: <strong>[NO DISPONIBLE]</strong> (el 10-K FY2026 quedó truncado antes de la Nota 1 y el 10-Q no repite la tabla).</li>
+    <li><strong>(vi) Deuda por vencimiento &lt;24 meses y covenants:</strong> <span class="tag">[HECHO]</span> Total $791M principal ($789M carrying) clasificado 100% corriente al 2-oct-2026 ($650M revólver ene 2027 + $141M convertibles nov 2026), en cumplimiento con el <em>covenant</em> de apalancamiento; garantías liberadas tras alcanzar grado de inversión en Q3 FY26 y refinanciado con nueva línea senior no garantizada de $1.5B a 5 años en nov 2026 (Nota 5 [E1]; [E4][E25]).</li>
+    <li><strong>(vii) Concentración de clientes y contratos materiales:</strong> <span class="tag">[HECHO]</span> Top 10 = 64% de ingresos Q1 FY27; dos clientes ≥10% (14% y 13%), ninguno &gt;25%; 3 clientes suman 47% de cuentas por cobrar (21%, 14%, 12%). Contratos LTA mencionados cualitativamente sin desglose cuantitativo de <em>backlog</em> en el 10-Q (Nota 2 y MD&amp;A [E1]).</li>
+  </ol>
+
+  <p><strong>Earnings Quality (calidad del beneficio):</strong> <span class="tag">[HIPÓTESIS]</span> Clasificación <strong>Media-Alta (operativa limpia en Q1 FY27, distorsionada en FY26/TTM)</strong>. En Q1 FY27 (primer trimestre sin efecto Sandisk), el flujo operativo ($1,604M) cubrió el 90.2% de la utilidad neta GAAP ($1,779M) con devengos contenidos ($175M) y ajustes Non-GAAP pequeños ($79M SBC y $43M realineamiento) [E1]. En cambio, el año FY26 y el TTM están severamente distorsionados por $6,498M ($5,887M TTM) de ganancia contable no monetaria por revaluación de Sandisk [E3]. Efecto en B: se excluye cualquier múltiplo basado en P/E GAAP TTM para valorar WDC.</p>
+
+  <p><strong>Prueba de estrés (cadena causal):</strong> <span class="tag">[HIPÓTESIS]</span> Recorte de CapEx de hiperescaladores + entrada de nueva capacidad de Toshiba en 2028 (severidad <strong>Alta</strong>; variable transmisora: ASP/EB y utilización fabril) → caída de ingresos de $25B a ~$19B y compresión de margen operativo de 46.7% a ~25% → EBITDA cae a ~$5.2B y FCF ajustado a ~$4.0B → escenario Bear DCF en <strong>$146.00/acción</strong> (−60% desde $365.10) [CÁLCULO].</p>
+</section>
+
+<!-- FASE 6 -->
+<section class="sec" id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C: Constructivo sin confirmación</h2>
+  <p><span class="tag">[HECHO]</span> Con base en la serie OHLCV fechada al cierre oficial del viernes 18 de diciembre de 2026 ($365.10, volumen 13.16M acciones, ~1.86x su promedio de 20 sesiones de 7.08M, en jornada de vencimiento de opciones OpEx) [E11][E36], WDC desarrolla un fuerte rebote táctico de <strong>+49.16%</strong> desde su mínimo de swing del 25 de noviembre ($244.77) [E11], pero permanece <strong>−54.36%</strong> debajo de su máximo de 52 semanas ($799.87 el 18 de junio de 2026) [E10].</p>
+
+  <figure>
+    <div class="fig-title">WDC rebota por encima de la SMA 50 ($327), pero sigue bajo la SMA 200 ($426) en estructura de cruce bajista</div>
+    <svg viewBox="0 0 700 380" width="100%" role="img" aria-label="Evolución del precio de cierre de WDC en 25 sesiones frente a SMA 50 y SMA 200">
+  <line x1="64" y1="317.2" x2="585" y2="317.2" stroke="#CBD5E1" stroke-width="1"/><text x="54" y="321.2" text-anchor="end" font-size="13" fill="#475569" font-family="monospace">$250</text><line x1="64" y1="243.0" x2="585" y2="243.0" stroke="#CBD5E1" stroke-width="1"/><text x="54" y="247.0" text-anchor="end" font-size="13" fill="#475569" font-family="monospace">$300</text><line x1="64" y1="168.9" x2="585" y2="168.9" stroke="#CBD5E1" stroke-width="1"/><text x="54" y="172.9" text-anchor="end" font-size="13" fill="#475569" font-family="monospace">$350</text><line x1="64" y1="94.7" x2="585" y2="94.7" stroke="#CBD5E1" stroke-width="1"/><text x="54" y="98.7" text-anchor="end" font-size="13" fill="#475569" font-family="monospace">$400</text><line x1="64" y1="35.4" x2="585" y2="35.4" stroke="#CBD5E1" stroke-width="1"/><text x="54" y="39.4" text-anchor="end" font-size="13" fill="#475569" font-family="monospace">$440</text>
+  <line x1="64" y1="56.2" x2="585" y2="56.2" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="593" y="60.2" font-size="13" font-weight="600" fill="#991B1B" font-family="monospace">SMA 200 $426</text>
+  <line x1="64" y1="202.9" x2="585" y2="202.9" stroke="#8A6518" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="593" y="206.9" font-size="13" font-weight="600" fill="#6E4F0E" font-family="monospace">SMA 50 $327</text>
+  <line x1="64" y1="324.9" x2="585" y2="324.9" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="593" y="328.9" font-size="12" fill="#475569" font-family="monospace">Min 25-Nov $245</text>
+  <polygon points="64.0,332.0 64.0,249.5 85.7,271.3 107.4,267.7 129.1,260.5 150.8,247.8 172.5,300.7 194.2,247.1 216.0,281.7 237.7,283.9 259.4,254.7 281.1,210.9 302.8,187.8 324.5,208.6 346.2,198.9 367.9,219.8 389.6,244.8 411.3,245.2 433.0,220.6 454.8,247.9 476.5,237.3 498.2,220.3 519.9,223.5 541.6,172.1 563.3,124.3 585.0,146.5 585.0,332.0" fill="#1B365D" fill-opacity="0.08"/>
+  <polyline points="64.0,249.5 85.7,271.3 107.4,267.7 129.1,260.5 150.8,247.8 172.5,300.7 194.2,247.1 216.0,281.7 237.7,283.9 259.4,254.7 281.1,210.9 302.8,187.8 324.5,208.6 346.2,198.9 367.9,219.8 389.6,244.8 411.3,245.2 433.0,220.6 454.8,247.9 476.5,237.3 498.2,220.3 519.9,223.5 541.6,172.1 563.3,124.3 585.0,146.5" fill="none" stroke="#1B365D" stroke-width="2.5" stroke-linejoin="round"/>
+  <g class="pt"><title>13-Nov-2026: $295.65</title><circle cx="64.0" cy="249.5" r="3" fill="#334155"/></g><g class="pt"><title>16-Nov-2026: $280.93</title><circle cx="85.7" cy="271.3" r="3" fill="#334155"/></g><g class="pt"><title>17-Nov-2026: $283.33</title><circle cx="107.4" cy="267.7" r="3" fill="#334155"/></g><g class="pt"><title>18-Nov-2026: $288.19</title><circle cx="129.1" cy="260.5" r="3" fill="#334155"/></g><g class="pt"><title>19-Nov-2026: $296.78</title><circle cx="150.8" cy="247.8" r="3" fill="#334155"/></g><g class="pt"><title>20-Nov-2026: $261.11</title><circle cx="172.5" cy="300.7" r="3" fill="#334155"/></g><g class="pt"><title>23-Nov-2026: $297.25</title><circle cx="194.2" cy="247.1" r="3" fill="#334155"/></g><g class="pt"><title>24-Nov-2026: $273.95</title><circle cx="216.0" cy="281.7" r="3" fill="#334155"/></g><g class="pt"><title>25-Nov-2026: $272.45</title><circle cx="237.7" cy="283.9" r="3" fill="#334155"/></g><g class="pt"><title>27-Nov-2026: $292.11</title><circle cx="259.4" cy="254.7" r="3" fill="#334155"/></g><g class="pt"><title>30-Nov-2026: $321.63</title><circle cx="281.1" cy="210.9" r="3" fill="#334155"/></g><g class="pt"><title>01-Dic-2026: $337.22</title><circle cx="302.8" cy="187.8" r="3" fill="#334155"/></g><g class="pt"><title>02-Dic-2026: $323.20</title><circle cx="324.5" cy="208.6" r="3" fill="#334155"/></g><g class="pt"><title>03-Dic-2026: $329.78</title><circle cx="346.2" cy="198.9" r="3" fill="#334155"/></g><g class="pt"><title>04-Dic-2026: $315.64</title><circle cx="367.9" cy="219.8" r="3" fill="#334155"/></g><g class="pt"><title>07-Dic-2026: $298.83</title><circle cx="389.6" cy="244.8" r="3" fill="#334155"/></g><g class="pt"><title>08-Dic-2026: $298.52</title><circle cx="411.3" cy="245.2" r="3" fill="#334155"/></g><g class="pt"><title>09-Dic-2026: $315.12</title><circle cx="433.0" cy="220.6" r="3" fill="#334155"/></g><g class="pt"><title>10-Dic-2026: $296.74</title><circle cx="454.8" cy="247.9" r="3" fill="#334155"/></g><g class="pt"><title>11-Dic-2026: $303.89</title><circle cx="476.5" cy="237.3" r="3" fill="#334155"/></g><g class="pt"><title>14-Dic-2026: $315.35</title><circle cx="498.2" cy="220.3" r="3" fill="#334155"/></g><g class="pt"><title>15-Dic-2026: $313.16</title><circle cx="519.9" cy="223.5" r="3" fill="#334155"/></g><g class="pt"><title>16-Dic-2026: $347.80</title><circle cx="541.6" cy="172.1" r="3" fill="#334155"/></g><g class="pt"><title>17-Dic-2026: $380.03</title><circle cx="563.3" cy="124.3" r="3" fill="#334155"/></g><g class="pt"><title>18-Dic-2026: $365.10</title><circle cx="585.0" cy="146.5" r="5" fill="#1B365D"/></g>
+  <text x="593" y="150.5" font-size="14" font-weight="700" fill="#102542" font-family="monospace">Cierre $365.10</text>
+  <text x="64.0" y="362" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">13-Nov</text><text x="194.2" y="362" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">23-Nov</text><text x="324.5" y="362" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">02-Dic</text><text x="454.8" y="362" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">10-Dic</text><text x="585.0" y="362" text-anchor="middle" font-size="13" fill="#475569" font-family="monospace">18-Dic</text>
+</svg>
+    <figcaption>Cierres diarios de 25 sesiones (13-nov a 18-dic-2026) y medias móviles simples al cierre 2026-12-18. Fuente: [E11], [E12].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador técnico (corte 2026-12-18)</th><th class="num">Lectura</th><th>Interpretación operativa y fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Tendencia SMA 50 / SMA 200 <span class="tag">[HECHO]</span></td><td class="num">$327.08 / $425.99</td><td>Precio ($365.10) &gt; SMA 50 (+11.6%), pero SMA 50 &lt; SMA 200 y precio &lt; SMA 200 (−14.3%) [E12].</td></tr>
+        <tr><td>RSI (14 días) <span class="tag">[HECHO]</span></td><td class="num">59.74</td><td>Momentum positivo en zona media-alta, sin sobrecompra extrema [E12].</td></tr>
+        <tr><td>MACD (12, 26, 9) <span class="tag">[HECHO]</span></td><td class="num">7.25 (señal −2.13)</td><td>Histograma +9.37 (cruce alcista activo sobre línea cero) [E12].</td></tr>
+        <tr><td>Soportes / Resistencias clave <span class="tag">[HECHO]</span></td><td class="num">$353 · $327 / $384 · $426</td><td>Soportes: $352.76 (mín. 18-dic), $327.08 (SMA 50), $244.77 (mín. 25-nov). Resistencias: $383.55 (máx. 17-dic), $402.23 (29-oct), $425.99 (SMA 200) [E10][E11][E12].</td></tr>
+        <tr><td>Volumen (18-dic vs prom. 20d) <span class="tag">[CÁLCULO]</span></td><td class="num">13.16M (1.86x)</td><td>Volumen creciente en 3 sesiones (8.00M → 9.82M → 13.16M), sin ruptura de soporte [E11].</td></tr>
+        <tr><td>Fuerza relativa vs S&amp;P 500 (SPY) <span class="tag">[CÁLCULO]</span></td><td class="num">1M +27.4pp · 3M −12.7pp</td><td>Mixta: positiva en 1M (+27.4 pp), YTD (+105.3 pp) y 1Y (+101.1 pp); negativa en 3M (−12.7 pp) y 6M (−48.0 pp) [E36].</td></tr>
+        <tr><td>Fuerza relativa vs Sector (XLK) <span class="tag">[CÁLCULO]</span></td><td class="num">1M +23.6pp · 6M −41.3pp</td><td>Mismo patrón: liderazgo táctico reciente pero rezago semestral [E36].</td></tr>
+        <tr><td>Short Interest (FINRA 30-nov-2026) <span class="tag">[HECHO]</span></td><td class="num">3.24% float (1.6 d)</td><td>12.11M acciones en corto (−33.8% quincenal desde 18.27M), baja presión bajista [E14].</td></tr>
+        <tr><td>Opciones (IV30 / Put-Call / Skew) <span class="tag">[HECHO]</span></td><td class="num">64.3% / 0.63 / [NO DISP.]</td><td>IV30 64.27% (IV Rank 7.2%, baja vs 1Y); P/C vol. 0.63, OI 1.13 [E15]. Skew 25-delta: [NO DISPONIBLE].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Dictamen C:</strong> <span class="badge b-amber">CONSTRUCTIVO SIN CONFIRMACIÓN</span> — Criterio cerrado cumplido: precio ($365.10) &gt; SMA 50 ($327.08) sin ruptura de soporte con volumen creciente, pero SMA 50 ($327.08) ≤ SMA 200 ($425.99) y fuerza relativa negativa en 3M/6M. Cobertura de C: <strong>89%</strong> (8/9 indicadores con fuente fechada). Confianza: <strong>Alta</strong>. <strong>Disciplina de ejecución subordinada al techo:</strong> El precio techo de Fase 8 ($228.59) es límite superior absoluto y además existe veto por Dictamen B = Evitar; por lo tanto, aunque el soporte técnico más cercano está en $327–$353, <em>manda el techo y el veto</em>. Solo en caso de reversión futura sin veto, una zona técnica compatible por debajo del techo sería $205–$228 (invalidación &lt;$171, mínimo 52s; objetivo hacia valor central $269–$314, R/B ≥ 2:1). Sin tamaño de posición.</p>
+</section>
+
+<!-- FASE 7 -->
+<section class="sec" id="fase7">
+  <h2>Fase 7 — Bull vs Bear y autocrítica</h2>
+  <div class="two-col">
+    <div>
+      <h3>Caso Alcista (Bull)</h3>
+      <ol>
+        <li><strong>Escasez estructural de exabytes por IA:</strong> <span class="tag">[HECHO]</span> Cloud creció +54.1% YoY en Q1 FY27 con déficit sectorial de ~258 EB en 2026 y LTAs hasta 2029–2031 [E1][E26]. <em>Invalidación:</em> desaceleración de ingresos Cloud bajo +15% YoY o caída de ASP/EB.</li>
+        <li><strong>Apalancamiento operativo y caja neta:</strong> <span class="tag">[HECHO]</span> Margen bruto guía 60%–61% en Q2 FY27, caja neta +$525M y recompras por $1,001M en un solo trimestre [E1][E2]. <em>Invalidación:</em> margen bruto cayendo debajo de 50% por dos trimestres seguidos.</li>
+        <li><strong>Descuento de −54% desde máximos con PEG bajo:</strong> <span class="tag">[CÁLCULO]</span> P/E forward FY27 de 15.0x y PEG de 0.68x frente a consenso de ganancias crecientes hasta FY29 [E25][E36]. <em>Invalidación:</em> revisiones a la baja del consenso EPS FY28 por debajo de $28.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Caso Bajista (Bear)</h3>
+      <ol>
+        <li><strong>Valoración de pico de ciclo con tasas altas:</strong> <span class="tag">[CÁLCULO]</span> A $365.10 con UST 10Y en 4.98% y WACC 13.47%, el precio exige $13.8B de FCF perpetuo (3.4x el TTM), dejando MoS de −35.76% [E1][E19][E36]. <em>Invalidación:</em> WDC sosteniendo FCF_adj &gt;$14B anuales más allá de FY29.</li>
+        <li><strong>Oferta incremental de Toshiba y brecha HAMR:</strong> <span class="tag">[HECHO]</span> Toshiba duplica capacidad nearline hacia marzo 2028 y STX ya despacha 40%–50% en HAMR mientras WDC arranca volumen en 1H CY27 [E26][E29]. <em>Invalidación:</em> rampa HAMR 44TB sin retrasos y pérdida nula de cuota.</li>
+        <li><strong>Concentración extrema e inventarios al alza:</strong> <span class="tag">[HECHO]</span> 88.3% de ventas en Cloud, 64% en Top 10 y DIO subiendo +12.7 días a 87.7 días en Q1 FY27 [E1]. <em>Invalidación:</em> DIO regresando bajo 70 días con demanda diversificada.</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>Asimetría que el mercado podría estar perdiendo:</strong> <span class="tag">[HIPÓTESIS]</span> Si los hiperescaladores mantienen disciplina contractual vía LTAs incluso durante una pausa de CapEx, el piso de márgenes operativos de WDC podría ser 35%–40% en lugar del 15%–25% de ciclos previos —lo que validaría el escenario Bull ($385). <strong>Los 5 supuestos más frágiles:</strong> (1) Normalización de margen operativo a 32%–35% (si se sostiene &gt;45%, el valor central sube &gt;+$90/acc); (2) Beta Blume de 1.90 y WACC de 13.47% (−100 bps de WACC suma ~$26/acc); (3) Ejecución puntual de HAMR 44TB en 1H CY27; (4) Proxy de CapEx de mantenimiento vía D&amp;A; y (5) Desenlace en efectivo de los $626M–$635M en beneficios fiscales no reconocidos [E1][E16][E26].</p>
+</section>
+
+<!-- FASE 8 -->
+<section class="sec" id="fase8">
+  <h2>Fase 8 — Decisión, veto, tabla de cierre y monitoreo</h2>
+  <p>Evaluando la jerarquía única por precedencia (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>): (1) <strong>BLOQUEO:</strong> No se activa (precio oficial conciliado en $365.10, sin divergencias &gt;1% entre cifras comparables ni ruptura de trazabilidad); (2) <strong>DESCARTAR (veto):</strong> <strong>SE ACTIVA</strong> al cumplirse <strong>Dictamen B = Evitar</strong> (MoS −35.76% ≤ −25%), aunque Dictamen A sea Excelente. Nos detenemos en la primera condición cumplida.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Campo de cierre</th><th>Resultado verificado</th></tr></thead>
+      <tbody>
+        <tr><td>Respuesta a Pregunta Central</td><td><strong>No es oportunidad atractiva hoy a $365.10:</strong> aunque el negocio es Excelente, el precio ya descuenta flujos perpetuos de pico de ciclo (−35.76% MoS) y activa veto de valoración.</td></tr>
+        <tr><td>Dictámenes A / B / C</td><td><strong>A: Excelente</strong> (84.0/100 · Cob. 100% · Conf. Alta) · <strong>B: Evitar</strong> (MoS −35.76% · Cob. 100% · Conf. Media) · <strong>C: Constructivo sin confirmación</strong> (Cob. 89% · Conf. Alta).</td></tr>
+        <tr><td>Precio de referencia</td><td><strong>$365.10 USD</strong> (cierre oficial NASDAQ, viernes 2026-12-18 16:00:01 EST [E36][E11]).</td></tr>
+        <tr><td>Rango justo y valor central</td><td>Rango intersectado: <strong>$251.19 – $286.67</strong> · Valor justo central: <strong>$268.93</strong> [CÁLCULO].</td></tr>
+        <tr><td>MoS y Precio techo</td><td>MoS actual: <strong>−35.76%</strong> · MoS exigido: <strong>15%</strong> · Precio techo: <strong>$228.59</strong> (<em>con veto B = Evitar, el techo no habilita compra</em>).</td></tr>
+        <tr><td>Señal operativa (catálogo único)</td><td><span class="badge b-red">DESCARTAR</span> (veto por Dictamen B = Evitar; empresa excelente, precio malo).</td></tr>
+        <tr><td>Tesis en 3 líneas</td><td>(1) WDC post-Sandisk es un activo de altísima calidad operativa en un oligopolio HDD con caja neta y márgenes récord; (2) A $365.10 con UST 10Y en 4.98%, el mercado descuenta $13.8B de FCF perpetuo e ignora la ciclicidad histórica y la expansión de Toshiba en 2028; (3) Disciplina exige descartar hoy y reevaluar solo tras una corrección profunda o una recalificación estructural de flujos.</td></tr>
+        <tr><td>Línea de ruptura de la tesis</td><td>La tesis cauta se rompería si WDC demuestra durante 4+ trimestres tras el pico 2027–2028 que los LTAs sostienen márgenes operativos &gt;45% y FCF ajustado &gt;$14B anuales incluso con nueva oferta de Toshiba y tasas &gt;4.5%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Panel de monitoreo: 9 indicadores adelantados</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador</th><th class="num">Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>1. Ingresos Cloud YoY</td><td class="num">+54.1%</td><td>Trimestral / 10-Q [E1]</td><td>&lt; +20% YoY</td><td>Señal temprana de digestión CapEx hiperescaladores.</td></tr>
+        <tr><td>2. Margen Bruto Non-GAAP</td><td class="num">58.1% (guía 60–61%)</td><td>Trimestral / 8-K [E2]</td><td>&lt; 52.0%</td><td>Compresión de precios por exabyte (ASP/EB).</td></tr>
+        <tr><td>3. Días de Inventario (DIO)</td><td class="num">87.7 días</td><td>Trimestral / 10-Q [E1]</td><td>&gt; 95 días</td><td>Acumulación indeseada previa a caída de margen.</td></tr>
+        <tr><td>4. Rampa HAMR 44TB</td><td class="num">Meta 1H CY2027</td><td>Trimestral / Earnings [E26]</td><td>Retraso a 2028</td><td>Pérdida de cuota frente a STX en alta capacidad.</td></tr>
+        <tr><td>5. Capacidad Toshiba nearline</td><td class="num">Meta mar 2028</td><td>Semestral / Industria [E26]</td><td>Adelanto a 2027</td><td>Cierra déficit de oferta y presiona precios antes de lo previsto.</td></tr>
+        <tr><td>6. Bono US 10Y (Rf)</td><td class="num">4.98%</td><td>Diaria / Fed H.15 [E18][E19]</td><td>&lt; 4.00% o &gt; 5.50%</td><td>Cambia WACC en ±100 bps (~$26/acc en DCF).</td></tr>
+        <tr><td>7. Salidas fiscales IRS</td><td class="num">$626M–$635M saldo</td><td>Trimestral / 10-Q Nota 7 [E1]</td><td>Pago &gt; $350M</td><td>Reduce caja neta y ritmo de recompras.</td></tr>
+        <tr><td>8. Precio vs Techo / SMA 200</td><td class="num">$365.10 / $425.99</td><td>Diaria / NASDAQ [E12][E36]</td><td>&lt; $228.59</td><td>Reapertura de evaluación de valor (salida de veto).</td></tr>
+        <tr><td>9. CapEx % de ingresos</td><td class="num">5.2% (Q1 FY27)</td><td>Trimestral / 10-Q [E1]</td><td>&gt; 7.5% sostenido</td><td>Ruptura de disciplina de capital del oligopolio.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TABLA CONSOLIDADA DE HUECOS [NO DISPONIBLE] / [NO VERIFICABLE] -->
+<section class="sec" id="huecos">
+  <h2>Tabla consolidada de datos [NO DISPONIBLE] / [NO VERIFICABLE]</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato faltante o no verificable</th><th>Motivo técnico</th><th>Impacto en cobertura / confianza</th></tr></thead>
+      <tbody>
+        <tr><td>1. Vida útil de maquinaria y equipo y cambios en periodo (10-K Nota 1)</td><td>10-K FY2026 truncado en lectura web antes de Nota 1; no repetido en 10-Q.</td><td>Baja detalle forense en Fase 5; sin cambio en Dictamen A.</td></tr>
+        <tr><td>2. CapEx de mantenimiento oficial</td><td>No divulgado por la empresa en notas del Q1 FY27 10-Q [E1].</td><td>Sustituido por proxy D&amp;A etiquetado [ESTIMACIÓN] en Fase 4.</td></tr>
+        <tr><td>3. Beta 5 años mensual / 3 años de WDC</td><td>Sitios Finviz/StockAnalysis bloqueados; solo Beta 1Y (2.34) abierta [E16].</td><td>Ajustada vía Blume (1.90); reduce confianza de B a Media.</td></tr>
+        <tr><td>4. YTM de bonos rectos propios / CDS de WDC</td><td>WDC solo conserva convertibles llamadas en nov 2026 y revólver [E1].</td><td>Resuelto por jerarquía nivel 2 (Fitch BBB- + ICE BofA BBB OAS [E23][E24]).</td></tr>
+        <tr><td>5. Auditor (KPMG LLP) en Proxy DEF 14A 2026</td><td>URL directa de DEF 14A bloqueada por política de acceso en esta sesión.</td><td>Descuento menor en subcriterio 10 de gobierno corporativo.</td></tr>
+        <tr><td>6. Estatus 10b5-1 de ventas de insiders distintos al CEO</td><td>Agregador SECForm4 no distingue planes 10b5-1; solo Form 4 del CEO abierto [E8][E9].</td><td>Bandera roja de insiders clasificada No evaluable.</td></tr>
+        <tr><td>7. Skew de volatilidad 25-delta en opciones WDC</td><td>Detrás de muro de pago en MarketChameleon.</td><td>Cobertura de Dictamen C = 89% (8/9 indicadores).</td></tr>
+        <tr><td>8. ROIC / ROCE de STX</td><td>No publicado en páginas abiertas de Investing.com / MarketChameleon.</td><td>Declarado en tabla de pares sin afectar ranking.</td></tr>
+        <tr><td>9. Consenso Forward P/E, PEG y EV/EBITDA de SNDK</td><td>Reportes de consenso en Seeking Alpha bajo muro de pago.</td><td>Declarado en tabla de pares; SNDK ya es menos comparable por modelo NAND.</td></tr>
+        <tr><td>10. Ingresos exactos FY2024 ops. continuas en 10-K abierto</td><td>10-K FY2026 truncado; solo corroborado vía agregado secundario ($6.32B).</td><td>Sin impacto material; CAGR 3A tomado de S&amp;P Global MI [E25].</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section class="sec" id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (URLs realmente abiertas en Sesión A)</h2>
+  <ol class="sources-list">
+    <li><strong>[E1]</strong> SEC EDGAR — Western Digital Corp., Form 10-Q Q1 FY2027 (periodo terminado 2026-10-02, firmado 2026-10-22 / presentado 2026-10-23). <a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm</a></li>
+    <li><strong>[E2]</strong> SEC EDGAR — Western Digital Corp., Form 8-K Ex. 99.1 (Resultados Q1 FY2027 y guía Q2 FY2027, publicado 2026-10-22). <a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm</a></li>
+    <li><strong>[E3]</strong> SEC EDGAR — Western Digital Corp., Form 8-K Ex. 99.1 (Resultados Q4 y Año Fiscal FY2026, publicado 2026-08-05). <a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026053305/a4ex991-pressreleaseq426.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000162828026053305/a4ex991-pressreleaseq426.htm</a></li>
+    <li><strong>[E4]</strong> SEC EDGAR — Western Digital Corp., Form 10-Q Q3 FY2026 (periodo terminado 2026-04-03, firmado 2026-04-30). <a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026029054/wdc-20260403.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000162828026029054/wdc-20260403.htm</a></li>
+    <li><strong>[E5]</strong> SEC EDGAR — Western Digital Corp., Form 10-Q Q2 FY2026 (periodo terminado 2026-01-02, firmado 2026-01-29). <a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026004207/wdc-20260102.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000162828026004207/wdc-20260102.htm</a></li>
+    <li><strong>[E6]</strong> SEC EDGAR — Western Digital Corp., Form 10-K FY2026 Ex. 4.1 (Descripción de capital social, presentado 2026-08-14). <a href="https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/fy26xex41descriptionofcapi.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/fy26xex41descriptionofcapi.htm</a></li>
+    <li><strong>[E7]</strong> Western Digital IR — Nombramiento de CFO Kris Sennesael (publicado 2025-05-07). <a href="https://www.westerndigital.com/company/newsroom/press-releases/2025/2025-05-07-western-digital-names-chief-financial-officer" target="_blank" rel="noopener noreferrer">https://www.westerndigital.com/company/newsroom/press-releases/2025/2025-05-07-western-digital-names-chief-financial-officer</a></li>
+    <li><strong>[E8]</strong> SEC EDGAR — Form 4 Irving Tan (venta 10b5-1 el 2026-02-02, presentado 2026-02-04). <a href="https://www.sec.gov/Archives/edgar/data/106040/000126682426000005/xslF345X03/edgardoc.xml" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000126682426000005/xslF345X03/edgardoc.xml</a></li>
+    <li><strong>[E9]</strong> SEC EDGAR — Form 4 Irving Tan (vesting/retención fiscal 2026-11-25/26, presentado 2026-11-30). <a href="https://www.sec.gov/Archives/edgar/data/106040/000126682426000259/xslF345X06/edgardoc.xml" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/106040/000126682426000259/xslF345X06/edgardoc.xml</a></li>
+    <li><strong>[E10]</strong> Western Digital IR / LSEG — Cotización histórica oficial WDC (52W High/Low y cierres hasta 2026-12-18). <a href="https://investor.wdc.com/stock-information/stock-quote-chart" target="_blank" rel="noopener noreferrer">https://investor.wdc.com/stock-information/stock-quote-chart</a></li>
+    <li><strong>[E11]</strong> MarketChameleon — Serie histórica diaria OHLCV e IV30 de WDC (hasta 2026-12-18). <a href="https://marketchameleon.com/Overview/WDC/DailyHistory/" target="_blank" rel="noopener noreferrer">https://marketchameleon.com/Overview/WDC/DailyHistory/</a></li>
+    <li><strong>[E12]</strong> Gotrade — Indicadores técnicos WDC al cierre 2026-12-18 (actualizado 2026-12-19). <a href="https://www.heygotrade.com/en/us-stock/wdc/" target="_blank" rel="noopener noreferrer">https://www.heygotrade.com/en/us-stock/wdc/</a></li>
+    <li><strong>[E13]</strong> Trendlyne — Análisis técnico y niveles pivote de WDC (corte 2026-12-16 16:30 EST). <a href="https://trendlyne.com/us/equity/technical-analysis/WDC/1555938/western-digital-corp/" target="_blank" rel="noopener noreferrer">https://trendlyne.com/us/equity/technical-analysis/WDC/1555938/western-digital-corp/</a></li>
+    <li><strong>[E14]</strong> MarketBeat — Short Interest FINRA WDC (liquidación 2026-11-30, publicado 2026-12-09). <a href="https://www.marketbeat.com/stocks/NASDAQ/WDC/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NASDAQ/WDC/short-interest/</a></li>
+    <li><strong>[E15]</strong> OptionCharts — Volatilidad implícita y Put/Call WDC (corte 2026-12-18 15:27 EST). <a href="https://optioncharts.io/options/WDC" target="_blank" rel="noopener noreferrer">https://optioncharts.io/options/WDC</a></li>
+    <li><strong>[E16]</strong> TradingView — Resumen NASDAQ:WDC (corte 2026-12-18, consultado 2026-12-20). <a href="https://www.tradingview.com/symbols/NASDAQ-WDC/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/symbols/NASDAQ-WDC/</a></li>
+    <li><strong>[E17]</strong> Federal Reserve — FOMC Implementation Note (publicado 2026-12-09, efectivo 2026-12-10). <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm</a></li>
+    <li><strong>[E18]</strong> Federal Reserve — H.15 Selected Interest Rates (publicado 2026-12-18, datos al 2026-12-17). <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/releases/h15/</a></li>
+    <li><strong>[E19]</strong> YCharts — 10-2 Year Treasury Yield Spread (actualizado 2026-12-18 18:04 EST). <a href="https://ycharts.com/indicators/10_2_year_treasury_yield_spread" target="_blank" rel="noopener noreferrer">https://ycharts.com/indicators/10_2_year_treasury_yield_spread</a></li>
+    <li><strong>[E20]</strong> BLS — Consumer Price Index Summary (noviembre 2026, publicado 2026-12-10). <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">https://www.bls.gov/cpi/</a></li>
+    <li><strong>[E21]</strong> BEA — Core PCE Price Index (octubre 2026, publicado 2026-11-25). <a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy" target="_blank" rel="noopener noreferrer">https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy</a></li>
+    <li><strong>[E22]</strong> FRED — ICE BofA US High Yield OAS BAMLH0A0HYM2 (datos 2026-12-17, actualizado 2026-12-18). <a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/bamlh0a0hym2</a></li>
+    <li><strong>[E23]</strong> InvestmentGrade.com — 2026 US Corporate Bond Statistics (ICE BofA al 2026-12-15). <a href="https://investmentgrade.com/investment-grade-bond-statistics-2026/" target="_blank" rel="noopener noreferrer">https://investmentgrade.com/investment-grade-bond-statistics-2026/</a></li>
+    <li><strong>[E24]</strong> Fitch Ratings — Upgrade Western Digital a BBB- Estable (publicado 2026-03-24). <a href="https://www.fitchratings.com/research/corporate-finance/fitch-upgrades-western-digital-to-bbb-outlook-stable-24-03-2026" target="_blank" rel="noopener noreferrer">https://www.fitchratings.com/research/corporate-finance/fitch-upgrades-western-digital-to-bbb-outlook-stable-24-03-2026</a></li>
+    <li><strong>[E25]</strong> Simply Wall St (S&amp;P Global MI) — Consenso WDC FY27–FY29 y línea revólver $1.5B (actualizado 2026-12-18). <a href="https://simplywall.st/stocks/us/tech/nasdaq-wdc/western-digital/future" target="_blank" rel="noopener noreferrer">https://simplywall.st/stocks/us/tech/nasdaq-wdc/western-digital/future</a></li>
+    <li><strong>[E26]</strong> Longbridge / Dolphin Research — Oligopolio HDD nearline, déficit 2026–2028 y expansión Toshiba (publicado 2026-12-04). <a href="https://longbridge.com/en/topics/45558231" target="_blank" rel="noopener noreferrer">https://longbridge.com/en/topics/45558231</a></li>
+    <li><strong>[E27]</strong> Investing.com — Cotización y múltiplos Seagate Technology STX (corte 2026-12-18). <a href="https://www.investing.com/equities/seagate-technology" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/seagate-technology</a></li>
+    <li><strong>[E28]</strong> MarketChameleon — Flujo de caja Seagate STX (FY23–Q1 FY27). <a href="https://marketchameleon.com/Overview/STX/Cash-Flow-Statement" target="_blank" rel="noopener noreferrer">https://marketchameleon.com/Overview/STX/Cash-Flow-Statement</a></li>
+    <li><strong>[E29]</strong> Barchart — Consenso y márgenes Seagate STX (publicado 2026-12-09). <a href="https://www.barchart.com/story/news/9211854/seagate-technology-stock-is-down-nearly-55-from-its-highs-heres-how-you-should-play-stx-now" target="_blank" rel="noopener noreferrer">https://www.barchart.com/story/news/9211854/seagate-technology-stock-is-down-nearly-55-from-its-highs-heres-how-you-should-play-stx-now</a></li>
+    <li><strong>[E30]</strong> SEC EDGAR — Sandisk Corp. SNDK Form 8-K Ex. 99.1 Q1 FY2027 (publicado 2026-10-29). <a href="https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm</a></li>
+    <li><strong>[E31]</strong> FinancePlots — Métricas fundamentales Sandisk SNDK (corte 2026-12-07). <a href="https://www.financeplots.com/tools/stocks/SNDK" target="_blank" rel="noopener noreferrer">https://www.financeplots.com/tools/stocks/SNDK</a></li>
+    <li><strong>[E32]</strong> GeminIQ — Análisis Q1 FY2027 WDC sobre 10-Q (publicado 2026-10-24). <a href="https://www.geminiq.com/blog/western-digital-earnings-q1-fy2027" target="_blank" rel="noopener noreferrer">https://www.geminiq.com/blog/western-digital-earnings-q1-fy2027</a></li>
+    <li><strong>[E33]</strong> MarketBeat — Historial de sorpresas EPS/ingresos WDC (Q2 FY26–Q1 FY27). <a href="https://www.marketbeat.com/stocks/NASDAQ/WDC/earnings/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NASDAQ/WDC/earnings/</a></li>
+    <li><strong>[E34]</strong> Macrotrends — Historial P/E WDC (corte 2026-12-17). <a href="https://www.macrotrends.net/stocks/charts/WDC/western-digital/pe-ratio" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/WDC/western-digital/pe-ratio</a></li>
+    <li><strong>[E35]</strong> Investing.com — Serie histórica índice dólar DXY (cierre 2026-12-18). <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/indices/usdollar-historical-data</a></li>
+    <li><strong>[E36]</strong> Google Finance (consulta API directa 2026-12-20, cierre oficial NASDAQ 2026-12-18 16:00:01 EST): WDC ($365.10), STX ($613.57), SNDK ($92.32), SPY ($727.39), XLK ($168.27).</li>
+  </ol>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+<section class="sec" id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano listo para Sesión B — Red Team)</h2>
+  <pre class="audit-block">```markdown
+# BLOQUE DE AUDITORÍA — SESIÓN A (Prompt Maestro v3.5)
+
+## (1) Parámetros efectivos de la sección 0
+- Empresa: Western Digital Corporation
+- Ticker y bolsa: WDC / NASDAQ (Nasdaq Global Select Market)
+- Competidores directos: Seagate Technology Holdings plc (STX) y Sandisk Corp. (SNDK)
+- Fecha y hora de corte: 2026-12-20 09:32 America/Mexico_City (último cierre oficial NASDAQ: viernes 2026-12-18 16:00:01 EST)
+- Horizonte: 3-5 AÑOS
+- Moneda base: USD
+- Perfil de riesgo: NO PROPORCIONADO (sin datos personales)
+- Pregunta central: ¿Es Western Digital (WDC) una oportunidad atractiva hoy a $365.10 con horizonte 3-5 años, o el precio ya descuenta el pico del ciclo de almacenamiento IA/Cloud?
+- Nivel de lenguaje: HÍBRIDO
+- Formato de salida: HTML_EDITORIAL_CLARO
+
+## (2) Precio de referencia
+- Precio de referencia: $365.10 USD (cierre oficial regular NASDAQ, -3.93% vs cierre previo $380.03)
+- Fecha y hora del cierre: Viernes 2026-12-18 16:00:01 EST (corte dominical 2026-12-20 09:32 America/Mexico_City)
+- Fuentes conciliadas: Google Finance [E36], WDC IR / LSEG [E10], MarketChameleon [E11], Gotrade [E12], MarketBeat [E14], TradingView [E16]
+
+## (3) Registro de Evidencia [E#] (URLs realmente abiertas en Sesión A)
+- [E1] SEC EDGAR — WDC Form 10-Q Q1 FY2027 (periodo terminado 2026-10-02, firmado 2026-10-22 / presentado 2026-10-23): https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm
+- [E2] SEC EDGAR — WDC Form 8-K Ex. 99.1 Q1 FY2027 (publicado 2026-10-22): https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm
+- [E3] SEC EDGAR — WDC Form 8-K Ex. 99.1 Q4/FY2026 (publicado 2026-08-05): https://www.sec.gov/Archives/edgar/data/106040/000162828026053305/a4ex991-pressreleaseq426.htm
+- [E4] SEC EDGAR — WDC Form 10-Q Q3 FY2026 (periodo terminado 2026-04-03, firmado 2026-04-30): https://www.sec.gov/Archives/edgar/data/106040/000162828026029054/wdc-20260403.htm
+- [E5] SEC EDGAR — WDC Form 10-Q Q2 FY2026 (periodo terminado 2026-01-02, firmado 2026-01-29): https://www.sec.gov/Archives/edgar/data/106040/000162828026004207/wdc-20260102.htm
+- [E6] SEC EDGAR — WDC Form 10-K FY2026 Ex. 4.1 Capital Stock (presentado 2026-08-14, periodo 2026-07-03): https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/fy26xex41descriptionofcapi.htm
+- [E7] WDC IR — Nombramiento CFO Kris Sennesael (publicado 2025-05-07): https://www.westerndigital.com/company/newsroom/press-releases/2025/2025-05-07-western-digital-names-chief-financial-officer
+- [E8] SEC EDGAR — Form 4 Irving Tan (txn 2026-02-02, plan 10b5-1, presentado 2026-02-04): https://www.sec.gov/Archives/edgar/data/106040/000126682426000005/xslF345X03/edgardoc.xml
+- [E9] SEC EDGAR — Form 4 Irving Tan (vesting/retención 2026-11-25/26, presentado 2026-11-30): https://www.sec.gov/Archives/edgar/data/106040/000126682426000259/xslF345X06/edgardoc.xml
+- [E10] WDC IR / LSEG — Cotización histórica oficial WDC (consultado 2026-12-20, serie hasta 2026-12-18): https://investor.wdc.com/stock-information/stock-quote-chart
+- [E11] MarketChameleon — Serie diaria OHLCV e IV30 WDC (hasta 2026-12-18): https://marketchameleon.com/Overview/WDC/DailyHistory/
+- [E12] Gotrade — Indicadores técnicos WDC al cierre 2026-12-18 (actualizado 2026-12-19): https://www.heygotrade.com/en/us-stock/wdc/
+- [E13] Trendlyne — Análisis técnico y pivotes WDC (corte 2026-12-16 16:30 EST): https://trendlyne.com/us/equity/technical-analysis/WDC/1555938/western-digital-corp/
+- [E14] MarketBeat — Short Interest FINRA WDC (liquidación 2026-11-30, pub. 2026-12-09): https://www.marketbeat.com/stocks/NASDAQ/WDC/short-interest/
+- [E15] OptionCharts — IV30 y Put/Call WDC (corte 2026-12-18 15:27 EST): https://optioncharts.io/options/WDC
+- [E16] TradingView — Resumen NASDAQ:WDC (corte 2026-12-18, consultado 2026-12-20): https://www.tradingview.com/symbols/NASDAQ-WDC/
+- [E17] Federal Reserve — FOMC Implementation Note (2026-12-09, efectivo 2026-12-10): https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm
+- [E18] Federal Reserve — H.15 Selected Interest Rates (pub. 2026-12-18, datos al 2026-12-17): https://www.federalreserve.gov/releases/h15/
+- [E19] YCharts — 10-2 Year Treasury Yield Spread (2026-12-18 18:04 EST): https://ycharts.com/indicators/10_2_year_treasury_yield_spread
+- [E20] BLS — Consumer Price Index Summary nov 2026 (pub. 2026-12-10): https://www.bls.gov/cpi/
+- [E21] BEA — Core PCE Price Index oct 2026 (pub. 2026-11-25): https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy
+- [E22] FRED — ICE BofA US High Yield OAS BAMLH0A0HYM2 (datos 2026-12-17, act. 2026-12-18): https://fred.stlouisfed.org/series/bamlh0a0hym2
+- [E23] InvestmentGrade.com — 2026 US Corporate Bond Statistics (ICE BofA al 2026-12-15): https://investmentgrade.com/investment-grade-bond-statistics-2026/
+- [E24] Fitch Ratings — Upgrade WDC a BBB- Estable (pub. 2026-03-24): https://www.fitchratings.com/research/corporate-finance/fitch-upgrades-western-digital-to-bbb-outlook-stable-24-03-2026
+- [E25] Simply Wall St (S&P Global MI) — Consenso WDC FY27-FY29 y revólver $1.5B (act. 2026-12-18): https://simplywall.st/stocks/us/tech/nasdaq-wdc/western-digital/future
+- [E26] Longbridge / Dolphin Research — Estructura oligopolio HDD, oferta/demanda 2025-2028 y expansión Toshiba (pub. 2026-12-04): https://longbridge.com/en/topics/45558231
+- [E27] Investing.com — Datos Seagate STX (corte 2026-12-18): https://www.investing.com/equities/seagate-technology
+- [E28] MarketChameleon — Flujo de caja Seagate STX (FY23-Q1 FY27): https://marketchameleon.com/Overview/STX/Cash-Flow-Statement
+- [E29] Barchart — Consenso y márgenes Seagate STX (pub. 2026-12-09): https://www.barchart.com/story/news/9211854/seagate-technology-stock-is-down-nearly-55-from-its-highs-heres-how-you-should-play-stx-now
+- [E30] SEC EDGAR — Sandisk SNDK Form 8-K Ex. 99.1 Q1 FY2027 (pub. 2026-10-29): https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm
+- [E31] FinancePlots — Métricas Sandisk SNDK (corte 2026-12-07): https://www.financeplots.com/tools/stocks/SNDK
+- [E32] GeminIQ — Análisis Q1 FY2027 WDC sobre 10-Q (pub. 2026-10-24): https://www.geminiq.com/blog/western-digital-earnings-q1-fy2027
+- [E33] MarketBeat — Historial de sorpresas EPS/ingresos WDC (Q2 FY26-Q1 FY27): https://www.marketbeat.com/stocks/NASDAQ/WDC/earnings/
+- [E34] Macrotrends — Historial P/E WDC (corte 2026-12-17): https://www.macrotrends.net/stocks/charts/WDC/western-digital/pe-ratio
+- [E35] Investing.com — Serie histórica DXY (cierre 2026-12-18): https://www.investing.com/indices/usdollar-historical-data
+- [E36] Google Finance (consulta API directa 2026-12-20, cierre oficial NASDAQ 2026-12-18 16:00:01 EST): WDC, STX, SNDK, SPY, XLK.
+
+## (4) Rango justo por método, valor central, MoS y precio techo (Vía SBC (a): FCF-SBC / 374.32M acciones básicas; ASC 842 Vía ii)
+- Método 1 — DCF 5 años (WACC 13.47%, Beta Blume 1.90, Rf 4.98%, ERP 4.50%, Kd pre-tax 6.26%, g=3.0%; sensibilidad WACC ±100 bps, g 2.5%-3.5%): $222.55 – $286.67 (Base $250.12; Bear $146.00 / Bull $385.26)
+- Método 2 — EV/EBITDA normalizado de ciclo medio (10x–13x sobre EBITDA normalizado $9,000M, Vía ii): $241.84 – $313.97 (punto medio $277.90)
+- Método 3 — EV/FCF_adj normalizado post-CapEx mantenimiento y SBC (11x–14x sobre FCF_adj normalizado $8,500M, Vía a): $251.19 – $319.31 (punto medio $285.25)
+- Intersección completa de los 3 métodos: $251.19 – $286.67
+- Valor justo central: $268.93
+- Margen de Seguridad (MoS) a $365.10: -35.76%
+- MoS exigido: 15% (A Excelente con cobertura oficial 100% >= 80% y sin bandera roja confirmada de severidad alta)
+- Precio techo: $228.59 (nota de veto: con B = Evitar, el precio techo no habilita compra mientras persista el veto)
+
+## (5) Dictámenes A / B / C con cobertura y confianza
+- Dictamen A (Calidad Empresarial): Excelente (84.0/100) | Cobertura oficial: 100% (10/10 subcriterios; 100% puntos) | Confianza: Alta
+- Dictamen B (Atractivo de Valoración): Evitar (MoS -35.76% <= -25%) | Cobertura: 100% (3/3 métodos defendibles) | Confianza: Media (alta ciclicidad post-escisión y sensibilidad a WACC)
+- Dictamen C (Momento Técnico): Constructivo sin confirmación (Precio $365.10 > SMA 50 $327.08, pero SMA 50 <= SMA 200 $425.99 y RS 3M/6M negativa) | Cobertura: 89% (8/9 indicadores con fuente fechada; skew 25-delta [NO DISPONIBLE]) | Confianza: Alta
+
+## (6) Señal operativa del catálogo único
+- Señal operativa: DESCARTAR (veto por Dictamen B = Evitar; empresa excelente a precio de pico de ciclo; precedencia BLOQUEO > DESCARTAR > SOBRE TECHO > ESPERAR > EN ZONA)
+
+## (7) Supuestos más frágiles (5)
+1. Normalización de márgenes operativos de ciclo medio a ~32%-35% frente al 46.7% GAAP / 49.1% Non-GAAP actual (si el oligopolio sostiene >45% estructuralmente, el valor justo subiría >$360).
+2. Beta ajustada de Blume de 1.90 (derivada de Beta 1Y de 2.34) y WACC de 13.47% con UST 10Y en 4.98% (una baja de 100 bps en WACC eleva el DCF Base en ~$26/acción).
+3. Cronograma de transición HAMR de WDC (44TB en 1H CY2027) frente a ventaja actual de STX y duplicación de capacidad nearline de Toshiba hacia marzo 2028.
+4. CapEx de mantenimiento estimado mediante D&A (~$391M-$500M) ante ausencia de desglose oficial en notas 10-Q/10-K.
+5. Resolución de pasivos fiscales contingentes ($626M/$635M beneficios no reconocidos + $126M intereses/multas; ~$351M potencial flujo de caja en 12 meses).
+
+## (8) Checklist final obligatorio de Sesión A (conteo verificado)
+- Afirmaciones materiales totales contadas: 96
+- Afirmaciones materiales con etiqueta epistémica ([HECHO]/[CÁLCULO]/[ESTIMACIÓN]/[HIPÓTESIS]): 96 / 96 (100.0%)
+- Cifras materiales trazables ([E#] con URL abierta o [CÁLCULO] con insumos [E#]): 81 / 81 (100.0%)
+- Ítems declarados [NO DISPONIBLE] / [NO VERIFICABLE] (listados aparte en tabla consolidada): 10
+- Contradicciones entre dictámenes y señal: 0
+- Datos inventados: 0
+- Placeholders sin sustituir: 0
+```</pre>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada.
+</footer>
+</main>
+</body>
+</html>

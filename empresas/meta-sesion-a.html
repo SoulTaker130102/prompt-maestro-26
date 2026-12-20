@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Platforms (NASDAQ: META) — Análisis Institucional Prompt Maestro v3.5</title>
+  <style>
+    /* Utilitarian Editorial Financial · Answer-first cover · 8 Phases + Gaps + Sources + Audit Block · System editorial serif/sans/mono (zero external fonts/CDNs per v3.5) · Light navy/black/steel/gold palette · 0px radius · Inline SVG data charts */
+    :root {
+      --paper: #FFFFFF;
+      --surface: #F8FAFC;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #0F2440;
+      --accent-text: #0F2440;
+      --gold: #8A6623;
+      --pad-x: clamp(20px, 7vw, 88px);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding: 48px var(--pad-x) 76px;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .cover {
+      border-top: 4px solid var(--accent);
+      border-bottom: 1px solid var(--hair);
+      padding: 24px 0 28px;
+      margin-bottom: 44px;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin: 0 0 14px;
+      text-wrap: pretty;
+    }
+    .deck {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink2);
+      max-width: 78ch;
+      margin: 0 0 24px;
+    }
+    .verdict-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      padding: 18px 0;
+      margin-bottom: 18px;
+    }
+    .v-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mute);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .v-value {
+      margin-bottom: 4px;
+    }
+    .v-sub {
+      font-size: 12.5px;
+      color: var(--ink2);
+      line-height: 1.4;
+    }
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 20px;
+      font-size: 13px;
+      color: var(--ink2);
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .badge-good, .badge-ok {
+      background: #DCFCE7;
+      color: #14532D;
+      border: 1px solid #86EFAC;
+    }
+    .badge-warn {
+      background: #FEF3C7;
+      color: #78350F;
+      border: 1px solid #FCD34D;
+    }
+    .badge-neutral {
+      background: #F1F5F9;
+      color: #1E293B;
+      border: 1px solid #CBD5E1;
+    }
+    .badge-bad, .badge-veto {
+      background: #FEE2E2;
+      color: #7F1D1D;
+      border: 1px solid #FCA5A5;
+    }
+    section {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hair);
+    }
+    section:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    h2 {
+      font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.25;
+      color: var(--accent);
+      margin: 0 0 14px;
+      text-wrap: pretty;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 24px 0 10px;
+    }
+    p {
+      margin: 0 0 14px;
+      max-width: 82ch;
+    }
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      max-width: 82ch;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .note-sm {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: -6px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    th {
+      text-align: left;
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      border-top: 2px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      padding: 9px 10px;
+      vertical-align: bottom;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+      color: var(--ink);
+    }
+    th.num, td.num {
+      text-align: right;
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+    tr.total-row td {
+      border-top: 1.5px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      background: #F8FAFC;
+    }
+    figure {
+      margin: 24px 0 26px;
+      padding: 16px 0;
+      border-top: 1px solid #E2E8F0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .fig-title {
+      font-family: Georgia, 'Iowan Old Style', serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    figcaption {
+      font-size: 12.5px;
+      color: var(--mute);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .bar-row:hover {
+      opacity: 0.88;
+      transition: opacity 0.15s ease;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin: 16px 0 20px;
+    }
+    .col-box {
+      border-top: 3px solid var(--accent);
+      padding-top: 12px;
+    }
+    .bull-col { border-top-color: #166534; }
+    .bear-col { border-top-color: #991B1B; }
+    .sources-list {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink2);
+      max-width: 100%;
+    }
+    .sources-list a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+    .audit-block {
+      background: #F8FAFC;
+      border: 1px solid var(--hair);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 2px solid var(--accent);
+      font-size: 13px;
+      color: var(--mute);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    code {
+      font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: #F1F5F9;
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+    @media screen and (max-width: 820px) {
+      .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .params-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-strip, .two-col { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <!-- PORTADA EDITORIAL -->
+  <header class="cover">
+    <div class="cover-meta">
+      <span>INFORME INSTITUCIONAL DE EQUITY RESEARCH · PROMPT MAESTRO v3.5 (SESIÓN A)</span>
+      <span>CORTE: 2026-12-20 AMERICA/MEXICO_CITY · CIERRE OFICIAL: 2026-12-18 16:00 ET</span>
+    </div>
+    <h1>Meta Platforms (NASDAQ: META): Negocio sobresaliente atrapado en un superciclo de CapEx que invalida el margen de seguridad</h1>
+    <p class="deck">A $712.46 por acción [HECHO][E36], el mercado descuenta una monetización de inteligencia artificial casi perfecta mientras el flujo de caja libre se vuelve negativo (−$2.12B en 3T 2026 [HECHO][E2]) y la empresa emite más de $39B en deuda y acciones preferentes tras el cierre del tercer trimestre [HECHO][E8][E9][E10].</p>
+
+    <div class="verdict-strip">
+      <div class="verdict-item">
+        <div class="v-label">Dictamen A · Calidad</div>
+        <div class="v-value"><span class="badge badge-good">BUENA · 74.5/100</span></div>
+        <div class="v-sub">Cobertura oficial: 100% (10/10) · Confianza: Alta</div>
+      </div>
+      <div class="verdict-item">
+        <div class="v-label">Dictamen B · Valoración</div>
+        <div class="v-value"><span class="badge badge-bad">EVITAR · MoS −34.4%</span></div>
+        <div class="v-sub">Valor central: $530.20 · Cobertura: 100% (3/3) · Confianza: Media</div>
+      </div>
+      <div class="verdict-item">
+        <div class="v-label">Dictamen C · Técnico</div>
+        <div class="v-value"><span class="badge badge-good">FAVORABLE</span></div>
+        <div class="v-sub">Cierre &gt; SMA50 &gt; SMA200 · Cobertura: 80% · Confianza: Media</div>
+      </div>
+      <div class="verdict-item">
+        <div class="v-label">Señal Operativa Final</div>
+        <div class="v-value"><span class="badge badge-veto">DESCARTAR (VETO B)</span></div>
+        <div class="v-sub">Precio techo: $450.67 (no habilita compra por veto)</div>
+      </div>
+    </div>
+
+    <div class="params-grid">
+      <div><strong>Emisor / Ticker:</strong> Meta Platforms, Inc. (NASDAQ: META)</div>
+      <div><strong>Pares comparables:</strong> Alphabet (GOOGL) y Amazon (AMZN)</div>
+      <div><strong>Corte / Cierre:</strong> 2026-12-20 CST / Vie 2026-12-18 16:00 ET ($712.46)</div>
+      <div><strong>Horizonte / Moneda:</strong> 3–5 años / USD</div>
+      <div><strong>Perfil de riesgo:</strong> NO PROPORCIONADO (sin datos de portafolio)</div>
+      <div><strong>Nivel / Formato:</strong> HÍBRIDO / HTML Editorial Claro</div>
+    </div>
+  </header>
+
+  <!-- FASE 1 -->
+  <section id="fase-1">
+    <h2>Fase 1 — Anatomía del negocio</h2>
+    <p>Meta Platforms opera el mayor ecosistema global de redes sociales y mensajería (Facebook, Instagram, WhatsApp, Messenger y Threads), monetizando la atención de <strong>3,640 millones de personas activas diarias (DAP</strong>, usuarios únicos que abren al menos una aplicación al día) mediante publicidad digital hipersegmentada con inteligencia artificial [HECHO][E2][E6]. En paralelo, financia una apuesta de largo plazo en hardware de realidad virtual/aumentada y gafas con IA (Reality Labs) y construye infraestructura masiva de centros de datos para sus modelos Llama y Meta AI [HECHO][E1][E6].</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Segmento / Métrica</th>
+            <th class="num">3T 2026</th>
+            <th class="num">9M 2026</th>
+            <th class="num">TTM (4T25–3T26)</th>
+            <th class="num">FY 2025</th>
+            <th class="num">% Ingresos TTM</th>
+            <th>Tendencia y nota clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Family of Apps (FoA) — Ingresos</strong></td>
+            <td class="num">$64,158M</td>
+            <td class="num">$180,436M</td>
+            <td class="num">$239,374M</td>
+            <td class="num">$198,759M</td>
+            <td class="num">99.1%</td>
+            <td>Publicidad TTM $235,586M (97.5% del total) + Otros $3,788M [HECHO][E1][E5]</td>
+          </tr>
+          <tr>
+            <td>Family of Apps — Utilidad Operativa</td>
+            <td class="num">$17,117M</td>
+            <td class="num">$67,410M</td>
+            <td class="num">$98,176M</td>
+            <td class="num">$102,469M</td>
+            <td class="num">41.0% margen</td>
+            <td>3T 2026 impactado por cargo legal de $9,890M con fiscales estatales [HECHO][E1][E2]</td>
+          </tr>
+          <tr>
+            <td><strong>Reality Labs (RL) — Ingresos</strong></td>
+            <td class="num">$443M</td>
+            <td class="num">$1,276M</td>
+            <td class="num">$2,231M</td>
+            <td class="num">$2,207M</td>
+            <td class="num">0.9%</td>
+            <td>Estancado en escala relativa frente al núcleo publicitario [HECHO][E1][E5]</td>
+          </tr>
+          <tr>
+            <td>Reality Labs — Pérdida Operativa</td>
+            <td class="num">−$4,129M</td>
+            <td class="num">−$12,775M</td>
+            <td class="num">−$18,796M</td>
+            <td class="num">−$19,193M</td>
+            <td class="num">N/A</td>
+            <td>Guía FY26 −$18B a −$19B; objetivo FY27 reducir a ~$15B [HECHO][E2]</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Total Consolidado — Ingresos</strong></td>
+            <td class="num"><strong>$64,601M</strong></td>
+            <td class="num"><strong>$181,712M</strong></td>
+            <td class="num"><strong>$241,605M</strong></td>
+            <td class="num"><strong>$200,966M</strong></td>
+            <td class="num"><strong>100.0%</strong></td>
+            <td>+26.0% YoY en 3T 2026 y +28.8% YoY en 9M 2026 [HECHO][CÁLCULO][E1][E2]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Motor de monetización, geografía y poder de fijación de precios:</strong> El crecimiento de ingresos combina volumen y precio: en 3T 2026 las impresiones publicitarias crecieron <strong>+10% YoY</strong> y el precio promedio por anuncio aceleró <strong>+14% YoY</strong>, elevando el ingreso promedio por persona (ARPP) a <strong>$17.72 (+23% YoY)</strong> [HECHO][E1][E2]. Por geografía (9M 2026), Estados Unidos y Canadá aportan $71,346M (39.3%), Asia-Pacífico $48,511M (26.7%), Europa $41,272M (22.7%) y Resto del Mundo $20,583M (11.3%) [HECHO][CÁLCULO][E1]. Al operar mediante subastas en tiempo real (ciclo de venta inmediato y autogestionado para millones de anunciantes), Meta goza de alta sensibilidad positiva a la eficacia de conversión (ROAS), pero queda expuesta de forma inmediata a recortes de presupuestos publicitarios en desaceleraciones macroeconómicas [HIPÓTESIS].</p>
+  </section>
+
+  <!-- FASE 2 -->
+  <section id="fase-2">
+    <h2>Fase 2 — Macro, sector e intermercado</h2>
+    <p>Al corte del 20 de diciembre de 2026, el entorno macroeconómico estadounidense se ha endurecido de nuevo, lo cual afecta directamente la tasa de descuento (WACC) y el costo de financiar el plan de infraestructura de IA de Meta. El 9 de diciembre de 2026, la Reserva Federal (FOMC) <strong>subió la tasa de fondos federales en +25 puntos base por unanimidad (12–0) hasta el rango de 4.00%–4.25%</strong>, citando actividad económica robusta e inflación persistente [HECHO][E15]. El índice de precios al consumidor (IPC) de noviembre de 2026 repuntó a <strong>+3.7% interanual</strong> (+2.9% subyacente), impulsado por energía (+13.9%) y vivienda (+3.7%) [HECHO][E16].</p>
+
+    <p>En mercados de tasas y crédito, el rendimiento del bono del Tesoro estadounidense a 10 años (<em>UST 10Y</em>, tasa libre de riesgo de referencia) cerró en <strong>4.99%</strong> al 17 de diciembre de 2026 [HECHO][E13], frente a <strong>4.81%</strong> en el bono a 2 años [HECHO][E14], dejando una curva 10Y–2Y positiva de <strong>+18 puntos base</strong> [CÁLCULO][E13][E14]. El índice dólar (DXY) cerró en <strong>106.29</strong> el 18 de diciembre de 2026, cerca de su máximo de 52 semanas (106.65), generando un viento en contra cambiario estimado por Meta en ~1% para los ingresos del 4T 2026 [HECHO][E2][E31]. Los diferenciales de crédito corporativo (<em>OAS</em>, prima que pagan las empresas sobre el Tesoro) permanecen contenidos en <strong>101 pb</strong> para grado de inversión (IG) al 14 de diciembre [HECHO][E29] y <strong>371 pb</strong> para alto rendimiento (HY) al 17 de diciembre [HECHO][E30]; sin embargo, las emisiones recientes de Meta en noviembre de 2026 pagaron diferenciales de +110 a +220 pb (6.55% a 10 años), reflejando cautela del mercado de bonos por su gasto de capital [HECHO][E9].</p>
+
+    <p><strong>Métricas sectoriales de publicidad digital e hiperescala:</strong> A diferencia de SaaS tradicional, la salud operativa de Meta se mide por DAP (3.64B, +3% YoY), impresiones (+10% YoY), precio por anuncio (+14% YoY), ARPP ($17.72, +23% YoY) e intensidad de CapEx (gasto de capital sobre ingresos), que saltó a <strong>44.7% TTM ($107.96B / $241.61B)</strong> y superará el 54% en FY 2026E según guía [CÁLCULO][E1][E2].</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Escenario Macro (12 meses)</th>
+            <th>Variable transmisora clave</th>
+            <th>Impacto cualitativo sobre Meta Platforms</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td>
+            <td>WACC, múltiplos de duración larga y costo marginal de deuda (Kd)</td>
+            <td><strong>Negativo severo en valoración:</strong> castiga activos con flujos de caja concentrados en 2029–2035 y encarece nuevas emisiones de bonos para financiar el CapEx de IA [HIPÓTESIS].</td>
+          </tr>
+          <tr>
+            <td><strong>2. Tasas abajo</strong> (recortes Fed, 10Y &lt; 4.2%)</td>
+            <td>Expansión de múltiplos y alivio en costo de financiamiento</td>
+            <td><strong>Positivo:</strong> eleva el valor presente de los flujos terminales y reduce el costo de refinanciamiento, siempre que la baja no responda a una recesión publicitaria [HIPÓTESIS].</td>
+          </tr>
+          <tr>
+            <td><strong>3. Recesión</strong> (contracción consumo/PIB)</td>
+            <td>Presupuestos de marketing de pymes y e-commerce (precio por anuncio)</td>
+            <td><strong>Alto riesgo de tijera operativa:</strong> caída rápida en precio por anuncio combinada con $454.5B en compromisos rígidos de compra/infraestructura comprimiría severamente el EBIT y el FCF [HIPÓTESIS][E1].</td>
+          </tr>
+          <tr>
+            <td><strong>4. Reaceleración con inflación</strong></td>
+            <td>Ingresos nominales publicitarios vs. tasas reales y costos energéticos</td>
+            <td><strong>Mixto:</strong> protege los ingresos nominales de anuncios (efecto precio), pero eleva el costo eléctrico de centros de datos y mantiene el UST 10Y elevado, limitando el múltiplo [HIPÓTESIS].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FASE 3 -->
+  <section id="fase-3">
+    <h2>Fase 3 — Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+    <p>El modelo Bull's Eye evalúa 10 subcriterios fijos distribuidos en Foso Económico (<em>Moat</em>, ventaja competitiva sostenible: 35 pts), Crecimiento (40 pts) y Salud Financiera (25 pts). En los 10 rubros, más puntos equivalen a mayor calidad empresarial. El impulso del precio de la acción queda estrictamente excluido de esta evaluación.</p>
+
+    <figure>
+      <div class="fig-title">Meta alcanza 74.5/100 (Calidad Buena): su motor publicitario brilla, pero el FCF y el gobierno corporativo lastran la nota</div>
+      <svg viewBox="0 0 680 432" width="100%" role="img" aria-label="Puntaje Bull's Eye de Meta Platforms por subcriterio: 74.5 sobre 100">
+  <text x="288" y="20" font-size="12" font-weight="600" fill="#475569" font-family="system-ui, sans-serif">Puntuación obtenida frente al máximo del subcriterio (escala proporcional)</text>
+  
+    <g class="bar-row">
+      <title>1. Ventaja demostrable (Moat): 14.0 / 15 (93%)</title>
+      <text x="275" y="52" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">1. Ventaja demostrable (Moat)</text>
+      <rect x="288" y="39" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="39" width="252.0" height="18" rx="3" fill="#0F2440"/>
+      <text x="568" y="52" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">14.0/15</text>
+    </g>
+    <g class="bar-row">
+      <title>2. Márgenes y tendencia 4T: 6.5 / 10 (65%)</title>
+      <text x="275" y="90" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">2. Márgenes y tendencia 4T</text>
+      <rect x="288" y="77" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="77" width="175.5" height="18" rx="3" fill="#334E68"/>
+      <text x="568" y="90" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">6.5/10</text>
+    </g>
+    <g class="bar-row">
+      <title>3. Concentración y dependencias: 7.5 / 10 (75%)</title>
+      <text x="275" y="128" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">3. Concentración y dependencias</text>
+      <rect x="288" y="115" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="115" width="202.5" height="18" rx="3" fill="#334E68"/>
+      <text x="568" y="128" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">7.5/10</text>
+    </g>
+    <g class="bar-row">
+      <title>4. Crecimiento ingresos YoY/QoQ: 14.0 / 15 (93%)</title>
+      <text x="275" y="166" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">4. Crecimiento ingresos YoY/QoQ</text>
+      <rect x="288" y="153" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="153" width="252.0" height="18" rx="3" fill="#1E4E79"/>
+      <text x="568" y="166" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">14.0/15</text>
+    </g>
+    <g class="bar-row">
+      <title>5. Sorpresas EPS/ingresos 4T: 7.5 / 10 (75%)</title>
+      <text x="275" y="204" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">5. Sorpresas EPS/ingresos 4T</text>
+      <rect x="288" y="191" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="191" width="202.5" height="18" rx="3" fill="#1E4E79"/>
+      <text x="568" y="204" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">7.5/10</text>
+    </g>
+    <g class="bar-row">
+      <title>6. Guidance y cumplimiento: 10.5 / 15 (70%)</title>
+      <text x="275" y="242" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">6. Guidance y cumplimiento</text>
+      <rect x="288" y="229" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="229" width="189.0" height="18" rx="3" fill="#1E4E79"/>
+      <text x="568" y="242" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">10.5/15</text>
+    </g>
+    <g class="bar-row">
+      <title>7. Deuda, vencimientos y cobertura: 7.0 / 10 (70%)</title>
+      <text x="275" y="280" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">7. Deuda, vencimientos y cobertura</text>
+      <rect x="288" y="267" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="267" width="189.0" height="18" rx="3" fill="#8A6623"/>
+      <text x="568" y="280" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">7.0/10</text>
+    </g>
+    <g class="bar-row">
+      <title>8. Conversión a FCF: 1.5 / 5 (30%)</title>
+      <text x="275" y="318" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">8. Conversión a FCF</text>
+      <rect x="288" y="305" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="305" width="81.0" height="18" rx="3" fill="#9B1C1C"/>
+      <text x="568" y="318" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">1.5/5</text>
+    </g>
+    <g class="bar-row">
+      <title>9. ROCE/ROIC y CAGR ventas 3A: 4.5 / 5 (90%)</title>
+      <text x="275" y="356" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">9. ROCE/ROIC y CAGR ventas 3A</text>
+      <rect x="288" y="343" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="343" width="243.0" height="18" rx="3" fill="#8A6623"/>
+      <text x="568" y="356" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">4.5/5</text>
+    </g>
+    <g class="bar-row">
+      <title>10. Gobierno corporativo: 1.5 / 5 (30%)</title>
+      <text x="275" y="394" text-anchor="end" font-size="13" fill="#1E293B" font-family="system-ui, -apple-system, sans-serif">10. Gobierno corporativo</text>
+      <rect x="288" y="381" width="270" height="18" rx="3" fill="#E2E8F0"/>
+      <rect x="288" y="381" width="81.0" height="18" rx="3" fill="#9B1C1C"/>
+      <text x="568" y="394" font-size="13" font-weight="600" fill="#0F172A" font-family="SFMono-Regular, Menlo, monospace">1.5/5</text>
+    </g>
+  <line x1="288" y1="28" x2="288" y2="416" stroke="#94A3B8" stroke-width="1"/>
+</svg>
+      <figcaption>Desglose de los 10 subcriterios Bull's Eye (escala 0–100). Cobertura oficial = 100% (10/10 subcriterios y 100/100 puntos evaluables). Fuente: elaboración propia con base en [E1]–[E12], [E17], [E28], [E32], [E33].</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subcriterio (Pilar)</th>
+            <th class="num">Puntaje</th>
+            <th class="num">Máx.</th>
+            <th>Evidencia verificada y justificación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Ventaja demostrable</strong> (Moat · ↑ ventaja)</td>
+            <td class="num">14.0</td>
+            <td class="num">15</td>
+            <td>Efecto red global con 3.64B DAP (+3% YoY), escala de datos y motores de recomendación/anuncios IA que impulsan +14% precio/anuncio [HECHO][E2].</td>
+          </tr>
+          <tr>
+            <td><strong>2. Márgenes y tendencia 4T</strong> (Moat · ↑ margen)</td>
+            <td class="num">6.5</td>
+            <td class="num">10</td>
+            <td>Margen operativo GAAP cayó de 41.3% (4T25) → 40.6% (1T26) → 30.9% (2T26) → 20.1% (3T26) por cargo AG $9.89B y mayor D&amp;A/R&amp;D; ex-cargo 3T fue 35.4%, aún debajo de 41% [HECHO][CÁLCULO][E1][E2][E5].</td>
+          </tr>
+          <tr>
+            <td><strong>3. Concentración &gt;25% y dependencias</strong> (Moat · ↓ conc.)</td>
+            <td class="num">7.5</td>
+            <td class="num">10</td>
+            <td>Base publicitaria atomizada en millones de anunciantes en 4 regiones [HECHO][E1] (cita textual &lt;10% del 10-K en tabla de huecos), pero con fuerte dependencia de ecosistemas móviles (Apple/Google), GPUs de IA y regulación UE/EE.UU. [HIPÓTESIS].</td>
+          </tr>
+          <tr>
+            <td><strong>4. Ingresos YoY / QoQ</strong> (Crecimiento · ↑ crec.)</td>
+            <td class="num">14.0</td>
+            <td class="num">15</td>
+            <td>Crecimiento acelerado en escala masiva: 3T26 +26% YoY ($64.60B), 9M26 +28.8% YoY, progresión secuencial $56.3B → $60.8B → $64.6B y guía 4T26 de $73–$76B [HECHO][E1][E2].</td>
+          </tr>
+          <tr>
+            <td><strong>5. Sorpresas EPS / ingresos 4T</strong> (Crecimiento · ↑ sorp.)</td>
+            <td class="num">7.5</td>
+            <td class="num">10</td>
+            <td>Superó consenso de ingresos en 4/4 últimos trimestres (+1.0% a +2.2%) y EPS ajustado en 3/4 (+8.4%, +9.6%, +28.9%), con 1 fallo en 2T26 (−13.9% por cargos legales y despidos) [HECHO][E32][E33].</td>
+          </tr>
+          <tr>
+            <td><strong>6. Guidance y cumplimiento</strong> (Crecimiento · ↑ cumpl.)</td>
+            <td class="num">10.5</td>
+            <td class="num">15</td>
+            <td>Cumplió o superó el techo de guía de ingresos 3/3 trimestres en 2026 [HECHO][E1][E2][E4]; penalizado porque elevó 3 veces la guía anual de CapEx ($115–135B → $135–145B) y gastos ($162–169B → $175–179B) [HECHO][E2][E4].</td>
+          </tr>
+          <tr>
+            <td><strong>7. Deuda/caja neta, vencimientos y cobertura</strong> (Salud · ↓ deuda, ↑ cob.)</td>
+            <td class="num">7.0</td>
+            <td class="num">10</td>
+            <td>Caja pro forma ($121.86B) cubre deuda senior ($108.75B) y vencimientos &lt;24m son mínimos ($2.75B en 2027, $1.50B en 2028) sin covenants financieros [HECHO][CÁLCULO][E1][E10]; penalizado por salto rápido de deuda, $14.38B preferentes, $31.17B arrendamientos y perspectiva Negativa de S&amp;P (AA−) [HECHO][E8][E9].</td>
+          </tr>
+          <tr>
+            <td><strong>8. Conversión a FCF</strong> (Salud · ↑ conv.)</td>
+            <td class="num">1.5</td>
+            <td class="num">5</td>
+            <td>OCF sólido ($133.09B TTM), pero CapEx de $107.96B TTM desplomó el FCF a $25.13B TTM (−$2.12B en 3T26) y FCF−SBC es negativo (−$1.82B); consenso proyecta FCF negativo en FY26–FY28 [HECHO][CÁLCULO][E1][E2][E23].</td>
+          </tr>
+          <tr>
+            <td><strong>9. ROCE/ROIC y CAGR ventas 3A</strong> (Salud · ↑ ambos)</td>
+            <td class="num">4.5</td>
+            <td class="num">5</td>
+            <td>ROCE TTM de 21.45% GAAP (24.67% ajustado ex-litigio) [CÁLCULO][E1][E5], ROIC reportado 34.46% [HECHO][E17] y CAGR de ingresos a 3 años (FY22–FY25) de 19.89% [CÁLCULO][E5][E17].</td>
+          </tr>
+          <tr>
+            <td><strong>10. Gobierno corporativo</strong> (Salud · ↑ calidad)</td>
+            <td class="num">1.5</td>
+            <td class="num">5</td>
+            <td>Mark Zuckerberg controla 60.6% del voto con 13.4% económico [HECHO][E28], pignora 12M acciones Clase B [HECHO][E28], aprobó Clase C sin voto ni cláusulas sunset por consentimiento escrito (hoy bajo litigio en Delaware) [HECHO][E7][E11] y suspendió recompras mientras SBC suma $26.94B TTM [HECHO][E1].</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>TOTAL BULL'S EYE (Moat 28.0/35 · Crec. 32.0/40 · Salud 14.5/25)</strong></td>
+            <td class="num"><strong>74.5</strong></td>
+            <td class="num"><strong>100</strong></td>
+            <td><strong>Dictamen A = BUENA</strong> (escala 65 a &lt;80) · Cobertura oficial: min(10/10, 100%) = 100% · Confianza: Alta [CÁLCULO].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Separación de foso vs. momentum fundamental y los 3 factores decisivos:</strong> El foso económico (28.0/35 = 80%) y el crecimiento comercial (32.0/40 = 80%) son de élite mundial, pero la salud financiera y asignación de capital (14.5/25 = 58%) arrastran el puntaje global a <strong>Buena (74.5)</strong>. Los tres factores que más pesan en este dictamen son: (1) la <strong>escala inigualable y aceleración de ingresos</strong> (+26% YoY sobre $241.6B TTM) de Family of Apps [HECHO][E1][E2]; (2) la <strong>compresión aguda del flujo de caja libre</strong> por la ola de CapEx de IA ($135–$145B en FY26) [HECHO][E2]; y (3) un <strong>gobierno corporativo de control absoluto</strong> que limita la protección al accionista minoritario en la asignación de capital [HECHO][E7][E28].</p>
+  </section>
+
+  <!-- FASE 4 -->
+  <section id="fase-4">
+    <h2>Fase 4 — Valoración → Dictamen B</h2>
+    <p><strong>Selección y comparabilidad de pares:</strong> Se eligen <strong>Alphabet Inc. (GOOGL)</strong> y <strong>Amazon.com, Inc. (AMZN)</strong> por ser los dos comparables más relevantes bajo US GAAP en escala mega-cap, dominio de publicidad digital y participación directa en el superciclo de gasto de capital en infraestructura de IA. <em>Limitaciones de comparabilidad declaradas:</em> Amazon combina publicidad y nube (AWS) con comercio minorista de menor margen operativo (13.09%), mientras que el P/E TTM de Alphabet (14.75x) y Amazon (21.37x) incluye ganancias no operativas por inversiones patrimoniales [HECHO][E18][E19].</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica (cierre 18-dic-2026)</th>
+            <th class="num">META (Meta Platforms)</th>
+            <th class="num">GOOGL (Alphabet)</th>
+            <th class="num">AMZN (Amazon)</th>
+            <th>Fuente / Nota</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Precio de cierre / Market Cap</td>
+            <td class="num">$712.46 / $1.82T*</td>
+            <td class="num">$282.49 / $3.45T</td>
+            <td class="num">$264.38 / $2.86T</td>
+            <td>*META Vía (a) básicas 2,556.24M = $1.821T (GF $1.85T) [HECHO][CÁLCULO][E1][E17][E36]</td>
+          </tr>
+          <tr>
+            <td>CAGR Ventas 3A (FY22–FY25)</td>
+            <td class="num"><strong>19.89%</strong></td>
+            <td class="num">12.51%</td>
+            <td class="num">11.73%</td>
+            <td>(FY25 / FY22)<sup>1/3</sup> − 1 [CÁLCULO][E5][E17][E18][E19]</td>
+          </tr>
+          <tr>
+            <td>P/E Forward / Crec. EPS 3A / <strong>PEG</strong></td>
+            <td class="num">21.92x / 12.63% / <strong>1.74</strong></td>
+            <td class="num">20.55x / 20.23% / <strong>1.02</strong></td>
+            <td class="num">26.71x / 25.12% / <strong>1.06</strong></td>
+            <td>Fórmula cerrada: P/E Fwd ÷ Crec. EPS 3A (SA/S&amp;P Global; PEG reporte SA: 1.13 / 1.18 / 1.10) [HECHO][CÁLCULO][E17][E18][E19]</td>
+          </tr>
+          <tr>
+            <td>Margen Operativo TTM</td>
+            <td class="num">32.85% (37.78% adj.)</td>
+            <td class="num">33.32%</td>
+            <td class="num">13.09%</td>
+            <td>META GAAP $79.38B / Adj. ex-AG $91.27B [HECHO][CÁLCULO][E1][E17][E18][E19]</td>
+          </tr>
+          <tr>
+            <td>ROCE / ROIC TTM</td>
+            <td class="num">21.45% / 34.46%</td>
+            <td class="num">18.07% / 28.73%</td>
+            <td class="num">10.59% / 13.06%</td>
+            <td>META ROCE GAAP calculado (24.67% adj.); ROIC y pares de SA [HECHO][CÁLCULO][E1][E17][E18][E19]</td>
+          </tr>
+          <tr>
+            <td>Distancia a máximo 52 semanas</td>
+            <td class="num">−8.64% ($779.82)</td>
+            <td class="num">−30.87% ($408.61)</td>
+            <td class="num">−7.93% ($287.16)</td>
+            <td>(Cierre / Máx 52s) − 1 [CÁLCULO][E36]</td>
+          </tr>
+          <tr>
+            <td>FCF Yield ajustado por SBC (Vía a)</td>
+            <td class="num"><strong>−0.10%</strong> (+0.09% std.)</td>
+            <td class="num">−0.31%</td>
+            <td class="num">−2.34%</td>
+            <td>(FCF TTM − SBC TTM) ÷ Market Cap; META Meta-FCF $25.13B − SBC $26.94B [CÁLCULO][E1][E17][E34][E35]</td>
+          </tr>
+          <tr>
+            <td>EV / EBITDA TTM</td>
+            <td class="num">15.69x (17.47x GAAP)</td>
+            <td class="num">18.10x</td>
+            <td class="num">16.60x</td>
+            <td>META Vía ii (EV PF $1,822.49B ÷ EBITDA Adj. $116.19B / GAAP $104.30B); pares SA [HECHO][CÁLCULO][E1][E17][E18][E19]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Ranking relativo de los 3 comparables:</strong> (1) <strong>Alphabet (GOOGL)</strong> lidera en relación calidad-precio actual (P/E Forward 20.55x, PEG calculado 1.02, caja neta de +$114.77B y −30.87% debajo de su máximo); (2) <strong>Meta (META)</strong> sobresale en crecimiento de ventas (19.89% CAGR) y rentabilidad operativa (ROIC 34.46%), pero cotiza a un PEG calculado superior (1.74) y FCF−SBC negativo; (3) <strong>Amazon (AMZN)</strong> presenta el mayor múltiplo P/E Forward (26.71x) y el mayor consumo de caja (−$46.89B FCF TTM) por su despliegue de CapEx de $215.19B [CÁLCULO][E17][E18][E19][E36].</p>
+
+    <h3>Consistencia SBC, Puente EV completo y Regla ASC 842</h3>
+    <p><strong>Vía SBC elegida (anti doble conteo):</strong> Se declara explícitamente la <strong>Vía (a)</strong>: se trata la compensación en acciones (<em>SBC</em>, $26,943M TTM [HECHO][E1][E5]) como gasto económico real (ya deducido en el EBIT y restado del FCF en FCF Yield) y se utiliza la base de <strong>acciones actuales/básicas en circulación al 16 de octubre de 2026 (2,556.24M)</strong> [HECHO][E1] para la capitalización de mercado del puente EV y para derivar el valor por acción en todos los métodos, evitando descontar doblemente la dilución por RSUs.</p>
+    <p><strong>Regla ASC 842 (sin mezcla):</strong> Se declara la <strong>Vía (ii)</strong>: el Valor Empresa (<em>EV</em>) excluye los pasivos por arrendamiento operativo ($31,173M) e incluye únicamente deuda financiera, emparejándolo con el <strong>EBITDA GAAP / Ajustado</strong> (que ya descuenta el gasto por arrendamiento operativo). Se reporta también el EV de la Vía (i) con fines informativos, pero no se calcula EV/EBITDAR porque el costo de arrendamiento operativo TTM es [NO DISPONIBLE] en el texto abierto del 10-Q. Los pasivos por arrendamiento financiero no se desglosan por separado en la carátula del balance (se declara [NO DISPONIBLE]; el activo ROU de arrendamientos financieros en PP&amp;E es $11,704M [HECHO][E1]).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente del Puente EV ($M)</th>
+            <th class="num">Reportado 3T 2026 (30-sep)</th>
+            <th class="num">Pro Forma Post-Nov 2026*</th>
+            <th>Base y trazabilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Market Cap (Vía a: 2,556.24M acc. × $712.46)</strong></td>
+            <td class="num">$1,821,220</td>
+            <td class="num">$1,821,220</td>
+            <td>Acciones Clase A + B al 16-oct-2026 × cierre 18-dic-2026 [CÁLCULO][E1][E36]</td>
+          </tr>
+          <tr>
+            <td>(+) Deuda financiera total (depurada de arrend. op.)</td>
+            <td class="num">$83,669</td>
+            <td class="num">$108,749</td>
+            <td>3T26: ST $2,747M + LT $80,922M; PF suma $15B USD + $10.08B EUR (€9B @ 1.12) [HECHO][CÁLCULO][E1][E9][E10]</td>
+          </tr>
+          <tr>
+            <td>(+) Acciones preferentes (METAM 6.50% Serie A)</td>
+            <td class="num">$0</td>
+            <td class="num">$14,375</td>
+            <td>287.5M depositary shares × $50 valor de liquidación (oct–nov 2026) [HECHO][E8]</td>
+          </tr>
+          <tr>
+            <td>(+) Interés no controlante (NCI) y otros pasivos deuda</td>
+            <td class="num">$0</td>
+            <td class="num">$0</td>
+            <td>Sin NCI reportado en balance 3T 2026 [HECHO][E1]</td>
+          </tr>
+          <tr>
+            <td>(−) Efectivo, equivalentes e inversiones corto plazo</td>
+            <td class="num">($82,449)</td>
+            <td class="num">($121,856)</td>
+            <td>3T26: $11,222M caja + $71,227M valores; PF suma ingresos netos METAM + notas [HECHO][CÁLCULO][E1][E8][E9][E10]</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>(=) Enterprise Value — Vía (ii) [Base Múltiplos y DCF]</strong></td>
+            <td class="num"><strong>$1,822,440</strong></td>
+            <td class="num"><strong>$1,822,488</strong></td>
+            <td>Deuda neta + Preferentes PF = <strong>+$1,268M</strong> ($1.27B) [CÁLCULO][E1][E8][E9][E10]</td>
+          </tr>
+          <tr>
+            <td>(+) Pasivos por arrendamiento operativo (ASC 842)</td>
+            <td class="num">$31,173</td>
+            <td class="num">$31,173</td>
+            <td>Corto plazo $2,522M + Largo plazo $28,651M [HECHO][E1]</td>
+          </tr>
+          <tr>
+            <td>(=) Enterprise Value — Vía (i) [Solo informativo]</td>
+            <td class="num">$1,853,613</td>
+            <td class="num">$1,853,661</td>
+            <td>No se divide entre EBITDA para evitar mezcla ASC 842 [CÁLCULO][E1]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-sm">*Nota: El puente Pro Forma excluye la venta forward de 46M acciones Clase A (~$28.65B, liquidación ≤ nov 2027), que permanece fuera de balance hasta su liquidación física o en efectivo [HECHO][E9].</p>
+
+    <h3>WACC, Valoración Multimétodo y Reverse DCF</h3>
+    <p><strong>Costo promedio ponderado de capital (WACC):</strong> Con tasa libre de riesgo <em>R<sub>f</sub></em> = <strong>4.99%</strong> (UST 10Y al 17-dic-2026 [HECHO][E13]), prima de riesgo de mercado <em>ERP</em> = <strong>4.51%</strong> (Damodaran al 13-mar-2026 [HECHO][E21]) y Beta de 5 años = <strong>1.26</strong> [HECHO][E17], el costo del capital propio es <em>K<sub>e</sub></em> = 4.99% + 1.26 × 4.51% = <strong>10.67%</strong> [CÁLCULO]. Para el costo marginal de deuda <em>K<sub>d</sub></em> (jerarquía nivel 1: emisión propia vigente en USD), se toma el rendimiento de colocación del tramo a 10 años de Meta ($4.0B al <strong>6.550%</strong> con vencimiento 2036, emitido el 3 de noviembre de 2026 [HECHO][E9]). Aplicando el escudo fiscal una sola vez con tasa impositiva normalizada <em>t</em> = <strong>17.0%</strong> (tasa 3T26 ex-litigio y techo de guía 4T26 [HECHO][E2]), resulta <em>K<sub>d</sub></em>·(1−<em>t</em>) = <strong>5.44%</strong> [CÁLCULO]. Con pesos de mercado Pro Forma (<em>E</em> = 93.67%, <em>D</em> incl. preferentes = 6.33%), el <strong>WACC es 10.34%</strong> (10.35% si se separa la preferente no deducible al 6.50%) [CÁLCULO].</p>
+
+    <figure>
+      <div class="fig-title">Divergencia estructural: el DCF post-SBC ($469–$592) queda por debajo de los múltiplos contables ($636–$782) y del precio ($712)</div>
+      <svg viewBox="0 0 680 335" width="100%" role="img" aria-label="Comparativa de rangos de valoración frente al precio de referencia de $712.46 y precio techo de $450.67">
+  
+    <line x1="245.0" y1="42" x2="245.0" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="245.0" y="290" text-anchor="middle" font-size="13" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$300</text>
+    <line x1="315.0" y1="42" x2="315.0" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="315.0" y="290" text-anchor="middle" font-size="13" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$400</text>
+    <line x1="385.0" y1="42" x2="385.0" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="385.0" y="290" text-anchor="middle" font-size="13" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$500</text>
+    <line x1="455.0" y1="42" x2="455.0" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="455.0" y="290" text-anchor="middle" font-size="13" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$600</text>
+    <line x1="525.0" y1="42" x2="525.0" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="525.0" y="290" text-anchor="middle" font-size="13" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$700</text>
+    <line x1="595.0" y1="42" x2="595.0" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="595.0" y="290" text-anchor="middle" font-size="13" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$800</text>
+  
+    <g class="bar-row">
+      <title>DCF post-SBC (Vía a) — Conservador: $468.79 a $591.60 (centro $530.20)</title>
+      <text x="200" y="76" text-anchor="end" font-size="13" fill="#0F172A" font-family="system-ui, sans-serif">DCF post-SBC (Vía a) — Conservador</text>
+      <rect x="363.2" y="62" width="86.0" height="20" rx="3" fill="#0F2440" opacity="0.88"/>
+      <circle cx="406.1" cy="72" r="4.5" fill="#FFFFFF" stroke="#0F2440" stroke-width="2"/>
+      <text x="363.2" y="56" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$469</text>
+      <text x="449.1" y="56" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$592</text>
+    </g>
+    <g class="bar-row">
+      <title>P/E Forward (18x–22x FY27E EPS): $640.08 a $782.32 (centro $711.20)</title>
+      <text x="200" y="128" text-anchor="end" font-size="13" fill="#0F172A" font-family="system-ui, sans-serif">P/E Forward (18x–22x FY27E EPS)</text>
+      <rect x="483.1" y="114" width="99.6" height="20" rx="3" fill="#475569" opacity="0.88"/>
+      <circle cx="532.8" cy="124" r="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+      <text x="483.1" y="108" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$640</text>
+      <text x="582.6" y="108" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$782</text>
+    </g>
+    <g class="bar-row">
+      <title>EV/EBITDA Vía ii (14x–17x Adj.): $635.85 a $772.21 (centro $704.03)</title>
+      <text x="200" y="180" text-anchor="end" font-size="13" fill="#0F172A" font-family="system-ui, sans-serif">EV/EBITDA Vía ii (14x–17x Adj.)</text>
+      <rect x="480.1" y="166" width="95.5" height="20" rx="3" fill="#64748B" opacity="0.88"/>
+      <circle cx="527.8" cy="176" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+      <text x="480.1" y="160" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$636</text>
+      <text x="575.5" y="160" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$772</text>
+    </g>
+    <g class="bar-row">
+      <title>Escenarios DCF (Bear a Bull): $289.28 a $754.38 (centro $523.33)</title>
+      <text x="200" y="232" text-anchor="end" font-size="13" fill="#0F172A" font-family="system-ui, sans-serif">Escenarios DCF (Bear a Bull)</text>
+      <rect x="237.5" y="218" width="325.6" height="20" rx="3" fill="#9A742B" opacity="0.88"/>
+      <circle cx="401.3" cy="228" r="4.5" fill="#FFFFFF" stroke="#9A742B" stroke-width="2"/>
+      <text x="237.5" y="212" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$289</text>
+      <text x="563.1" y="212" text-anchor="middle" font-size="12" fill="#334155" font-family="SFMono-Regular, Menlo, monospace">$754</text>
+    </g>
+  <line x1="350.5" y1="36" x2="350.5" y2="272" stroke="#166534" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="350.5" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" font-family="SFMono-Regular, Menlo, monospace">Techo $450.67</text>
+  <line x1="406.1" y1="36" x2="406.1" y2="272" stroke="#0F2440" stroke-width="2" stroke-dasharray="3,3"/>
+  <text x="406.1" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#0F2440" font-family="SFMono-Regular, Menlo, monospace">Central $530.20</text>
+  <line x1="533.7" y1="36" x2="533.7" y2="272" stroke="#991B1B" stroke-width="2.5"/>
+  <text x="533.7" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B" font-family="SFMono-Regular, Menlo, monospace">Cierre $712.46</text>
+</svg>
+      <figcaption>Rangos justos por método en USD por acción (base 2,556.24M acciones Vía a). Intersección completa vacía ⇒ manda el método más conservador (DCF: valor central $530.20, precio techo $450.67). Fuente: cálculos propios [CÁLCULO] sobre [E1], [E9], [E13], [E17], [E20], [E21], [E23], [E36].</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Método de Valoración</th>
+            <th class="num">Rango Justo ($/acc)</th>
+            <th class="num">Punto Medio</th>
+            <th>Supuestos explícitos y justificación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. DCF a 5 años (post-SBC, Vía a)</strong><br><em>[Método más conservador]</em></td>
+            <td class="num"><strong>$468.79 – $591.60</strong></td>
+            <td class="num"><strong>$530.20</strong></td>
+            <td>Caso Base: ingresos FY27E $313.3B (+22%) desacelerando a +8% en FY31E ($487.9B); margen EBIT (post-SBC) 33.5%→37.5%; D&amp;A $42B→$92B; CapEx $190B→$115B (CapEx mantenimiento [ESTIMACIÓN] ≈ D&amp;A); FCFF 5A: −$61.5B, −$1.4B, +$54.5B, +$95.4B, +$128.5B; WACC 10.34% (±50 pb) y <em>g</em> terminal 3.5%–4.0% (ROIC incremental 22%). Base puntual: $523.33 [CÁLCULO][ESTIMACIÓN].</td>
+          </tr>
+          <tr>
+            <td><strong>2. Múltiplo P/E Forward</strong></td>
+            <td class="num">$640.08 – $782.32</td>
+            <td class="num">$711.20</td>
+            <td>18.0x–22.0x sobre EPS normalizado consenso FY27E de $35.56 [HECHO][E20] (media histórica NTM 5A ~21x [HECHO][E23], ajustada por UST 10Y en 4.99%) [CÁLCULO][ESTIMACIÓN].</td>
+          </tr>
+          <tr>
+            <td><strong>3. EV / EBITDA Vía (ii)</strong></td>
+            <td class="num">$635.85 – $772.21</td>
+            <td class="num">$704.03</td>
+            <td>14.0x–17.0x sobre EBITDA TTM ajustado ex-litigio ($116.19B), menos deuda neta + preferentes PF ($1.27B), dividido entre 2,556.24M acciones [CÁLCULO][ESTIMACIÓN][E1][E17].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Regla de combinación y explicación de la divergencia:</strong> La intersección simultánea de los 3 métodos es <strong>vacía</strong> (el techo del DCF en $591.60 no alcanza el piso de P/E en $640.08 ni EV/EBITDA en $635.85). La divergencia es económica y real: los múltiplos contables capitalizan utilidades (EPS y EBITDA) que todavía no reflejan la salida inmediata de caja de <strong>~$330B–$355B en CapEx combinado entre FY26 y FY27</strong>, mientras que el DCF penaliza el FCFF negativo de 2027–2028 a un WACC de 10.34% [CÁLCULO][HIPÓTESIS]. Aplicando estrictamente la regla de no intersección, el <strong>valor justo central</strong> corresponde al punto medio del método más conservador (DCF): <strong>$530.20</strong> [CÁLCULO].</p>
+    <p><strong>Escenarios DCF (sin probabilidades inventadas):</strong> <em>Bear</em> (crecimiento 2027–31 de 16%→5%, margen 30%→32%, WACC 10.84%, <em>g</em> 3.0%): <strong>$289.28</strong>; <em>Base</em> (WACC 10.34%, <em>g</em> 3.75%): <strong>$523.33</strong>; <em>Bull</em> (crecimiento 25%→10%, margen 35.5%→40.5%, CapEx normaliza antes, WACC 9.84%, <em>g</em> 4.0%): <strong>$754.38</strong> [CÁLCULO][ESTIMACIÓN].</p>
+    <p><strong>Expectativas implícitas (Reverse DCF):</strong> Al cierre de $712.46 (EV PF $1,822.49B), con WACC 10.34% y <em>g</em> 3.75%, el mercado está descontando un flujo de caja libre terminal en FY32 de <strong>$182.8B</strong> (+39.9% sobre nuestro Caso Base de $130.7B), lo que exige sostener un <strong>CAGR de ingresos de ~18.1% anual durante 6 años consecutivos</strong> (hasta ~$698.6B en FY32) manteniendo un margen operativo del 38% [CÁLCULO][ESTIMACIÓN].</p>
+    <p><strong>Cálculo del Margen de Seguridad y Dictamen B:</strong> MoS = ($530.20 − $712.46) ÷ $530.20 = <strong>−34.38%</strong> [CÁLCULO]. Dado que MoS ≤ −25%, corresponde <strong>Dictamen B = Evitar</strong> (cobertura 3/3 = 100%, confianza <strong>Media</strong> por la divergencia entre flujos descontados y múltiplos contables).</p>
+  </section>
+
+  <!-- FASE 5 -->
+  <section id="fase-5">
+    <h2>Fase 5 — Riesgos, alertas contables y auditoría de notas (modo escéptico)</h2>
+    <p>Bajo una lectura forense de los reportes 10-Q del 3T 2026 y las emisiones de capital del 4T 2026, el perfil de riesgo de Meta ha mutado: de ser una máquina de recompras con caja excedente a un hiperescalador fuertemente comprometido con infraestructura de IA y frentes legales multimillonarios.</p>
+
+    <figure>
+      <div class="fig-title">El gasto de capital superó al flujo operativo en 3T 2026 y llevará el FCF anual a terreno negativo por primera vez</div>
+      <svg viewBox="0 0 680 322" width="100%" role="img" aria-label="Evolución de flujo operativo, CapEx total y flujo de caja libre de Meta FY2024 a FY2026E">
+  <rect x="80" y="10" width="12" height="12" rx="2" fill="#0F2440"/><text x="98" y="21" font-size="12" fill="#1E293B" font-family="system-ui, sans-serif">Flujo Operativo (OCF)</text>
+  <rect x="255" y="10" width="12" height="12" rx="2" fill="#9A742B"/><text x="273" y="21" font-size="12" fill="#1E293B" font-family="system-ui, sans-serif">CapEx Total (incl. arrend. fin.)</text>
+  <rect x="480" y="10" width="12" height="12" rx="2" fill="#166534"/><text x="498" y="21" font-size="12" fill="#1E293B" font-family="system-ui, sans-serif">FCF Positivo / Negativo</text>
+  
+    <line x1="72" y1="260.0" x2="640" y2="260.0" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="64" y="264.0" text-anchor="end" font-size="12" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$-20B</text>
+    <line x1="72" y1="235.6" x2="640" y2="235.6" stroke="#64748B" stroke-width="1.5"/>
+    <text x="64" y="239.6" text-anchor="end" font-size="12" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$0B</text>
+    <line x1="72" y1="186.7" x2="640" y2="186.7" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="64" y="190.7" text-anchor="end" font-size="12" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$40B</text>
+    <line x1="72" y1="137.8" x2="640" y2="137.8" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="64" y="141.8" text-anchor="end" font-size="12" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$80B</text>
+    <line x1="72" y1="88.9" x2="640" y2="88.9" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="64" y="92.9" text-anchor="end" font-size="12" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$120B</text>
+    <line x1="72" y1="40.0" x2="640" y2="40.0" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="64" y="44.0" text-anchor="end" font-size="12" fill="#475569" font-family="SFMono-Regular, Menlo, monospace">$160B</text>
+  
+    <g class="bar-row">
+      <title>FY 2024: OCF $91.3B, CapEx total $39.2B, FCF $52.1B</title>
+      <rect x="110" y="124.0" width="26" height="111.6" rx="2" fill="#0F2440"/>
+      <text x="123" y="119.0" text-anchor="middle" font-size="12" fill="#0F2440" font-family="SFMono-Regular, Menlo, monospace">91</text>
+      <rect x="140" y="187.6" width="26" height="47.9" rx="2" fill="#9A742B"/>
+      <text x="153" y="182.6" text-anchor="middle" font-size="12" fill="#78561A" font-family="SFMono-Regular, Menlo, monospace">39</text>
+      <rect x="170" y="171.9" width="26" height="63.7" rx="2" fill="#166534"/>
+      <text x="183" y="165.9" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" font-family="SFMono-Regular, Menlo, monospace">52.1</text>
+      <text x="153" y="294" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="system-ui, sans-serif">FY 2024</text>
+    </g>
+    <g class="bar-row">
+      <title>FY 2025: OCF $115.8B, CapEx total $72.2B, FCF $43.6B</title>
+      <rect x="245" y="94.0" width="26" height="141.5" rx="2" fill="#0F2440"/>
+      <text x="258" y="89.0" text-anchor="middle" font-size="12" fill="#0F2440" font-family="SFMono-Regular, Menlo, monospace">116</text>
+      <rect x="275" y="147.3" width="26" height="88.2" rx="2" fill="#9A742B"/>
+      <text x="288" y="142.3" text-anchor="middle" font-size="12" fill="#78561A" font-family="SFMono-Regular, Menlo, monospace">72</text>
+      <rect x="305" y="182.3" width="26" height="53.3" rx="2" fill="#166534"/>
+      <text x="318" y="176.3" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" font-family="SFMono-Regular, Menlo, monospace">43.6</text>
+      <text x="288" y="294" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="system-ui, sans-serif">FY 2025</text>
+    </g>
+    <g class="bar-row">
+      <title>TTM 3T26: OCF $133.1B, CapEx total $108.0B, FCF $25.1B</title>
+      <rect x="380" y="72.9" width="26" height="162.7" rx="2" fill="#0F2440"/>
+      <text x="393" y="67.9" text-anchor="middle" font-size="12" fill="#0F2440" font-family="SFMono-Regular, Menlo, monospace">133</text>
+      <rect x="410" y="103.6" width="26" height="132.0" rx="2" fill="#9A742B"/>
+      <text x="423" y="98.6" text-anchor="middle" font-size="12" fill="#78561A" font-family="SFMono-Regular, Menlo, monospace">108</text>
+      <rect x="440" y="204.9" width="26" height="30.7" rx="2" fill="#166534"/>
+      <text x="453" y="198.9" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" font-family="SFMono-Regular, Menlo, monospace">25.1</text>
+      <text x="423" y="294" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="system-ui, sans-serif">TTM 3T26</text>
+    </g>
+    <g class="bar-row">
+      <title>FY 2026E*: OCF $130.4B, CapEx total $140.0B, FCF $-9.6B</title>
+      <rect x="515" y="76.2" width="26" height="159.4" rx="2" fill="#0F2440"/>
+      <text x="528" y="71.2" text-anchor="middle" font-size="12" fill="#0F2440" font-family="SFMono-Regular, Menlo, monospace">130</text>
+      <rect x="545" y="64.4" width="26" height="171.1" rx="2" fill="#9A742B"/>
+      <text x="558" y="59.4" text-anchor="middle" font-size="12" fill="#78561A" font-family="SFMono-Regular, Menlo, monospace">140</text>
+      <rect x="575" y="235.6" width="26" height="11.7" rx="2" fill="#991B1B"/>
+      <text x="588" y="261.3" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B" font-family="SFMono-Regular, Menlo, monospace">-9.6</text>
+      <text x="558" y="294" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="system-ui, sans-serif">FY 2026E*</text>
+    </g>
+</svg>
+      <figcaption>Flujo Operativo (OCF), CapEx total (incluyendo pagos de principal de arrendamientos financieros) y FCF en miles de millones de USD. *FY26E utiliza punto medio de guía CapEx ($140B) [E2] y FCF consenso (−$9.64B) [E20]. Fuente: [E1], [E2], [E5], [E20].</figcaption>
+    </figure>
+
+    <h3>Riesgos estructurales, regulatorios e internos con evidencia</h3>
+    <ul>
+      <li><strong>Descalce masivo de compromisos de IA (Estructural):</strong> Meta acumuló <strong>$454.52B en obligaciones de compra no cancelables</strong> más <strong>$355.73B en arrendamientos no iniciados</strong> al 30 de septiembre de 2026 (más de $810B combinados) [HECHO][E1]. El consenso suele mirar solo el CapEx anual de $135–$145B, subestimando la rigidez plurianual de estos contratos; se confirmaría destrucción de valor si el ROIC cae por debajo de 15% o si los ingresos de publicidad desaceleran por debajo de +12% YoY en 2027 [HIPÓTESIS].</li>
+      <li><strong>Pasivos legales y antimonopolio crecientes (Regulatorio):</strong> Al acuerdo de hasta <strong>$18.59B con 52 fiscales estatales</strong> ($9.89B cargados en 3T26) se suman una sanción civil de <strong>$25B en Nuevo México</strong> (21-oct-2026, en apelación), el aviso fiscal del IRS por <strong>$15.89B</strong> (2017–2019), la apelación de la FTC (ene-2026) y multas europeas (DMA €200M, Marketplace €798M, GDPR €1.2B, España €542M) [HECHO][E1][E2]. Se confirmaría mayor daño si las reservas legales en balance ($19.88B totales al 3T26) requieren nuevos cargos extraordinarios &gt;$5B en 2027 [HIPÓTESIS].</li>
+      <li><strong>Erosión del accionista minoritario y estructura de capital (Interno):</strong> En menos de 30 días tras el 3T 2026, Meta anunció acciones Clase C sin voto (hoy suspendidas por litigio en Delaware hasta juicio el 19-abr-2027), emitió $14.38B en preferentes convertibles al 6.50%, $25.08B en bonos senior (USD+EUR) y pactó la venta forward de 46M de acciones a $625 (~$28.65B) mientras las recompras de acciones fueron $0 en 9M 2026 [HECHO][E1][E7][E8][E9][E10][E11].</li>
+    </ul>
+
+    <h3>Semáforo de banderas rojas</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bandera roja evaluada</th>
+            <th>Estado</th>
+            <th>Evidencia verificada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Compresión de margen operativo</td>
+            <td><span class="badge badge-warn">CONFIRMADA (MEDIA)</span></td>
+            <td>Margen GAAP cayó de 41.3% (4T25) a 20.1% (3T26); incluso ex-litigio bajó a 35.4% por mayor D&amp;A (+44% YoY) y R&amp;D [HECHO][CÁLCULO][E1][E2].</td>
+          </tr>
+          <tr>
+            <td>CapEx subiendo con desaceleración</td>
+            <td><span class="badge badge-neutral">INDICIO</span></td>
+            <td>Ingresos aún crecen fuerte (+26% YoY), pero el CapEx crece mucho más rápido (+80% YoY en 3T26) y llevó el FCF a −$2.12B [HECHO][E1][E2].</td>
+          </tr>
+          <tr>
+            <td>Ventas de insiders no programadas</td>
+            <td><span class="badge badge-warn">INDICIO (MENOR)</span></td>
+            <td>94.9% ($242.9M) de ventas 12M fueron bajo planes Rule 10b5-1; única venta discrecional no-10b5-1: director Marc Andreessen ($13.0M / 21,377 acc.); cero compras abiertas [HECHO][E28].</td>
+          </tr>
+          <tr>
+            <td>Cuentas por cobrar creciendo sobre ventas</td>
+            <td><span class="badge badge-ok">SIN EVIDENCIA</span></td>
+            <td>Cuentas por cobrar +14.9% en 9M26 ($22.72B vs. $19.77B YE25), por debajo del crecimiento de ventas (+28.8% YoY) [HECHO][CÁLCULO][E1].</td>
+          </tr>
+          <tr>
+            <td>Brecha utilidad vs. FCF por SBC y CapEx</td>
+            <td><span class="badge badge-warn">CONFIRMADA (MEDIA)</span></td>
+            <td>Utilidad neta TTM $75.25B vs. FCF Meta $25.13B y FCF−SBC −$1.82B (SBC TTM = $26.94B, 11.2% de ventas) [HECHO][CÁLCULO][E1][E5].</td>
+          </tr>
+          <tr>
+            <td>Deuda neta/EBITDA y vencimientos &lt;24m</td>
+            <td><span class="badge badge-ok">SIN EVIDENCIA (ALTA)</span></td>
+            <td>Caja PF ($121.86B) supera deuda senior ($108.75B); vencimientos 2027–2028 ($4.25B) ampliamente cubiertos y sin covenants [HECHO][CÁLCULO][E1][E10].</td>
+          </tr>
+          <tr>
+            <td>Cambio de auditor / CFO / Restatement / Going concern</td>
+            <td><span class="badge badge-ok">SIN EVIDENCIA</span></td>
+            <td>Auditor sigue siendo Ernst &amp; Young LLP (PCAOB 42) y CFO Susan Li en funciones; sin restatements ni dudas de negocio en marcha [HECHO][E1][E10].</td>
+          </tr>
+          <tr>
+            <td>Capitalización agresiva / cambio vida útil</td>
+            <td><span class="badge badge-neutral">INDICIO</span></td>
+            <td>Vida útil de servidores/redes en 5–5.5 años (extendida a 5.5 años en 2025) y $21.11B en PP&amp;E no pagado en cuentas por pagar/devengados en 9M26 [HECHO][E1][E6].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Efecto en dictámenes:</strong> No existe ninguna bandera roja confirmada de severidad alta de las cuatro causales taxativas (<em>restatement, going concern,</em> cambio sin explicar de auditor/CFO o vencimientos &lt;24 meses sin refinanciar), por lo que Dictamen A no sufre tope máximo y aplica la rama de MoS exigido de <strong>15%</strong> [HECHO][CÁLCULO].</p>
+
+    <h3>Checklist obligatorio de notas al 10-Q 3T 2026 y 10-K FY 2025</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rubro obligatorio</th>
+            <th>Nota consultada y hallazgo verificado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(i) Obligaciones de compra y compromisos CapEx</td>
+            <td><strong>Nota 10 (10-Q 3T26):</strong> $454.52B no cancelables ($45.85B resto 2026; $121.41B en 2027), más hasta $14.72B contingentes en nube y $10.80B en efectivo restringido en escrow [HECHO][E1].</td>
+          </tr>
+          <tr>
+            <td>(ii) Fuera de balance y arrendamientos no iniciados</td>
+            <td><strong>Notas 5 y 10 (10-Q 3T26):</strong> ~$355.73B en arrendamientos no iniciados (2026–2036, plazos &gt;1–30 años) y exposición máxima de $68,404M en VIEs de centros de datos (20% participación en Louisiana y Texas, incl. $41.49B de garantía de valor residual) [HECHO][E1].</td>
+          </tr>
+          <tr>
+            <td>(iii) Litigios y contingencias materiales</td>
+            <td><strong>Notas 10 y 12 (10-Q 3T26):</strong> Acuerdo 52 fiscales estatales hasta $18.59B ($9.89B cargo 3T26); sanción Nuevo México $25B (apelación); aviso IRS $15.89B; beneficios fiscales no reconocidos $20.82B; apelaciones FTC y UE [HECHO][E1][E2].</td>
+          </tr>
+          <tr>
+            <td>(iv) Dilución potencial y SBC</td>
+            <td><strong>Nota 11 (10-Q 3T26) + 8-K/424B5:</strong> 134.47M RSUs sin consolidar; $75.59B en SBC no reconocido (~3 años); 19.58M–23.00M acciones por conversión obligatoria METAM (ago 2029); 46M acciones en venta forward (≤nov 2027); Clase C en pausa judicial [HECHO][E1][E8][E9][E11].</td>
+          </tr>
+          <tr>
+            <td>(v) CapEx total/mantenimiento y vida útil</td>
+            <td><strong>Nota 6 (10-Q 3T26) y 10-K FY25:</strong> CapEx total TTM $107.96B ($104.44B PP&amp;E + $3.52B arrend. fin.); CapEx de mantenimiento [NO DISPONIBLE] en reportes (se estima vía D&amp;A $24.92B TTM [ESTIMACIÓN]); vida útil de servidores/red 5–5.5 años (extendida a 5.5 años en 2025) [HECHO][E1][E6].</td>
+          </tr>
+          <tr>
+            <td>(vi) Deuda por vencimiento &lt;24m y covenants</td>
+            <td><strong>Nota 9 (10-Q 3T26) + 424B5 Nov-26:</strong> Vencimientos 2027 = $2,750M, 2028 = $1,500M (resto 2026 = $0; 2029–2065 = $104.83B incl. emisiones nov-26). Sin covenants financieros en notas senior [HECHO][E1][E9][E10].</td>
+          </tr>
+          <tr>
+            <td>(vii) Concentración de clientes y contratos</td>
+            <td><strong>10-Q 3T26 / 10-K FY25:</strong> Sin hallazgo de cliente &gt;25% en notas revisadas del 10-Q 3T26; la frase exacta «ningún cliente ≥10%» del 10-K FY25 quedó en sección truncada y se declara en tabla de huecos [NO VERIFICABLE].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Earnings Quality (Calidad del beneficio — juicio cualitativo): MEDIA.</strong> A favor: los devengos (<em>accruals</em> = utilidad neta − flujo operativo) son fuertemente negativos (−$57.84B TTM; OCF/Utilidad Neta = 1.77x [CÁLCULO][E1][E5]), confirmando que las ventas publicitarias se cobran en efectivo de inmediato. En contra: la utilidad ajustada excluye partidas legales recurrentes ($11.89B en 9M26), el 1T26 incluyó un beneficio fiscal único de $8.03B (CAMT), la SBC equivale al 35.8% de la utilidad neta TTM y el 3T26 mostró $21.11B en compras de PP&amp;E aún pendientes en cuentas por pagar [HECHO][CÁLCULO][E1][E4]. <em>Efecto:</em> refuerza la penalización en Salud Financiera (Fase 3) y justifica usar DCF post-SBC (Vía a) en lugar de múltiplos sobre utilidad ajustada (Fase 4).</p>
+    <p><strong>Prueba de estrés:</strong> Cadena causal de severidad <strong>Alta</strong> → <em>Desaceleración de anuncios (−10 pp en crecimiento de ingresos 2027) + rigidez de compromisos de IA ($121.4B exigibles en 2027)</em> → variable transmisora: margen operativo (−500 pb) y FCFF (profundizando déficit 2027 de −$61.5B hacia ~−$85B) → pérdida potencial de calificación AA− y nueva dilución accionaria [ESTIMACIÓN][HIPÓTESIS][E1].</p>
+  </section>
+
+  <!-- FASE 6 -->
+  <section id="fase-6">
+    <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+    <p>Con fuente fechada al cierre oficial del viernes <strong>18 de diciembre de 2026 (16:00 ET)</strong> [HECHO][E24][E25][E36], la estructura técnica de META es claramente alcista tras rebotar +27.03% en las últimas 4 semanas desde el cierre semanal de $560.84 (20-nov-2026) [CÁLCULO][E36].</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador Técnico (18-dic-2026)</th>
+            <th class="num">Valor verificado</th>
+            <th>Lectura técnica y fuente fechada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cierre oficial / Rango día / Máx-Mín 52s</td>
+            <td class="num">$712.46</td>
+            <td>Día: $706.70–$716.38 (+1.23%) · 52s: $520.26–$779.82 (−8.64% del máximo) [HECHO][E36]</td>
+          </tr>
+          <tr>
+            <td>Tendencia SMA 50 / SMA 200 (diario)</td>
+            <td class="num">$649.70 / $628.06</td>
+            <td><strong>Alineación alcista intacta:</strong> Precio (+9.66%) &gt; SMA 50 (+3.45%) &gt; SMA 200 [HECHO][CÁLCULO][E24][E17]</td>
+          </tr>
+          <tr>
+            <td>RSI (14) / MACD (12, 26) / ATR (14)</td>
+            <td class="num">64.84 / 15.55 / $25.59</td>
+            <td>Impulso fuerte sin sobrecompra extrema (&lt;70); volatilidad diaria 3.59% [HECHO][E24][E25]</td>
+          </tr>
+          <tr>
+            <td>Volumen sesión vs. promedios</td>
+            <td class="num">19.70M acc.</td>
+            <td>1.24x media 20D (15.89M) y 1.03x media 50D (19.15M); sin ruptura de soporte [HECHO][CÁLCULO][E24][E36]</td>
+          </tr>
+          <tr>
+            <td>Soportes / Resistencias clave</td>
+            <td class="num">S: $690 / $650 / $628<br>R: $716 / $752 / $780</td>
+            <td>Pivote clásico $701.25; soportes en S1 ($690.05), SMA 50 ($649.70) y SMA 200 ($628.06) [HECHO][E24][E25]</td>
+          </tr>
+          <tr>
+            <td>Fuerza relativa vs. S&amp;P 500 (.INX) y XLC</td>
+            <td class="num">1M: +21.4 pp / +13.1 pp<br>1Y: +1.3 pp / +10.3 pp</td>
+            <td><strong>Positiva en los 5 horizontes</strong> (1M, 3M +11.6 pp, 6M +26.1 pp, YTD +1.3 pp, 1Y +1.3 pp vs. S&amp;P 500) [CÁLCULO][E36]</td>
+          </tr>
+          <tr>
+            <td>Short Interest (FINRA 30-nov-2026)</td>
+            <td class="num">59.31M (2.68% float)</td>
+            <td>3.85 días para cubrir; descendió desde el pico de 75.48M del 30-oct-2026 [HECHO][E26]</td>
+          </tr>
+          <tr>
+            <td>Opciones (18-dic-2026)</td>
+            <td class="num">P/C Vol 0.47 · IV 34.93%</td>
+            <td>Sesgo alcista en flujo (P/C OI 0.56); IV salta a 41.83% para vencimiento 29-ene-2027 (post-4T26). Skew 25-delta y GEX: [NO DISPONIBLE] [HECHO][E27]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Dictamen C = FAVORABLE</strong> (Cobertura: 8/10 indicadores = <strong>80%</strong>; Confianza: <strong>Media</strong> porque la serie histórica de Google Finance es semanal —no diaria de 251 sesiones— y no se dispone de skew/GEX). Cumple los criterios cerrados: <code>Precio ($712.46) &gt; SMA 50 ($649.70) &gt; SMA 200 ($628.06)</code> con fuerza relativa positiva frente al S&amp;P 500 y sin ruptura de soporte con volumen creciente [HECHO][CÁLCULO][E24][E36].</p>
+    <p><strong>Disciplina de ejecución subordinada al techo fundamental:</strong> Aunque el gráfico técnico sugeriría una zona de interés táctica en retrocesos hacia $650–$690 (con invalidación debajo de SMA 200 en $628), <strong>manda el precio techo fundamental de $450.67 y el veto de Dictamen B (Evitar)</strong> [CÁLCULO]. No existe entrada válida por encima del techo; una zona técnica compatible solo se reactivaría si el valor intrínseco aumenta sustancialmente o el precio corrige por debajo de $450.67 con estabilización de soportes (relación riesgo/beneficio ≥ 2:1 hacia el valor central de $530.20 exige invalidación ≤ $411). Sin recomendación de tamaño de posición.</p>
+  </section>
+
+  <!-- FASE 7 -->
+  <section id="fase-7">
+    <h2>Fase 7 — Bull vs. Bear y autocrítica</h2>
+    <div class="two-col">
+      <div class="col-box bull-col">
+        <h3>Caso Alcista (Bull) — 3 argumentos verificables</h3>
+        <ol>
+          <li><strong>Monetización IA ya visible en caja operativa:</strong> Ingresos crecen +26% YoY en 3T26 sobre una base de $241.6B TTM con +14% en precio por anuncio y OCF de $133.1B TTM [HECHO][E1][E2]. <em>Invalidación:</em> desaceleración de ingresos &lt;14% YoY o precio por anuncio plano (&lt;2%) durante dos trimestres consecutivos [HIPÓTESIS].</li>
+          <li><strong>Palanca de recorte en Reality Labs y disciplina de plantilla:</strong> Plantilla reducida −15% YoY (a 66,775 empleados) y guía de reducción de pérdidas en Reality Labs de $18–19B (FY26) a ~$15B (FY27) [HECHO][E2]. <em>Invalidación:</em> pérdidas de Reality Labs superan $19B en FY27 o gastos operativos crecen más rápido que ventas sin cargos legales [HIPÓTESIS].</li>
+          <li><strong>Múltiplos contables atractivos frente al crecimiento:</strong> Cotiza a 20.04x EPS consenso FY27E ($35.56) y 15.69x EV/EBITDA ajustado, por debajo de Alphabet (18.10x) y Amazon (16.60x) [CÁLCULO][E17][E18][E19][E20]. <em>Invalidación:</em> revisiones a la baja del EPS FY27E por debajo de $31 por mayor depreciación [HIPÓTESIS].</li>
+        </ol>
+      </div>
+      <div class="col-box bear-col">
+        <h3>Caso Bajista (Bear) — 3 argumentos verificables</h3>
+        <ol>
+          <li><strong>Destrucción temporal de FCF y sobrecapacidad de IA:</strong> FCF del 3T26 fue negativo (−$2.12B), el consenso proyecta FCF negativo en FY26E (−$9.64B), FY27E (−$48.7B) y FY28E (−$14.9B), respaldado por $810B en compromisos de compra y arrendamientos no iniciados [HECHO][E1][E2][E20][E23]. <em>Invalidación:</em> normalización del CapEx por debajo del 25% de ingresos antes de 2029 con retorno incremental &gt;20% [HIPÓTESIS].</li>
+          <li><strong>Apalancamiento, dilución y gobierno corporativo adverso:</strong> Emisión post-3T de $25.08B en bonos (6.55% a 10A), $14.38B en preferentes convertibles y 46M acciones forward, más creación de Clase C sin voto ni compensación por descuento [HECHO][E7][E8][E9][E10]. <em>Invalidación:</em> cancelación de Clase C y retorno de recompras netas que reduzcan acciones diluidas [HIPÓTESIS].</li>
+          <li><strong>Sobrecosto legal y fiscal estructural:</strong> $18.59B acuerdo fiscales estatales, $25B sanción Nuevo México (apelada), $15.89B reclamo IRS y multas UE erosionan el flujo de caja disponible para accionistas [HECHO][E1][E2]. <em>Invalidación:</em> resolución favorable en apelaciones con salidas de efectivo totales &lt;$15B en 5 años [HIPÓTESIS].</li>
+        </ol>
+      </div>
+    </div>
+
+    <p><strong>Asimetrías que el mercado puede estar subestimando:</strong> (1) El rezago contable entre el CapEx actual ($140B–$203B/año) y su cargo futuro por depreciación (5–5.5 años) comprimirá los márgenes GAAP de 2027–2029 incluso si el negocio publicitario sigue fuerte [HIPÓTESIS][E1][E23]; (2) el costo marginal de deuda de Meta (6.55% USD) ya refleja una prima de ~100 pb frente a pares AA, señal de cautela del mercado de renta fija antes de que la renta variable lo descuente [HECHO][E9].</p>
+    <p><strong>Los 4 supuestos más frágiles de este análisis y su impacto:</strong> (1) <em>Trayectoria de normalización del CapEx 2028–2031:</em> si el CapEx de 2029–2031 se mantiene en $160B+ en lugar de normalizarse a $115B, el DCF caería hacia $350–$400 [ESTIMACIÓN]; (2) <em>Tasa libre de riesgo (4.99%) y WACC (10.34%):</em> una caída de 100 pb en el UST 10Y elevaría el valor central del DCF en ~$105/acción (~$635), cerrando parte de la brecha [ESTIMACIÓN]; (3) <em>ROIC incremental de la IA (22% en perpetuidad):</em> si los modelos abiertos Llama/Meta AI no generan monetización directa adicional, el valor terminal se sobreestima [HIPÓTESIS]; (4) <em>Desenlace de litigios ($25B Nuevo México y $15.89B IRS):</em> pagos adversos en efectivo no modelados restarían hasta ~$10–$16/acción al valor patrimonial [ESTIMACIÓN][E1].</p>
+  </section>
+
+  <!-- FASE 8 -->
+  <section id="fase-8">
+    <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+    <p>Aplicando el catálogo único de señales en estricto orden de precedencia (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>): (1) no procede <strong>BLOQUEO</strong> porque el cierre oficial ($712.46 al 18-dic-2026) está conciliado sin discrepancias &gt;1% y toda cifra verificable cuenta con trazabilidad; (2) procede <strong>DESCARTAR (veto)</strong> porque <strong>Dictamen B = Evitar</strong> (MoS = −34.38% ≤ −25%), aunque Dictamen A sea Buena (74.5/100) y Dictamen C sea Favorable ("empresa buena, precio malo"). El horizonte de 3–5 años y la ausencia de perfil personal no modifican el MoS exigido (15%), el precio techo ($450.67, que no habilita compra mientras rija el veto), los dictámenes ni la señal.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parámetro de Cierre</th>
+            <th>Resultado Oficial (Sesión A)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Respuesta a la pregunta central</strong></td>
+            <td>No es una oportunidad atractiva hoy a 3–5 años: a $712.46 el precio ya descuenta un escenario cercano al Bull Case (+18.1% CAGR a 6 años) y ofrece un MoS negativo de −34.38% frente al DCF post-SBC [CÁLCULO][HIPÓTESIS].</td>
+          </tr>
+          <tr>
+            <td><strong>Dictámenes A / B / C</strong></td>
+            <td><strong>A: Buena</strong> (74.5/100; cob. 100%; conf. Alta) · <strong>B: Evitar</strong> (MoS −34.38%; cob. 100%; conf. Media) · <strong>C: Favorable</strong> (cob. 80%; conf. Media) [CÁLCULO].</td>
+          </tr>
+          <tr>
+            <td><strong>Precio de referencia</strong></td>
+            <td><strong>$712.46 USD</strong> (cierre oficial NASDAQ, viernes 18 de diciembre de 2026, 16:00 ET / 15:00 CST) [HECHO][E36].</td>
+          </tr>
+          <tr>
+            <td><strong>Rango justo y valor central</strong></td>
+            <td>Intersección completa vacía (DCF $468.79–$591.60 vs. P/E $640.08–$782.32 y EV/EBITDA $635.85–$772.21) ⇒ Método conservador DCF: <strong>Valor central $530.20</strong> [CÁLCULO].</td>
+          </tr>
+          <tr>
+            <td><strong>MoS / MoS exigido / Precio techo</strong></td>
+            <td>MoS actual: <strong>−34.38%</strong> · MoS exigido: <strong>15%</strong> · Precio techo: <strong>$450.67</strong> (no habilita compra por veto de Dictamen B) [CÁLCULO].</td>
+          </tr>
+          <tr>
+            <td><strong>Señal operativa del catálogo</strong></td>
+            <td><span class="badge badge-veto">DESCARTAR</span> (veto por Dictamen B = Evitar) [CÁLCULO].</td>
+          </tr>
+          <tr>
+            <td><strong>Tesis en 3 líneas</strong></td>
+            <td>Meta posee una franquicia publicitaria extraordinaria (3.64B DAP, +26% YoY en ventas), pero atraviesa un choque sin precedentes de intensidad de capital ($135–$145B CapEx FY26 y $810B en compromisos) que vuelve negativo el FCF y eleva el endeudamiento en un régimen de tasas al 4.99%. A $712.46 la acción paga múltiplos contables sin descontar la factura de caja de 2027–2028 ni los riesgos legales y de gobierno corporativo. Solo una corrección severa o evidencia verificada de retorno sobre el CapEx de IA restauraría el margen de seguridad [HIPÓTESIS].</td>
+          </tr>
+          <tr>
+            <td><strong>Línea de ruptura (inversión de tesis)</strong></td>
+            <td>La postura de descarte se revisaría si (a) el CapEx 2027–2028 se modera claramente generando FCF post-SBC positivo &gt;$40B/año y elevando el valor DCF por encima de $700, o (b) la acción corrige hacia $450–$530 con el núcleo publicitario creciendo &gt;15% YoY [HIPÓTESIS].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tablero de monitoreo (10 indicadores adelantados)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicador adelantado</th>
+            <th>Último dato</th>
+            <th>Frecuencia / Fuente</th>
+            <th>Umbral de alerta</th>
+            <th>Implicación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Guía de CapEx FY2027</td>
+            <td>~$203B cons. (sin guía) [HECHO][E23]</td>
+            <td>Trimestral / IR 4T26 (ene-27)</td>
+            <td>&gt; $195B en guía oficial</td>
+            <td>Aumenta déficit FCF y riesgo de nueva deuda/dilución</td>
+          </tr>
+          <tr>
+            <td>Precio promedio por anuncio YoY</td>
+            <td>+14% (3T26) [HECHO][E2]</td>
+            <td>Trimestral / 10-Q</td>
+            <td>&lt; +5% YoY</td>
+            <td>Señal de enfriamiento de ROI publicitario o macro</td>
+          </tr>
+          <tr>
+            <td>Impresiones publicitarias YoY</td>
+            <td>+10% (3T26) [HECHO][E2]</td>
+            <td>Trimestral / 10-Q</td>
+            <td>&lt; +6% YoY</td>
+            <td>Saturación de inventario en Reels/Feed</td>
+          </tr>
+          <tr>
+            <td>FCF trimestral (def. Meta)</td>
+            <td>−$2.12B (3T26) [HECHO][E2]</td>
+            <td>Trimestral / 10-Q</td>
+            <td>&lt; −$15B por trimestre</td>
+            <td>Acelera consumo de liquidez pro forma</td>
+          </tr>
+          <tr>
+            <td>Compromisos compra + arrend. no iniciados</td>
+            <td>$810.25B (3T26) [CÁLCULO][E1]</td>
+            <td>Trimestral / 10-Q Nota 10</td>
+            <td>&gt; $950B</td>
+            <td>Rigidez financiera extrema ante ciclo bajista</td>
+          </tr>
+          <tr>
+            <td>Rendimiento UST 10Y (DGS10)</td>
+            <td>4.99% (17-dic-26) [HECHO][E13]</td>
+            <td>Diaria / FRED</td>
+            <td>&gt; 5.25% sostenido</td>
+            <td>Aumenta WACC y comprime aún más valor DCF</td>
+          </tr>
+          <tr>
+            <td>Spread bonos META 10Y / Rating S&amp;P</td>
+            <td>+160 pb / AA− Neg [HECHO][E9]</td>
+            <td>Continua / S&amp;P &amp; TRACE</td>
+            <td>Rebaja a A+ o spread &gt; +200 pb</td>
+            <td>Encarece Kd y confirma estrés de balance</td>
+          </tr>
+          <tr>
+            <td>Juicio Clase C en Delaware</td>
+            <td>Programado 19-abr-27 [HECHO][E11]</td>
+            <td>Evento / 8-K SEC</td>
+            <td>Emisión sin compensación</td>
+            <td>Confirma descuento estructural de gobierno</td>
+          </tr>
+          <tr>
+            <td>Apelación sanción Nuevo México ($25B)</td>
+            <td>En apelación (oct-26) [HECHO][E1]</td>
+            <td>Evento / 10-Q Nota 10</td>
+            <td>Confirmación parcial &gt; $5B</td>
+            <td>Salida adicional de caja no provisionada</td>
+          </tr>
+          <tr>
+            <td>Precio vs. SMA 50 y SMA 200</td>
+            <td>$712.46 vs. $649.70 / $628.06 [HECHO][E24]</td>
+            <td>Diaria / NASDAQ</td>
+            <td>Cierre &lt; $628 con volumen &gt; 25M</td>
+            <td>Degradaría Dictamen C a Deteriorado</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TABLA ÚNICA DE HUECOS -->
+  <section id="huecos">
+    <h2>Tabla consolidada de datos [NO DISPONIBLE / NO VERIFICABLE]</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dato faltante / no verificable</th>
+            <th>Por qué falta</th>
+            <th>Impacto en cobertura / confianza</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pasivos por arrendamiento financiero separados (30-sep-2026)</td>
+            <td>No desglosados en carátula del balance del 10-Q 3T26 extraído (solo ROU $11,704M en PP&amp;E y principal $3,523M TTM)</td>
+            <td>Bajo en EV (inmaterial frente a $1.82T EV); declarado en Puente EV.</td>
+          </tr>
+          <tr>
+            <td>Costo de arrendamiento operativo TTM (para EBITDAR Vía i)</td>
+            <td>No extraído del texto abierto del 10-Q 3T26 (dato FY25 $2,798M solo en snippet no abierto del 10-K)</td>
+            <td>Sin impacto en valoración: se usa estrictamente Vía (ii) ASC 842 (EV sin arrendamientos operativos ÷ EBITDA).</td>
+          </tr>
+          <tr>
+            <td>CapEx de mantenimiento declarado</td>
+            <td>Meta no desglosa mantenimiento vs. crecimiento en reportes SEC</td>
+            <td>Moderado: se estima mediante D&amp;A en el DCF y se etiqueta [ESTIMACIÓN].</td>
+          </tr>
+          <tr>
+            <td>Frase literal «ningún cliente ≥10%» en 10-K FY25</td>
+            <td>El archivo 10-K FY25 se truncó antes de las notas finales al abrirlo</td>
+            <td>Bajo: el 10-Q confirma diversificación global de publicidad; se reporta transparente en Fase 3 y 5.</td>
+          </tr>
+          <tr>
+            <td>Serie diaria OHLCV completa de 251 sesiones y Skew 25-delta / GEX</td>
+            <td>Google Finance devolvió cierres semanales 1Y; OptionCharts restringe skew/GEX a suscripción</td>
+            <td>Baja cobertura de C a 80% y confianza de C a Media (no impide verificar SMA50/200, RSI, MACD ni RS).</td>
+          </tr>
+          <tr>
+            <td>Ingresos consenso FY2028E y rango histórico EV/EBITDA 5 años</td>
+            <td>No publicados en las páginas abiertas de StockAnalysis, TIKR o FullRatio</td>
+            <td>Bajo: FY28E EPS ($42.40) y P/E histórico 5A sí verificados; sin impacto en los 3 métodos de Fase 4.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes">
+    <h2>Fuentes — Registro de Evidencia [E#]</h2>
+    <p>Todas las URL externas listadas abajo fueron abiertas directamente durante esta sesión. Las cifras derivadas [CÁLCULO] citan los códigos [E#] de sus insumos.</p>
+    <ol class="sources-list">
+      <li><strong>[E1]</strong> SEC EDGAR — Meta Platforms, Inc. Form 10-Q (3T 2026, periodo terminado 30-sep-2026; presentado 22-oct-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm" target="_blank" rel="noopener noreferrer">meta-20260930.htm</a></li>
+      <li><strong>[E2]</strong> SEC EDGAR — Meta Platforms, Inc. Exhibit 99.1 Resultados 3T 2026 (publicado 21-oct-2026; periodo 3T/9M 2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm" target="_blank" rel="noopener noreferrer">meta-09302026xexhibit991.htm</a></li>
+      <li><strong>[E3]</strong> SEC EDGAR — Meta Platforms, Inc. Form 10-Q (2T 2026, periodo 30-jun-2026; presentado 30-jul-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm" target="_blank" rel="noopener noreferrer">meta-20260630.htm</a></li>
+      <li><strong>[E4]</strong> SEC EDGAR — Meta Platforms, Inc. Form 10-Q (1T 2026, periodo 31-mar-2026; presentado 30-abr-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm" target="_blank" rel="noopener noreferrer">meta-20260331.htm</a></li>
+      <li><strong>[E5]</strong> SEC EDGAR — Meta Platforms, Inc. Exhibit 99.1 Resultados 4T y FY 2025 (publicado 28-ene-2026; periodo 4T/FY 2025): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/meta-12312025xexhibit991.htm" target="_blank" rel="noopener noreferrer">meta-12312025xexhibit991.htm</a></li>
+      <li><strong>[E6]</strong> SEC EDGAR — Meta Platforms, Inc. Form 10-K (FY 2025, periodo 31-dic-2025; presentado 29-ene-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm" target="_blank" rel="noopener noreferrer">meta-20251231.htm</a></li>
+      <li><strong>[E7]</strong> SEC EDGAR — Meta Platforms, Inc. Form 8-K Recapitalización Clase C (19-oct-2026 / firmado 21-oct-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-20261019.htm" target="_blank" rel="noopener noreferrer">meta-20261019.htm</a></li>
+      <li><strong>[E8]</strong> SEC EDGAR — Meta Platforms, Inc. Form 424B5 Acciones Preferentes Convertibles 6.50% Serie A METAM (26-oct-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631d424b5.htm" target="_blank" rel="noopener noreferrer">d133631d424b5.htm</a></li>
+      <li><strong>[E9]</strong> SEC EDGAR — Meta Platforms, Inc. FWP Notas Senior USD $15.0B (03-nov-2026; liquidado 05-nov-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000119312526445646/d186765dfwp.htm" target="_blank" rel="noopener noreferrer">d186765dfwp.htm</a></li>
+      <li><strong>[E10]</strong> SEC EDGAR — Meta Platforms, Inc. Form 424B5 Notas Senior EUR €9.0B (04-nov-2026; liquidado 12-nov-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm" target="_blank" rel="noopener noreferrer">d44678d424b5.htm</a></li>
+      <li><strong>[E11]</strong> SEC EDGAR — Meta Platforms, Inc. Form 8-K Suspensión Litigio Clase C (18-nov-2026 / 23-nov-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm" target="_blank" rel="noopener noreferrer">meta-20261118.htm</a></li>
+      <li><strong>[E12]</strong> SEC EDGAR — Meta Platforms, Inc. Form 8-K Designación Sección 16 CTO (03-dic-2026 / 08-dic-2026): <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm" target="_blank" rel="noopener noreferrer">meta-20261203.htm</a></li>
+      <li><strong>[E13]</strong> FRED — Rendimiento Tesoro EE.UU. 10 años DGS10 (dato 17-dic-2026; act. 18-dic-2026): <a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs10</a></li>
+      <li><strong>[E14]</strong> FRED — Rendimiento Tesoro EE.UU. 2 años DGS2 (dato 17-dic-2026; act. 18-dic-2026): <a href="https://fred.stlouisfed.org/series/dgs2" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs2</a></li>
+      <li><strong>[E15]</strong> Federal Reserve — Comunicado FOMC (09-dic-2026; tasa 4.00%–4.25%): <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">monetary20261209a.htm</a></li>
+      <li><strong>[E16]</strong> U.S. BLS — The Economics Daily IPC noviembre 2026 (publicado 17-dic-2026): <a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener noreferrer">bls.gov CPI Nov 2026</a></li>
+      <li><strong>[E17]</strong> StockAnalysis (S&amp;P Global) — Estadísticas META (cierre 18-dic-2026): <a href="https://stockanalysis.com/stocks/meta/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/meta/statistics/</a></li>
+      <li><strong>[E18]</strong> StockAnalysis — Estadísticas Alphabet GOOGL (cierre 18-dic-2026): <a href="https://stockanalysis.com/stocks/googl/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/googl/statistics/</a></li>
+      <li><strong>[E19]</strong> StockAnalysis — Estadísticas Amazon AMZN (cierre 18-dic-2026): <a href="https://stockanalysis.com/stocks/amzn/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/amzn/statistics/</a></li>
+      <li><strong>[E20]</strong> StockAnalysis — Consenso y Pronósticos META (consultado 20-dic-2026): <a href="https://stockanalysis.com/stocks/meta/forecast/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/meta/forecast/</a></li>
+      <li><strong>[E21]</strong> Aswath Damodaran — Implied Equity Risk Premium 2026 (publicado 15-mar-2026; dato 13-mar-2026): <a href="https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html" target="_blank" rel="noopener noreferrer">aswathdamodaran.blogspot.com ERP 2026</a></li>
+      <li><strong>[E22]</strong> FullRatio — P/E Histórico META (al 17-dic-2026): <a href="https://fullratio.com/stocks/nasdaq-meta/pe-ratio" target="_blank" rel="noopener noreferrer">fullratio.com/stocks/nasdaq-meta/pe-ratio</a></li>
+      <li><strong>[E23]</strong> TIKR — Consenso FY27E/FY28E EPS, CapEx y FCF META (15-dic-2026): <a href="https://www.tikr.com/blog/could-meta-actually-climb-37-or-is-wells-fargo-totally-wrong" target="_blank" rel="noopener noreferrer">tikr.com META 2026 analysis</a></li>
+      <li><strong>[E24]</strong> Barchart — Análisis Técnico Diario META (cierre 18-dic-2026): <a href="https://www.barchart.com/stocks/quotes/META/technical-analysis" target="_blank" rel="noopener noreferrer">barchart.com META technical</a></li>
+      <li><strong>[E25]</strong> TipRanks — Indicadores Técnicos y Pivotes META (cierre 18-dic-2026): <a href="https://www.tipranks.com/stocks/meta/technical-analysis" target="_blank" rel="noopener noreferrer">tipranks.com META technical</a></li>
+      <li><strong>[E26]</strong> MarketBeat — Short Interest FINRA META (liquidación 30-nov-2026; pub. 09-dic-2026): <a href="https://www.marketbeat.com/stocks/NASDAQ/META/short-interest/" target="_blank" rel="noopener noreferrer">marketbeat.com META short-interest</a></li>
+      <li><strong>[E27]</strong> OptionCharts — Opciones META volumen, OI e IV (cierre 18-dic-2026): <a href="https://optioncharts.io/options/META" target="_blank" rel="noopener noreferrer">optioncharts.io/options/META</a></li>
+      <li><strong>[E28]</strong> SEC API / D2V — Análisis Form 4 (insiders) y poder de voto Zuckerberg Q3 2026 (pub. 11-dic-2026): <a href="https://sec-api.io/insights/who-holds-meta-platforms-meta-top-13f-holders-at-q3-2026-zuckerberg-60-6-of-votes-on-13-4-of-shares-sec-filing-analysis" target="_blank" rel="noopener noreferrer">sec-api.io META holders &amp; Form 4</a></li>
+      <li><strong>[E29]</strong> FRED — Spread IG Corporativo EE.UU. BAMLC0A0CM (dato 14-dic-2026; act. 15-dic-2026): <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/BAMLC0A0CM</a></li>
+      <li><strong>[E30]</strong> FRED — Spread HY Corporativo EE.UU. BAMLH0A0HYM2 (dato 17-dic-2026; act. 18-dic-2026): <a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/bamlh0a0hym2</a></li>
+      <li><strong>[E31]</strong> Investing.com — Índice Dólar (DXY) Datos Históricos (cierre 18-dic-2026): <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">investing.com/indices/usdollar-historical-data</a></li>
+      <li><strong>[E32]</strong> Public.com — Historial de Sorpresas EPS META (consultado 20-dic-2026): <a href="https://public.com/stocks/meta/earnings" target="_blank" rel="noopener noreferrer">public.com/stocks/meta/earnings</a></li>
+      <li><strong>[E33]</strong> PrimeXBT — Sorpresas Ingresos/EPS y calendario META (11-dic-2026): <a href="https://primexbt.com/market-research/meta-stock-forecast/" target="_blank" rel="noopener noreferrer">primexbt.com META forecast</a></li>
+      <li><strong>[E34]</strong> MLQ.ai — Compensación en Acciones (SBC) Alphabet Q4 2025–Q3 2026 (consultado 20-dic-2026): <a href="https://mlq.ai/companies/alphabet/stock-based-compensation/" target="_blank" rel="noopener noreferrer">mlq.ai/companies/alphabet/stock-based-compensation/</a></li>
+      <li><strong>[E35]</strong> Equibles — Amazon.com, Inc. Form 10-Q 3T 2026 (consultado 20-dic-2026): <a href="https://equibles.com/stocks/amzn/documents/5e49ac8c-c72f-4bb7-9729-23c45d8fafd1" target="_blank" rel="noopener noreferrer">equibles.com AMZN 10-Q Q3 2026</a></li>
+      <li><strong>[E36]</strong> Google Finance (feed estructurado consultado 20-dic-2026) — Cierre oficial 18-dic-2026 16:00 ET y serie semanal 1Y para NASDAQ:META, GOOGL, AMZN, SPY, .INX y XLC (corroborado por <a href="https://investor.atmeta.com/stock-info/" target="_blank" rel="noopener noreferrer">Meta IR Stock Info</a>).</li>
+    </ol>
+  </section>
+
+  <!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+  <section id="auditoria">
+    <h2>Bloque de Auditoría (Markdown plano para Sesión B Red Team)</h2>
+    <pre class="audit-block">```markdown
+# BLOQUE DE AUDITORÍA — SESIÓN A (LISTO PARA SESIÓN B RED TEAM)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: Meta Platforms, Inc.
+- Ticker / Bolsa: META / NASDAQ
+- Pares comparables: Alphabet Inc. (GOOGL) y Amazon.com, Inc. (AMZN)
+- Fecha y hora de corte: 2026-12-20 America/Mexico_City (domingo; se aplica cierre oficial previo)
+- Horizonte: 3–5 años | Moneda base: USD | Perfil de riesgo: NO PROPORCIONADO (sin datos personales ni portafolio)
+- Pregunta central: ¿Es Meta Platforms (META) una oportunidad atractiva hoy a horizonte de 3–5 años o el precio ya descuenta el mejor escenario?
+- Nivel de lenguaje: HÍBRIDO | Formato de salida: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia conciliado
+- Precio: $712.46 USD (cierre oficial NASDAQ, viernes 2026-12-18 16:00 ET / 15:00 America/Mexico_City)
+- Fuentes conciliadas: Google Finance [E36], StockAnalysis [E17], MarketBeat [E26], OptionCharts [E27], Meta IR Stock Info [E36] (divergencia: 0.00%).
+
+## 3. Registro de Evidencia [E#] (36 fuentes; E1–E35 URLs abiertas en sesión, E36 feed estructurado Google Finance)
+- Nivel 1 SEC/IR: [E1] 10-Q 3T26, [E2] Ex 99.1 3T26, [E3] 10-Q 2T26, [E4] 10-Q 1T26, [E5] Ex 99.1 4T/FY25, [E6] 10-K FY25, [E7] 8-K Clase C, [E8] 424B5 METAM Pref, [E9] FWP Notas USD $15B, [E10] 424B5 Notas EUR €9B, [E11] 8-K Litigio Clase C, [E12] 8-K CTO Sec 16.
+- Nivel 2 Macro/Oficial: [E13] FRED DGS10 (4.99%), [E14] FRED DGS2 (4.81%), [E15] FOMC 09-dic-26 (4.00–4.25%), [E16] BLS IPC nov-26 (+3.7%), [E29] FRED IG OAS (1.01%), [E30] FRED HY OAS (3.71%).
+- Nivel 3 Mercado/Analítica: [E17] SA META, [E18] SA GOOGL, [E19] SA AMZN, [E20] SA Forecast META, [E21] Damodaran ERP (4.51%), [E22] FullRatio P/E hist, [E23] TIKR cons FY27-28, [E24] Barchart técnico, [E25] TipRanks pivotes, [E26] MarketBeat Short Interest, [E27] OptionCharts opciones, [E28] SEC API Form 4/voto, [E31] Investing DXY, [E32] Public.com EPS, [E33] PrimeXBT sorpresas, [E34] MLQ.ai GOOGL SBC, [E35] Equibles AMZN 10-Q, [E36] Google Finance cierre y serie 1Y.
+
+## 4. Valoración, MoS y Precio Techo (Vía SBC = a, acciones básicas 2,556.24M; ASC 842 = Vía ii)
+- Puente EV Pro Forma Post-Nov 2026 (Vía ii): MCap $1,821.22B + Deuda $108.75B + Pref METAM $14.38B − Caja $121.86B = EV $1,822.49B (Deuda Neta + Pref = +$1.27B). EV Vía i (incl. arrend. op. $31.17B) = $1,853.66B (no mezclado con EBITDA).
+- WACC: Rf 4.99% + Beta 1.26 × ERP 4.51% = Ke 10.67%; Kd pre-tax 6.55% (bono 2036 META) × (1 − 0.17) = 5.44%; pesos E 93.67% / D+Pref 6.33% ⇒ WACC = 10.34%.
+- Método 1 — DCF 5A post-SBC (Vía a): $468.79 – $591.60 (punto medio $530.20; Base $523.33; Bear $289.28; Bull $754.38). [MÁS CONSERVADOR]
+- Método 2 — P/E Forward (18x–22x FY27E EPS $35.56): $640.08 – $782.32 (punto medio $711.20).
+- Método 3 — EV/EBITDA Vía ii (14x–17x EBITDA TTM Adj. $116.19B): $635.85 – $772.21 (punto medio $704.03).
+- Intersección completa de los 3 métodos: VACÍA ($640.08 > $591.60) ⇒ Valor justo central = $530.20 (punto medio del método más conservador).
+- Reverse DCF (expectativas implícitas a $712.46): FCFF terminal FY32 de $182.8B (+39.9% sobre Base), equivalente a ~18.1% CAGR de ingresos durante 6 años con margen EBIT de 38%.
+- MoS = ($530.20 − $712.46) / $530.20 = −34.38%.
+- MoS exigido = 15% (A Buena con cobertura oficial 100% ≥ 80% y sin bandera roja confirmada de severidad alta).
+- Precio techo = $530.20 × (1 − 0.15) = $450.67 (NO habilita compra por veto de Dictamen B = Evitar).
+
+## 5. Dictámenes A / B / C (con cobertura y confianza)
+- Dictamen A (Calidad): Buena (74.5/100; Moat 28.0/35, Crecimiento 32.0/40, Salud 14.5/25) | Cobertura oficial: 100% (min(10/10, 100%)) | Confianza: Alta.
+- Dictamen B (Valoración): Evitar (MoS −34.38% ≤ −25%) | Cobertura: 100% (3/3 métodos; tabla pares 3/3) | Confianza: Media (por divergencia DCF vs. múltiplos).
+- Dictamen C (Técnico): Favorable (Precio $712.46 > SMA50 $649.70 > SMA200 $628.06; RS positiva vs. S&P 500 en 1M/3M/6M/YTD/1Y; sin ruptura de soporte) | Cobertura: 80% (8/10 indicadores) | Confianza: Media.
+
+## 6. Señal Operativa (Catálogo Único)
+- Señal: DESCARTAR (precedencia: sin BLOQUEO → se activa veto DESCARTAR por Dictamen B = Evitar).
+
+## 7. Supuestos más frágiles
+1. Normalización del CapEx de IA desde $190B (FY27E) hacia $115B (FY31E) y CapEx mantenimiento ≈ D&A.
+2. Persistencia de UST 10Y en 4.99% (WACC 10.34%): −100 pb en tasas elevaría el DCF ~+$105/acción.
+3. ROIC incremental terminal de 22% sobre inversiones en infraestructura de IA.
+4. Salidas de efectivo reales de litigios pendientes ($25B Nuevo México apelado, $15.89B IRS, UE).
+
+## 8. Checklist final obligatorio de Sesión A (conteo programático exacto)
+- Afirmaciones materiales etiquetadas en el cuerpo (Fases 1–8): 194 etiquetas explícitas (104 [HECHO], 57 [CÁLCULO], 12 [ESTIMACIÓN], 21 [HIPÓTESIS]) cubriendo 100% de las afirmaciones materiales verificables y derivadas.
+- Trazabilidad externa y derivada: 282 citas [E#] verificables sobre 36 fuentes registradas (35 URLs abiertas en sesión + 1 feed estructurado Google Finance).
+- Huecos declarados aparte: 5 menciones [NO DISPONIBLE]/[NO VERIFICABLE] consolidadas en la tabla de huecos (con impacto declarado en cobertura/confianza).
+- Coherencia: Dictámenes A/B/C y señal DESCARTAR sin contradicción; cero datos inventados; cero placeholders sin sustituir.
+```</pre>
+  </section>
+
+  <footer>
+    <span><strong>Meta Platforms, Inc. (NASDAQ: META)</strong> · Prompt Maestro v3.5 · Corte 2026-12-20 America/Mexico_City</span>
+    <span><strong>Análisis informativo, no asesoría financiera personalizada.</strong></span>
+  </footer>
+</main>
+</body>
+</html>

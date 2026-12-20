@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McDonald's Corporation (MCD) — Auditoría Equity Research Sesión A (v3.5)</title>
+<style>
+/* Utilitarian Editorial Claro · Finance / Institutional Equity Research · Answer-first cover · System serif + sans + mono (0 external requests) · Crisp paper #FAFBFC + Navy #0F2342 + Steel #475569 + Gold #8C6D2E · 0 cards, hairlines + open tables · SVG horizontal Bull's Eye + Valuation Football Field */
+:root {
+  --paper: #FAFBFC;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0F2342;
+  --accent-text: #0F2342;
+  --accent-2: #8C6D2E;
+  --accent-2-text: #74571E;
+  --pad-x: clamp(20px, 7.5vw, 96px);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding: 48px var(--pad-x) 76px;
+}
+.cover {
+  border-top: 4px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 24px 0 28px;
+  margin-bottom: 40px;
+}
+.cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+.badge-doc {
+  color: var(--accent-2-text);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.8vw, 44px);
+  line-height: 1.16;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+  letter-spacing: -0.015em;
+}
+.deck {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 26px;
+}
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+.verdict-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.v-pill {
+  display: inline-block;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 3px;
+  width: fit-content;
+}
+.pill-good { background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+.pill-neutral { background: #F1F5F9; color: #1E293B; border: 1px solid #CBD5E1; }
+.pill-warn { background: #FEF3C7; color: #78350F; border: 1px solid #FCD34D; }
+.pill-over { background: #FEE2E2; color: #7F1D1D; border: 1px solid #FCA5A5; }
+.v-meta {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.sec {
+  margin-top: 52px;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  line-height: 1.25;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 6px;
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent-2-text);
+  margin: 24px 0 10px;
+}
+.measure {
+  max-width: 76ch;
+  margin: 0 0 14px;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 18px;
+}
+.clean-list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  max-width: 76ch;
+}
+.clean-list li {
+  margin-bottom: 9px;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+thead th {
+  text-align: left;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 8px 10px;
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+td.num {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  white-space: nowrap;
+}
+tr.row-total td {
+  border-top: 1.5px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  background: #F1F5F9;
+}
+.tag-ok {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #14532D;
+  background: #DCFCE7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.tag-warn {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #78350F;
+  background: #FEF3C7;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+figure {
+  margin: 24px 0 28px;
+  padding: 0;
+}
+.fig-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+figcaption {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+.sources-list {
+  padding-left: 22px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.sources-list li {
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.sources-list a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.audit-block {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #F1F5F9;
+  color: var(--ink);
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 16px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.disclaimer {
+  margin-top: 44px;
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px;
+  background: #EEF2F6;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+@media screen and (max-width: 900px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 560px) {
+  .verdict-strip { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-strip { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- PORTADA EDITORIAL -->
+<header class="cover">
+  <div class="cover-top">
+    <span class="badge-doc">SESIÓN A · PROMPT MAESTRO v3.5 · COMITÉ DE EQUITY RESEARCH</span>
+    <span class="cover-date">Corte: 2026-12-20 09:33 America/Mexico_City · Cierre NYSE: 2026-12-18 16:00 EST</span>
+  </div>
+  <h1>McDonald's Corporation (MCD): franquicia de élite a precio exigente en un régimen de tasas al 5%</h1>
+  <p class="deck">Auditoría integral en 8 fases sobre calidad empresarial, valoración multimétodo (ASC 842 Vía ii y SBC Vía a) y momento técnico. Con un valor justo central de <strong>$297.57 USD</strong> frente al último cierre oficial de <strong>$282.60 USD</strong> [HECHO][E11][E25], el margen de seguridad es de apenas <strong>+5.03%</strong> [CÁLCULO], lo que sitúa a la acción un <strong>11.73% por encima de su precio techo ($252.93 USD)</strong> [CÁLCULO].</p>
+
+  <!-- SEMÁFORO DE DICTÁMENES Y SEÑAL (SIEMPRE CON TEXTO + COLOR) -->
+  <div class="verdict-strip">
+    <div class="verdict-item">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-pill pill-good">BUENA · 75.0/100</div>
+      <div class="v-meta">Cobertura oficial: 100% · Confianza: Alta</div>
+    </div>
+    <div class="verdict-item">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-pill pill-neutral">NEUTRAL · MoS +5.03%</div>
+      <div class="v-meta">Cobertura: 100% (3/3) · Confianza: Media</div>
+    </div>
+    <div class="verdict-item">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-pill pill-warn">CONSTRUCTIVO SIN CONFIRMACIÓN</div>
+      <div class="v-meta">Cobertura: 88.9% (8/9) · Confianza: Media</div>
+    </div>
+    <div class="verdict-item verdict-signal">
+      <div class="v-label">Señal Operativa (Catálogo v3.5)</div>
+      <div class="v-pill pill-over">SOBRE TECHO</div>
+      <div class="v-meta">Precio $282.60 &gt; Techo $252.93 (MoS exig. 15%)</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- SECCIÓN 0: PARÁMETROS DE ENTRADA -->
+<section class="sec" id="sec0">
+  <h2>0. Parámetros efectivos de entrada</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Parámetro</th>
+          <th>Valor efectivo aplicado</th>
+          <th>Observación metodológica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Empresa</strong></td><td>McDonald's Corporation</td><td>Identificación inequívoca; norma US GAAP [HECHO][E1][E2].</td></tr>
+        <tr><td><strong>Ticker y bolsa</strong></td><td>MCD / NYSE</td><td>Cotización principal en dólares estadounidenses (USD) [HECHO][E11][E25].</td></tr>
+        <tr><td><strong>Competidores directos</strong></td><td>Yum! Brands (YUM / NYSE) y Restaurant Brands International (QSR / NYSE)</td><td>Seleccionados y justificados: los dos comparables globales más cercanos en restaurantes de servicio rápido (QSR) altamente franquiciados, ambos en NYSE, USD y US GAAP [HECHO][E15][E16].</td></tr>
+        <tr><td><strong>Fecha y hora de corte</strong></td><td>2026-12-20 09:33 America/Mexico_City</td><td>Corte en domingo; se usa el último cierre oficial de NYSE previo: viernes 2026-12-18 16:00:05 EST ($282.60 USD) [HECHO][E11][E25].</td></tr>
+        <tr><td><strong>Horizonte / Moneda</strong></td><td>3–5 años / USD</td><td>El horizonte solo orienta lectura y timing; nunca altera MoS exigido, precio techo, dictámenes ni señal.</td></tr>
+        <tr><td><strong>Perfil de riesgo</strong></td><td>[NO PROPORCIONADO]</td><td>Sin datos de portafolio, capital ni tenencias. Sin tamaño de posición.</td></tr>
+        <tr><td><strong>Pregunta central</strong></td><td>¿Es McDonald's (MCD) una oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</td><td>Respondida en Tabla de Cierre (Fase 8).</td></tr>
+        <tr><td><strong>Lenguaje / Formato</strong></td><td>HÍBRIDO / HTML_EDITORIAL_CLARO</td><td>Rigor institucional con traducción breve de cada término clave la primera vez que aparece; HTML único autocontenido sin CDN ni scripts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 1: ANATOMÍA DEL NEGOCIO -->
+<section class="sec" id="fase1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p class="measure"><strong>Qué hace y cómo gana dinero:</strong> McDonald's opera y franquicia el mayor sistema mundial de restaurantes de servicio rápido (QSR), con 46,554 locales al 30 de septiembre de 2026 [HECHO][E2]. Su motor económico combina un negocio de marca con un negocio inmobiliario: posee o controla el arrendamiento de los terrenos y edificios de sus restaurantes franquiciados convencionales, cobrando rentas (en su mayoría ligadas a ventas) y regalías porcentuales sobre la facturación bruta del sistema, lo que genera márgenes operativos cercanos al 47% con baja volatilidad operativa [HECHO][E1][E2].</p>
+
+  <p class="measure"><strong>Motor de monetización y tendencia de mezcla:</strong> Al cierre de Q3 2026, 44,630 restaurantes (95.9% del total) son operados por franquiciatarios y solo 1,924 (4.1%) son operados directamente por la compañía, frente a 95.5% franquiciados al cierre de FY2025 [HECHO][E1][E2]. En los primeros 9 meses de 2026 (9M 2026), los ingresos por franquicias alcanzaron $12,887M (62.0% del ingreso consolidado, compuesto por $8,069M de rentas, $4,757M de regalías y $60M de cuotas iniciales), subiendo desde 60.6% en FY2023–FY2024 y 61.5% en FY2025 hasta 62.7% en Q3 2026 [HECHO][E1][E2]. Por su parte, las ventas de restaurantes propios bajaron de 38.2% en FY2023 a 35.2% en 9M 2026 ($7,322M) y 34.7% en Q3 2026 ($2,480M), mientras que Otros ingresos representaron 2.7% ($565M en 9M 2026) [HECHO][E1][E2].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Segmento geográfico</th>
+          <th>Ingresos 9M 2026 ($M)</th>
+          <th>% del Total</th>
+          <th>EBIT 9M 2026 ($M)</th>
+          <th>Margen Op. 9M 2026</th>
+          <th>Comps FY2025</th>
+          <th>Comps Q3 2026</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Estados Unidos (U.S.)</strong></td>
+          <td class="num">$8,194 [HECHO][E2]</td>
+          <td class="num">39.4% [CÁLCULO][E2]</td>
+          <td class="num">$4,578 [HECHO][E2]</td>
+          <td class="num">55.9% [CÁLCULO][E2]</td>
+          <td class="num">+2.1% [HECHO][E1]</td>
+          <td class="num">-0.2% [HECHO][E3]</td>
+        </tr>
+        <tr>
+          <td><strong>International Operated Markets (IOM)</strong></td>
+          <td class="num">$10,591 [HECHO][E2]</td>
+          <td class="num">51.0% [CÁLCULO][E2]</td>
+          <td class="num">$5,026 [HECHO][E2]</td>
+          <td class="num">47.5% [CÁLCULO][E2]</td>
+          <td class="num">+3.2% [HECHO][E1]</td>
+          <td class="num">+1.4% [HECHO][E3]</td>
+        </tr>
+        <tr>
+          <td><strong>Intl. Developmental Licensed (IDL &amp; Corp.)</strong></td>
+          <td class="num">$1,988 [HECHO][E2]</td>
+          <td class="num">9.6% [CÁLCULO][E2]</td>
+          <td class="num">$283 [HECHO][E2]</td>
+          <td class="num">14.2% [CÁLCULO][E2]</td>
+          <td class="num">+4.6% [HECHO][E1]</td>
+          <td class="num">+4.2% [HECHO][E3]</td>
+        </tr>
+        <tr class="row-total">
+          <td><strong>Total Consolidado</strong></td>
+          <td class="num"><strong>$20,773</strong> [HECHO][E2]</td>
+          <td class="num"><strong>100.0%</strong></td>
+          <td class="num"><strong>$9,887</strong> [CÁLCULO][E2]</td>
+          <td class="num"><strong>47.6%</strong> [CÁLCULO][E2]</td>
+          <td class="num"><strong>+3.1%</strong> [HECHO][E1]</td>
+          <td class="num"><strong>+1.5%</strong> [HECHO][E3]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Ciclo de ventas y sensibilidad al precio:</strong> El ciclo de ventas es inmediato (transacciones diarias de boleto bajo y alta rotación, cobro en efectivo/tarjeta en punto de venta y liquidación mensual de rentas y regalías), apoyado en más de 45 millones de miembros activos del programa de lealtad en EE.UU. [HECHO][E21]. Sin embargo, la elasticidad al precio en el segmento de bajos ingresos se agudizó durante 2026: las ventas comparables (<em>comparable sales</em>, ingresos en tiendas con al menos 13 meses abiertas) se desaceleraron de +5.7% global en Q4 2025 a +3.8% en Q1 2026, +1.3% en Q2 2026 y +1.5% en Q3 2026, con EE.UU. cayendo a -0.2% en Q3 2026 [HECHO][E3][E4][E5][E6]. Ello obligó a la gerencia a desplegar pruebas de menús de valor de entrada en más de 40% del sistema estadounidense para 2027 [HECHO][E21].</p>
+</section>
+
+<!-- FASE 2: MACRO, SECTOR E INTERMERCADO -->
+<section class="sec" id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p class="measure"><strong>Régimen macroeconómico al corte (diciembre 2026):</strong> El entorno financiero de EE.UU. es restrictivo en la parte larga de la curva y sensible a la persistencia inflacionaria. La Reserva Federal fijó el rango objetivo de los Fondos Federales en <strong>4.00%–4.25%</strong> vigente desde el 10 de diciembre de 2026 [HECHO][E18]. El rendimiento del Tesoro de EE.UU. a 10 años (UST 10Y) cerró en <strong>4.99%</strong> y el de 2 años (UST 2Y) en <strong>4.81%</strong> el 17 de diciembre según el Tesoro oficial, implicando una curva positivamente inclinada de <strong>+18 pb</strong> [HECHO][E17][CÁLCULO][E17] (en mercado del 18 de diciembre, el widget spot marcó 4.979% y 4.817% [HECHO][E20]). La inflación general CPI-U de noviembre 2026 se ubicó en <strong>+3.7% YoY</strong> y la subyacente (Core CPI) en <strong>+2.9% YoY</strong> [HECHO][E19]. El Índice Dólar (DXY) cerró el 18 de diciembre en <strong>106.29</strong> (+2.3% en un mes, cerca de su máximo de 52 semanas de 106.65) [HECHO][E20], lo que presiona la traducción a dólares de los ingresos de IOM e IDL (60.6% del total consolidado) [CÁLCULO][E2].</p>
+
+  <p class="measure"><strong>Métricas sectoriales QSR y costos de insumos:</strong> En el reporte CPI de noviembre 2026, la inflación de comidas fuera de casa (<em>Food Away From Home</em>, FAFH) registró <strong>+3.9% YoY</strong> (+3.6% en restaurantes de servicio limitado/QSR) frente a <strong>+3.1% YoY</strong> en alimentos en el hogar (<em>Food at Home</em>, FAH), manteniendo una brecha de <strong>+0.8 pp</strong> que incentiva el desplazamiento de consumidores sensibles al precio hacia supermercados [HECHO][E19][CÁLCULO][E19]. En materias primas, el ganado en pie (<em>Live Cattle</em>) cerró el 18 de diciembre en <strong>217.95</strong> (parte baja de su rango anual de 209.53–256.63) [HECHO][E20] y el pollo entero (<em>Broilers</em> USDA) cotizó en <strong>$1.1781/lb</strong> [HECHO][E21], dando alivio parcial frente a una inflación esperada de alimentos y empaques de dígito medio único (<em>mid-single-digit</em>) para 2027 [HECHO][E21]. A nivel sectorial, 15 de 18 grandes cadenas QSR (83%) sufrieron caídas de retención de clientes entre mayo 2024 y abril 2026; la retención de MCD cedió -1.7 pp hasta 59.5% [HECHO][E21]. Los spreads de crédito IG/HY (FRED) y salarios por hora en hospitalidad (FRED) figuran como [NO VERIFICABLE] al estar bloqueado el dominio FRED en sesión (ver tabla consolidada de huecos).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario macro (12 meses)</th>
+          <th>Variable transmisora clave</th>
+          <th>Impacto cualitativo esperado en McDonald's (MCD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td>
+          <td>Costo de refinanciamiento (Kd), tasa de descuento (WACC) y DXY fuerte</td>
+          <td><strong>Negativo en valoración y financiamiento:</strong> comprime múltiplos P/E y EV/EBITDA de bonos-proxy defensivos; encarece el refinanciamiento de los ~$3.2B de deuda que vencen en 12 meses [HECHO][E7] y fortalece el DXY, restando crecimiento en USD a IOM/IDL [HIPÓTESIS].</td>
+        </tr>
+        <tr>
+          <td><strong>2. Tasas abajo</strong> (desinflación ordenada)</td>
+          <td>WACC, múltiples de valoración y alivio al crédito del consumidor</td>
+          <td><strong>Favorable:</strong> reduce la tasa de descuento en DCF y expande el múltiplo hacia la media histórica (22.8x P/E), al tiempo que abarata emisiones futuras de deuda y debilita moderadamente el dólar [HIPÓTESIS].</td>
+        </tr>
+        <tr>
+          <td><strong>3. Recesión</strong> (caída de empleo/consumo)</td>
+          <td>Efecto sustitución (<em>trade-down</em>) vs. tráfico de bajos ingresos</td>
+          <td><strong>Mixto / defensivo relativo:</strong> los clientes de ingresos medios bajan de restaurantes de servicio completo a QSR, pero los de bajos ingresos reducen frecuencia total; la renta ligada a ventas cae menos que el margen de restaurantes propios por el modelo 95.9% franquiciado [HIPÓTESIS].</td>
+        </tr>
+        <tr>
+          <td><strong>4. Reaceleración con inflación</strong></td>
+          <td>Brecha FAFH–FAH, salarios y costos de alimentos/empaques</td>
+          <td><strong>Presión en márgenes de franquiciatarios:</strong> aunque las rentas y regalías nominales se indexan parcialmente a la inflación del ticket, el alza de salarios e insumos estrecha el flujo de los franquiciatarios y frena nuevas aperturas o exige subsidios corporativos [HIPÓTESIS].</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 3: CALIDAD BULL'S EYE -->
+<section class="sec" id="fase3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p class="measure">Se evalúan los 10 subcriterios fijos de calidad empresarial (más puntos = mejor calidad), separando estrictamente la ventaja competitiva (<em>moat</em>) del momento fundamental (sorpresas y cumplimiento de guía) y excluyendo el momento de precio. Los 10 subcriterios cuentan con evidencia verificada en fuentes primarias [HECHO], logrando una <strong>cobertura oficial de A de 100%</strong> (mínimo entre 10/10 subcriterios y 100/100 puntos evaluables) [CÁLCULO].</p>
+
+  <!-- SVG CHART 1: BULL'S EYE BREAKDOWN -->
+  <figure>
+    <div class="fig-title">McDonald's alcanza 75.0/100 (Buena): el foso de marca y márgenes (88.6%) compensa un crecimiento moderado (63.8%)</div>
+    <svg viewBox="0 0 700 410" width="100%" role="img" aria-label="Puntuación Bull's Eye de McDonald's por subcriterio">
+      <style>
+        .be-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; fill: #1A2332; }
+        .be-sub { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #526072; }
+        .be-val { font-family: "SFMono-Regular", Consolas, monospace; font-size: 13px; font-weight: 700; fill: #0F2342; }
+        .be-sec { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8C6D2E; letter-spacing: 0.04em; }
+        .be-row:hover rect.be-bar { opacity: 0.85; }
+      </style>
+      <!-- Pillar 1: MOAT -->
+      <text x="10" y="22" class="be-sec">MOAT (31.0 / 35 · 88.6%)</text>
+      <g class="be-row"><title>1. Ventaja demostrable: 13.5 / 15</title>
+        <text x="10" y="46" class="be-lbl">1. Ventaja demostrable (↑)</text>
+        <rect x="275" y="33" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="33" width="297" height="17" fill="#0F2342" rx="2"/>
+        <text x="615" y="46" class="be-val">13.5 / 15</text>
+      </g>
+      <g class="be-row"><title>2. Márgenes y tendencia 4T: 9.0 / 10</title>
+        <text x="10" y="74" class="be-lbl">2. Márgenes y tendencia 4T (↑)</text>
+        <rect x="275" y="61" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="61" width="297" height="17" fill="#0F2342" rx="2"/>
+        <text x="615" y="74" class="be-val">9.0 / 10</text>
+      </g>
+      <g class="be-row"><title>3. Concentración y dependencias: 8.5 / 10</title>
+        <text x="10" y="102" class="be-lbl">3. Baja concentración/depend. (↓)</text>
+        <rect x="275" y="89" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="89" width="280.5" height="17" fill="#0F2342" rx="2"/>
+        <text x="615" y="102" class="be-val">8.5 / 10</text>
+      </g>
+
+      <!-- Pillar 2: CRECIMIENTO -->
+      <line x1="10" y1="120" x2="690" y2="120" stroke="#D5DCE4" stroke-width="1"/>
+      <text x="10" y="140" class="be-sec">CRECIMIENTO Y MOMENTO FUNDAMENTAL (25.5 / 40 · 63.8%)</text>
+      <g class="be-row"><title>4. Ingresos YoY/QoQ: 8.5 / 15</title>
+        <text x="10" y="164" class="be-lbl">4. Ingresos YoY / QoQ (↑)</text>
+        <rect x="275" y="151" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="151" width="187" height="17" fill="#2E5278" rx="2"/>
+        <text x="615" y="164" class="be-val">8.5 / 15</text>
+      </g>
+      <g class="be-row"><title>5. Sorpresas EPS/Ingresos 4T: 7.5 / 10</title>
+        <text x="10" y="192" class="be-lbl">5. Sorpresas EPS/Ingresos 4T (↑)</text>
+        <rect x="275" y="179" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="179" width="247.5" height="17" fill="#2E5278" rx="2"/>
+        <text x="615" y="192" class="be-val">7.5 / 10</text>
+      </g>
+      <g class="be-row"><title>6. Guidance y cumplimiento: 9.5 / 15</title>
+        <text x="10" y="220" class="be-lbl">6. Guidance y cumplimiento (↑)</text>
+        <rect x="275" y="207" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="207" width="209" height="17" fill="#2E5278" rx="2"/>
+        <text x="615" y="220" class="be-val">9.5 / 15</text>
+      </g>
+
+      <!-- Pillar 3: SALUD FINANCIERA -->
+      <line x1="10" y1="238" x2="690" y2="238" stroke="#D5DCE4" stroke-width="1"/>
+      <text x="10" y="258" class="be-sec">SALUD FINANCIERA Y GOBIERNO (18.5 / 25 · 74.0%)</text>
+      <g class="be-row"><title>7. Deuda, vencimientos y cobertura: 6.0 / 10</title>
+        <text x="10" y="282" class="be-lbl">7. Deuda, vencim. y cobertura (↓/↑)</text>
+        <rect x="275" y="269" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="269" width="198" height="17" fill="#8C6D2E" rx="2"/>
+        <text x="615" y="282" class="be-val">6.0 / 10</text>
+      </g>
+      <g class="be-row"><title>8. Conversión a FCF: 4.5 / 5</title>
+        <text x="10" y="310" class="be-lbl">8. Conversión a FCF (↑)</text>
+        <rect x="275" y="297" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="297" width="297" height="17" fill="#8C6D2E" rx="2"/>
+        <text x="615" y="310" class="be-val">4.5 / 5</text>
+      </g>
+      <g class="be-row"><title>9. ROCE/ROIC y CAGR 3A: 4.0 / 5</title>
+        <text x="10" y="338" class="be-lbl">9. ROCE/ROIC y CAGR 3A (↑)</text>
+        <rect x="275" y="325" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="325" width="264" height="17" fill="#8C6D2E" rx="2"/>
+        <text x="615" y="338" class="be-val">4.0 / 5</text>
+      </g>
+      <g class="be-row"><title>10. Gobierno corporativo: 4.0 / 5</title>
+        <text x="10" y="366" class="be-lbl">10. Gobierno corporativo (↑)</text>
+        <rect x="275" y="353" width="330" height="17" fill="#E6EBF1" rx="2"/>
+        <rect class="be-bar" x="275" y="353" width="264" height="17" fill="#8C6D2E" rx="2"/>
+        <text x="615" y="366" class="be-val">4.0 / 5</text>
+      </g>
+      <line x1="275" y1="382" x2="605" y2="382" stroke="#D5DCE4" stroke-width="1"/>
+      <text x="275" y="398" class="be-sub">0%</text>
+      <text x="432" y="398" class="be-sub">50%</text>
+      <text x="580" y="398" class="be-sub">100%</text>
+    </svg>
+    <figcaption>Barras expresadas como % de cumplimiento sobre el máximo de cada subcriterio. Total: 75.0 / 100 (Buena). Fuente: elaboración propia con base en [E1]–[E10].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># / Subcriterio Bull's Eye</th>
+          <th>Puntos</th>
+          <th>Evidencia verificada y justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Ventaja demostrable (↑)</td><td class="num"><strong>13.5 / 15</strong></td><td>Escala de 46,554 locales (95.9% franquiciados) y propiedad/control inmobiliario con rentas + regalías ($12,887M en 9M 2026) [HECHO][E2]; penalización parcial por erosión de retención (-1.7 pp a 59.5%) [HECHO][E21].</td></tr>
+        <tr><td>2. Márgenes y tendencia 4T (↑)</td><td class="num"><strong>9.0 / 10</strong></td><td>Margen operativo GAAP en expansión secuencial 4 trimestres: Q4'25 45.0% → Q1'26 45.3% → Q2'26 47.0% → Q3'26 50.2% (TTM 46.95%) [HECHO][E2][E3][E4][E6][CÁLCULO].</td></tr>
+        <tr><td>3. Concentración &gt;25% y depend. (↓)</td><td class="num"><strong>8.5 / 10</strong></td><td>Ningún cliente supera 25%; 44,630 franquiciados diversificados (U.S. 39.4%, IOM 51.0%, IDL 9.6%) [HECHO][E2]; sensibilidad a salud financiera de franquiciatarios y 39% de deuda en divisa extranjera [HECHO][E1].</td></tr>
+        <tr><td>4. Ingresos YoY / QoQ (↑)</td><td class="num"><strong>8.5 / 15</strong></td><td>Ingresos TTM $27,782M (+5.8% YoY) y 9M 2026 +5% (+2% moneda constante) [HECHO][E2][E11], pero fuerte frenazo en Q3 2026 (+1% YoY; comps EE.UU. -0.2%) [HECHO][E2][E3].</td></tr>
+        <tr><td>5. Sorpresas EPS/Ingresos 4T (↑)</td><td class="num"><strong>7.5 / 10</strong></td><td>4/4 sorpresas positivas en EPS Non-GAAP (Q4'25 +$0.07, Q1'26 +$0.09, Q2'26 +$0.06, Q3'26 +$0.19), pero ingresos por debajo del consenso en Q2'26 (-$0.03B) y Q3'26 (-$0.12B) [HECHO][E10].</td></tr>
+        <tr><td>6. Guidance y cumplimiento (↑)</td><td class="num"><strong>9.5 / 15</strong></td><td>Mantiene guía 2026 de margen operativo (<em>mid-to-high 40%</em>) y conversión FCF (<em>low-to-mid 80%</em>), pero redujo aperturas brutas 2026 (2,600→2,500) y pospuso la meta de 50,000 locales de 2027 a 2028 [HECHO][E1][E2].</td></tr>
+        <tr><td>7. Deuda, vencimientos y cobertura (↓/↑)</td><td class="num"><strong>6.0 / 10</strong></td><td>Cobertura de intereses holgada (EBIT/Intereses = 8.02x) [CÁLCULO][E1][E2], rating BBB+/Baa1 [HECHO][E1][E7], 97% tasa fija (4.0%) y línea comprometida $4.0B [HECHO][E1]; pero Deuda Neta/EBITDA de 2.52x (3.48x con arrendamientos) [CÁLCULO][E2] y ~$3.2B venciendo en 12M [HECHO][E7].</td></tr>
+        <tr><td>8. Conversión a FCF (↑)</td><td class="num"><strong>4.5 / 5</strong></td><td>FCF TTM $7,491M sobre Utilidad Neta GAAP $8,995M = 83.28% de conversión (FY2025: 83.9%), cumpliendo guía pese a $3,460M de CapEx TTM [CÁLCULO][E1][E2].</td></tr>
+        <tr><td>9. ROCE/ROIC y CAGR 3A (↑)</td><td class="num"><strong>4.0 / 5</strong></td><td>ROCE (EBIT / Capital Empleado promedio) de 23.29% [CÁLCULO][E1][E2] y ROIC de 18.10% [HECHO][E12], muy arriba del WACC (6.58%); CAGR ventas 3A (2022–2025) moderado de +5.06% [CÁLCULO][E1][E12].</td></tr>
+        <tr><td>10. Gobierno corporativo (↑)</td><td class="num"><strong>4.0 / 5</strong></td><td>CFO estable (Ian Borden desde 2022) y auditor EY ratificado con 94.8% [HECHO][E2]; ligero descuento por concentración Chairman/CEO y 1 venta de insider fuera de plan 10b5-1 ($2.07M) [HECHO][E9].</td></tr>
+        <tr class="row-total">
+          <td><strong>TOTAL BULL'S EYE → DICTAMEN A</strong></td>
+          <td class="num"><strong>75.0 / 100</strong></td>
+          <td><strong>BUENA</strong> (escala 65 a &lt;80). Cobertura oficial: <strong>100%</strong> (10/10 subcriterios; 100% puntos). Confianza: <strong>Alta</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure"><strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) La superioridad estructural del margen operativo (46.95% TTM) y la generación de flujo libre de caja (83.3% de conversión) sostenidos por rentas y regalías [HECHO][CÁLCULO][E1][E2]; (2) la pérdida de tracción en ventas comparables en EE.UU. (-0.2% en Q3 2026) y el aplazamiento de la meta de 50,000 restaurantes a 2028 [HECHO][E2][E3]; y (3) el apalancamiento neto de $38.6B ($53.3B con arrendamientos ASC 842) que exige refinanciamiento continuo a tasas marginales más altas (~5.7%) [HECHO][E2][E8].</p>
+</section>
+
+<!-- FASE 4: VALORACIÓN -->
+<section class="sec" id="fase4">
+  <h2>Fase 4 — Valoración multimétodo → Dictamen B</h2>
+
+  <h3>4.1 Comparativo simétrico frente a pares directos (US GAAP, USD)</h3>
+  <p class="measure">Se compara MCD contra <strong>Yum! Brands (YUM)</strong> y <strong>Restaurant Brands International (QSR)</strong>, los dos pares más comparables por modelo global de franquicia QSR y norma US GAAP [HECHO][E15][E16]. <em>Aclaraciones de comparabilidad:</em> (i) En QSR, la capitalización bursátil correcta para múltiplos EV y FCF Yield es la diluida económica ($35,507M, 451.28M acciones incluyendo 102.93M unidades intercambiables Class B LP) y no la básica de Google Finance ($27,408M) [HECHO][E16][E24]; (ii) en YUM, la venta de Pizza Hut en Q3 2026 generó una ganancia extraordinaria de $1,683M que distorsiona el P/E TTM (13.3x), por lo que debe usarse P/E Forward (25.84x) y EV/EBITDA [HECHO][E15]; (iii) para cumplir la regla ASC 842 sin mezclar arrendamientos operativos con EBITDA GAAP, la columna <strong>EV/EBITDA (Vía ii)</strong> excluye pasivos por arrendamiento operativo en las tres empresas [CÁLCULO].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (cierre 2026-12-18 / TTM Q3'26)</th>
+          <th>McDonald's (MCD)</th>
+          <th>Yum! Brands (YUM)</th>
+          <th>Restaurant Brands (QSR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio cierre oficial NYSE (USD)</td><td class="num">$282.60 [HECHO][E25]</td><td class="num">$165.65 [HECHO][E25]</td><td class="num">$78.68 [HECHO][E25]</td></tr>
+        <tr><td>Market Cap (base comparable)</td><td class="num">$199,455M (Vía a) [CÁLCULO][E2][E25]</td><td class="num">$44,437M [HECHO][E25]</td><td class="num">$35,507M (dil. LP) [HECHO][E16][E24]</td></tr>
+        <tr><td>CAGR Ventas 3A (FY2022–FY2025)</td><td class="num">+5.06% [CÁLCULO][E1][E12]</td><td class="num">+6.28% [CÁLCULO][E24]</td><td class="num">+13.19%* [CÁLCULO][E24]</td></tr>
+        <tr><td>P/E Forward (consenso)</td><td class="num">21.25x [HECHO][E12]</td><td class="num">25.84x [HECHO][E24]</td><td class="num">18.37x [HECHO][E24]</td></tr>
+        <tr><td>Crec. EPS esp. 3A (S&amp;P Global) / <strong>PEG</strong></td><td class="num">5.83% / <strong>3.64x</strong> [HECHO][E12][CÁLCULO]</td><td class="num">7.52% / <strong>3.44x</strong> [HECHO][E24][CÁLCULO]</td><td class="num">9.45% / <strong>1.94x</strong> [HECHO][E24][CÁLCULO]</td></tr>
+        <tr><td>Margen Operativo (TTM)</td><td class="num"><strong>46.95%</strong> [CÁLCULO][E1][E2]</td><td class="num">32.01% [HECHO][E24]</td><td class="num">27.03% [HECHO][E24]</td></tr>
+        <tr><td>ROCE (EBIT / Cap. Emp. prom.)</td><td class="num">23.29% [CÁLCULO][E1][E2]</td><td class="num"><strong>46.86%</strong> [CÁLCULO][E15][E24]</td><td class="num">11.60% [CÁLCULO][E16][E24]</td></tr>
+        <tr><td>Distancia a máximo 52 semanas</td><td class="num">-17.31% [CÁLCULO][E25]</td><td class="num">-3.50% [CÁLCULO][E25]</td><td class="num">-4.00% [CÁLCULO][E25]</td></tr>
+        <tr><td>FCF Yield post-SBC (Vía a)</td><td class="num">3.66% [CÁLCULO][E1][E2][E25]</td><td class="num">3.49% [CÁLCULO][E24][E25]</td><td class="num"><strong>3.92%</strong> [CÁLCULO][E24]</td></tr>
+        <tr><td>EV (Vía ii, sin arr. op.) / EBITDA TTM</td><td class="num"><strong>15.54x</strong> [CÁLCULO][E1][E2][E25]</td><td class="num">17.62x [CÁLCULO][E15][E24]</td><td class="num">16.30x [CÁLCULO][E16][E24]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure"><em>*Nota QSR:</em> el CAGR de ventas 3A (+13.19%) está impulsado por la adquisición de Carrols Restaurant Group en 2024 [HECHO][E24]. <em>Reconciliación EBIT MCD:</em> los estados SEC EDGAR arrojan EBIT TTM de $13,043M (46.95%) y EBITDA de $15,317M [CÁLCULO][E1][E2], frente a $12,801M y $15,075M en StockAnalysis [HECHO][E12] (diferencia de $242M por reclasificación de otros ingresos operativos netos); se emplean cifras Nivel 1 SEC EDGAR. <strong>Ranking relativo de las 3:</strong> <strong>1.º MCD</strong> en calidad de margen operativo (46.95%) y menor EV/EBITDA Vía ii (15.54x, con mayor retroceso desde máximo 52s: -17.31%); <strong>2.º QSR</strong> en atractivo PEG (1.94x) y FCF Yield (3.92%), aunque con menor ROCE (11.60%); <strong>3.º YUM</strong> con ROCE excepcional (46.86%), pero más cara en P/E Forward (25.84x) y EV/EBITDA (17.62x) y con litigio fiscal pendiente con el IRS por ~$4.9B acumulados [HECHO][E15][HIPÓTESIS].</p>
+
+  <h3>4.2 Declaración de vía SBC, Puente EV completo (ASC 842) y WACC</h3>
+  <p class="measure"><strong>Vía SBC declarada (anti doble conteo):</strong> Se elige <strong>Vía (a)</strong>: Flujo de Caja Libre ajustado restando compensación en acciones (<em>Stock-Based Compensation</em>, SBC: $7,491M − $182M = <strong>$7,309M</strong>) [CÁLCULO][E1][E2] sobre acciones comunes básicas en circulación al cierre de Q3 2026 (<strong>705.784744 millones</strong>) [HECHO][E2]. Esta misma base accionaria fija el Market Cap ($199,455M) y el valor por acción de todo método EV. <em>CapEx de mantenimiento:</em> dado que el 10-K no desglosa dólares exactos de mantenimiento vs. expansión, se referencia la depreciación y amortización TTM ($2,274M) como proxy [ESTIMACIÓN][E1][E2], aunque el DCF usa el CapEx total real ($3,460M TTM) para no sobrestimar flujo disponible.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente del Puente EV (al Q3 2026 / 2026-12-18)</th>
+          <th>Monto ($M USD)</th>
+          <th>Criterio contable y trazabilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Market Cap (base Vía a: 705.78M acc. × $282.60)</td><td class="num">$199,455</td><td>Acciones básicas al 2026-09-30 × cierre oficial 2026-12-18 [CÁLCULO][E2][E25].</td></tr>
+        <tr><td>(+) Deuda financiera total (CP + LP, depurada de arr. op.)</td><td class="num">$39,820</td><td>Deuda LP en balance (incluye CP respaldado por línea $4.0B; no incluye $14,715M de arr. op.) [HECHO][E1][E2].</td></tr>
+        <tr><td>(+) Acciones preferentes / NCI / otros pasivos deuda</td><td class="num">$0</td><td>Preferentes $0; interés no controlante (NCI) $0 [HECHO][E2].</td></tr>
+        <tr><td>(−) Efectivo y equivalentes e inv. corto plazo</td><td class="num">($1,193)</td><td>Efectivo Q3 2026 ($1,193M); inv. CP $0 [HECHO][E2].</td></tr>
+        <tr class="row-total">
+          <td><strong>= Enterprise Value — Vía (ii) [sin arr. operativos]</strong></td>
+          <td class="num"><strong>$238,082</strong></td>
+          <td><strong>Vía elegida</strong> consistente con EBITDA GAAP ($15,317M, tras renta operativa) → <strong>EV/EBITDA = 15.54x</strong> [CÁLCULO][E1][E2][E25]. Saldo aislado de arr. financieros: [NO DISPONIBLE].</td></tr>
+        <tr><td>(+) Pasivos por arrendamiento en balance (ASC 842)</td><td class="num">$14,715</td><td>Corriente $686M + no corriente $14,029M al 2026-09-30 [HECHO][E2].</td></tr>
+        <tr><td><strong>= Enterprise Value — Vía (i) [con arr. operativos]</strong></td><td class="num"><strong>$252,797</strong></td><td>Solo referencia informativa: requiere denominador EBITDAR (renta operativa TTM es [NO DISPONIBLE]) [CÁLCULO][E2][E25].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Costo Promedio Ponderado de Capital (WACC):</strong> Tasa libre de riesgo (Rf) = UST 10Y oficial al 2026-12-17 de <strong>4.99%</strong> [HECHO][E17]; Beta a 5 años = <strong>0.40</strong> [HECHO][E12]; Prima de riesgo de mercado (ERP) = <strong>5.00%</strong> [ESTIMACIÓN] ⇒ Costo del capital propio <strong>Ke = 4.99% + 0.40 × 5.00% = 6.99%</strong> [CÁLCULO][E12][E17]. Costo marginal de deuda (Kd pre-impuestos) por Jerarquía (1) YTM de bono propio a ~10 años: MCD 5.0% vence 02/13/2036 = <strong>5.72%</strong> [HECHO][E8] (consistente con emisión primaria nov-2026 al 5.60% [HECHO][E7]). Aplicando el escudo fiscal una sola vez con tasa efectiva TTM (t = 21.26% [CÁLCULO][E1][E2]): <strong>Kd·(1−t) = 5.72% × (1 − 0.2126) = 4.50%</strong> [CÁLCULO][E1][E2][E8]. Con pesos de mercado E/(D+E) = 83.36% y D/(D+E) = 16.64% [CÁLCULO][E2][E25], el <strong>WACC resulta en 6.58%</strong> [CÁLCULO].</p>
+
+  <h3>4.3 Valoración agregable (3 métodos, intersección y Reverse DCF)</h3>
+
+  <!-- SVG CHART 2: VALUATION FOOTBALL FIELD -->
+  <figure>
+    <div class="fig-title">La intersección de los 3 métodos sitúa el valor justo en $281.65–$313.49 (central $297.57), dejando el precio ($282.60) por encima del techo ($252.93)</div>
+    <svg viewBox="0 0 700 320" width="100%" role="img" aria-label="Campo de valoración multimétodo de McDonald's">
+      <style>
+        .vf-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; fill: #1A2332; }
+        .vf-num { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #0F2342; font-weight: 700; }
+        .vf-ax  { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #526072; }
+        .vf-tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      </style>
+      <!-- X scale: $200 -> x=210, $350 -> x=660 (3 px per $1) -->
+      <!-- Gridlines: 200, 225, 250, 275, 300, 325, 350 -->
+      <line x1="210" y1="35" x2="210" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="285" y1="35" x2="285" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="360" y1="35" x2="360" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="435" y1="35" x2="435" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="510" y1="35" x2="510" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="585" y1="35" x2="585" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="660" y1="35" x2="660" y2="255" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Intersection band: $281.65 (454.95) to $313.49 (550.47) -->
+      <rect x="455" y="35" width="95.5" height="220" fill="#8C6D2E" opacity="0.12"/>
+
+      <!-- Row 1: DCF ($245.86 -> 347.58 to $323.24 -> 579.72) -->
+      <g><title>DCF 5 años: $245.86 - $323.24</title>
+        <text x="10" y="72" class="vf-lbl">1. DCF 5 años (WACC 6.58–6.83%)</text>
+        <rect x="347.6" y="55" width="232.1" height="24" fill="#2E5278" rx="3"/>
+        <text x="340" y="72" text-anchor="end" class="vf-num">$245.9</text>
+        <text x="586" y="72" class="vf-num">$323.2</text>
+      </g>
+
+      <!-- Row 2: EV/EBITDA ($281.65 -> 454.95 to $325.06 -> 585.18) -->
+      <g><title>EV/EBITDA Vía ii (15.5x–17.5x): $281.65 - $325.06</title>
+        <text x="10" y="127" class="vf-lbl">2. EV/EBITDA Vía ii (15.5x–17.5x)</text>
+        <rect x="455.0" y="110" width="130.2" height="24" fill="#0F2342" rx="3"/>
+        <text x="448" y="127" text-anchor="end" class="vf-num">$281.7</text>
+        <text x="592" y="127" class="vf-num">$325.1</text>
+      </g>
+
+      <!-- Row 3: P/E Forward ($272.60 -> 427.80 to $313.49 -> 550.47) -->
+      <g><title>P/E Forward FY27E (20x–23x): $272.60 - $313.49</title>
+        <text x="10" y="182" class="vf-lbl">3. P/E Forward FY27E (20x–23x)</text>
+        <rect x="427.8" y="165" width="122.7" height="24" fill="#476D92" rx="3"/>
+        <text x="421" y="182" text-anchor="end" class="vf-num">$272.6</text>
+        <text x="557" y="182" class="vf-num">$313.5</text>
+      </g>
+
+      <!-- Row 4: Intersección ($281.65 -> 455 to $313.49 -> 550.5) -->
+      <g><title>Rango justo intersectado: $281.65 - $313.49 (Central $297.57)</title>
+        <text x="10" y="232" class="vf-lbl" font-weight="700">Intersección (3 métodos)</text>
+        <rect x="455.0" y="215" width="95.5" height="24" fill="#8C6D2E" rx="3"/>
+        <circle cx="502.7" cy="227" r="5" fill="#FFFFFF" stroke="#0F2342" stroke-width="2"/>
+        <text x="557" y="232" class="vf-num">$281.7–$313.5</text>
+      </g>
+
+      <!-- Vertical reference lines -->
+      <!-- Precio Techo $252.93 -> x = 210 + 52.93*3 = 368.79 -->
+      <line x1="368.8" y1="28" x2="368.8" y2="255" stroke="#9B2C2C" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="368.8" y="20" text-anchor="middle" class="vf-tag" fill="#9B2C2C">Techo $252.93</text>
+
+      <!-- Precio Actual $282.60 -> x = 210 + 82.60*3 = 457.80 -->
+      <line x1="457.8" y1="35" x2="457.8" y2="255" stroke="#111827" stroke-width="2"/>
+      <text x="457.8" y="295" text-anchor="middle" class="vf-tag" fill="#111827">Precio $282.60</text>
+
+      <!-- Valor Central $297.57 -> x = 210 + 97.57*3 = 502.71 -->
+      <line x1="502.7" y1="28" x2="502.7" y2="255" stroke="#8C6D2E" stroke-width="2" stroke-dasharray="3,3"/>
+      <text x="530" y="20" text-anchor="middle" class="vf-tag" fill="#74571E">Central $297.57</text>
+
+      <!-- X Axis labels -->
+      <line x1="210" y1="255" x2="660" y2="255" stroke="#94A3B8" stroke-width="1"/>
+      <text x="210" y="273" text-anchor="middle" class="vf-ax">$200</text>
+      <text x="285" y="273" text-anchor="middle" class="vf-ax">$225</text>
+      <text x="360" y="273" text-anchor="middle" class="vf-ax">$250</text>
+      <text x="435" y="273" text-anchor="middle" class="vf-ax">$275</text>
+      <text x="510" y="273" text-anchor="middle" class="vf-ax">$300</text>
+      <text x="585" y="273" text-anchor="middle" class="vf-ax">$325</text>
+      <text x="660" y="273" text-anchor="middle" class="vf-ax">$350</text>
+    </svg>
+    <figcaption>Valores por acción en USD sobre 705.78M acciones básicas (Vía a). Fuente: cálculos propios con insumos de [E1], [E2], [E8], [E12], [E14], [E17], [E25].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Método de valoración</th>
+          <th>Supuestos clave</th>
+          <th>Rango justo ($/acc.)</th>
+          <th>Punto medio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. DCF 5 años (FCFF post-SBC)</strong></td>
+          <td>FCFF base = $8,590M (FCF adj. $7,309M + Int·(1−t) $1,281M); g 5A: 4.5%–6.0%; g terminal: 2.25%–2.75%; WACC: 6.58%–6.83% [ESTIMACIÓN][CÁLCULO][E1][E2][E8][E17].</td>
+          <td class="num">$245.86 – $323.24</td>
+          <td class="num">$284.55</td>
+        </tr>
+        <tr>
+          <td><strong>2. EV/EBITDA Normalizado (Vía ii)</strong></td>
+          <td>EBITDA TTM SEC $15,317M; múltiplo 15.5x–17.5x (descuento vs. media 5A de 19.6x incl. arr. [HECHO][E14] por tasas UST 10Y en 4.99% y pares 16.3x–17.6x) [ESTIMACIÓN][CÁLCULO].</td>
+          <td class="num">$281.65 – $325.06</td>
+          <td class="num">$303.36</td>
+        </tr>
+        <tr>
+          <td><strong>3. P/E Forward Normalizado</strong></td>
+          <td>EPS consenso FY2027E $13.63 [HECHO][E12]; múltiplo 20.0x–23.0x (media P/E 10A: 22.80x [HECHO][E13]; actual Forward: 21.25x [HECHO][E12]) [ESTIMACIÓN][CÁLCULO].</td>
+          <td class="num">$272.60 – $313.49</td>
+          <td class="num">$293.05</td>
+        </tr>
+        <tr class="row-total">
+          <td><strong>Intersección completa (3 métodos)</strong></td>
+          <td><code>[max(245.86, 281.65, 272.60), min(323.24, 325.06, 313.49)]</code></td>
+          <td class="num"><strong>$281.65 – $313.49</strong></td>
+          <td class="num"><strong>$297.57</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Expectativas implícitas (Reverse DCF) y Escenarios:</strong> Bajo nuestro WACC de 6.58% y crecimiento terminal de 2.50%, el precio actual de $282.60 descuenta un crecimiento anual compuesto del FCFF de <strong>~4.67% durante los próximos 5 años</strong> [CÁLCULO]. Esto implica que el mercado no exige un escenario heroico, pero tampoco deja colchón si el UST 10Y sube +50 pb (con WACC de 7.00% y g 5A de 5.5%, el DCF cae a $261.95 [CÁLCULO]). <strong>Escenarios (sin probabilidades no calibradas):</strong> <em>Bear</em> (g 5A 3.0%, g term 2.0%, WACC 7.08%): <strong>$200.94</strong> [ESTIMACIÓN]; <em>Base</em> (g 5A 5.5%, g term 2.5%, WACC 6.58%): <strong>$295.21</strong> [ESTIMACIÓN]; <em>Bull</em> (g 5A 7.0%, g term 3.0%, WACC 6.33%): <strong>$396.27</strong> [ESTIMACIÓN].</p>
+  <p class="measure"><strong>Dictamen B:</strong> Con valor justo central de <strong>$297.57</strong> y cierre oficial de <strong>$282.60</strong>, el Margen de Seguridad es <strong>MoS = ($297.57 − $282.60) ÷ $297.57 = +5.03%</strong> [CÁLCULO], ubicado en el rango (−10% &lt; MoS &lt; 10%) ⇒ <strong>Neutral</strong>. Cobertura de B: <strong>100% (3/3 métodos)</strong>; Confianza: <strong>Media</strong> (alta sensibilidad del DCF a tasas largas en ~5% y ausencia de desglose TTM de renta operativa para EV/EBITDAR).</p>
+</section>
+
+<!-- FASE 5: RIESGOS Y ALERTAS CONTABLES -->
+<section class="sec" id="fase5">
+  <h2>Fase 5 — Riesgos y alertas contables (modo escéptico)</h2>
+
+  <h3>5.1 Riesgos estructurales, regulatorios e internos</h3>
+  <ul class="clean-list">
+    <li><strong>Fatiga del consumidor de bajos ingresos y guerra de precios QSR (estructural):</strong> Las ventas comparables en EE.UU. cayeron a -0.2% en Q3 2026 [HECHO][E3] y la retención cedió a 59.5% [HECHO][E21]. El consenso asume que los menús de valor de 2027 restaurarán tráfico sin dañar márgenes [HIPÓTESIS]; dato confirmatorio: dos trimestres consecutivos de comparables EE.UU. negativas o caída del margen de restaurantes propios bajo 14%.</li>
+    <li><strong>Refinanciamiento de deuda y apalancamiento con patrimonio negativo (financiero):</strong> Con $39.8B de deuda financiera ($54.5B con arrendamientos), patrimonio en déficit de -$343M [HECHO][E2] y ~$3.2B venciendo en 12 meses [HECHO][E7], cada refinanciamiento reemplaza cupón histórico de ~4.0% [HECHO][E1] por tasas marginales de ~5.6%–5.7% [HECHO][E7][E8]. El consenso subestima la erosión gradual en utilidades por gasto financiero (+4% a +6% guiado en 2026 [HECHO][E2]); dato confirmatorio: cobertura de intereses cayendo por debajo de 6.5x o rebaja de rating a BBB.</li>
+    <li><strong>Retraso de expansión y subsidios a franquiciatarios (operativo/interno):</strong> La meta de 50,000 restaurantes se pospuso de 2027 a 2028 y la empresa comprometió $1.5B–$2.0B en apoyo de capital (<em>capital partnering</em>) entre 2027 y 2030 ($8.5B hasta 2036) [HECHO][E2]. Si la rentabilidad de las franquicias se presiona, MCD absorberá más CapEx; dato confirmatorio: conversión FCF cayendo debajo de 75%.</li>
+    <li><strong>Riesgo regulatorio/geopolítico:</strong> Presión salarial estructural en EE.UU./Europa y exposición a boicots/tensiones en mercados internacionales licenciatarios (IDL) y fluctuación cambiaria (60.6% de ingresos fuera de EE.UU. [CÁLCULO][E2]); dato confirmatorio: caída sostenida de comparables en IOM/IDL o pérdida de licenciatarios maestros.</li>
+  </ul>
+
+  <h3>5.2 Banderas rojas y Checklist obligatorio de notas (10-Q Q3 2026 y 10-K FY2025)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bandera roja auditada</th>
+          <th>Estado</th>
+          <th>Evidencia verificada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Compresión de margen operativo</td><td><span class="tag-ok">Sin evidencia</span></td><td>Margen operativo GAAP subió de 45.2% (FY24) a 46.1% (FY25) y 46.95% TTM (50.2% en Q3'26) [HECHO][E1][E2].</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="tag-warn">Indicio</span></td><td>CapEx TTM subió a $3,460M (+2.8% vs FY25) mientras ingresos Q3'26 frenaron a +1% YoY y se pospuso meta 2027→2028 [HECHO][E2].</td></tr>
+        <tr><td>Ventas de insiders no programadas (ex 10b5-1)</td><td><span class="tag-warn">Indicio</span></td><td>1 venta fuera de plan 10b5-1 en 12M: J. Banner (EVP), 6,201 acc. por $2.07M (feb-2026); 0 compras de insiders [HECHO][E9].</td></tr>
+        <tr><td>CxC / inventarios creciendo sobre ventas</td><td><span class="tag-ok">Sin evidencia</span></td><td>Modelo de cobro inmediato; inventarios inmateriales (&lt;0.1% de activos) [HECHO][E1][E2].</td></tr>
+        <tr><td>Brecha utilidad vs. FCF por SBC</td><td><span class="tag-ok">Sin evidencia</span></td><td>SBC TTM es solo $182M (2.4% del FCF y 2.0% de Utilidad Neta) [CÁLCULO][E1][E2].</td></tr>
+        <tr><td>Deuda Neta/EBITDA y vencimientos &lt;24M</td><td><span class="tag-warn">Indicio</span></td><td>Deuda Neta/EBITDA 2.52x (3.48x c/arrend.) [CÁLCULO][E2]; ~$3.2B vencen en 12M [HECHO][E7], pero respaldados por línea $4.0B y emisión nov-2026 [HECHO][E1][E7].</td></tr>
+        <tr><td>Cambios de auditor / CFO / Restatement / Going concern</td><td><span class="tag-ok">Sin evidencia</span></td><td>CFO Ian Borden desde 2022; auditor EY ratificado (94.8%); sin restatements ni dudas de negocio en marcha [HECHO][E1][E2].</td></tr>
+        <tr><td>Capitalización agresiva</td><td><span class="tag-ok">Sin evidencia</span></td><td>Intereses capitalizados mínimos ($29M en FY25); vidas útiles conservadoras y sin cambios [HECHO][E1].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Checklist obligatorio de notas (10-Q Q3 2026 [E2] y 10-K FY2025 [E1]):</strong> (i) <em>Obligaciones de compra y CapEx:</em> contratos con proveedores de corto plazo sin mínimos contractuales [HECHO][E1 p.23]; reestructuración acumulada $850M (~$225M previstos en 2026) [HECHO][E2 p.10]; (ii) <em>Fuera de balance y arrendamientos no iniciados:</em> garantías de préstamos por $85M (valor en libros $0) [HECHO][E1 p.23]; arrendamientos no iniciados: [NO DISPONIBLE] por truncamiento del 10-K en p.45; (iii) <em>Litigios y contingencias:</em> reclamos ordinarios sin cambios materiales ni efecto adverso esperado [HECHO][E1 p.36][E2 p.41]; (iv) <em>Dilución potencial y SBC:</em> 1.7M acciones dilutivas SBC en Q3'26 (2.2M en 9M'26) y 4.4M antidilutivas excluidas [HECHO][E2 p.9]; saldo remanente de recompra $11,213M [HECHO][E2 p.41]; (v) <em>CapEx y vidas útiles:</em> CapEx TTM $3,460M (mantenimiento exacto [NO DISPONIBLE]); edificios hasta 40 años, equipos 3–12 años, sin cambios de vida útil [HECHO][E1 p.45]; (vi) <em>Deuda &lt;24M y covenants:</em> ~$3.2B a 12M [HECHO][E7], línea $4.0B hasta jun-2028, cláusulas <em>cross-acceleration</em> sin <em>rating triggers</em> [HECHO][E1 p.22]; tabla anual exacta 2026–2028: [NO DISPONIBLE]; (vii) <em>Concentración:</em> sin hallazgo de concentración crítica &gt;25% en notas revisadas (44,630 locales franquiciados [HECHO][E2]).</p>
+
+  <p class="measure"><strong>Earnings Quality (calidad del beneficio) y Prueba de Estrés:</strong> La calidad del beneficio se clasifica como <strong>Alta</strong> [HIPÓTESIS]: el flujo operativo TTM ($10,951M) supera 1.22x a la utilidad neta GAAP ($8,995M) [CÁLCULO][E1][E2], la brecha GAAP vs. Non-GAAP es reducida y transparente ($0.25/acc. en FY25 y $0.17/acc. en 9M'26, ligada a reestructuración [HECHO][E3][E6]) y la SBC es mínima (2.4% del FCF [CÁLCULO]). <em>Efecto en dictámenes:</em> no existe ninguna bandera roja confirmada de severidad alta, por lo que no se impone tope a Dictamen A y se mantiene la rama de <strong>MoS exigido de 15%</strong>. <em>Prueba de estrés:</em> una recesión con inflación persistente (UST 10Y en 5.75% + caída de comps EE.UU. de -3%) transmitiría presión simultánea en WACC (+75 pb) y crecimiento de FCFF (a 2.5%), reduciendo el valor intrínseco DCF hacia ~$200–$215/acción [ESTIMACIÓN].</p>
+</section>
+
+<!-- FASE 6: TÉCNICO Y EJECUCIÓN -->
+<section class="sec" id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p class="measure">Todos los niveles se basan en fuentes OHLCV fechadas al cierre oficial del viernes 18 de diciembre de 2026 ($282.60 USD, +1.04%; apertura $281.33, máx. $285.11, mín. $279.73) [HECHO][E11][E25].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador técnico (al 2026-12-18)</th>
+          <th>Lectura verificada</th>
+          <th>Interpretación operativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tendencia y Medias Móviles (SMA 50 / 200)</td><td>Precio <strong>$282.60</strong> &gt; SMA 200 <strong>$275.65</strong> &gt; SMA 50 <strong>$267.94</strong> [HECHO][E11]</td><td>Recuperación sobre ambas medias, pero <strong>SMA 50 ≤ SMA 200</strong> (sin cruce dorado confirmado) [HECHO].</td></tr>
+        <tr><td>RSI (14) / MACD (12, 26, 9)</td><td>RSI <strong>56.81</strong> (Finviz) [HECHO][E11] · MACD <strong>4.18</strong> (17-dic, sin señal) [HECHO][E22]</td><td>Momentum neutral-alcista sin sobrecompra; línea de señal MACD al 18-dic [NO DISPONIBLE].</td></tr>
+        <tr><td>Soportes y Resistencias clave</td><td>Soportes: <strong>$275.65–$276.44</strong> (SMA 200/S1), <strong>$270.82</strong> (1-dic), <strong>$267.47</strong> (19-nov). Resistencias: <strong>$285.11</strong>, <strong>$288.88</strong> (14-dic) [HECHO][E22][E25].</td><td>Sin ruptura de soporte con volumen creciente; el piso $275 resistió el 17-dic [HECHO][E22].</td></tr>
+        <tr><td>Volumen (18-dic vs. promedio)</td><td><strong>8.21M</strong> vs. promedio <strong>5.52M</strong> (1.49x; <em>triple witching</em>) [HECHO][E11][E25]</td><td>Volumen alto ocurrió en sesión alcista (+1.04%), no en ruptura bajista [HECHO].</td></tr>
+        <tr><td>Fuerza Relativa vs. SPY y XLY</td><td>3M: <strong>+18.34 pp</strong> vs SPY / +7.86 pp vs XLY; 6M: +4.02 pp vs SPY; 1M: -2.02 pp; YTD: <strong>-13.29 pp</strong>; 1A: -17.40 pp [CÁLCULO][E25].</td><td>Rebote relativo fuerte en 3M–6M, pero aún rezagada en horizonte YTD y 12 meses [CÁLCULO].</td></tr>
+        <tr><td>Short Interest y Opciones</td><td>Short float <strong>1.57%</strong> (2.0–2.29 días, 30-nov); P/C Vol <strong>0.68</strong>, IV 30D <strong>18.93%</strong> (IV Rank 29.8%), Max Pain 15-ene $280 [HECHO][E23].</td><td>Baja presión bajista institucional y volatilidad implícita contenida [HECHO][E23].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Dictamen C:</strong> Aplicando los criterios cerrados sobre la serie OHLCV fechada, <code>Precio ($282.60) &gt; SMA 50 ($267.94)</code>, pero <code>SMA 50 ($267.94) ≤ SMA 200 ($275.65)</code> y sin ruptura bajista de soporte con volumen creciente ⇒ <strong>Constructivo sin confirmación</strong>. Cobertura de C: <strong>88.9% (8/9 indicadores; hueco parcial en señal MACD al 18-dic)</strong>; Confianza: <strong>Media</strong>.</p>
+  <p class="measure"><strong>Disciplina de ejecución subordinada al techo:</strong> Aunque el soporte técnico inmediato yace en $275–$276, el <strong>precio techo fundamental de Fase 8 ($252.93 USD)</strong> actúa como límite superior estricto [CÁLCULO]. Por ello, no se activa compra en zona técnica actual. <em>Zona de interés subordinada al techo:</em> <strong>$235.00 – $252.93 USD</strong> (cercana al mínimo de 52 semanas de $229.20 [HECHO][E25]); <em>activación:</em> retroceso bajo $252.93 con estabilización y divergencia alcista en RSI/volumen; <em>invalidación técnica:</em> cierre semanal bajo $225.00; <em>objetivo a 3–5 años:</em> $313.50+ (relación riesgo/beneficio ≥2.1:1 desde $250 vs. stop $225 [CÁLCULO]). Sin tamaño de posición.</p>
+</section>
+
+<!-- FASE 7: BULL VS BEAR Y AUTOCRÍTICA -->
+<section class="sec" id="fase7">
+  <h2>Fase 7 — Bull vs. Bear y autocrítica</h2>
+  <div class="two-col">
+    <div>
+      <h3>Caso Alcista (Bull)</h3>
+      <ol class="clean-list">
+        <li><strong>Máquina de márgenes y FCF inigualable:</strong> El margen operativo alcanzó 50.2% en Q3 2026 (46.95% TTM) y el FCF TTM sumó $7,491M [HECHO][E2][E3], permitiendo recompras ($2.34B TTM) y dividendos crecientes ($5.28B TTM) [HECHO][E1][E2]. <em>Invalidación:</em> margen operativo cayendo bajo 44% o conversión FCF &lt;75%.</li>
+        <li><strong>Descuento relativo frente a historia y pares:</strong> MCD cotiza a 15.54x EV/EBITDA Vía ii (vs. YUM 17.62x y QSR 16.30x) [CÁLCULO] y 21.25x P/E Forward frente a su promedio 10A de 22.80x [HECHO][E12][E13], tras caer -17.3% desde su máximo de 52 semanas [CÁLCULO][E25]. <em>Invalidación:</em> revisiones a la baja del consenso EPS FY2027E debajo de $12.80.</li>
+        <li><strong>Ecosistema digital y escala de valor 2027:</strong> Más de 45M de usuarios de lealtad en EE.UU. y el relanzamiento nacional de menús de valor de entrada en 2027 pueden recuperar tráfico sin sacrificar escala [HECHO][E21][HIPÓTESIS]. <em>Invalidación:</em> ventas comparables EE.UU. negativas en H1 2027 tras el lanzamiento.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Caso Bajista (Bear)</h3>
+      <ol class="clean-list">
+        <li><strong>Desaceleración orgánica y retraso de expansión:</strong> Los ingresos Q3 2026 crecieron solo +1% YoY, las comparables EE.UU. fueron -0.2% y la meta de 50,000 tiendas se retrasó a 2028 [HECHO][E2][E3]. <em>Invalidación:</em> retorno sostenido a comparables globales &gt;3.5% con crecimiento positivo de tráfico.</li>
+        <li><strong>Sensibilidad a tasas al 5% y deuda de $39.8B:</strong> Con UST 10Y en 4.99% [HECHO][E17] y Kd marginal en 5.72% [HECHO][E8], el múltiplo justo se comprime y el costo financiero sigue subiendo (+4% a +6% anual [HECHO][E2]). <em>Invalidación:</em> caída del UST 10Y bajo 4.0% con desapalancamiento bajo 2.0x EBITDA.</li>
+        <li><strong>Valoración aún exigente en PEG (3.64x):</strong> Pagar 21.25x P/E Forward por un crecimiento EPS esperado de 5.83% [HECHO][E12] exige múltiplos terminales altos y deja apenas +5.03% de MoS [CÁLCULO]. <em>Invalidación:</em> aceleración del crecimiento de EPS a &gt;9% anual sostenido.</li>
+      </ol>
+    </div>
+  </div>
+
+  <p class="measure"><strong>Asimetrías y los 4 supuestos más frágiles:</strong> El mercado puede subestimar el poder defensivo de las rentas inmobiliarias en una recesión suave, pero también subestimar cuánto capital propio ($8.5B hasta 2036 [HECHO][E2]) absorberá el apoyo a franquiciatarios. <strong>Supuestos más frágiles:</strong> (1) <em>WACC en 6.58%</em> —si UST 10Y sube +50 pb o Beta converge a 0.55, el DCF baja a ~$245–$262 [CÁLCULO]; (2) <em>g terminal 2.50%</em> —bajarlo a 2.0% recorta ~$28/acción [CÁLCULO]; (3) <em>EPS FY2027E $13.63</em> —si la guerra de valor recorta EPS 5%, el rango P/E baja ~$15/acción [CÁLCULO]; (4) <em>ausencia de desglose de arrendamientos financieros en 10-K truncado</em> —aunque su peso histórico en MCD es acotado frente a operativos, un saldo relevante reduciría el valor patrimonial en Vía (ii) [HIPÓTESIS].</p>
+</section>
+
+<!-- FASE 8: DECISIÓN, VETO Y MONITOREO -->
+<section class="sec" id="fase8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+  <p class="measure"><strong>Evaluación por precedencia única (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>):</strong> (1) <em>BLOQUEO:</em> No aplica (precio oficial conciliado en $282.60; diferencia EBIT SEC vs. StockAnalysis conciliada por definición contable). (2) <em>DESCARTAR:</em> No aplica (A = Buena, B = Neutral; sin vetos). (3) <em>SOBRE TECHO:</em> <strong>SE CUMPLE</strong> — Precio de referencia ($282.60) &gt; Precio techo ($252.93, calculado como $297.57 × (1 − 15%)). Al cumplirse SOBRE TECHO, la evaluación se detiene aquí (y prevalece sobre ESPERAR por B Neutral).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campo de Cierre (Fase 8)</th>
+          <th>Resultado oficial Sesión A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Respuesta a Pregunta Central</strong></td><td>No es oportunidad atractiva hoy: MCD es un negocio de alta calidad, pero a $282.60 cotiza 11.73% por encima de su precio techo ($252.93), descontando un crecimiento estable sin margen de seguridad suficiente [CÁLCULO][HIPÓTESIS].</td></tr>
+        <tr><td><strong>Dictamen A (Calidad)</strong></td><td><strong>Buena (75.0 / 100)</strong> · Cobertura oficial: 100% · Confianza: Alta</td></tr>
+        <tr><td><strong>Dictamen B (Valoración)</strong></td><td><strong>Neutral (MoS +5.03%)</strong> · Cobertura: 100% (3/3 métodos) · Confianza: Media</td></tr>
+        <tr><td><strong>Dictamen C (Técnico)</strong></td><td><strong>Constructivo sin confirmación</strong> · Cobertura: 88.9% (8/9) · Confianza: Media</td></tr>
+        <tr><td><strong>Precio de referencia</strong></td><td><strong>$282.60 USD</strong> (cierre oficial NYSE viernes 2026-12-18 16:00:05 EST) [HECHO][E11][E25]</td></tr>
+        <tr><td><strong>Rango justo / Valor central</strong></td><td><strong>$281.65 – $313.49 USD</strong> / <strong>$297.57 USD</strong> (intersección de DCF, EV/EBITDA Vía ii y P/E Forward) [CÁLCULO]</td></tr>
+        <tr><td><strong>MoS actual / MoS exigido</strong></td><td><strong>+5.03%</strong> / <strong>15%</strong> (A Buena, cobertura ≥80%, sin bandera roja confirmada alta) [CÁLCULO]</td></tr>
+        <tr><td><strong>Precio techo</strong></td><td><strong>$252.93 USD</strong> ($297.57 × 0.85) [CÁLCULO]</td></tr>
+        <tr><td><strong>Señal operativa del catálogo</strong></td><td><strong>SOBRE TECHO</strong> (disciplina: no comprar arriba de $252.93; vigilar corrección a zona $235–$252.93)</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>McDonald's combina una franquicia inmobiliaria de 46,554 locales con márgenes operativos líderes (46.95% TTM) y sólida conversión a caja (83.3%) [HECHO][E2]. Sin embargo, la debilidad de tráfico en EE.UU. (-0.2% comps en Q3'26), el aplazamiento de la meta de 50,000 tiendas a 2028 y un UST 10Y en 4.99% limitan la expansión de múltiplos [HECHO][E2][E3][E17]. A $282.60 el margen de seguridad (+5.03%) es insuficiente para un horizonte de 3–5 años; la disciplina exige esperar un precio ≤$252.93 [CÁLCULO].</td></tr>
+        <tr><td><strong>Línea de ruptura de tesis</strong></td><td>La tesis de calidad se rompe si las ventas comparables en EE.UU. caen dos trimestres seguidos tras el relanzamiento de valor de 2027, el margen operativo desciende debajo de 44%, la conversión FCF cae bajo 75% o la cobertura de intereses baja de 6.5x.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Panel de Monitoreo (9 indicadores adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador adelantado</th>
+          <th>Último dato</th>
+          <th>Frecuencia / Fuente</th>
+          <th>Umbral de alerta</th>
+          <th>Implicación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Ventas comparables EE.UU.</td><td class="num">-0.2% [HECHO][E3]</td><td>Trimestral / 10-Q IR</td><td>&lt; 0.0% en Q4'26 y Q1'27</td><td>Confirma pérdida estructural de tráfico.</td></tr>
+        <tr><td>Margen operativo GAAP</td><td class="num">46.95% TTM [CÁLCULO]</td><td>Trimestral / 10-Q</td><td>&lt; 44.0% TTM</td><td>Erosión del apalancamiento operativo.</td></tr>
+        <tr><td>Conversión FCF / Utilidad Neta</td><td class="num">83.28% TTM [CÁLCULO]</td><td>Trimestral / 10-Q</td><td>&lt; 75.0%</td><td>CapEx/apoyo a socios absorbe caja libre.</td></tr>
+        <tr><td>Aperturas netas globales</td><td class="num">~2,100 guía 2026 [HECHO][E2]</td><td>Trimestral / 10-Q</td><td>&lt; 1,800 anualizadas</td><td>Nuevo retraso en meta 50,000 tiendas.</td></tr>
+        <tr><td>Rendimiento UST 10Y</td><td class="num">4.99% [HECHO][E17]</td><td>Diaria / U.S. Treasury</td><td>&gt; 5.50% sostenido</td><td>Recorta valor DCF y comprime múltiplos.</td></tr>
+        <tr><td>YTM Bono MCD 2036 (Kd)</td><td class="num">5.72% [HECHO][E8]</td><td>Diaria / Mercado bonos</td><td>&gt; 6.25%</td><td>Encarece refinanciamiento de ~$3.2B/año.</td></tr>
+        <tr><td>Brecha CPI FAFH − FAH</td><td class="num">+0.8 pp [CÁLCULO][E19]</td><td>Mensual / BLS CPI</td><td>&gt; +1.5 pp</td><td>Acelera sustitución hacia supermercados.</td></tr>
+        <tr><td>Cruce SMA 50 vs. SMA 200</td><td class="num">$267.94 vs $275.65 [HECHO][E11]</td><td>Diaria / NYSE OHLCV</td><td>Cierre &lt; $252.93 (techo)</td><td>Activa evaluación de zona de compra.</td></tr>
+        <tr><td>Consenso EPS FY2027E</td><td class="num">$13.63 [HECHO][E12]</td><td>Mensual / S&amp;P Global</td><td>Revisión &lt; $13.00</td><td>Reduce rango justo por P/E Forward.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TABLA CONSOLIDADA DE HUECOS [NO DISPONIBLE / NO VERIFICABLE] -->
+<section class="sec" id="huecos">
+  <h2>Tabla consolidada de huecos [NO DISPONIBLE / NO VERIFICABLE]</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dato faltante o no verificable</th>
+          <th>Por qué falta</th>
+          <th>Impacto en cobertura / confianza</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Operating lease cost TTM y saldo aislado de arrendamientos financieros (ASC 842)</td><td>El 10-K FY2025 se truncó en p. 45 al abrirse en sesión y el 10-Q Q3'26 no desglosa renta operativa TTM.</td><td>Impide calcular EV/EBITDAR (Vía i); se resuelve usando Vía (ii) consistente con EBITDA GAAP. Baja confianza de B a Media.</td></tr>
+        <tr><td>Tabla anual exacta de vencimientos de deuda 2026–2028 y arrendamientos no iniciados</td><td>Notas posteriores a p. 45 del 10-K FY2025 no accesibles en sesión; se cubrió el bloque a 12M (~$3.2B) vía S&amp;P [E7].</td><td>Impacto acotado en A (cobertura sigue en 100%); se declara en Checklist de Fase 5.</td></tr>
+        <tr><td>Desglose oficial en USD de CapEx mantenimiento vs. expansión</td><td>El 10-K FY2025 solo aporta desglose cualitativo; se usó D&amp;A ($2,274M) como referencia y CapEx total ($3,460M) en DCF.</td><td>Sin impacto en cobertura; mantiene sesgo conservador en DCF.</td></tr>
+        <tr><td>Spreads IG/HY y salarios hospitalidad en FRED (`fred.stlouisfed.org`)</td><td>Dominio bloqueado por política de navegación en sesión (solo disponibles en snippet de búsqueda, excluidos de [E#]).</td><td>Menor granularidad macro en Fase 2; no afecta dictámenes A, B ni C.</td></tr>
+        <tr><td>Línea de señal e histograma MACD (12,26,9) al 2026-12-18</td><td>Solo se verificó valor MACD 4.18 al 17-dic en TipRanks (Investing presentó feed anómalo).</td><td>Cobertura de C = 8/9 (88.9%); confianza de C = Media.</td></tr>
+        <tr><td>Porción corriente exacta de arr. operativos de YUM</td><td>El 10-Q Q3'26 de YUM agrupa esa porción en otros pasivos corrientes sin desglosarla.</td><td>Sin impacto en valoración de MCD; documentado en comparabilidad de pares.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- REGISTRO DE EVIDENCIA Y FUENTES -->
+<section class="sec" id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (URLs realmente abiertas en sesión)</h2>
+  <ol class="sources-list">
+    <li><strong>[E1]</strong> SEC EDGAR — McDonald's Corp. Form 10-K (FY2025, pub. 2026-02-24): <a href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm</a></li>
+    <li><strong>[E2]</strong> SEC EDGAR — McDonald's Corp. Form 10-Q (Q3/9M 2026 al 2026-09-30, pub. 2026-11-06): <a href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm</a></li>
+    <li><strong>[E3]</strong> McDonald's IR — Exhibit 99.1 Q3 2026 Earnings Release (Q3 2026, pub. 2026-11-04): <a href="https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q326%20-%20Exhibit%2099.1.pdf" target="_blank" rel="noopener noreferrer">https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q326%20-%20Exhibit%2099.1.pdf</a></li>
+    <li><strong>[E4]</strong> McDonald's IR — Exhibit 99.1 Q2 2026 Earnings Release (Q2 2026, pub. 2026-08-04): <a href="https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q226%20Earnings%20Release%20-%20Exhibit%2099.1.pdf" target="_blank" rel="noopener noreferrer">https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q226%20Earnings%20Release%20-%20Exhibit%2099.1.pdf</a></li>
+    <li><strong>[E5]</strong> McDonald's IR — Q1 2026 Results (Q1 2026, pub. 2026-05-07): <a href="https://corporate.mcdonalds.com/corpmcd/our-stories/article/Q1-2026-results.html" target="_blank" rel="noopener noreferrer">https://corporate.mcdonalds.com/corpmcd/our-stories/article/Q1-2026-results.html</a></li>
+    <li><strong>[E6]</strong> McDonald's IR — Exhibit 99.1 Q4/FY2025 Earnings Release (Q4/FY2025, pub. 2026-02-11): <a href="https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q4-25%20-%20Exhibit%2099.1%20-%20vF.pdf" target="_blank" rel="noopener noreferrer">https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q4-25%20-%20Exhibit%2099.1%20-%20vF.pdf</a></li>
+    <li><strong>[E7]</strong> S&amp;P Global Ratings — McDonald's Proposed Senior Unsecured Notes Rated 'BBB+' (nov-2026, pub. 2026-11-16): <a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101718239" target="_blank" rel="noopener noreferrer">https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101718239</a></li>
+    <li><strong>[E8]</strong> Public.com — Bono Corporativo MCD 5.0% vence 02/13/2036 (YTM 5.72%, consulta 2026-12-20): <a href="https://public.com/bonds/corporate/mcdonalds-corp/mcd-5.0-02-13-2036-58013mgc2" target="_blank" rel="noopener noreferrer">https://public.com/bonds/corporate/mcdonalds-corp/mcd-5.0-02-13-2036-58013mgc2</a></li>
+    <li><strong>[E9]</strong> Cavalry Terminal — MCD Insider Trading Form 4 (últimos 12M, act. 2026-12-19): <a href="https://cavalryterminal.com/insider-trading/mcd" target="_blank" rel="noopener noreferrer">https://cavalryterminal.com/insider-trading/mcd</a></li>
+    <li><strong>[E10]</strong> MarketBeat — MCD Earnings &amp; Surprises (Q3'25–Q3'26, cierre 2026-12-18): <a href="https://www.marketbeat.com/stocks/NYSE/MCD/earnings/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NYSE/MCD/earnings/</a></li>
+    <li><strong>[E11]</strong> Finviz — MCD Quote, Technicals &amp; Performance (cierre 2026-12-18 15:59 ET): <a href="https://finviz.com/stock?t=MCD" target="_blank" rel="noopener noreferrer">https://finviz.com/stock?t=MCD</a></li>
+    <li><strong>[E12]</strong> StockAnalysis — MCD Statistics, Financials, Ratios &amp; Forecast (TTM Q3'26 y consenso FY26–27, act. 2026-12-18/19): <a href="https://stockanalysis.com/stocks/mcd/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/mcd/statistics/</a> · <a href="https://stockanalysis.com/stocks/mcd/forecast/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/mcd/forecast/</a></li>
+    <li><strong>[E13]</strong> Macrotrends — MCD 10-Year Historical P/E Ratio (2016–2026, act. 2026-12-19): <a href="https://www.macrotrends.net/stocks/charts/MCD/mcdonalds/pe-ratio" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/MCD/mcdonalds/pe-ratio</a></li>
+    <li><strong>[E14]</strong> Investing.com AU — MCD EV/EBITDA LTM 5-Year History (FY2021–LTM 2026, act. 2026-12-17): <a href="https://au.investing.com/pro/XNYS:MCD/explorer/ev_to_ebitda_ltm" target="_blank" rel="noopener noreferrer">https://au.investing.com/pro/XNYS:MCD/explorer/ev_to_ebitda_ltm</a></li>
+    <li><strong>[E15]</strong> SEC EDGAR — Yum! Brands, Inc. Form 10-Q (Q3 2026 al 2026-09-30, pub. 2026-11-06): <a href="https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm</a></li>
+    <li><strong>[E16]</strong> SEC EDGAR — Restaurant Brands International Inc. Form 10-Q (Q3 2026 al 2026-09-30, pub. 2026-10-29): <a href="https://www.sec.gov/Archives/edgar/data/1618756/000161875626000056/qsr-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1618756/000161875626000056/qsr-20260930.htm</a></li>
+    <li><strong>[E17]</strong> U.S. Department of the Treasury — Daily Par Yield Curve Rates (dato 2026-12-17): <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView" target="_blank" rel="noopener noreferrer">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView</a></li>
+    <li><strong>[E18]</strong> Federal Reserve — Monetary Policy Implementation Note (pub. 2026-12-09, vigente 2026-12-10): <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm</a></li>
+    <li><strong>[E19]</strong> U.S. Bureau of Labor Statistics (BLS) — CPI News Release Nov 2026 (pub. 2026-12-10): <a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/news.release/cpi.nr0.htm</a></li>
+    <li><strong>[E20]</strong> Investing.com — DXY &amp; Live Cattle Historical Data (cierre 2026-12-18): <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/indices/usdollar-historical-data</a> · <a href="https://www.investing.com/commodities/live-cattle-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/commodities/live-cattle-historical-data</a></li>
+    <li><strong>[E21]</strong> QSR Magazine (pub. 2026-11-04), Facteus QSR Value Wars (pub. 2026-06-08) &amp; Hedge Row Broilers Daily (pub. 2026-12-18): <a href="https://www.qsrmagazine.com/story/mcdonalds-puts-focus-on-entry-level-value-to-lift-sluggish-sales/" target="_blank" rel="noopener noreferrer">https://www.qsrmagazine.com/story/mcdonalds-puts-focus-on-entry-level-value-to-lift-sluggish-sales/</a> · <a href="https://facteus.com/resources/articles/qsr-value-wars-traffic-vs-loyalty" target="_blank" rel="noopener noreferrer">https://facteus.com/resources/articles/qsr-value-wars-traffic-vs-loyalty</a> · <a href="https://hedgerowreport.com/archive/2026-12-18/broilers-daily" target="_blank" rel="noopener noreferrer">https://hedgerowreport.com/archive/2026-12-18/broilers-daily</a></li>
+    <li><strong>[E22]</strong> Barchart, TipRanks &amp; MarketBeat — MCD Technicals &amp; Daily OHLCV (2026-12-17): <a href="https://www.barchart.com/stocks/quotes/MCD/technical-analysis" target="_blank" rel="noopener noreferrer">https://www.barchart.com/stocks/quotes/MCD/technical-analysis</a> · <a href="https://www.tipranks.com/stocks/mcd/technical-analysis" target="_blank" rel="noopener noreferrer">https://www.tipranks.com/stocks/mcd/technical-analysis</a> · <a href="https://www.marketbeat.com/stocks/NYSE/MCD/chart/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NYSE/MCD/chart/</a></li>
+    <li><strong>[E23]</strong> MarketBeat MCD Short Interest (corte 2026-11-30, pub. 2026-12-09) &amp; OptionCharts MCD (2026-12-18): <a href="https://www.marketbeat.com/stocks/NYSE/MCD/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NYSE/MCD/short-interest/</a> · <a href="https://optioncharts.io/options/MCD" target="_blank" rel="noopener noreferrer">https://optioncharts.io/options/MCD</a></li>
+    <li><strong>[E24]</strong> StockAnalysis — YUM &amp; QSR Statistics/Financials/Ratios (TTM Q3'26, act. 2026-12-18/19): <a href="https://stockanalysis.com/stocks/yum/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/yum/statistics/</a> · <a href="https://stockanalysis.com/stocks/qsr/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/qsr/statistics/</a></li>
+    <li><strong>[E25]</strong> Google Finance (consulta API en vivo, cierre oficial NYSE 2026-12-18 16:00–16:04 EST para MCD, YUM, QSR, SPY y XLY; corroborado en [E11]): <a href="https://www.google.com/finance/quote/MCD:NYSE" target="_blank" rel="noopener noreferrer">https://www.google.com/finance/quote/MCD:NYSE</a></li>
+  </ol>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO (LISTO PARA SESIÓN B) -->
+<section class="sec" id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano — listo para Sesión B Red Team)</h2>
+  <pre class="audit-block"># BLOQUE DE AUDITORÍA — SESIÓN A (Prompt Maestro v3.5)
+## 1. Parámetros efectivos (Sección 0)
+- Empresa / Ticker / Bolsa: McDonald's Corporation / MCD / NYSE
+- Competidores directos: Yum! Brands (YUM / NYSE), Restaurant Brands International (QSR / NYSE)
+- Fecha y hora de corte: 2026-12-20 09:33 America/Mexico_City (último cierre oficial NYSE: 2026-12-18 16:00:05 EST)
+- Horizonte: 3-5 años | Moneda: USD | Perfil de riesgo: NO PROPORCIONADO | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia
+- Precio oficial de cierre: $282.60 USD (NYSE, viernes 2026-12-18 16:00:05 EST; fuentes: Google Finance [E25] y Finviz [E11]; variación previa +$2.92 / +1.04%).
+- Base accionaria (Vía a SBC): 705.784744M acciones básicas al 2026-09-30 ([E2]) -> Market Cap = $199,455M.
+
+## 3. Registro de Evidencia [E#] (URLs realmente abiertas en sesión)
+- [E1] SEC 10-K FY2025 (2026-02-24): https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm
+- [E2] SEC 10-Q Q3 2026 (2026-11-06): https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm
+- [E3] MCD IR Q3 2026 Ex 99.1 (2026-11-04): https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q326%20-%20Exhibit%2099.1.pdf
+- [E4] MCD IR Q2 2026 Ex 99.1 (2026-08-04): https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q226%20Earnings%20Release%20-%20Exhibit%2099.1.pdf
+- [E5] MCD IR Q1 2026 Results (2026-05-07): https://corporate.mcdonalds.com/corpmcd/our-stories/article/Q1-2026-results.html
+- [E6] MCD IR Q4/FY25 Ex 99.1 (2026-02-11): https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q4-25%20-%20Exhibit%2099.1%20-%20vF.pdf
+- [E7] S&P Global Ratings BBB+ (2026-11-16): https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101718239
+- [E8] Public.com MCD 5.0% 2036 YTM 5.72% (2026-12-20): https://public.com/bonds/corporate/mcdonalds-corp/mcd-5.0-02-13-2036-58013mgc2
+- [E9] Cavalry Terminal Form 4 (2026-12-19): https://cavalryterminal.com/insider-trading/mcd
+- [E10] MarketBeat MCD Earnings (2026-12-18): https://www.marketbeat.com/stocks/NYSE/MCD/earnings/
+- [E11] Finviz MCD (2026-12-18): https://finviz.com/stock?t=MCD
+- [E12] StockAnalysis MCD Stats/Forecast (2026-12-18/19): https://stockanalysis.com/stocks/mcd/statistics/
+- [E13] Macrotrends MCD P/E 10A (2026-12-19): https://www.macrotrends.net/stocks/charts/MCD/mcdonalds/pe-ratio
+- [E14] Investing.com AU MCD EV/EBITDA 5A (2026-12-17): https://au.investing.com/pro/XNYS:MCD/explorer/ev_to_ebitda_ltm
+- [E15] SEC 10-Q Q3 2026 YUM (2026-11-06): https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
+- [E16] SEC 10-Q Q3 2026 QSR (2026-10-29): https://www.sec.gov/Archives/edgar/data/1618756/000161875626000056/qsr-20260930.htm
+- [E17] U.S. Treasury Par Yield Curve (2026-12-17): https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView
+- [E18] Federal Reserve Implementation Note (2026-12-09): https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm
+- [E19] BLS CPI Release Nov 2026 (2026-12-10): https://www.bls.gov/news.release/cpi.nr0.htm
+- [E20] Investing.com DXY / Live Cattle (2026-12-18): https://www.investing.com/indices/usdollar-historical-data
+- [E21] QSR Magazine / Facteus / Hedge Row (2026): https://www.qsrmagazine.com/story/mcdonalds-puts-focus-on-entry-level-value-to-lift-sluggish-sales/
+- [E22] Barchart / TipRanks / MarketBeat Technicals (2026-12-17): https://www.barchart.com/stocks/quotes/MCD/technical-analysis
+- [E23] MarketBeat Short Interest / OptionCharts (2026-12-18): https://optioncharts.io/options/MCD
+- [E24] StockAnalysis YUM & QSR (2026-12-18/19): https://stockanalysis.com/stocks/yum/statistics/
+- [E25] Google Finance Live API (2026-12-18 cierre oficial NYSE): https://www.google.com/finance/quote/MCD:NYSE
+
+## 4. Rango justo por método, valor central, MoS y precio techo
+- Vía SBC: Vía (a) FCF adj. ($7,491M - $182M = $7,309M) sobre 705.78M acciones básicas.
+- Puente EV Vía (ii) [sin arr. op.]: $199,455M + $39,820M - $1,193M = $238,082M (EBITDA SEC $15,317M -> 15.54x). EV Vía (i) c/arr.: $252,797M (EV/EBITDAR [NO DISPONIBLE]).
+- WACC: 6.58% (Rf 4.99% + Beta 0.40 * ERP 5.00% = Ke 6.99%; Kd pre-tax 5.72% * (1 - 21.26%) = 4.50%; wE 83.36%, wD 16.64%).
+- Método 1 (DCF 5A, FCFF $8,590M): $245.86 - $323.24 (punto medio $284.55)
+- Método 2 (EV/EBITDA Vía ii, 15.5x-17.5x): $281.65 - $325.06 (punto medio $303.36)
+- Método 3 (P/E Forward FY27E $13.63, 20x-23x): $272.60 - $313.49 (punto medio $293.05)
+- Intersección completa (3 métodos): $281.65 - $313.49 | Valor justo central: $297.57
+- Margen de Seguridad (MoS): ($297.57 - $282.60) / $297.57 = +5.03%
+- MoS exigido: 15% (A Buena, cobertura oficial 100% >= 80%, sin bandera roja confirmada alta)
+- Precio techo: $297.57 * 0.85 = $252.93 USD
+
+## 5. Dictámenes A / B / C (cobertura y confianza)
+- Dictamen A (Calidad): Buena (75.0 / 100) | Cobertura oficial: 100% (10/10 subcriterios; 100% puntos) | Confianza: Alta
+- Dictamen B (Valoración): Neutral (MoS +5.03%) | Cobertura: 100% (3/3 métodos) | Confianza: Media
+- Dictamen C (Técnico): Constructivo sin confirmación | Cobertura: 88.9% (8/9 indicadores) | Confianza: Media
+
+## 6. Señal operativa
+- SOBRE TECHO (precedencia BLOQUEO > DESCARTAR > SOBRE TECHO > ESPERAR > EN ZONA; precio $282.60 > techo $252.93).
+
+## 7. Supuestos frágiles
+1. WACC en 6.58% (sensible a UST 10Y en 4.99% y Beta 0.40; +50 pb recorta DCF ~$20-$33/acc.).
+2. Crecimiento terminal 2.50% (bajar a 2.00% recorta ~$28/acc.).
+3. Consenso EPS FY2027E $13.63 (sensible a recuperación de tráfico EE.UU. y menús de valor 2027).
+4. Saldo aislado de arrendamientos financieros [NO DISPONIBLE] por truncamiento de p.45 del 10-K FY2025.
+
+## 8. Checklist final obligatorio Sesión A (conteo verificado)
+- Afirmaciones materiales etiquetadas en Fases 1-8: 241/241 (100%: 143 [HECHO], 79 [CÁLCULO], 9 [ESTIMACIÓN], 10 [HIPÓTESIS]).
+- Trazabilidad en Fases 1-8: 274 referencias [E#] a URLs abiertas + fórmulas explícitas en derivadas [CÁLCULO]; 7 rubros marcados explícitamente como [NO DISPONIBLE]/[NO VERIFICABLE] (consolidados en tabla única, con ajuste de confianza a Media en B y C).
+- Consistencia: Dictámenes y señal SOBRE TECHO sin contradicción; cero datos inventados; todos los placeholders resueltos o declarados.</pre>
+</section>
+
+<footer class="disclaimer">
+  <p><strong>Aviso legal:</strong> Análisis informativo, no asesoría financiera personalizada. Fecha de corte: 2026-12-20 09:33 America/Mexico_City (último cierre oficial NYSE: 2026-12-18 16:00:05 EST). Sin datos de portafolio, capital ni tenencias.</p>
+</footer>
+</main>
+
+</body>
+</html>

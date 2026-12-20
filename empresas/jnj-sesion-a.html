@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnson &amp; Johnson (NYSE: JNJ) — Investigación Institucional de Renta Variable | Corte 2026-12-20</title>
+<style>
+/*
+ * tier: Utilitarian / Deep Research (HTML_EDITORIAL_CLARO)
+ * hero: Answer-first editorial cover with cutoff date, three separate verdicts (A/B/C), and operational signal
+ * section order: Cover & Executive Verdict -> Consolidated Gaps -> Phase 1 to Phase 8 -> Sources [E#] -> Audit Block (Plain Markdown)
+ * fonts: Self-contained system serif (Georgia) + clean sans (-apple-system/Segoe UI/Inter) + monospace (ui-monospace/Consolas), zero CDN/external requests
+ * palette: Light editorial (#F8F9FA paper, #0F172A navy-black ink, #334155 steel grey, #1E3A5F institutional navy, #8A6D2F discreet gold)
+ * charts: 2 static inline SVGs (Bull's Eye 10-subcriteria horizontal bar chart; Multi-method valuation football-field vs current price & ceiling)
+ */
+:root {
+  --paper: #F8F9FA;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --hair-strong: #94A3B8;
+  --accent: #1E3A5F;
+  --accent-text: #0F294A;
+  --gold: #8A6D2F;
+  --gold-soft: #EFE8D8;
+  --green-ink: #14532D;
+  --green-bg: #DCFCE7;
+  --amber-ink: #78350F;
+  --amber-bg: #FEF3C7;
+  --red-ink: #7F1D1D;
+  --red-bg: #FEE2E2;
+  --neutral-ink: #334155;
+  --neutral-bg: #E2E8F0;
+  --pad-x: clamp(20px, 8vw, 96px);
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 48px var(--pad-x) 84px;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Cover / Editorial Masthead */
+.cover {
+  border-top: 4px solid var(--accent);
+  border-bottom: 2px solid var(--ink);
+  padding: 28px 0 32px;
+  margin-bottom: 44px;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--mute);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 22px;
+}
+
+.cover-meta strong { color: var(--ink); font-weight: 600; }
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+.deck {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 28px;
+}
+
+/* Verdict Strip (Open multi-column strip separated by hairlines, 0 cards) */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--hair-strong);
+  padding-top: 20px;
+}
+
+.verdict-col {
+  border-left: 3px solid var(--hair);
+  padding-left: 14px;
+}
+
+.verdict-col.signal-col {
+  border-left-color: var(--red-ink);
+}
+
+.verdict-col.gold-col {
+  border-left-color: var(--gold);
+}
+
+.verdict-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+
+.verdict-main {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.verdict-sub {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.45;
+}
+
+/* Badges with mandatory text + accessible AAA contrast */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green-ink); }
+.b-amber { background: var(--amber-bg); color: var(--amber-ink); }
+.b-red { background: var(--red-bg); color: var(--red-ink); }
+.b-neutral { background: var(--neutral-bg); color: var(--neutral-ink); }
+.b-navy { background: #E0E7EF; color: var(--accent-text); }
+
+/* Epistemic tags */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Key metrics horizontal strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 16px 0;
+  margin-top: 24px;
+}
+.kpi-item .kpi-k { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.kpi-item .kpi-v { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.kpi-item .kpi-d { font-size: 12px; color: var(--ink2); }
+
+/* Typography & Sections */
+section {
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 2px solid var(--accent);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.8vw, 31px);
+  line-height: 1.2;
+  color: var(--accent-text);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 26px 0 10px;
+}
+
+p {
+  margin: 0 0 14px;
+  max-width: 78ch;
+  color: var(--ink);
+}
+
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  max-width: 78ch;
+}
+
+li { margin-bottom: 8px; }
+
+.callout {
+  border-left: 4px solid var(--gold);
+  padding: 12px 0 12px 18px;
+  margin: 20px 0;
+  max-width: 78ch;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+.formula-block {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: 10px 16px;
+  margin: 16px 0;
+  background: #F1F5F9;
+  overflow-x: auto;
+}
+
+/* Open Editorial Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 9px 10px;
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink);
+}
+
+tbody tr.total-row td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: #F1F5F9;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Two-column editorial split */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 18px 0;
+}
+
+.col-block {
+  border-top: 1px solid var(--hair-strong);
+  padding-top: 14px;
+}
+
+/* Figures & Inline SVGs */
+figure {
+  margin: 26px 0 30px;
+  padding: 0;
+  width: 100%;
+}
+
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+figcaption {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg.chart .bar-group { transition: opacity 0.15s ease; }
+svg.chart:hover .bar-group { opacity: 0.72; }
+svg.chart .bar-group:hover { opacity: 1; }
+
+/* Links */
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Plain Markdown Audit Block */
+pre.audit-md {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #F1F5F9;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 18px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.disclaimer {
+  margin-top: 42px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair-strong);
+  font-size: 13px;
+  color: var(--mute);
+  font-style: italic;
+}
+
+@media screen and (max-width: 900px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media screen and (max-width: 560px) {
+  .verdict-strip { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ==================== PORTADA Y DICTÁMENES ==================== -->
+<header class="cover">
+  <div class="cover-meta">
+    <span><strong>EMISOR:</strong> Johnson &amp; Johnson (NYSE: JNJ)</span>
+    <span><strong>CORTE:</strong> 2026-12-20 America/Mexico_City</span>
+    <span><strong>ÚLTIMO CIERRE NYSE:</strong> 2026-12-18 16:00 EST</span>
+    <span><strong>HORIZONTE:</strong> 3–5 años · <strong>MONEDA:</strong> USD · <strong>NIVEL:</strong> HÍBRIDO</span>
+  </div>
+
+  <h1>Calidad AAA intacta, pero a $254.11 el precio descuenta perfección frente a tasas del 4.99%</h1>
+  <p class="deck">Auditoría institucional integral de Johnson &amp; Johnson bajo el Prompt Maestro v3.5 (Sesión A). Con un flujo de caja libre ajustado por compensación accionaria de apenas 3.13% de rendimiento y un múltiplo EV/EBITDA de 19.27x contra su media histórica de 14.2x, la valoración activa veto operativo pese a un negocio sólido.</p>
+
+  <div class="verdict-strip">
+    <div class="verdict-col">
+      <div class="verdict-label">DICTAMEN A · CALIDAD</div>
+      <div class="verdict-main">Buena <span class="badge b-green">76.11 / 100</span></div>
+      <div class="verdict-sub">Cobertura oficial: 90.0% (9/10 subcriterios; 90/100 pts) · Confianza: Alta</div>
+    </div>
+    <div class="verdict-col">
+      <div class="verdict-label">DICTAMEN B · VALORACIÓN</div>
+      <div class="verdict-main">Evitar <span class="badge b-red">MoS −34.78%</span></div>
+      <div class="verdict-sub">Cobertura: 100% (3/3 métodos) · Confianza: Media-Alta · Veto activo</div>
+    </div>
+    <div class="verdict-col">
+      <div class="verdict-label">DICTAMEN C · TÉCNICO</div>
+      <div class="verdict-main">Deteriorado <span class="badge b-red">RUPTURA VOL.</span></div>
+      <div class="verdict-sub">Cobertura: 88.9% (8/9 ind.) · Confianza: Alta · Bajo SMA 50 ($267.32)</div>
+    </div>
+    <div class="verdict-col signal-col">
+      <div class="verdict-label">SEÑAL OPERATIVA ÚNICA</div>
+      <div class="verdict-main"><span class="badge b-red">DESCARTAR</span></div>
+      <div class="verdict-sub">Veto por Dictamen B (Evitar). Precio +58.6% sobre techo de $160.25</div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="kpi-k">PRECIO CIERRE (18 DIC)</div>
+      <div class="kpi-v">$254.11</div>
+      <div class="kpi-d">−12.45% vs máx. 52s ($290.25)</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-k">RANGO JUSTO (3 MÉT.)</div>
+      <div class="kpi-v">$181.45–$195.61</div>
+      <div class="kpi-d">Intersección exacta</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-k">VALOR CENTRAL</div>
+      <div class="kpi-v">$188.53</div>
+      <div class="kpi-d">Punto medio intersectado</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-k">MARGEN SEGURIDAD</div>
+      <div class="kpi-v">−34.78%</div>
+      <div class="kpi-d">Sobrevaloración implícita</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-k">PRECIO TECHO (15% MoS)</div>
+      <div class="kpi-v">$160.25</div>
+      <div class="kpi-d">No habilita compra (veto)</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-k">BONO US 10Y (DGS10)</div>
+      <div class="kpi-v">4.99%</div>
+      <div class="kpi-d">FCF Yield adj. JNJ: 3.13%</div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== PARÁMETROS Y HUECOS CONSOLIDADOS ==================== -->
+<section id="parametros">
+  <h2>Parámetros efectivos y registro consolidado de huecos [NO DISPONIBLE]</h2>
+  <p><strong>Parámetros de entrada:</strong> Empresa: Johnson &amp; Johnson (NYSE: JNJ) | Pares comparables seleccionados: AbbVie Inc. (NYSE: ABBV) y Abbott Laboratories (NYSE: ABT), justificados en Fase 4 | Corte: 2026-12-20 America/Mexico_City (domingo; precio de referencia = último cierre oficial NYSE del viernes 2026-12-18 16:00 EST: $254.11 USD [HECHO][E1]) | Horizonte: 3–5 años | Moneda: USD | Perfil de riesgo: No proporcionado | Sin datos personales ni de portafolio | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO | Pregunta central: ¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</p>
+
+  <p><strong>Límite de corte temporal declarado:</strong> La búsqueda web no garantiza filtrado perfecto por fecha; todas las fuentes del Registro de Evidencia [E1]–[E34] fueron abiertas directamente en esta sesión y muestran fecha en o antes del 2026-12-20. Cualquier dato sin apertura directa o truncado en HTML de SEC se declara [NO DISPONIBLE] en la siguiente tabla única.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dato faltante o no verificable</th>
+          <th>Por qué falta</th>
+          <th>Impacto en cobertura y confianza</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pasivos y gasto anual de arrendamientos ASC 842 (nota de leases 10-K/10-Q)</td>
+          <td>HTML de FY2025 10-K [E2] truncado en p. 59 y Q3 2026 10-Q [E3] truncado en Nota 9.</td>
+          <td>Se adopta Vía (ii) en puente EV (excluye arrendamientos operativos; EBITDA tras gasto de renta), manteniendo consistencia sin mezcla; baja ligeramente confianza de B.</td>
+        </tr>
+        <tr>
+          <td>Concentración exacta de clientes (&gt;10% / &gt;25%, ej. McKesson, Cencora, Cardinal)</td>
+          <td>Nota de concentración de clientes del 10-K FY2025 [E2] más allá de la p. 59 truncada.</td>
+          <td>Subcriterio 3 de Bull's Eye marcado <em>No evaluable</em> (no es cero); cobertura oficial de A baja de 100% a 90.0%.</td>
+        </tr>
+        <tr>
+          <td>Notas al pie (i), (ii), (v-parcial) y (vi-covenants): compras incondicionales, vida útil PP&amp;E, CapEx de mantenimiento y covenants</td>
+          <td>Truncamiento de notas posteriores en HTML de SEC EDGAR [E2][E3].</td>
+          <td>CapEx total ($5,569M TTM) se usa como proxy conservador de mantenimiento [ESTIMACIÓN]; se registra en checklist Fase 5 sin omitir rubros.</td>
+        </tr>
+        <tr>
+          <td>Texto íntegro de Nota 11 (reserva acumulada total de talco en balance)</td>
+          <td>Q3 2026 10-Q [E3] truncado en Nota 9; cargo de $5.5B Q3 2026 verificado en [E3][E4].</td>
+          <td>Se modela el desembolso verificado ($5.5B pre-tax / ~$4.3B post-tax) en DCF; incertidumbre residual sobre umbral del 95% y mesotelioma documentada en Fase 5.</td>
+        </tr>
+        <tr>
+          <td>YTM vivo de bonos senior JNJ (Jerarquía 1 de Kd)</td>
+          <td>En Cbonds [E24] el precio/YTM del bono 5% 2035 está detrás de login (solo G-spread indicativo 34.82 bps sin fecha).</td>
+          <td>Se aplica Jerarquía (2) verificada: UST 10Y 4.99% [E19] + ICE BofA AAA OAS 0.48% [E23] = 5.47% pre-tax. Impacto mínimo en WACC.</td>
+        </tr>
+        <tr>
+          <td>Consenso FY2028E EPS JNJ y línea de señal (EMA 9) del MACD</td>
+          <td>FY2028E requiere suscripción en StockAnalysis [E16]; TipRanks [E28] publica MACD (−3.68) sin imprimir la línea de señal.</td>
+          <td>DCF proyecta desde base verificada 2026–2027; cobertura de C = 88.9% (8/9 indicadores).</td>
+        </tr>
+        <tr>
+          <td>Bandera Rule 10b5-1 en ventas de insiders 2026 y fecha exacta del mínimo 52s ($200.91)</td>
+          <td>SECForm4 [E34] no etiqueta planes 10b5-1; fuentes abiertas confirman $200.91 sin fecha intradía.</td>
+          <td>Bandera de insiders clasificada como <em>Indicio</em> (no Confirmada); no altera dictámenes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 1 ==================== -->
+<section id="fase1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p>Johnson &amp; Johnson es un conglomerado estadounidense de salud enfocado tras la escisión de Kenvue en dos divisiones: fármacos innovadores protegidos por patente (<strong>Innovative Medicine</strong>) y dispositivos médicos hospitalarios (<strong>MedTech</strong>) [HECHO][E2]. Monetiza mediante ventas recurrentes de biológicos de alto margen para oncología, inmunología y neurociencia, combinadas con consumibles y equipos quirúrgicos, cardiovasculares y de visión [HECHO][E2][E4].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Segmento / Geografía</th>
+          <th class="num">FY2025 ($M)</th>
+          <th class="num">% FY25</th>
+          <th class="num">9M 2026 ($M)</th>
+          <th class="num">% 9M26</th>
+          <th class="num">Crec. 9M26 (Rep / Op)</th>
+          <th class="num">Q3 2026 ($M)</th>
+          <th class="num">Crec. Q3 (Rep / Op)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Innovative Medicine (IM)</strong></td>
+          <td class="num">$60,401</td>
+          <td class="num">64.1%</td>
+          <td class="num">$48,567</td>
+          <td class="num">65.0%</td>
+          <td class="num">+8.8% / +7.4%</td>
+          <td class="num">$16,757</td>
+          <td class="num">+7.7% / +7.9%</td>
+        </tr>
+        <tr>
+          <td><strong>MedTech</strong></td>
+          <td class="num">$33,792</td>
+          <td class="num">35.9%</td>
+          <td class="num">$26,204</td>
+          <td class="num">35.0%</td>
+          <td class="num">+4.9% / +3.5%</td>
+          <td class="num">$8,642</td>
+          <td class="num">+2.5% / +2.5%</td>
+        </tr>
+        <tr class="total-row">
+          <td>Ventas Globales Totales</td>
+          <td class="num">$94,193</td>
+          <td class="num">100.0%</td>
+          <td class="num">$74,771</td>
+          <td class="num">100.0%</td>
+          <td class="num">+7.4% / +6.0%</td>
+          <td class="num">$25,399</td>
+          <td class="num">+5.9% / +6.0%</td>
+        </tr>
+        <tr>
+          <td>Estados Unidos</td>
+          <td class="num">[NO DISP.]</td>
+          <td class="num">—</td>
+          <td class="num">$42,822</td>
+          <td class="num">57.3%</td>
+          <td class="num">+8.3% rep</td>
+          <td class="num">$14,959</td>
+          <td class="num">+9.1% rep</td>
+        </tr>
+        <tr>
+          <td>Internacional (Europa 22.7%, APAC/África 14.7%, Hem. Occ. 5.3%)</td>
+          <td class="num">[NO DISP.]</td>
+          <td class="num">—</td>
+          <td class="num">$31,949</td>
+          <td class="num">42.7%</td>
+          <td class="num">+6.2% rep</td>
+          <td class="num">$10,440</td>
+          <td class="num">+1.5% rep</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Motor de monetización y transición de portafolio:</strong> El negocio genera cerca de 84% de su utilidad antes de impuestos segmentaria en Innovative Medicine ($22,266M frente a $4,113M de MedTech en FY2025, antes de $6,202M no asignados) [HECHO][E2]. Aproximadamente 25% de las ventas de FY2025 provinieron de productos lanzados en los últimos cinco años [HECHO][E2]. El crecimiento actual está liderado por <strong>DARZALEX</strong> ($14,351M en FY2025, ~15.0% de ventas totales; $12,410M en 9M 2026, +18.8% YoY), <strong>TREMFYA</strong> ($6,050M en 9M 2026, +69.7% YoY), <strong>CARVYKTI</strong> ($1,964M, +47.4%) y <strong>SPRAVATO</strong> ($1,676M, +40.5%), que compensan el desplome biosimilar de <strong>STELARA</strong> ($2,112M en 9M 2026, −56.4% YoY; un lastre de ~690 puntos base sobre IM en Q3 2026) [HECHO][E2][E4]. En MedTech, Cardiovascular (Electrofisiología $4,509M y Shockwave $965M en 9M 2026, +16.6%) y la autorización FDA de la plataforma robótica <strong>OTTAVA</strong> en Q3 2026 marcan el giro hacia mayor margen, mientras la compañía ejecuta la separación de <strong>Orthopaedics (DePuy Synthes)</strong> ($9,258M en FY2025) prevista en un plazo de 18–24 meses desde octubre de 2025 [HECHO][E4][E11].</p>
+
+  <p><strong>Ciclo de ventas y sensibilidad al precio:</strong> La demanda es acíclica por naturaleza médica, pero sujeta a intensa presión de precios netos y reembolsos: en FY2025 el crecimiento global de +6.0% se descompuso en volumen +8.4%, precio −3.1% y tipo de cambio +0.7% [HECHO][E2]. La exposición al programa de negociación de precios de Medicare bajo la ley IRA ya alcanza a <strong>ERLEADA</strong> ($3,574M en FY2025), incluido en la lista de negociación para 2028 [HECHO][E2].</p>
+</section>
+
+<!-- ==================== FASE 2 ==================== -->
+<section id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p>Al corte del 20 de diciembre de 2026, el entorno macroeconómico estadounidense es restrictivo: la Reserva Federal elevó la tasa objetivo de fondos federales en +25 pb por votación unánime (12–0) el 9 de diciembre de 2026 a un rango de <strong>4.00%–4.25%</strong>, señalando expansión económica fuerte e inflación aún elevada [HECHO][E21]. El rendimiento del Tesoro a 10 años (<em>DGS10</em>) cerró el 17 de diciembre en <strong>4.99%</strong> [HECHO][E19] y el de 2 años (<em>DGS2</em>) en <strong>4.81%</strong> [HECHO][E20], manteniendo una curva 2Y–10Y ligeramente positiva en <strong>+17 pb</strong> al 18 de diciembre [HECHO][E20]. La inflación CPI de noviembre 2026 repuntó a <strong>3.7% YoY</strong> (subyacente 2.9%; productos médicos −2.6%, servicios médicos +2.5%) [HECHO][E22] y el Core PCE de octubre 2026 subió a <strong>+3.3% YoY</strong> [HECHO][E22]. En crédito, el diferencial OAS corporativo AAA se mantiene comprimido en <strong>48 pb</strong> (17 dic) frente a <strong>101 pb</strong> en grado de inversión general (14 dic) [HECHO][E23], mientras el EUR/USD cerró el 18 de diciembre en <strong>1.0674</strong> [HECHO][E35].</p>
+
+  <p><strong>Impacto específico en JNJ y métricas sectoriales:</strong> Como emisor farmacéutico y de tecnología médica con calificación <strong>AAA</strong>, JNJ sufre poco por costo de fondeo (deuda de largo plazo con tasa efectiva promedio de 3.68% [HECHO][E3]), pero enfrenta un fuerte viento en contra de <em>valoración por tasas</em>: un bono libre de riesgo al 4.99% comprime el múltiplo justificable de flujos defensivos de larga duración (activos tipo <em>bond proxy</em>) [HIPÓTESIS]. Además, con 42.7% de ingresos internacionales (22.7% Europa) [HECHO][E4], un dólar fuerte (EUR/USD en 1.0674 frente a 1.09 asumido en la guía 2027 de JNJ [HECHO][E9]) presiona las ventas reportadas y ya provocó un impacto cambiario adverso de $0.25 por acción en la perspectiva 2027 [HECHO][E9]. En métricas sectoriales farma/MedTech, destacan la renovación del portafolio (~25% ventas de lanzamientos &lt;5 años), el impacto de expiraciones de patentes (STELARA −690 pb en Q3; DARZALEX EE. UU. en 2029) y la cadencia de aprobaciones regulatorias (IMAAVY y OTTAVA aprobados; milvexian LIBREXIA Stroke fallido el 14 dic 2026) [HECHO][E2][E4][E31].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario macro (12 meses)</th>
+          <th>Variable transmisora clave</th>
+          <th>Impacto cualitativo en JNJ (negocio y múltiplo)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.25%)</td>
+          <td>Costo de oportunidad (Ke/WACC) y costo de refinanciación de M&amp;A.</td>
+          <td>Negativo en múltiplo: el diferencial negativo entre FCF Yield ajustado (3.13%) y UST 10Y se ensancha, presionando compresión de P/E hacia 18x–20x [HIPÓTESIS]. Negocio operativo defensivo.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Tasas abajo</strong> (UST 10Y &lt; 4.25%)</td>
+          <td>Expansión de múltiplos defensivos y alivio de divisas (USD más débil).</td>
+          <td>Positivo: mejora el atractivo relativo del dividendo (2.11%) y el valor presente del pipeline 2028–2032; debilidad del dólar favorece el 42.7% de ingresos externos [HIPÓTESIS].</td>
+        </tr>
+        <tr>
+          <td><strong>3. Recesión</strong></td>
+          <td>Volumen de procedimientos electivos (MedTech) vs. demanda inelástica (IM).</td>
+          <td>Mixto a resiliente: IM (65% ventas) mantiene demanda inelástica; MedTech (35%) puede moderar cirugías electivas. Calidad AAA atrae flujos refugio relativos [HIPÓTESIS].</td>
+        </tr>
+        <tr>
+          <td><strong>4. Reaceleración con inflación</strong></td>
+          <td>Costos laborales hospitalarios, cadena de suministro y presión de precios IRA.</td>
+          <td>Moderadamente negativo: márgenes brutos (67.6%) enfrentan inflación de insumos sin poder trasladar 100% al precio neto (−3.1% precio en FY25), más tasas altas persistentes [HIPÓTESIS].</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 3 ==================== -->
+<section id="fase3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p>Se evalúan los 10 subcriterios fijos en orden estricto. En todos ellos, más puntos significan mejor calidad. El <em>momentum</em> de precio queda excluido; el <em>momentum</em> fundamental (sorpresas y guía) se evalúa aparte del foso competitivo (<em>moat</em> — ventajas estructurales que protegen los retornos de la competencia). El subcriterio 3 (concentración de clientes &gt;25%) se declara <em>No evaluable</em> al no haberse podido verificar la nota de distribuidores del 10-K por truncamiento HTML [HECHO][E2], renormalizando el puntaje sobre los 90 puntos evaluables.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># y Subcriterio (Dirección)</th>
+          <th class="num">Máx.</th>
+          <th class="num">Puntaje</th>
+          <th>Evidencia verificada y justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>(1) Moat: Ventaja demostrable</strong> (↑ ventaja)</td>
+          <td class="num">15</td>
+          <td class="num">12.5</td>
+          <td>Escala global ($99.34B TTM [CÁLCULO][E2][E4]), liderazgo en oncología/inmunología (DARZALEX +18.8%, TREMFYA +69.7%, CARVYKTI +47.4% en 9M26 [HECHO][E4]) y aprobación FDA de OTTAVA [HECHO][E4]. Descuenta riesgo de patente DARZALEX 2029, biosimilares STELARA y fallo milvexian [HECHO][E2][E31].</td>
+        </tr>
+        <tr>
+          <td><strong>(2) Moat: Márgenes y tendencia 4T</strong> (↑ margen)</td>
+          <td class="num">10</td>
+          <td class="num">8.0</td>
+          <td>Margen bruto resiliente en 4T: 67.6% (Q4'25) → 66.3% (Q1'26) → 68.2% (Q2'26) → 68.1% (Q3'26) [HECHO][E4][E5][E6][E7]; EBIT TTM SEC 25.24% [CÁLCULO][E2][E4]. Presión coyuntural en Q4'26 (−280 pb guía margen op. adj. por Ollin [HECHO][E8]).</td>
+        </tr>
+        <tr>
+          <td><strong>(3) Moat: Concentración clientes &gt;25% y dependencias</strong> (↓ conc.)</td>
+          <td class="num">10</td>
+          <td class="num">No eval.</td>
+          <td>[NO DISPONIBLE] % exacto de distribuidores (McKesson/Cencora/Cardinal) truncado en 10-K [E2]. Se verifica dependencia de producto en DARZALEX (~15.0% ventas FY25 con regalía 12–20% a Genmab [HECHO][E2]). No se asigna cero; se renormaliza.</td>
+        </tr>
+        <tr>
+          <td><strong>(4) Crecimiento: Ingresos YoY/QoQ</strong> (↑ crec.)</td>
+          <td class="num">15</td>
+          <td class="num">10.5</td>
+          <td>FY2025 +6.05% ($94.19B [HECHO][E2]); 9M 2026 +7.4% rep / +6.0% op ($74.77B); Q3 2026 +5.9% YoY / +0.4% QoQ ($25.40B vs $25.31B Q2) [HECHO][E4][E5]. Sólido en IM (+7.9% op), moderado en MedTech (+2.5% op).</td>
+        </tr>
+        <tr>
+          <td><strong>(5) Crecimiento: Sorpresas EPS/ingresos 4T</strong> (↑ sorp.)</td>
+          <td class="num">10</td>
+          <td class="num">8.0</td>
+          <td>4/4 trimestres en línea o sobre consenso en EPS adj. (Q4'25 $0.00, Q1'26 +$0.02, Q2'26 +$0.06, Q3'26 +$0.06) y 4/4 en ventas (+$0.42B, +$0.46B, +$0.25B, +$0.02B) [HECHO][E13].</td>
+        </tr>
+        <tr>
+          <td><strong>(6) Crecimiento: Guidance y cumplimiento</strong> (↑ cump.)</td>
+          <td class="num">15</td>
+          <td class="num">8.5</td>
+          <td>Guía de ventas 2026 elevada tres veces ($100.5B → $101.2B [HECHO][E4][E7]), pero Adj. EPS 2026 recortado por dilución M&amp;A de $11.53 inicial a $10.20 (Dic 1 [HECHO][E8]) y guía 2027 ($10.90–$11.10 [HECHO][E9]) quedó por debajo del consenso (~$11.55 [HECHO][E31]).</td>
+        </tr>
+        <tr>
+          <td><strong>(7) Salud: Deuda/caja neta, vencimientos y cobertura</strong> (↓ deuda, ↑ cob.)</td>
+          <td class="num">10</td>
+          <td class="num">9.0</td>
+          <td>Rating AAA S&amp;P Estable [HECHO][E24], Deuda Neta $27.42B (0.83x EBITDA SEC [CÁLCULO][E2][E3][E4]), Caja $17.23B [HECHO][E3], cobertura de intereses 26.84x [HECHO][E14], vencimientos 2026–2028 ($2.00B/$3.22B/$3.13B [HECHO][E2]) holgadamente cubiertos. Resta salida de caja talco (~$5.5B).</td>
+        </tr>
+        <tr>
+          <td><strong>(8) Salud: Conversión a FCF</strong> (↑ conv.)</td>
+          <td class="num">5</td>
+          <td class="num">4.5</td>
+          <td>OCF TTM $26.16B y FCF TTM $20.59B (20.7% de ventas; FCF adj. SBC $19.17B = 19.3% de ventas) [CÁLCULO][E2][E3]. Generación de caja predecible y superior a utilidad GAAP ($16.10B [HECHO][E14]).</td>
+        </tr>
+        <tr>
+          <td><strong>(9) Salud: ROCE/ROIC y CAGR ventas 3A</strong> (↑ ambos)</td>
+          <td class="num">5</td>
+          <td class="num">4.0</td>
+          <td>ROCE calculado 19.61% (EBIT $25.07B ÷ capital empleado promedio $127.83B [CÁLCULO][E2][E3][E4]; StockAnalysis ROCE 18.60%, ROIC 22.25% [HECHO][E14]); CAGR ventas 3A FY22–FY25 +5.60% [CÁLCULO][E2][E16].</td>
+        </tr>
+        <tr>
+          <td><strong>(10) Salud: Gobierno corporativo</strong> (↑ gob.)</td>
+          <td class="num">5</td>
+          <td class="num">3.5</td>
+          <td>11/12 independientes, PwC sin cambio, CFO Wolk estable, Say on Pay ~92%, exclusión de reversión talco en bonos 2025 [HECHO][E12]. Resta dualidad Chair/CEO, extensión de edad de Lead Director (72a) y rotación simultánea en jefaturas IM y MedTech [HECHO][E4][E10][E12].</td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL BULL'S EYE (9/10 evaluables → Renormalizado a 100)</td>
+          <td class="num">90 eval.</td>
+          <td class="num">68.5 → 76.11</td>
+          <td>Cobertura oficial = mín(9/10 = 90%, 90/100 = 90%) = <strong>90.0%</strong> · Dictamen A: <strong>Buena</strong> (65 a &lt;80) · Confianza: Alta [CÁLCULO]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SVG CHART 1: BULL'S EYE -->
+  <figure>
+    <div class="fig-title">El foso farmacéutico y el balance AAA sostienen una calidad Buena (76.11/100), limitada por recortes de guía por M&amp;A</div>
+    <svg class="chart" viewBox="0 0 700 440" role="img" aria-label="Gráfico de barras horizontales de los 10 subcriterios Bull's Eye de Johnson &amp; Johnson">
+      <rect x="0" y="0" width="700" height="440" fill="#FFFFFF"/>
+      <!-- Grid lines (0%, 25%, 50%, 75%, 100% of max weight) -->
+      <line x1="255" y1="24" x2="255" y2="392" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="340" y1="24" x2="340" y2="392" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="425" y1="24" x2="425" y2="392" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="510" y1="24" x2="510" y2="392" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="595" y1="24" x2="595" y2="392" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- X axis ticks -->
+      <text x="255" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">0%</text>
+      <text x="340" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">25%</text>
+      <text x="425" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">50%</text>
+      <text x="510" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">75%</text>
+      <text x="595" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">100%</text>
+      <text x="425" y="434" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12.5" fill="#475569">Cumplimiento porcentual sobre el máximo de cada subcriterio</text>
+
+      <!-- Bars (width 340px = 100%) -->
+      <g class="bar-group"><title>1. Ventaja demostrable: 12.5 / 15 (83.3%)</title>
+        <text x="245" y="44" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">1. Ventaja demostrable</text>
+        <rect x="255" y="30" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="30" width="283.3" height="18" fill="#1E3A5F" rx="2"/>
+        <text x="605" y="44" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">12.5 / 15</text>
+      </g>
+      <g class="bar-group"><title>2. Márgenes 4T: 8.0 / 10 (80.0%)</title>
+        <text x="245" y="80" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">2. Márgenes y tendencia 4T</text>
+        <rect x="255" y="66" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="66" width="272.0" height="18" fill="#1E3A5F" rx="2"/>
+        <text x="605" y="80" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">8.0 / 10</text>
+      </g>
+      <g class="bar-group"><title>3. Concentración clientes: No evaluable (sin evidencia primaria)</title>
+        <text x="245" y="116" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#475569">3. Concentración clientes</text>
+        <rect x="255" y="102" width="340" height="18" fill="#E2E8F0" rx="2"/>
+        <text x="425" y="116" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="600" fill="#334155">NO EVALUABLE (RENORMALIZADO)</text>
+        <text x="605" y="116" font-family="ui-monospace, monospace" font-size="13" fill="#475569">N/E (10)</text>
+      </g>
+      <g class="bar-group"><title>4. Ingresos YoY/QoQ: 10.5 / 15 (70.0%)</title>
+        <text x="245" y="152" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">4. Ingresos YoY / QoQ</text>
+        <rect x="255" y="138" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="138" width="238.0" height="18" fill="#1E3A5F" rx="2"/>
+        <text x="605" y="152" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">10.5 / 15</text>
+      </g>
+      <g class="bar-group"><title>5. Sorpresas EPS/ingresos: 8.0 / 10 (80.0%)</title>
+        <text x="245" y="188" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">5. Sorpresas EPS / Ventas</text>
+        <rect x="255" y="174" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="174" width="272.0" height="18" fill="#1E3A5F" rx="2"/>
+        <text x="605" y="188" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">8.0 / 10</text>
+      </g>
+      <g class="bar-group"><title>6. Guidance y cumplimiento: 8.5 / 15 (56.7%)</title>
+        <text x="245" y="224" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">6. Guidance y cumplimiento</text>
+        <rect x="255" y="210" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="210" width="192.7" height="18" fill="#8A6D2F" rx="2"/>
+        <text x="605" y="224" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#78350F">8.5 / 15</text>
+      </g>
+      <g class="bar-group"><title>7. Deuda, vencimientos y cobertura: 9.0 / 10 (90.0%)</title>
+        <text x="245" y="260" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">7. Balance y cobertura</text>
+        <rect x="255" y="246" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="246" width="306.0" height="18" fill="#14532D" rx="2"/>
+        <text x="605" y="260" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#14532D">9.0 / 10</text>
+      </g>
+      <g class="bar-group"><title>8. Conversión a FCF: 4.5 / 5 (90.0%)</title>
+        <text x="245" y="296" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">8. Conversión a FCF</text>
+        <rect x="255" y="282" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="282" width="306.0" height="18" fill="#14532D" rx="2"/>
+        <text x="605" y="296" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#14532D">4.5 / 5</text>
+      </g>
+      <g class="bar-group"><title>9. ROCE/ROIC y CAGR 3A: 4.0 / 5 (80.0%)</title>
+        <text x="245" y="332" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">9. ROCE/ROIC y CAGR 3A</text>
+        <rect x="255" y="318" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="318" width="272.0" height="18" fill="#1E3A5F" rx="2"/>
+        <text x="605" y="332" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">4.0 / 5</text>
+      </g>
+      <g class="bar-group"><title>10. Gobierno corporativo: 3.5 / 5 (70.0%)</title>
+        <text x="245" y="368" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" fill="#0F172A">10. Gobierno corporativo</text>
+        <rect x="255" y="354" width="340" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="255" y="354" width="238.0" height="18" fill="#1E3A5F" rx="2"/>
+        <text x="605" y="368" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F172A">3.5 / 5</text>
+      </g>
+    </svg>
+    <figcaption>Puntaje bruto 68.5 / 90 puntos evaluables; renormalizado = 76.11 / 100 (Dictamen A: Buena). Fuente: Cálculos propios sobre SEC 10-K/10-Q/8-K/DEF 14A y MarketBeat [E2]–[E14].</figcaption>
+  </figure>
+
+  <p><strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) La fortaleza del balance AAA y generación de $20.59B de FCF TTM con 26.84x cobertura de intereses [HECHO][E2][E3][E14]; (2) la capacidad de Innovative Medicine (+7.9% op en Q3) para absorber el declive de STELARA gracias a DARZALEX y TREMFYA [HECHO][E4]; y (3) el desgaste en la credibilidad del EPS ajustado por adquisiciones dilutivas recurrentes (−$1.33/acción vs guía inicial 2026 [CÁLCULO][E7][E8]).</p>
+</section>
+
+<!-- ==================== FASE 4 ==================== -->
+<section id="fase4">
+  <h2>Fase 4 — Valoración → Dictamen B</h2>
+
+  <h3>1. Selección y tabla comparativa contra 2 pares directos</h3>
+  <p>Se eligen <strong>AbbVie (ABBV)</strong> y <strong>Abbott Laboratories (ABT)</strong> porque JNJ es un híbrido de Innovative Medicine (65%) y MedTech (35%) bajo US GAAP: ABBV captura la dinámica de gran farmacéutica estadounidense con transición post-patente (Humira → Skyrizi/Rinvoq) y ABT captura MedTech/diagnóstico estadounidense a gran escala [HIPÓTESIS][E26][E27]. <em>Limitación de comparabilidad declarada:</em> ABBV no tiene MedTech y presenta patrimonio contable negativo (−$4.54B) por recompras e intangibles [HECHO][E26]; ABT carece de farma innovadora patentada en EE. UU. y su deuda saltó en Q1 2026 por la adquisición de Exact Sciences ($19.86B de deuda emitida) [HECHO][E27]. Todas las cifras de precio corresponden al cierre oficial del 2026-12-18.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (cierre 2026-12-18)</th>
+          <th class="num">Johnson &amp; Johnson (JNJ)</th>
+          <th class="num">AbbVie (ABBV)</th>
+          <th class="num">Abbott Labs (ABT)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Precio cierre / Distancia máx. 52s</td>
+          <td class="num">$254.11 / −12.45%</td>
+          <td class="num">$285.17 / −5.88%</td>
+          <td class="num">$104.93 / −18.94%</td>
+        </tr>
+        <tr>
+          <td>Market Cap (USD)</td>
+          <td class="num">$611.72B [CÁLCULO][E1][E3]</td>
+          <td class="num">$504.07B [HECHO][E35]</td>
+          <td class="num">$181.73B [HECHO][E35]</td>
+        </tr>
+        <tr>
+          <td>CAGR Ventas 3A (FY22→FY25)</td>
+          <td class="num">+5.60% [CÁLCULO][E2][E16]</td>
+          <td class="num">+1.75% [CÁLCULO][E26]</td>
+          <td class="num">+0.52% [CÁLCULO][E27]</td>
+        </tr>
+        <tr>
+          <td>P/E Forward (consenso NTM/FY27)</td>
+          <td class="num">23.10x (FY27E $11.00) / 23.94x SA</td>
+          <td class="num">18.00x [HECHO][E26]</td>
+          <td class="num">17.99x [HECHO][E27]</td>
+        </tr>
+        <tr>
+          <td>Crec. EPS esperado 3A / PEG calculado</td>
+          <td class="num">8.55% / 2.70x (SA 2.69x)</td>
+          <td class="num">21.70% / 0.83x (SA 1.29x)</td>
+          <td class="num">8.08% / 2.23x (SA 1.78x)</td>
+        </tr>
+        <tr>
+          <td>Margen Operativo (GAAP TTM)</td>
+          <td class="num">25.24% SEC (26.59% SA)</td>
+          <td class="num">36.63% [HECHO][E26]</td>
+          <td class="num">15.65% SA (13.8% EDGAR)</td>
+        </tr>
+        <tr>
+          <td>ROCE / ROIC (TTM)</td>
+          <td class="num">19.61% calc. / 22.25% SA</td>
+          <td class="num">23.13% / 19.62% [HECHO][E26]</td>
+          <td class="num">8.19% / 7.99% [HECHO][E27]</td>
+        </tr>
+        <tr>
+          <td>FCF Yield (Vía a: FCF−SBC / Mkt Cap)</td>
+          <td class="num">3.13% (sin aj. 3.37%)</td>
+          <td class="num">3.56% (sin aj. 3.74%)</td>
+          <td class="num">3.31% (sin aj. 3.72%)</td>
+        </tr>
+        <tr>
+          <td>EV / EBITDA (TTM)</td>
+          <td class="num">19.27x SEC (18.53x SA)</td>
+          <td class="num">18.13x [HECHO][E26]</td>
+          <td class="num">18.23x [HECHO][E27]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Ranking relativo de las 3 (calidad ajustada por valoración):</strong> <strong>1.° ABBV</strong> (mayor margen operativo 36.6%, mayor crecimiento esperado de EPS 21.7%, PEG 0.83x–1.29x y mayor FCF Yield ajustado 3.56%, aunque con mayor apalancamiento) | <strong>2.° JNJ</strong> (mejor balance AAA y CAGR histórico superior +5.60%, pero cotiza con una prima de ~28% en P/E Forward frente a ambos pares y el menor FCF Yield ajustado: 3.13%) | <strong>3.° ABT</strong> (múltiplo P/E Forward atractivo 17.99x, pero menor ROCE 8.19%, menor margen 15.65% y apalancamiento reciente a 2.54x deuda neta/EBITDA tras Exact Sciences) [HIPÓTESIS].</p>
+
+  <h3>2. Vía SBC, Puente EV (regla ASC 842) y WACC</h3>
+  <div class="callout">
+    <p><strong>Vía SBC declarada (anti doble conteo):</strong> Se elige <strong>Vía (a)</strong>: FCF ajustado restando compensación en acciones (SBC — <em>Stock-Based Compensation</em>, el costo real de pagar a empleados con acciones) con <strong>acciones actuales/básicas</strong> (2,407.310M acciones al 15 oct 2026 [HECHO][E3]). Nunca se diluye simultáneamente por los mismos instrumentos. Esta base accionaria fija el Market Cap del puente EV ($611,722M), el FCF Yield (3.13%) y el valor por acción de todos los métodos EV [CÁLCULO][E1][E3].</p>
+    <p><strong>Regla ASC 842 declarada:</strong> Se elige <strong>Vía (ii)</strong>: EV excluyendo pasivos por arrendamientos operativos (cuya nota detallada no estuvo accesible por truncamiento [NO DISPONIBLE][E2][E3]) y denominador <strong>EBITDA después del gasto de arrendamiento operativo</strong> (el EBITDA US GAAP estándar ya deduce la renta operativa). Sin mezcla EV/EBITDAR.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente del Puente EV (Vía a + ASC 842 Vía ii)</th>
+          <th class="num">Monto ($M)</th>
+          <th>Fuente / Conciliación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Market Cap (2,407.310M acciones básicas × $254.11)</td>
+          <td class="num">$611,722</td>
+          <td>[CÁLCULO][E1][E3] (concuerda 100% con Google Finance $611.72B [E35])</td>
+        </tr>
+        <tr>
+          <td>+ Deuda de corto plazo (Loans &amp; notes payable)</td>
+          <td class="num">$8,852</td>
+          <td>[HECHO][E3] Q3 2026 10-Q al 2026-09-27 (incluye $5.6B papel comercial)</td>
+        </tr>
+        <tr>
+          <td>+ Deuda de largo plazo (depurada de arrendamientos operativos)</td>
+          <td class="num">$35,799</td>
+          <td>[HECHO][E3] Q3 2026 10-Q (tasa efectiva promedio 3.68%)</td>
+        </tr>
+        <tr>
+          <td>+ Arrendamientos financieros / Preferentes / NCI / Otros pasivos tipo deuda</td>
+          <td class="num">$0</td>
+          <td>[HECHO][E3] Preferentes $0, NCI no reportado; arrend. op. excluidos por Vía (ii)</td>
+        </tr>
+        <tr>
+          <td>− Efectivo y equivalentes ($16,910M) e inversiones corto plazo ($318M)</td>
+          <td class="num">−$17,228</td>
+          <td>[HECHO][E3] Q3 2026 10-Q (Deuda Neta = $27,423M)</td>
+        </tr>
+        <tr class="total-row">
+          <td>Enterprise Value (EV, Vía ii)</td>
+          <td class="num">$639,145</td>
+          <td>[CÁLCULO][E1][E3] (vs StockAnalysis $639.14B [E14]; dif. &lt;0.01%)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Reconciliación TTM (Q3 2026 = FY2025 + 9M 2026 − 9M 2025):</strong> Ventas TTM = $99,335M [CÁLCULO][E2][E4]; EBIT TTM SEC (GP − SM&amp;A − R&amp;D − IPR&amp;D) = $25,069M (margen 25.24%; difiere en $1,341M de StockAnalysis $26,410M por exclusión de partidas de IPR&amp;D/otros) [CÁLCULO][E2][E4][E14]; D&amp;A TTM = $8,091M [CÁLCULO][E2][E3]; EBITDA TTM SEC = $33,160M (EV/EBITDA = 19.27x) [CÁLCULO]; OCF TTM = $26,159M, CapEx TTM = $5,569M, FCF TTM sin ajustar = $20,590M, SBC TTM = $1,424M → <strong>FCF TTM ajustado por SBC = $19,166M</strong> (EV/FCF adj. = 33.35x; FCF Yield = 3.13%) [CÁLCULO][E2][E3].</p>
+
+  <div class="formula-block">
+    <strong>Costo de Deuda Marginal (Kd, Jerarquía 2):</strong> Rf (UST 10Y DGS10, 2026-12-17) 4.99% [E19] + ICE BofA AAA US Corp OAS (2026-12-17) 0.48% [E23] = <strong>5.47% pre-tax</strong> (coherente con G-spread indicativo de 34.82 bps en bono JNJ 5% 2035 = 5.34% [E24]). Con tasa impositiva normalizada t = 17.5% (9M26 Adj ETR 17.1% [E4], FY25 GAAP 17.7% [E2]), escudo fiscal aplicado una sola vez: Kd·(1−t) = 5.47% × 0.825 = <strong>4.51%</strong> [CÁLCULO].<br>
+    <strong>Costo de Capital (Ke):</strong> Rf 4.99% [E19] + Beta ajustada 0.55 [ESTIMACIÓN] × ERP 4.62% (Damodaran, 2026-12-01 [E25]) = <strong>7.53%</strong> (se ajusta al alza la Beta 5Y bruta de 0.20 [E14] vía reversión conservadora hacia la media para evitar un Ke artificialmente pegado al Tesoro).<br>
+    <strong>WACC:</strong> (E / (D+E))·Ke + (D / (D+E))·Kd·(1−t) = 0.9320 × 7.53% + 0.0680 × 4.51% = <strong>7.33%</strong> [CÁLCULO] (consistente con WACC sectorial Healthcare Products Damodaran de 7.54% [E25]).
+  </div>
+
+  <h3>3. Valoración multimétodo, intersección y Reverse DCF</h3>
+  <p>Se aplican tres métodos independientes y defendibles sobre la misma base accionaria (2,407.310M acciones básicas, Vía a). En el DCF se descuenta explícitamente el valor presente post-impuestos del acuerdo propuesto de talco ($4,300M, sobre el cargo de $5.5B pre-tax [HECHO][E4][ESTIMACIÓN]).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Método de Valoración (Vía a)</th>
+          <th>Supuestos clave</th>
+          <th class="num">Rango Justo ($/acc.)</th>
+          <th class="num">Punto Medio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. DCF 5 años + Valor Terminal</strong></td>
+          <td>FCF Adj base 2026E $19.5B [ESTIMACIÓN], CAGR 5A 5.5%–7.5%, WACC 7.1%–7.6% (base 7.33%), g terminal 2.5%–3.0%, menos Deuda Neta $27.42B y VP talco $4.30B.</td>
+          <td class="num">$172.54 – $235.10</td>
+          <td class="num">$203.82</td>
+        </tr>
+        <tr>
+          <td><strong>2. Múltiplos Normalizados (EV/EBITDA)</strong></td>
+          <td>Rango 14.0x–16.5x (anclado en promedio/mediana 5A de JNJ de 14.2x y cierre 2025 de 16.5x [HECHO][E17]) sobre EBITDA TTM SEC $33.16B, menos Deuda Neta $27.42B.</td>
+          <td class="num">$181.45 – $215.89</td>
+          <td class="num">$198.67</td>
+        </tr>
+        <tr>
+          <td><strong>3. EV/FCF Normalizado post-CapEx mant.</strong></td>
+          <td>Múltiplo 22.0x–26.0x (FCF Yield 3.85%–4.55% ante UST 10Y de 4.99% [ESTIMACIÓN]) sobre FCF Adj TTM $19.17B (CapEx total $5.57B como proxy de mantenimiento [ESTIMACIÓN]).</td>
+          <td class="num">$163.76 – $195.61</td>
+          <td class="num">$179.69</td>
+        </tr>
+        <tr class="total-row">
+          <td>INTERSECCIÓN DE LOS 3 MÉTODOS</td>
+          <td>[máx($172.54, $181.45, $163.76), mín($235.10, $215.89, $195.61)] → <strong>Valor Justo Central = $188.53</strong> [CÁLCULO]</td>
+          <td class="num">$181.45 – $195.61</td>
+          <td class="num">$188.53</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SVG CHART 2: VALUATION FOOTBALL FIELD -->
+  <figure>
+    <div class="fig-title">El cierre de $254.11 supera el techo de los tres métodos y exige un descuento de −34.78% para volver al valor central</div>
+    <svg class="chart" viewBox="0 0 700 350" role="img" aria-label="Gráfico de rangos de valoración multimétodo de JNJ frente al precio actual y precio techo">
+      <rect x="0" y="0" width="700" height="350" fill="#FFFFFF"/>
+      <!-- Scale: $140 to $280 -> x from 210 to 650 (440px span => 3.14286 px per $1) -->
+      <!-- Gridlines: 140 (210), 160 (272.9), 180 (335.7), 200 (398.6), 220 (461.4), 240 (524.3), 260 (587.1), 280 (650) -->
+      <line x1="210" y1="32" x2="210" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="272.9" y1="32" x2="272.9" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="335.7" y1="32" x2="335.7" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="398.6" y1="32" x2="398.6" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="461.4" y1="32" x2="461.4" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="524.3" y1="32" x2="524.3" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="587.1" y1="32" x2="587.1" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+      <line x1="650" y1="32" x2="650" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Shaded intersection band ($181.45 -> 340.3, $195.61 -> 384.8) -->
+      <rect x="340.3" y="32" width="44.5" height="254" fill="#EFE8D8" opacity="0.65"/>
+
+      <!-- Precio Techo line ($160.25 -> 273.6) -->
+      <line x1="273.6" y1="32" x2="273.6" y2="286" stroke="#14532D" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="273.6" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#14532D">Techo $160.25</text>
+
+      <!-- Valor Central line ($188.53 -> 362.5) -->
+      <line x1="362.5" y1="32" x2="362.5" y2="286" stroke="#8A6D2F" stroke-width="2"/>
+      <text x="378" y="22" text-anchor="start" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#8A6D2F">Central $188.53</text>
+
+      <!-- Current Price line ($254.11 -> 568.6) -->
+      <line x1="568.6" y1="32" x2="568.6" y2="286" stroke="#7F1D1D" stroke-width="2.5"/>
+      <text x="568.6" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#7F1D1D">Precio $254.11</text>
+
+      <!-- Method 1: DCF ($172.54 -> 312.3 to $235.10 -> 508.9) -->
+      <g class="bar-group"><title>DCF (FCF Adj Vía a): $172.54 – $235.10 (medio $203.82)</title>
+        <text x="198" y="84" text-anchor="end" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">1. DCF 5A + VT</text>
+        <rect x="312.3" y="66" width="196.6" height="26" fill="#1E3A5F" rx="3"/>
+        <circle cx="410.6" cy="79" r="4.5" fill="#FFFFFF"/>
+        <text x="304" y="84" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">$172.5</text>
+        <text x="516" y="84" text-anchor="start" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">$235.1</text>
+      </g>
+
+      <!-- Method 2: EV/EBITDA ($181.45 -> 340.3 to $215.89 -> 448.5) -->
+      <g class="bar-group"><title>EV/EBITDA (14.0x–16.5x): $181.45 – $215.89 (medio $198.67)</title>
+        <text x="198" y="144" text-anchor="end" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">2. EV / EBITDA</text>
+        <rect x="340.3" y="126" width="108.2" height="26" fill="#1E3A5F" rx="3"/>
+        <circle cx="394.4" cy="139" r="4.5" fill="#FFFFFF"/>
+        <text x="332" y="144" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">$181.5</text>
+        <text x="456" y="144" text-anchor="start" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">$215.9</text>
+      </g>
+
+      <!-- Method 3: EV/FCF Adj ($163.76 -> 284.7 to $195.61 -> 384.8) -->
+      <g class="bar-group"><title>EV/FCF Adj (22.0x–26.0x): $163.76 – $195.61 (medio $179.69)</title>
+        <text x="198" y="204" text-anchor="end" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" fill="#0F172A">3. EV / FCF Adj.</text>
+        <rect x="284.7" y="186" width="100.1" height="26" fill="#1E3A5F" rx="3"/>
+        <circle cx="334.7" cy="199" r="4.5" fill="#FFFFFF"/>
+        <text x="278" y="204" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">$163.8</text>
+        <text x="392" y="204" text-anchor="start" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">$195.6</text>
+      </g>
+
+      <!-- Intersection Row -->
+      <g class="bar-group"><title>Intersección exacta: $181.45 – $195.61 (Valor Central $188.53)</title>
+        <text x="198" y="264" text-anchor="end" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#8A6D2F">Intersección 3 Mét.</text>
+        <rect x="340.3" y="246" width="44.5" height="26" fill="#8A6D2F" rx="3"/>
+        <text x="394" y="264" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#8A6D2F">$181.45 – $195.61</text>
+      </g>
+
+      <!-- X-axis labels -->
+      <text x="210" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$140</text>
+      <text x="272.9" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$160</text>
+      <text x="335.7" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$180</text>
+      <text x="398.6" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$200</text>
+      <text x="461.4" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$220</text>
+      <text x="524.3" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$240</text>
+      <text x="587.1" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$260</text>
+      <text x="650" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#475569">$280</text>
+      <text x="430" y="334" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12.5" fill="#475569">Valor implícito por acción básica (USD, Vía a = 2,407.31M acciones)</text>
+    </svg>
+    <figcaption>Cierre NYSE 2026-12-18: $254.11 [E1]. Margen de seguridad (MoS) = ($188.53 − $254.11) ÷ $188.53 = −34.78% (Dictamen B: Evitar). Precio techo con MoS exigido de 15% = $160.25.</figcaption>
+  </figure>
+
+  <p><strong>Reverse DCF (expectativas implícitas, sin generar rango):</strong> Al WACC base de 7.33% y crecimiento terminal de 2.75%, el precio actual de $254.11 descuenta un <strong>crecimiento compuesto del FCF ajustado de ~11.6% anual durante 5 años consecutivos</strong> (llevando el FCF ajustado de $19.5B a ~$33.7B en 2031) [CÁLCULO]. Esto excede incluso la ambiciosa meta gerencial de $30B de FCF sin ajustar en 2029 [HECHO][E9] y no deja margen para fricciones de patentes o tasas.</p>
+
+  <p><strong>Escenarios Bear / Base / Bull (sin probabilidades al no existir calibración empírica):</strong> <strong>Bear ($161.62)</strong>: CAGR FCF adj. 5.0%, WACC 7.8%, g 2.5% (erosión acelerada DARZALEX 2029, fallo de reemplazo de pipeline, tasas &gt;5.2%) [CÁLCULO]. <strong>Base ($201.41 en DCF / $188.53 intersección)</strong>: CAGR FCF adj. 6.5%, WACC 7.33%, g 2.75% (crecimiento estable de TREMFYA/CARVYKTI/MedTech con normalización de múltiplos) [CÁLCULO]. <strong>Bull ($246.99)</strong>: CAGR FCF adj. 8.0%, WACC 7.0%, g 3.0% (ejecución impecable de OTTAVA, ICOTYDE y expansión de margen post-escisión Orthopaedics) [CÁLCULO].</p>
+
+  <p><strong>Dictamen B:</strong> MoS = ($188.53 − $254.11) ÷ $188.53 = <strong>−34.78%</strong> [CÁLCULO]. Al ubicarse en la frontera MoS ≤ −25%, el Dictamen B es <strong>Evitar</strong> (cobertura 3/3 métodos = 100%, confianza Media-Alta por sensibilidad a Beta/tasas y truncamiento de notas ASC 842), activando el veto operativo.</p>
+</section>
+
+<!-- ==================== FASE 5 ==================== -->
+<section id="fase5">
+  <h2>Fase 5 — Riesgos y alertas contables (modo escéptico)</h2>
+
+  <h3>Riesgos materiales sostenidos por evidencia</h3>
+  <ul>
+    <li><strong>Acantilado de patentes y erosión de precios IRA (estructural/regulatorio):</strong> DARZALEX representa ~15.0% de las ventas totales ($14.35B en FY2025) con patentes en EE. UU. que vencen en 2029 y regalías del 12%–20% a Genmab ($2.4B en FY2025) [HECHO][E2]; además, ERLEADA ($3.57B) entró a la lista de negociación Medicare IRA 2028 [HECHO][E2]. El consenso puede subestimar la velocidad de sustitución tras ver la caída de −56.4% de STELARA en 9M 2026 [HIPÓTESIS][E4]. <em>Confirmación:</em> desaceleración de IM por debajo de +5% operacional en 2027.</li>
+    <li><strong>Riesgo de ejecución clínica y M&amp;A dilutivo (interno):</strong> El 14 de diciembre de 2026 falló el ensayo Fase 3 LIBREXIA Stroke de milvexian [HECHO][E31]; a la vez, las adquisiciones de Firefly Bio, Sail Biomedicines y Ollin Biosciences recortaron ~$0.90 al Adj. EPS 2026 y restarán ~$1.43 en 2027 [HECHO][E8][E9]. El consenso suele tratar las adquisiciones como no recurrentes pese a que JNJ gastó $15.15B (FY24) y $17.54B (FY25) en M&amp;A neto [HECHO][E2]. <em>Confirmación:</em> nuevas reducciones de guía EPS 2027 o deterioro adicional de IPR&amp;D (&gt;$500M).</li>
+    <li><strong>Contingencia de litigio de talco no cerrada (legal):</strong> El cargo de $5.5B en Q3 2026 por la resolución propuesta de talco ovárico (~76,000 reclamos) sigue condicionado a la adhesión de 95% de demandantes y excluye el expediente de mesotelioma [HECHO][E4][E31]. <em>Confirmación:</em> incumplimiento del umbral de 95% o ampliación de reservas en Q4 2026/2027.</li>
+    <li><strong>Fricción organizacional y separación de Orthopaedics (interno):</strong> Retiro simultáneo de los presidentes mundiales de IM (Jennifer Taubert, sept 2026) y MedTech (Tim Schmid, 8-K dic 14, 2026), mientras se ejecuta la separación de DePuy Synthes ($746M de costos ya incurridos en 9M 2026) [HECHO][E4][E10]. <em>Confirmación:</em> caída de crecimiento orgánico MedTech &lt;2% en 2027.</li>
+  </ul>
+
+  <h3>Banderas rojas contables y operativas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bandera roja auditada</th>
+          <th>Estado</th>
+          <th>Evidencia verificada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Compresión de margen</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td>Margen bruto estable (67.6% 9M26 vs 68.0% 9M25), pero margen op. adj. 2026 recortado −280 pb por Ollin [HECHO][E4][E8].</td>
+        </tr>
+        <tr>
+          <td>CapEx subiendo con desaceleración</td>
+          <td><span class="badge b-neutral">SIN EVIDENCIA</span></td>
+          <td>CapEx 9M26 subió +24.6% ($3.73B vs $3.00B), pero acompañado de aceleración de ventas (+7.4%) [HECHO][E3][E4].</td>
+        </tr>
+        <tr>
+          <td>Ventas de insiders no programadas (ex-10b5-1)</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td>Ventas significativas de CEO Duato (~$66.8M), CFO Wolk ($21.8M) y ejecutivos en 2026 [HECHO][E34]; falta confirmación 10b5-1 en fuente abierta.</td>
+        </tr>
+        <tr>
+          <td>CxC e inventarios creciendo sobre ventas</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td>CxC subieron +10.5% ($17.18B→$18.99B) e inventarios +8.4% ($14.19B→$15.38B) en 9M26 vs +7.4% ventas [CÁLCULO][E3][E4].</td>
+        </tr>
+        <tr>
+          <td>Brecha utilidad GAAP vs FCF / SBC</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td>Brecha masiva por partidas legales ($6.12B litigios 9M26; −$6.89B reversión 9M25); SBC moderado ($1.42B TTM, 6.9% FCF) [CÁLCULO][E2][E3][E4].</td>
+        </tr>
+        <tr>
+          <td>Deuda neta/EBITDA y vencimientos &lt;24m</td>
+          <td><span class="badge b-neutral">SIN EVIDENCIA</span></td>
+          <td>Deuda neta/EBITDA 0.83x; vencimientos 2026–2027 ($5.22B) cubiertos 3.3x por caja ($17.23B) [CÁLCULO][E2][E3].</td>
+        </tr>
+        <tr>
+          <td>Cambios de auditor o CFO / Restatement / Going concern</td>
+          <td><span class="badge b-neutral">SIN EVIDENCIA</span></td>
+          <td>PwC continúa como auditor y Joseph Wolk como CFO; sin reexpresiones ni dudas de negocio en marcha [HECHO][E2][E12].</td>
+        </tr>
+        <tr>
+          <td>Capitalización agresiva</td>
+          <td><span class="badge b-neutral">SIN EVIDENCIA</span></td>
+          <td>R&amp;D ($11.83B en 9M26) se gasta directamente; deterioros de IPR&amp;D ($375M) reconocidos oportunamente [HECHO][E3][E4].</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q (Q3 2026) y 10-K (FY2025)</h3>
+  <ul>
+    <li><strong>(i) Obligaciones de compra incondicionales y compromisos de CapEx:</strong> [NO DISPONIBLE] por truncamiento HTML del 10-K [E2] y 10-Q [E3].</li>
+    <li><strong>(ii) Compromisos fuera de balance y arrendamientos no iniciados (ASC 842):</strong> [NO DISPONIBLE] por truncamiento de notas de arrendamientos en [E2][E3].</li>
+    <li><strong>(iii) Litigios y contingencias materiales:</strong> Cargo de $5,519M en Q3 2026 ($6,116M en 9M 2026) por resolución propuesta de talco ovárico verificado en Nota 5 (Impuestos) del 10-Q Q3 2026 y comunicado Q3 [HECHO][E3][E4]. Texto completo de Nota 11 y saldo acumulado de reserva: [NO DISPONIBLE] por truncamiento.</li>
+    <li><strong>(iv) Dilución potencial y SBC:</strong> Verificado en Nota 8 del 10-Q Q3 2026: acciones básicas promedio Q3 = 2,409.6M + opciones 95.1M − método tesorería (56.1M) = 2,448.6M diluidas; 5.6M antidilutivas en 9M 2026; SBC 9M 2026 = $1,115M (FY2025 = $1,354M); sin deuda convertible ni acciones preferentes [HECHO][E2][E3].</li>
+    <li><strong>(v) CapEx total/mantenimiento y vida útil de activos:</strong> CapEx total verificado ($4,832M FY2025; $3,732M 9M 2026 [HECHO][E2][E3]); amortización estimada de intangibles $5,100M en 2026 y $4,400M en 2027 (Nota 5 del 10-K [HECHO][E2]). Desglose de CapEx de mantenimiento y vidas útiles de PP&amp;E: [NO DISPONIBLE] por truncamiento.</li>
+    <li><strong>(vi) Deuda por vencimiento &lt;24 meses y covenants:</strong> Vencimientos verificados en tabla de obligaciones contractuales del 10-K FY2025: 2026 $2,000M, 2027 $3,216M, 2028 $3,128M (total deuda LP $41,438M más $5.6B papel comercial al Q3 2026) [HECHO][E2][E3]. Covenants: [NO DISPONIBLE] por truncamiento.</li>
+    <li><strong>(vii) Concentración de clientes y contratos materiales:</strong> Contrato material verificado con Genmab (regalía DARZALEX 12%–20%, $2.4B en FY2025) [HECHO][E2]. Porcentaje exacto de distribuidores mayoristas: [NO DISPONIBLE] por truncamiento.</li>
+  </ul>
+
+  <p><strong>Earnings Quality (juicio breve):</strong> <strong>Media</strong> [HIPÓTESIS]. Aunque el flujo de caja operativo supera ampliamente la utilidad contable ($18.85B vs $10.98B GAAP en 9M 2026) [HECHO][E3], la brecha entre utilidad GAAP y ajustada es crónicamente amplia ($11.38B en ajustes pre-tax en 9M 2026), incluyendo reestructuraciones todos los años ($489M FY23, $234M FY24, $228M FY25, $533M adj. 9M26 y un nuevo programa de $650M–$750M hasta 2029) [HECHO][E2][E4][E5]. <em>Efecto:</em> penaliza el subcriterio 6 de A y justifica valorar sobre FCF ajustado por SBC en B en lugar de depender de EPS ajustado.</p>
+
+  <p><strong>Prueba de estrés (cadena causal):</strong> Si confluyen (1) tasas UST 10Y sostenidas en 5.25%–5.50%, (2) extensión del litigio de talco por falta del 95% de adhesión y (3) desaceleración de IM por IRA/patentes, el WACC subiría a ~7.8% y el múltiplo EV/EBITDA se comprimiría a su mínimo 5A (12.0x [HECHO][E17]), llevando el precio hacia ~$154–$162 (−36% a −39% desde $254.11) [CÁLCULO]. <strong>Efecto en dictámenes:</strong> Sin bandera roja confirmada de severidad alta ⇒ no aplica tope de A ni recargo de 25% en MoS exigido (se mantiene 15%).</p>
+</section>
+
+<!-- ==================== FASE 6 ==================== -->
+<section id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p>Serie OHLCV fechada verificada en StockAnalysis (S&amp;P Global, cierre 2026-12-18 [HECHO][E15]) y corroborada 100% contra JNJ Investor Relations [E1] y Macrotrends [E29].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador técnico / Mercado</th>
+          <th class="num">Valor verificado</th>
+          <th>Fecha / Fuente</th>
+          <th>Lectura operativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Precio cierre oficial (NYSE)</td>
+          <td class="num">$254.11</td>
+          <td>2026-12-18 16:00 EST [E1][E15]</td>
+          <td>−12.45% desde máx. 52s ($290.25 el 16 nov 2026) [CÁLCULO][E15]</td>
+        </tr>
+        <tr>
+          <td>SMA 50 / SMA 200</td>
+          <td class="num">$267.32 / $252.80</td>
+          <td>2026-12-18 [E14]</td>
+          <td>Precio −4.94% bajo SMA 50; apenas +0.52% sobre SMA 200 [CÁLCULO]</td>
+        </tr>
+        <tr>
+          <td>RSI (14 días) / MACD (12,26)</td>
+          <td class="num">35.81 / −3.68</td>
+          <td>2026-12-18 [E14] / 12-16 [E28]</td>
+          <td>Debilidad bajista cerca de sobreventa; línea señal MACD [NO DISP.]</td>
+        </tr>
+        <tr>
+          <td>Soportes clave (OHLCV)</td>
+          <td class="num">$249.91 · $245.17</td>
+          <td>17 dic 2026 · 13 oct 2026 [E15]</td>
+          <td>Soporte roto: $262.61 (10 dic) y $256.70 (15–16 dic con vol. 11.01M)</td>
+        </tr>
+        <tr>
+          <td>Resistencias clave (OHLCV)</td>
+          <td class="num">$260–$262 · $267.32</td>
+          <td>14–15 dic · SMA 50 [E14][E15]</td>
+          <td>Techo mayor en $290.25 (16 nov 2026)</td>
+        </tr>
+        <tr>
+          <td>Volumen (18 dic / 16 dic vs Prom. 20D)</td>
+          <td class="num">16.46M / 11.01M vs 8.76M</td>
+          <td>2026-12-18 [E14][E15]</td>
+          <td>1.88x (18 dic, triple witching) y 1.26x (16 dic, ruptura de soporte)</td>
+        </tr>
+        <tr>
+          <td>Fuerza relativa vs SPY (1M / 3M / 1Y)</td>
+          <td class="num">−11.50 / −1.38 / +16.26 pp</td>
+          <td>2026-12-18 [CÁLCULO][E35]</td>
+          <td>Debilidad relativa clara en 1M y 3M; también −6.50 pp vs XLV en 1M</td>
+        </tr>
+        <tr>
+          <td>Short Interest / Opciones (IV 30D, P/C)</td>
+          <td class="num">0.96% float (2.55–2.74d) / 22.83%, P/C 0.86</td>
+          <td>30 nov [E30] / 18 dic [E32]</td>
+          <td>Short +28.44% quincenal (23.06M acc.); opciones en rango neutral</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Dictamen C: <span class="badge b-red">Deteriorado</span></strong> (cobertura 8/9 = <strong>88.9%</strong>; confianza <strong>Alta</strong>). Aunque el precio ($254.11) aún defiende por 0.52% la SMA 200 ($252.80), se cumple el criterio operativo de <em>ruptura de soporte con volumen creciente</em>: tras perder el piso de $262.61–$263.12 el 10 de diciembre (−3.52% tras EBR [HECHO][E15][E31]), rompió el soporte posterior de $256.70 el 15 y 16 de diciembre (caída tras fallo de milvexian) con volumen creciente de 8.26M a <strong>11.01M</strong> (1.26x promedio 20D de 8.76M) [HECHO][E15]. Por regla, Deteriorado prevalece.</p>
+
+  <p><strong>Disciplina técnica (subordinada al precio techo de Fase 8):</strong> Dado que el precio techo fundamental ($160.25) está muy por debajo de los soportes técnicos de corto plazo ($249.91 / $245.17), <strong>manda el precio techo</strong>: ninguna zona técnica actual habilita compra. Solo en caso de una corrección estructural hacia o por debajo de $160.25 (sin deterioro adicional de fundamentales), la activación requeriría recuperación sobre SMA 50 con fuerza relativa positiva frente al S&amp;P 500, invalidación bajo mínimo estructural de confirmación y objetivo hacia valor central ($188.53–$201.41, riesgo/beneficio ≥2:1). Este análisis no dimensiona tamaño de posición.</p>
+</section>
+
+<!-- ==================== FASE 7 ==================== -->
+<section id="fase7">
+  <h2>Fase 7 — Bull vs Bear y autocrítica</h2>
+  <div class="two-col">
+    <div class="col-block">
+      <h3>Tesis Alcista (Bull) — 3 argumentos</h3>
+      <ol>
+        <li><strong>Aceleración de franquicias post-STELARA:</strong> DARZALEX (+18.8%) y TREMFYA (+69.7%) ya absorben el golpe de STELARA, con 4 activos proyectados sobre $15B anuales [HECHO][E4][E9]. <em>Invalidación:</em> crecimiento operacional de IM &lt;5% en 2027.</li>
+        <li><strong>Re-rating por escisión de Orthopaedics y robótica OTTAVA:</strong> Separar DePuy Synthes (~$9.26B, menor crecimiento) elevará el perfil de crecimiento y margen de MedTech, apoyado por OTTAVA (FDA Q3 2026) [HECHO][E4][E11]. <em>Invalidación:</em> retrasos regulatorios/comerciales de OTTAVA o desinversión por debajo de 10x EBITDA.</li>
+        <li><strong>Balance AAA y retorno de capital inigualable:</strong> 64 años consecutivos subiendo dividendo ($5.36/acc., 2.11%) más $5.96B en recompras en 9M 2026 [HECHO][E3][E14]. <em>Invalidación:</em> pérdida de calificación AAA o recorte de recompras por pagos de litigios.</li>
+      </ol>
+    </div>
+    <div class="col-block">
+      <h3>Tesis Bajista (Bear) — 3 argumentos</h3>
+      <ol>
+        <li><strong>Desconexión extrema entre FCF Yield (3.13%) y UST 10Y (4.99%):</strong> Pagar 19.27x EV/EBITDA (vs media 5A de 14.2x) y 23.1x P/E Forward cuando los pares cotizan a 18.0x deja un margen de seguridad de −34.78% [CÁLCULO][E17][E19][E26][E27]. <em>Invalidación:</em> caída del UST 10Y &lt;3.75% o FCF ajustado &gt;$28B antes de 2029.</li>
+        <li><strong>M&amp;A dilutivo crónico y erosión de EPS:</strong> Para sostener el crecimiento, JNJ gasta $15B–$17.5B/año en adquisiciones que recortaron la guía EPS 2026 de $11.53 a $10.20 y restarán $1.43 en 2027 [HECHO][E2][E8][E9]. <em>Invalidación:</em> crecimiento de EPS orgánico &gt;8% sin nuevas diluciones M&amp;A.</li>
+        <li><strong>Riesgo legal y clínico latente:</strong> El acuerdo de talco de $5.5B aún exige 95% de adhesión y deja abierto mesotelioma, mientras el fallo de milvexian (dic 2026) resta un motor clave post-DARZALEX 2029 [HECHO][E4][E31]. <em>Invalidación:</em> cierre definitivo judicial del 95% del talco y aprobación exitosa de 2+ activos de &gt;$5B.</li>
+      </ol>
+    </div>
+  </div>
+
+  <p><strong>Asimetrías que el mercado puede estar subestimando:</strong> (1) El mercado parece valorar a JNJ con la prima defensiva de una era de tasas de 2%–3% ignorando que el UST 10Y regresó a 4.99%; y (2) la rotación simultánea de las cabezas de IM y MedTech durante una escisión de $9.3B introduce riesgo de ejecución poco reflejado en el múltiplo [HIPÓTESIS].</p>
+
+  <p><strong>Los 4 supuestos más frágiles y su impacto si fallan:</strong> (1) <em>Beta ajustada de 0.55</em> (si se usa la Beta bruta 0.20, el WACC cae a ~5.8% y el DCF salta &gt;$310, aunque sería irreal frente a bonos AAA al 5.47%); (2) <em>trayectoria de FCF 2027–2031</em> (si JNJ logra los $30B de FCF en 2029 sin más M&amp;A dilutivo, el valor central subiría ~$35–$45/acc.); (3) <em>monto final del talco</em> ($4.3B post-tax asumido; cada $2B adicionales resta ~$0.83/acc.); y (4) <em>notas ASC 842 truncadas</em> (si los pasivos de arrendamiento financiero no reportados fueran materiales, reducirían el valor patrimonial) [ESTIMACIÓN].</p>
+</section>
+
+<!-- ==================== FASE 8 ==================== -->
+<section id="fase8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+
+  <p><strong>Evaluación por precedencia única (BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA):</strong></p>
+  <ol>
+    <li><strong>BLOQUEO:</strong> No aplica. Precio de cierre ($254.11) conciliado con 0.00% de divergencia entre IR oficial [E1], StockAnalysis [E14] y Google Finance [E35]; diferencias SEC vs agregadores reconciliadas por definición.</li>
+    <li><strong>DESCARTAR (veto):</strong> <strong>ACTIVADO.</strong> Dictamen B = <strong>Evitar</strong> (MoS −34.78% ≤ −25%). Aunque A = Buena (76.11/100), la disciplina prohíbe comprar una empresa buena a precio malo. Se detiene la evaluación aquí.</li>
+  </ol>
+
+  <h3>Tabla de cierre</h3>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><strong>Respuesta a Pregunta central</strong></td>
+          <td>No es oportunidad atractiva hoy: a $254.11 el mercado descuenta ~11.6% de crecimiento anual de FCF ajustado por 5 años en un entorno de tasas del 4.99%, dejando un margen de seguridad negativo de −34.78% (el horizonte de 3–5 años recomienda paciencia disciplinada sin modificar MoS ni señal).</td>
+        </tr>
+        <tr>
+          <td><strong>Dictámenes A / B / C</strong></td>
+          <td><strong>A:</strong> Buena (76.11/100; cob. 90.0%; conf. Alta) · <strong>B:</strong> Evitar (MoS −34.78%; cob. 100%; conf. Media-Alta) · <strong>C:</strong> Deteriorado (cob. 88.9%; conf. Alta).</td>
+        </tr>
+        <tr>
+          <td><strong>Precio de referencia</strong></td>
+          <td><strong>$254.11 USD</strong> (cierre oficial NYSE viernes 2026-12-18 16:00 EST [E1]).</td>
+        </tr>
+        <tr>
+          <td><strong>Rango justo y Valor central</strong></td>
+          <td><strong>$181.45 – $195.61 USD</strong> (intersección de 3 métodos) · Valor central: <strong>$188.53 USD</strong> [CÁLCULO].</td>
+        </tr>
+        <tr>
+          <td><strong>MoS y Precio techo</strong></td>
+          <td>MoS actual: <strong>−34.78%</strong> · MoS exigido: <strong>15%</strong> (A Buena, cob. ≥80%, sin bandera roja alta) · Precio techo: <strong>$160.25 USD</strong> (no habilita compra bajo veto DESCARTAR).</td>
+        </tr>
+        <tr>
+          <td><strong>Señal operativa única</strong></td>
+          <td><span class="badge b-red">DESCARTAR</span> (por veto de Dictamen B = Evitar; además precio +58.6% sobre techo y C Deteriorado).</td>
+        </tr>
+        <tr>
+          <td><strong>Tesis en 3 líneas</strong></td>
+          <td>Johnson &amp; Johnson conserva un balance AAA envidiable y un motor farmacéutico capaz de superar la pérdida de STELARA. Sin embargo, tras subir +22.6% en 2026, cotiza a 19.27x EV/EBITDA y 3.13% de FCF Yield ajustado frente a un Tesoro 10Y del 4.99%, mientras el M&amp;A diluye el EPS y el técnico rompe soportes. La relación riesgo/retorno asimétrica a la baja exige descartar al precio actual y reevaluar solo tras una compresión severa de múltiplos o aceleración verificada de caja.</td>
+        </tr>
+        <tr>
+          <td><strong>Línea de ruptura de tesis</strong></td>
+          <td>La tesis de cautela/descarte se rompería si JNJ demuestra un FCF ajustado &gt;$26B antes de 2028 sin dilución M&amp;A adicional, cierra judicialmente &gt;95% del talco sin sobrecosto y el UST 10Y cae por debajo de 3.75% (o el precio corrige ≤$160.25 con confirmación técnica).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Monitoreo — 10 indicadores adelantados</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador adelantado</th>
+          <th>Último dato</th>
+          <th>Frecuencia / Fuente</th>
+          <th>Umbral de alerta</th>
+          <th>Implicación en tesis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Bono US 10Y (DGS10)</td>
+          <td>4.99% (17 dic 2026) [E19]</td>
+          <td>Diaria / FRED</td>
+          <td>&gt;5.25% o &lt;4.00%</td>
+          <td>&gt;5.25% presiona WACC y múltiplos; &lt;4.00% mejora valor central DCF.</td>
+        </tr>
+        <tr>
+          <td>2. Adhesión acuerdo talco ovárico</td>
+          <td>~87.5% est. oct; meta 95% [E31]</td>
+          <td>Eventos 8-K / 10-Q</td>
+          <td>&lt;95% o rechazo judicial</td>
+          <td>Reabre incertidumbre legal y posibles cargos adicionales.</td>
+        </tr>
+        <tr>
+          <td>3. Crecimiento operacional IM</td>
+          <td>+7.9% Q3 2026 [E4]</td>
+          <td>Trimestral / 10-Q</td>
+          <td>&lt;5.0% YoY</td>
+          <td>Indicaría que TREMFYA/DARZALEX no compensan erosión de cartera.</td>
+        </tr>
+        <tr>
+          <td>4. Crecimiento operacional MedTech</td>
+          <td>+2.5% Q3 2026 [E4]</td>
+          <td>Trimestral / 10-Q</td>
+          <td>&lt;2.0% YoY</td>
+          <td>Confirma fricción por retiro de liderazgo y escisión Orthopaedics.</td>
+        </tr>
+        <tr>
+          <td>5. Conversión FCF ajustado (Vía a)</td>
+          <td>$19.17B TTM [CÁLCULO]</td>
+          <td>Trimestral / 10-Q</td>
+          <td>&lt;$18.5B o &gt;$24.0B</td>
+          <td>Define si la meta de $30B FCF 2029 es creíble o aspiracional.</td>
+        </tr>
+        <tr>
+          <td>6. Dilución EPS por nuevo M&amp;A</td>
+          <td>−$0.90 (2026) / −$1.43 (2027) [E8][E9]</td>
+          <td>8-K / Earnings</td>
+          <td>&gt;$0.50 adicional en 2027</td>
+          <td>Confirma dependencia estructural de compra de crecimiento.</td>
+        </tr>
+        <tr>
+          <td>7. Avance escisión DePuy Synthes</td>
+          <td>$746M costos 9M26 [E4]</td>
+          <td>Trimestral / 8-K</td>
+          <td>Retraso más allá de 2028</td>
+          <td>Prolonga distracciones operativas y costos no recurrentes.</td>
+        </tr>
+        <tr>
+          <td>8. Lanzamiento comercial OTTAVA</td>
+          <td>Autorización FDA Q3 2026 [E4]</td>
+          <td>Trimestral / IR</td>
+          <td>Adopción lenta / recalls</td>
+          <td>Debilita catalizador clave de expansión de margen MedTech.</td>
+        </tr>
+        <tr>
+          <td>9. Precio vs SMA 200 ($252.80)</td>
+          <td>$254.11 (+0.52%) [E14]</td>
+          <td>Diaria / NYSE</td>
+          <td>Cierre &lt;$249.91 con vol.</td>
+          <td>Confirma aceleración bajista hacia soporte $245.17 o menor.</td>
+        </tr>
+        <tr>
+          <td>10. EUR/USD (exposición 22.7% Europa)</td>
+          <td>1.0674 (18 dic 2026) [E35]</td>
+          <td>Diaria / FX</td>
+          <td>&lt;1.04</td>
+          <td>Presión cambiaria adicional sobre guía 2027 (asume 1.09).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FUENTES ==================== -->
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (URLs realmente abiertas)</h2>
+  <p>Todas las URLs listadas a continuación fueron abiertas directamente en esta sesión mediante herramientas de navegación y datos financieros estructurados, verificando fecha de publicación y periodo de reporte.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Fuente / Documento</th>
+          <th>Fecha pub.</th>
+          <th>Periodo</th>
+          <th>URL verificada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>[E1]</strong></td><td>JNJ IR — Stock Info (Cierre NYSE)</td><td>2026-12-18</td><td>2026-12-18 16:00 EST</td><td><a href="https://www.investor.jnj.com/stock-info/default.aspx" target="_blank" rel="noopener noreferrer">investor.jnj.com/stock-info</a></td></tr>
+        <tr><td><strong>[E2]</strong></td><td>SEC EDGAR — JNJ Form 10-K FY2025</td><td>2026-02-11</td><td>FY2023–FY2025</td><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../jnj-20251228.htm</a></td></tr>
+        <tr><td><strong>[E3]</strong></td><td>SEC EDGAR — JNJ Form 10-Q Q3 2026</td><td>2026-10-21</td><td>Q3 / 9M al 2026-09-27</td><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../jnj-20260927.htm</a></td></tr>
+        <tr><td><strong>[E4]</strong></td><td>JNJ IR — Q3 2026 Earnings Release</td><td>2026-10-13</td><td>Q3 / 9M 2026</td><td><a href="https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx" target="_blank" rel="noopener noreferrer">investor.jnj.com/.../Q3-2026</a></td></tr>
+        <tr><td><strong>[E5]</strong></td><td>JNJ IR — Q2 2026 Form 8-K PDF</td><td>2026-07-15</td><td>Q2 / 6M al 2026-06-28</td><td><a href="https://s203.q4cdn.com/636242992/files/doc_financials/2026/q2/Q2-2026-8K.pdf" target="_blank" rel="noopener noreferrer">q4cdn.com/.../Q2-2026-8K.pdf</a></td></tr>
+        <tr><td><strong>[E6]</strong></td><td>JNJ IR — Q1 2026 Earnings Release</td><td>2026-04-14</td><td>Q1 2026</td><td><a href="https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q1-2026-results-raises-2026-outlook/default.aspx" target="_blank" rel="noopener noreferrer">investor.jnj.com/.../Q1-2026</a></td></tr>
+        <tr><td><strong>[E7]</strong></td><td>JNJ IR — Q4 &amp; FY2025 Earnings Release</td><td>2026-01-21</td><td>Q4 / FY2025</td><td><a href="https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q4-and-Full-Year-2025-results/default.aspx" target="_blank" rel="noopener noreferrer">investor.jnj.com/.../Q4-2025</a></td></tr>
+        <tr><td><strong>[E8]</strong></td><td>SEC EDGAR — JNJ Form 8-K (Ollin / Guía 26)</td><td>2026-12-01</td><td>FY2026E</td><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../jnj-20261201.htm</a></td></tr>
+        <tr><td><strong>[E9]</strong></td><td>JNJ IR — Enterprise Business Review PR</td><td>2026-12-08</td><td>2026–2032</td><td><a href="https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-outlines-strategy-for-accelerating-growth-and-innovation/default.aspx" target="_blank" rel="noopener noreferrer">investor.jnj.com/.../EBR-2026</a></td></tr>
+        <tr><td><strong>[E10]</strong></td><td>SEC EDGAR — JNJ Form 8-K (Tim Schmid)</td><td>2026-12-14</td><td>Evento 2026-12-14</td><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../jnj-20261214.htm</a></td></tr>
+        <tr><td><strong>[E11]</strong></td><td>JNJ PR — Separación Orthopaedics</td><td>2025-10-14</td><td>Evento</td><td><a href="https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-intent-to-separate-its-orthopaedics-business" target="_blank" rel="noopener noreferrer">jnj.com/.../orthopaedics</a></td></tr>
+        <tr><td><strong>[E12]</strong></td><td>SEC EDGAR — JNJ Proxy DEF 14A 2026</td><td>2026-03-11</td><td>FY2025 / 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/200406/000020040626000063/jnj-20260309.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../jnj-20260309.htm</a></td></tr>
+        <tr><td><strong>[E13]</strong></td><td>MarketBeat — JNJ Earnings History</td><td>2026-12-20</td><td>Q4 2025–Q3 2026</td><td><a href="https://www.marketbeat.com/stocks/NYSE/JNJ/earnings/" target="_blank" rel="noopener noreferrer">marketbeat.com/.../JNJ/earnings</a></td></tr>
+        <tr><td><strong>[E14]</strong></td><td>StockAnalysis — JNJ Statistics</td><td>2026-12-20</td><td>Cierre 2026-12-18</td><td><a href="https://stockanalysis.com/stocks/jnj/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/jnj/statistics</a></td></tr>
+        <tr><td><strong>[E15]</strong></td><td>StockAnalysis — JNJ Historical OHLCV</td><td>2026-12-18</td><td>Oct–Dic 2026 (50D)</td><td><a href="https://stockanalysis.com/stocks/jnj/history/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/jnj/history</a></td></tr>
+        <tr><td><strong>[E16]</strong></td><td>StockAnalysis — JNJ Forecast</td><td>2026-12-17</td><td>FY2022–FY2027E</td><td><a href="https://stockanalysis.com/stocks/jnj/forecast/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/jnj/forecast</a></td></tr>
+        <tr><td><strong>[E17]</strong></td><td>Investing.com — JNJ EV/EBITDA Histórico</td><td>2026-12-10</td><td>FY2021–FY2025 / LTM</td><td><a href="https://www.investing.com/pro/NYSE:JNJ/explorer/ev_to_ebitda_ltm" target="_blank" rel="noopener noreferrer">investing.com/.../ev_to_ebitda_ltm</a></td></tr>
+        <tr><td><strong>[E18]</strong></td><td>FinanceCharts — JNJ P/E Histórico</td><td>2026-12-16</td><td>3A–20A</td><td><a href="https://www.financecharts.com/stocks/JNJ/value/pe-ratio" target="_blank" rel="noopener noreferrer">financecharts.com/stocks/JNJ/pe-ratio</a></td></tr>
+        <tr><td><strong>[E19]</strong></td><td>FRED — US 10Y Treasury Yield (DGS10)</td><td>2026-12-18</td><td>Obs. 2026-12-17</td><td><a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs10</a></td></tr>
+        <tr><td><strong>[E20]</strong></td><td>FRED — DGS2 &amp; T10Y2Y Spread</td><td>2026-12-18</td><td>Obs. 17–18 dic 2026</td><td><a href="https://fred.stlouisfed.org/series/t10y2y" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/t10y2y</a></td></tr>
+        <tr><td><strong>[E21]</strong></td><td>Federal Reserve — Comunicado FOMC</td><td>2026-12-09</td><td>Dic 2026</td><td><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">federalreserve.gov/.../monetary20261209a</a></td></tr>
+        <tr><td><strong>[E22]</strong></td><td>BLS CPI Nov 2026 &amp; BEA Core PCE Oct 2026</td><td>2026-12-17</td><td>Oct–Nov 2026</td><td><a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener noreferrer">bls.gov/.../november-2026</a></td></tr>
+        <tr><td><strong>[E23]</strong></td><td>FRED — ICE BofA AAA &amp; IG Corp OAS</td><td>2026-12-18</td><td>Obs. 14–17 dic 2026</td><td><a href="https://fred.stlouisfed.org/series/BAMLC0A1CAAA" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/BAMLC0A1CAAA</a></td></tr>
+        <tr><td><strong>[E24]</strong></td><td>S&amp;P Global Ratings (AAA) &amp; Cbonds JNJ 5% '35</td><td>2025-04-25</td><td>Rating / Bono 2035</td><td><a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3359646" target="_blank" rel="noopener noreferrer">spglobal.com/ratings/.../3359646</a></td></tr>
+        <tr><td><strong>[E25]</strong></td><td>NYU Stern (Damodaran) — Implied ERP</td><td>2026-12-01</td><td>Dic 2026</td><td><a href="https://pages.stern.nyu.edu/~adamodar/" target="_blank" rel="noopener noreferrer">pages.stern.nyu.edu/~adamodar</a></td></tr>
+        <tr><td><strong>[E26]</strong></td><td>Pares ABBV — StockAnalysis / FC / Stoxlet</td><td>2026-12-19</td><td>FY22–Q3 2026 TTM</td><td><a href="https://stockanalysis.com/stocks/abbv/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/abbv/statistics</a></td></tr>
+        <tr><td><strong>[E27]</strong></td><td>Pares ABT — StockAnalysis / FC / ConvexityOS</td><td>2026-12-19</td><td>FY22–Q3 2026 TTM</td><td><a href="https://stockanalysis.com/stocks/abt/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/abt/statistics</a></td></tr>
+        <tr><td><strong>[E28]</strong></td><td>TipRanks — JNJ Technical Analysis</td><td>2026-12-16</td><td>2026-12-16</td><td><a href="https://www.tipranks.com/stocks/jnj/technical-analysis" target="_blank" rel="noopener noreferrer">tipranks.com/stocks/jnj/technical-analysis</a></td></tr>
+        <tr><td><strong>[E29]</strong></td><td>Macrotrends — JNJ Price History</td><td>2026-12-18</td><td>2026 YTD</td><td><a href="https://www.macrotrends.net/stocks/charts/JNJ/johnson-johnson/stock-price-history" target="_blank" rel="noopener noreferrer">macrotrends.net/.../JNJ/stock-price-history</a></td></tr>
+        <tr><td><strong>[E30]</strong></td><td>MarketBeat — JNJ Short Interest</td><td>2026-12-09</td><td>Liquidación 2026-11-30</td><td><a href="https://www.marketbeat.com/stocks/NYSE/JNJ/short-interest/" target="_blank" rel="noopener noreferrer">marketbeat.com/.../JNJ/short-interest</a></td></tr>
+        <tr><td><strong>[E31]</strong></td><td>TradingKey / Zacks — Catalizadores Dic 2026</td><td>2026-12-10</td><td>Dic 2026</td><td><a href="https://www.tradingkey.com/news/market-movers/262344584-market-movers-jnj-20261210" target="_blank" rel="noopener noreferrer">tradingkey.com/.../jnj-20261210</a></td></tr>
+        <tr><td><strong>[E32]</strong></td><td>OptionCharts — JNJ Options Overview</td><td>2026-12-18</td><td>Cierre 2026-12-18</td><td><a href="https://optioncharts.io/options/JNJ" target="_blank" rel="noopener noreferrer">optioncharts.io/options/JNJ</a></td></tr>
+        <tr><td><strong>[E33]</strong></td><td>BEA — Core PCE Price Index</td><td>2026-11-25</td><td>Oct 2026</td><td><a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy" target="_blank" rel="noopener noreferrer">bea.gov/.../core-pce</a></td></tr>
+        <tr><td><strong>[E34]</strong></td><td>SECForm4 — JNJ Insider Trading</td><td>2026-12-20</td><td>2023–Nov 2026</td><td><a href="https://www.secform4.com/insider-trading/200406.htm" target="_blank" rel="noopener noreferrer">secform4.com/insider-trading/200406.htm</a></td></tr>
+        <tr><td><strong>[E35]</strong></td><td>Google Finance Feed (JNJ, ABBV, ABT, SPY, XLV, EUR/USD)</td><td>2026-12-20</td><td>Cierre 2026-12-18</td><td>Structured live tool output (NYSE / NYSEARCA / FX)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== BLOQUE DE AUDITORÍA (MARKDOWN PLANO) ==================== -->
+<section id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano para Sesión B — Red Team)</h2>
+<pre class="audit-md">### BLOQUE DE AUDITORÍA — SESIÓN A (Prompt Maestro v3.5)
+1. **Parámetros efectivos (Sec. 0):**
+   - Empresa: Johnson &amp; Johnson | Ticker/Bolsa: JNJ / NYSE
+   - Pares directos: AbbVie Inc. (ABBV), Abbott Laboratories (ABT)
+   - Corte: 2026-12-20 America/Mexico_City (último cierre oficial previo: 2026-12-18 16:00 EST)
+   - Horizonte: 3-5 años | Moneda: USD | Perfil de riesgo: No proporcionado | Sin datos personales ni portafolio
+   - Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+
+2. **Precio de referencia:**
+   - $254.11 USD | Bolsa: NYSE | Fecha y hora de cierre oficial: viernes 2026-12-18 16:00 EST | Fuentes conciliadas: JNJ IR [E1], StockAnalysis [E14][E15], Macrotrends [E29], Google Finance [E35] (divergencia 0.00%).
+
+3. **Registro de Evidencia [E#]:**
+   - [E1] https://www.investor.jnj.com/stock-info/default.aspx (2026-12-18)
+   - [E2] https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm (2026-02-11, FY2023-FY2025)
+   - [E3] https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm (2026-10-21, Q3/9M 2026)
+   - [E4] https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx (2026-10-13)
+   - [E5] https://s203.q4cdn.com/636242992/files/doc_financials/2026/q2/Q2-2026-8K.pdf (2026-07-15)
+   - [E6] https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q1-2026-results-raises-2026-outlook/default.aspx (2026-04-14)
+   - [E7] https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q4-and-Full-Year-2025-results/default.aspx (2026-01-21)
+   - [E8] https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm (2026-12-01)
+   - [E9] https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-outlines-strategy-for-accelerating-growth-and-innovation/default.aspx (2026-12-08)
+   - [E10] https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm (2026-12-14)
+   - [E11] https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-intent-to-separate-its-orthopaedics-business (2025-10-14)
+   - [E12] https://www.sec.gov/Archives/edgar/data/200406/000020040626000063/jnj-20260309.htm (2026-03-11)
+   - [E13]-[E35] Ver tabla completa de Fuentes en el informe (todas abiertas en sesión).
+
+4. **Valoración (Vía SBC: a = FCF-SBC con 2,407.310M acciones básicas; ASC 842: Vía ii):**
+   - Método 1 (DCF 5A + VT, WACC 7.33%, VP talco -$4.30B): $172.54 – $235.10 (medio $203.82)
+   - Método 2 (EV/EBITDA 14.0x–16.5x sobre $33.16B SEC): $181.45 – $215.89 (medio $198.67)
+   - Método 3 (EV/FCF Adj 22.0x–26.0x sobre $19.17B): $163.76 – $195.61 (medio $179.69)
+   - Intersección exacta de los 3 métodos: $181.45 – $195.61 | Valor justo central: $188.53
+   - MoS = ($188.53 - $254.11) / $188.53 = -34.78%
+   - MoS exigido = 15% (A Buena, cobertura oficial A 90.0% &gt;= 80%, sin bandera roja confirmada alta)
+   - Precio techo = $188.53 * 0.85 = $160.25 (no habilita compra bajo veto DESCARTAR)
+
+5. **Dictámenes A / B / C:**
+   - Dictamen A (Calidad): Buena (76.11/100; bruto 68.5/90) | Cobertura oficial: 90.0% (mín(9/10, 90/100)) | Confianza: Alta
+   - Dictamen B (Valoración): Evitar (MoS -34.78%) | Cobertura: 100% (3/3 métodos) | Confianza: Media-Alta
+   - Dictamen C (Técnico): Deteriorado (precio &lt; SMA 50 $267.32; ruptura soporte $256.70 el 15-16 dic con vol. creciente 11.01M = 1.26x prom. 20D) | Cobertura: 88.9% (8/9 ind.) | Confianza: Alta
+
+6. **Señal operativa única:** DESCARTAR (veto activado por Dictamen B = Evitar).
+
+7. **Supuestos frágiles:**
+   - Beta ajustada 0.55 vs Beta 5Y bruta 0.20 (sensibilidad fuerte en WACC/DCF).
+   - Trayectoria FCF Adj 2027-2031 (5.5%-7.5% vs meta gerencial $30B FCF sin ajustar en 2029).
+   - Salida de efectivo final del acuerdo de talco ($4.3B post-tax asumido; riesgo de umbral 95% y mesotelioma).
+   - Notas ASC 842 y concentración de clientes truncadas en HTML de SEC ([NO DISPONIBLE]).
+
+8. **Checklist Final Obligatorio de Sesión A (conteo verificado por script):**
+   - Afirmaciones materiales contadas (verificadas por etiquetas explícitas en cuerpo): 149
+   - Etiquetadas [HECHO]/[CÁLCULO]/[ESTIMACIÓN]/[HIPÓTESIS]: 149 / 149 (100%)
+   - Cifras trazables con [E#] o derivadas [CÁLCULO] de [E#]: 132 / 132 (100% sobre cifras verificables/derivadas; 7 rubros [NO DISPONIBLE] consolidados aparte)
+   - Dictámenes y señal sin contradicción: SÍ (A Buena, B Evitar -&gt; Veto DESCARTAR, C Deteriorado)
+   - Datos inventados: 0 | Placeholders sin declarar: 0</pre>
+
+  <p class="disclaimer">Análisis informativo, no asesoría financiera personalizada.</p>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPMorgan Chase (JPM) — Deep Equity &amp; Macro Intelligence v3.5 (2026-12-20)</title>
+<style>
+/* Utilitarian Financial Editorial · Cover-first institutional dossier · 8 phases + Audit + Sources · System Serif/Sans/Mono (0 external requests) · Navy/Black/Steel/Discreet Gold on light ground · 0px image radius · Valuation range & Bull's Eye inline SVG */
+:root {
+  --paper: #FAFBFD;
+  --surface: #FFFFFF;
+  --band: #F1F4F8;
+  --navy: #0F2342;
+  --ink: #111827;
+  --ink2: #334155;
+  --mute: #4B5563;
+  --steel: #64748B;
+  --hair: #D6DDE6;
+  --gold: #9A7422;
+  --gold-bg: #FBF6EA;
+  --green: #14532D;
+  --green-bg: #ECFDF5;
+  --amber: #854D0E;
+  --amber-bg: #FEFCE8;
+  --red: #7F1D1D;
+  --red-bg: #FEF2F2;
+  --pad-x: clamp(24px, 7.5vw, 96px);
+  --font-serif: Georgia, 'Times New Roman', Cambria, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+body { padding: 48px var(--pad-x) 84px; }
+main { max-width: 1120px; margin: 0 auto; }
+
+/* Cover / Portada */
+.cover { border-top: 4px solid var(--navy); border-bottom: 1px solid var(--hair); padding: 28px 0 32px; margin-bottom: 44px; }
+.cover-meta { font-family: var(--font-mono); font-size: 12px; color: var(--mute); letter-spacing: 0.03em; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 16px; }
+.cover h1 { font-family: var(--font-serif); font-size: clamp(32px, 4.2vw, 46px); line-height: 1.14; color: var(--navy); margin: 0 0 14px; font-weight: 700; letter-spacing: -0.02em; text-wrap: pretty; }
+.cover-deck { font-size: 17px; color: var(--ink2); max-width: 78ch; margin: 0 0 26px; line-height: 1.55; }
+
+/* Verdict Strip */
+.verdict-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--navy); padding-top: 20px; }
+.verdict-item { border-left: 3px solid var(--hair); padding-left: 14px; }
+.verdict-item.sig { border-left-color: var(--gold); }
+.v-label { font-size: 12px; font-family: var(--font-mono); color: var(--mute); margin-bottom: 4px; }
+.v-val { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 4px; }
+.v-sub { font-size: 12.5px; color: var(--ink2); line-height: 1.4; }
+
+/* Badges (semáforo siempre con texto) */
+.badge { display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 2px 8px; border: 1px solid currentColor; letter-spacing: 0.02em; }
+.b-green { color: var(--green); background: var(--green-bg); }
+.b-amber { color: var(--amber); background: var(--amber-bg); }
+.b-red { color: var(--red); background: var(--red-bg); }
+.b-navy { color: var(--navy); background: var(--band); }
+.b-gold { color: var(--gold); background: var(--gold-bg); }
+
+/* Epistemic tags */
+.tag { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--navy); background: #E9EEF5; padding: 1px 4px; border-radius: 2px; }
+.ev { font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); font-weight: 600; text-decoration: none; }
+
+/* Sections */
+section { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--hair); }
+section:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
+h2 { font-family: var(--font-serif); font-size: 26px; color: var(--navy); margin: 0 0 14px; line-height: 1.25; text-wrap: pretty; }
+h3 { font-family: var(--font-sans); font-size: 17px; font-weight: 700; color: var(--navy); margin: 24px 0 10px; }
+p { margin: 0 0 14px; max-width: 78ch; color: var(--ink); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 78ch; }
+li { margin-bottom: 7px; }
+
+/* Full-bleed band (1 max) */
+.band { background: var(--band); margin-inline: calc(-1 * var(--pad-x)); padding: 28px var(--pad-x); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-top: 32px; margin-bottom: 32px; }
+.band-inner { max-width: 1120px; margin: 0 auto; }
+
+/* KPI Row */
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 16px 0; margin: 20px 0 24px; }
+.kpi-num { font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.kpi-lbl { font-size: 12px; color: var(--mute); margin-top: 3px; }
+
+/* Split columns */
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 18px 0; }
+.col-block { border-top: 2px solid var(--navy); padding-top: 12px; }
+.col-block.bear { border-top-color: var(--red); }
+.col-block.bull { border-top-color: var(--green); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 16px 0 22px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th { text-align: left; font-family: var(--font-mono); font-size: 12px; color: var(--navy); border-bottom: 2px solid var(--navy); padding: 8px 10px; vertical-align: bottom; }
+tbody td { border-bottom: 1px solid var(--hair); padding: 8px 10px; vertical-align: top; color: var(--ink); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+tr.highlight td { background: var(--gold-bg); font-weight: 600; }
+
+/* Figures & SVG */
+figure { margin: 24px 0 28px; padding: 0; }
+.fig-title { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+figcaption { font-size: 12.5px; color: var(--mute); margin-top: 8px; }
+svg { display: block; width: 100%; height: auto; }
+
+/* Callout / Pull quote */
+.callout { border-left: 3px solid var(--gold); padding: 6px 0 6px 18px; margin: 20px 0; color: var(--ink2); max-width: 76ch; }
+.callout strong { color: var(--navy); }
+
+/* Audit Pre Block */
+pre.audit-md { background: #F4F6F9; border: 1px solid var(--hair); border-left: 4px solid var(--navy); padding: 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; overflow-x: auto; color: var(--ink); }
+
+/* Sources */
+.sources-list { font-size: 13px; padding-left: 0; list-style: none; max-width: 100%; }
+.sources-list li { border-bottom: 1px solid var(--hair); padding: 7px 0; margin: 0; }
+.sources-list a { color: var(--navy); word-break: break-all; }
+
+.disclaimer { margin-top: 40px; padding-top: 16px; border-top: 2px solid var(--navy); font-size: 13px; color: var(--mute); font-weight: 600; }
+
+@media screen and (max-width: 820px) {
+  .verdict-strip { grid-template-columns: 1fr 1fr; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .split-2 { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 520px) {
+  .verdict-strip { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .verdict-strip, .kpi-row, .split-2 { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <div class="cover-meta">
+    <span>COMITÉ INDEPENDIENTE DE EQUITY RESEARCH · PROMPT MAESTRO v3.5 (SESIÓN A)</span>
+    <span>CORTE: 2026-12-20 09:18 America/Mexico_City</span>
+    <span>ÚLTIMO CIERRE OFICIAL NYSE: 2026-12-18 16:00 ET</span>
+    <span>HORIZONTE: 3–5 AÑOS · MONEDA: USD · LENGUAJE: HÍBRIDO</span>
+  </div>
+  <h1>JPMorgan Chase &amp; Co. (NYSE: JPM): franquicia bancaria de élite, pero el precio descuenta la perfección del ciclo</h1>
+  <p class="cover-deck">¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario? Al cierre oficial de <strong>$304.23 USD</strong> <span class="tag">[HECHO]</span> <span class="ev">[E1]</span>, JPM exhibe calidad operativa excepcional (ROTCE de 20% y CET1 de 14.0%), pero cotiza a 2.70x valor en libros tangible (P/TBV), descontando un ROTCE perpetuo de 20.02% <span class="tag">[CÁLCULO]</span> y ubicándose <strong>21.89% por encima de su precio techo ($249.59)</strong> bajo un cuadro técnico deteriorado.</p>
+
+  <div class="verdict-strip">
+    <div class="verdict-item">
+      <div class="v-label">DICTAMEN A · CALIDAD</div>
+      <div class="v-val">Excelente (84.5/100)</div>
+      <div class="v-sub"><span class="badge b-green">EXCELENTE</span> · Cobertura oficial 100% · Confianza Alta</div>
+    </div>
+    <div class="verdict-item">
+      <div class="v-label">DICTAMEN B · VALORACIÓN</div>
+      <div class="v-val">Neutral (MoS −3.61%)</div>
+      <div class="v-sub"><span class="badge b-amber">NEUTRAL</span> · Central $293.64 · Cobertura 100% · Confianza Media</div>
+    </div>
+    <div class="verdict-item">
+      <div class="v-label">DICTAMEN C · TÉCNICO</div>
+      <div class="v-val">Deteriorado</div>
+      <div class="v-sub"><span class="badge b-red">DETERIORADO</span> · Bajo SMA 50/200 · Cobertura 90% · Confianza Alta</div>
+    </div>
+    <div class="verdict-item sig">
+      <div class="v-label">SEÑAL OPERATIVA ÚNICA</div>
+      <div class="v-val">SOBRE TECHO</div>
+      <div class="v-sub"><span class="badge b-gold">SOBRE TECHO</span> · Precio $304.23 &gt; Techo $249.59</div>
+    </div>
+  </div>
+</header>
+
+<section id="sec-0">
+  <h2>0. Parámetros efectivos de análisis</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor efectivo</th><th>Parámetro</th><th>Valor efectivo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Empresa</strong></td><td>JPMorgan Chase &amp; Co.</td><td><strong>Horizonte</strong></td><td>3–5 años (solo ajusta timing/tono, nunca MoS ni señal)</td></tr>
+        <tr><td><strong>Ticker y bolsa</strong></td><td>JPM / NYSE (cotización principal, sin ADR)</td><td><strong>Moneda base</strong></td><td>USD (sin conversión cambiaria requerida)</td></tr>
+        <tr><td><strong>Competidores directos</strong></td><td>Bank of America (BAC) y Wells Fargo (WFC)</td><td><strong>Perfil de riesgo</strong></td><td>No proporcionado (sin datos personales ni de portafolio)</td></tr>
+        <tr><td><strong>Fecha y hora de corte</strong></td><td>2026-12-20 09:18 America/Mexico_City (domingo)</td><td><strong>Precio de referencia</strong></td><td>$304.23 USD — cierre oficial NYSE 2026-12-18 16:00 ET <span class="tag">[HECHO]</span> <span class="ev">[E1]</span></td></tr>
+        <tr><td><strong>Nivel de lenguaje</strong></td><td>HÍBRIDO (rigor institucional + traducción breve)</td><td><strong>Formato de salida</strong></td><td>HTML_EDITORIAL_CLARO autocontenido</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Justificación de pares comparables:</strong> Se seleccionaron <strong>Bank of America (BAC)</strong> y <strong>Wells Fargo (WFC)</strong> porque ambos son bancos sistémicos globales estadounidenses (G-SIB) bajo norma contable US GAAP, con franquicias masivas de depósitos minoristas y banca comercial/corporativa en EE.UU., lo que garantiza comparabilidad directa de múltiplos bancarios (P/TBV, P/B, ROTCE y CET1). Se prefirieron sobre Goldman Sachs o Morgan Stanley (sesgo puro a mercados/gestión patrimonial) y Citigroup (en reestructuración internacional estructural).</p>
+</section>
+
+<section id="fase-1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p>JPMorgan Chase es el mayor banco universal de Estados Unidos por activos (<strong>$5.09 billones</strong> al 30-sep-2026 <span class="tag">[HECHO]</span> <span class="ev">[E3][E4]</span>) y capitalización bursátil (<strong>$807.92 mil millones</strong> al 18-dic-2026 <span class="tag">[HECHO]</span> <span class="ev">[E1]</span>). Genera ingresos mediante un modelo dual equilibrado: intermediación financiera tradicional —<strong>Ingreso Neto por Intereses (NII</strong>, la diferencia entre lo que cobra por préstamos/valores y lo que paga por depósitos/fondeo)— y comisiones de alto margen en banca de inversión, mercados de capitales, pagos globales y gestión patrimonial (<strong>Ingreso No Financiero o NIR</strong>) <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>.</p>
+
+  <div class="kpi-row">
+    <div><div class="kpi-num">$50.91B</div><div class="kpi-lbl">Ingresos Managed 3T26 (+8% YoY) <span class="tag">[HECHO]</span> <span class="ev">[E3]</span></div></div>
+    <div><div class="kpi-num">$15.31B</div><div class="kpi-lbl">Utilidad Neta 3T26 (+6% YoY) <span class="tag">[HECHO]</span> <span class="ev">[E2]</span></div></div>
+    <div><div class="kpi-num">$2.78T</div><div class="kpi-lbl">Depósitos Totales 3T26 <span class="tag">[HECHO]</span> <span class="ev">[E3]</span></div></div>
+    <div><div class="kpi-num">$5.2T</div><div class="kpi-lbl">Activos Bajo Gestión (AUM) <span class="tag">[HECHO]</span> <span class="ev">[E2]</span></div></div>
+    <div><div class="kpi-num">20%</div><div class="kpi-lbl">ROTCE 3T26 y FY2025 <span class="tag">[HECHO]</span> <span class="ev">[E2][E8]</span></div></div>
+  </div>
+
+  <h3>Desglose de segmentos operativos (base Managed / FTE, millones USD)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Segmento</th>
+          <th class="num">Ingresos 3T26</th>
+          <th class="num">% Total 3T26</th>
+          <th class="num">YoY 3T26</th>
+          <th class="num">Util. Neta 3T26</th>
+          <th class="num">ROE 3T26</th>
+          <th class="num">Ingresos FY25</th>
+          <th class="num">% FY25</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Commercial &amp; Investment Bank (CIB)</strong></td><td class="num">$22,734</td><td class="num">44.7%</td><td class="num">+14%</td><td class="num">$8,247</td><td class="num">18%</td><td class="num">$78,454</td><td class="num">42.3%</td></tr>
+        <tr><td><strong>Consumer &amp; Community Banking (CCB)</strong></td><td class="num">$21,171</td><td class="num">41.6%</td><td class="num">+9%</td><td class="num">$5,670</td><td class="num">36%</td><td class="num">$76,029</td><td class="num">41.0%</td></tr>
+        <tr><td><strong>Asset &amp; Wealth Management (AWM)</strong></td><td class="num">$6,909</td><td class="num">13.6%</td><td class="num">+14%</td><td class="num">$1,843</td><td class="num">45%</td><td class="num">$24,073</td><td class="num">13.0%</td></tr>
+        <tr><td><strong>Corporate</strong></td><td class="num">$93</td><td class="num">0.2%</td><td class="num">−95%</td><td class="num">$(455)</td><td class="num">NM</td><td class="num">$7,025</td><td class="num">3.8%</td></tr>
+        <tr class="highlight"><td><strong>Total Consolidado (Managed)</strong></td><td class="num">$50,907</td><td class="num">100.0%</td><td class="num">+8%</td><td class="num">$15,305</td><td class="num">17%</td><td class="num">$185,581</td><td class="num">100.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Cifras de tabla: <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>. En los primeros 9 meses de 2026 (9M26), los ingresos managed alcanzaron <strong>$159,465M (+15% YoY)</strong> y la utilidad neta <strong>$52,954M (+20% YoY)</strong> <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>. En 3T26, la caída de Corporate (−95% en ingresos y pérdida de $455M) obedeció a <strong>$658M en pérdidas netas de valores de inversión</strong> <span class="tag">[HECHO]</span> <span class="ev">[E2]</span>.</p>
+  <p><strong>Motor de monetización, geografía y sensibilidad al precio:</strong> El balance de ingresos es casi 50/50 entre NII (<strong>$78,246M</strong> managed en 9M26, 49.1% del total) y NIR (<strong>$81,219M</strong>, 50.9%) <span class="tag">[CÁLCULO]</span> <span class="ev">[E3]</span>, lo que amortigua ciclos adversos de tasas. Geográficamente predomina EE.UU. (<strong>$2.17 billones</strong> en depósitos domésticos —78.1% del total— frente a $609.2B internacionales en 3T26 <span class="tag">[CÁLCULO]</span> <span class="ev">[E3]</span>), con presencia institucional global en CIB y AWM. Su poder de fijación de precios descansa en <strong>$636,070M de depósitos domésticos sin intereses</strong> <span class="tag">[HECHO]</span> <span class="ev">[E3]</span> y escala tecnológica en pagos ($19,331M en FY25 <span class="tag">[HECHO]</span> <span class="ev">[E8]</span>), aunque enfrenta competencia persistente de fondos de mercado monetario por depósitos remunerados <span class="tag">[HIPÓTESIS]</span>.</p>
+</section>
+
+<section id="fase-2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p>Al corte del 20 de diciembre de 2026, el entorno macroeconómico estadounidense muestra una <strong>reaceleración inflacionaria con tasas restrictivas al alza</strong>: el 9 de diciembre de 2026, la Reserva Federal (FOMC) <strong>subió la tasa objetivo en +25 pb a 4.00%–4.25%</strong> por voto unánime (12–0) <span class="tag">[HECHO]</span> <span class="ev">[E26]</span>, con la tasa efectiva (EFFR) en <strong>4.14%</strong> al 17-dic-2026 <span class="tag">[HECHO]</span> <span class="ev">[E28]</span>. La curva del Tesoro al 18-dic-2026 presenta pendiente positiva moderada: <strong>UST 2Y en 4.81%, UST 10Y en 4.98% y UST 30Y en 5.37%</strong>, arrojando un spread 10Y–2Y de <strong>+17 pb</strong> <span class="tag">[CÁLCULO]</span> <span class="ev">[E27]</span>.</p>
+  <p>La inflación repuntó por energía (+13.9% YoY): el <strong>CPI de noviembre 2026 marcó +3.7% YoY</strong> (subyacente +2.9% YoY) <span class="tag">[HECHO]</span> <span class="ev">[E31]</span> y el <strong>PCE de octubre 2026 registró +3.8% YoY</strong> (subyacente +3.3% YoY) <span class="tag">[HECHO]</span> <span class="ev">[E34]</span>. El crecimiento real del PIB del 3T26 fue robusto en <strong>+4.3% anualizado</strong> (segunda estimación) <span class="tag">[HECHO]</span> <span class="ev">[E33]</span>, pero el mercado laboral mostró enfriamiento incipiente en noviembre 2026 con desempleo en <strong>4.0%</strong> y nóminas no agrícolas de <strong>−6,000 empleos</strong> <span class="tag">[HECHO]</span> <span class="ev">[E32]</span>. En crédito e intermercado, los diferenciales corporativos permanecen contenidos —<strong>HY OAS en 371 pb</strong> al 17-dic <span class="tag">[HECHO]</span> <span class="ev">[E29]</span> e <strong>IG OAS en 101 pb</strong> al 14-dic <span class="tag">[HECHO]</span> <span class="ev">[E30]</span>—, mientras el dólar fuerte (<strong>DXY 106.29</strong> <span class="tag">[HECHO]</span> <span class="ev">[E43]</span>) y el petróleo (<strong>WTI $80.69</strong> <span class="tag">[HECHO]</span> <span class="ev">[E44]</span>) refuerzan la volatilidad en mercados de renta fija y materias primas (FICC), beneficiando el trading de CIB pero elevando los activos ponderados por riesgo (RWA).</p>
+
+  <h3>Métricas sectoriales bancarias clave de JPM (3T26)</h3>
+  <ul>
+    <li><strong>CET1 (Capital Común Nivel 1, colchón regulatorio ante pérdidas):</strong> <strong>14.0%</strong> Standardized real en Form 10-Q (13.9% estimado en suplemento; 14.1% Advanced estimado), descendiendo desde 15.7% en 2024 por despliegue orgánico y recompras, pero 310–400 pb arriba de BAC y WFC <span class="tag">[HECHO]</span> <span class="ev">[E3][E4][E13][E15]</span>.</li>
+    <li><strong>NII (Ingreso Neto por Intereses):</strong> <strong>$27,036M</strong> reportado / <strong>$27,145M</strong> managed en 3T26; guía FY2026 de <strong>~$106.2B</strong> total (~$97.2B ex-Markets) y guía central FY2027 ex-Markets de <strong>~$107B</strong> <span class="tag">[HECHO]</span> <span class="ev">[E3][E21][E22]</span>.</li>
+    <li><strong>ROTCE (Retorno sobre Capital Común Tangible):</strong> <strong>20%</strong> en 3T26 (21% excluyendo pérdidas de valores), <strong>24%</strong> en 9M26 y <strong>20%</strong> en FY2025, por encima de la meta de ciclo de 17% <span class="tag">[HECHO]</span> <span class="ev">[E2][E3][E8]</span>.</li>
+    <li><strong>Calidad crediticia y liquidez:</strong> Tasa de quebrantos netos en tarjetas (Card NCO) de <strong>2.91%</strong> en 3T26 (guía anual ~3.2%), reserva para pérdidas crediticias (ACL) de <strong>$32,048M</strong> (10-Q), ratio préstamos/depósitos de <strong>57%</strong> y cobertura de liquidez (LCR) de <strong>113%</strong> <span class="tag">[HECHO]</span> <span class="ev">[E3][E4][E21]</span>.</li>
+  </ul>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (horizonte 12 meses, sin probabilidades inventadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario macro (12M)</th><th>Variable transmisora principal</th><th>Impacto esperado en JPM <span class="tag">[HIPÓTESIS]</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba (UST 10Y &gt;5.25%)</strong></td><td>Revaluación de activos vs. beta de depósitos y pérdidas no realizadas (AOCI).</td><td><strong>Mixto-Negativo en valuación:</strong> Sostiene el NII a corto plazo, pero amplía pérdidas en AOCI (ya en −$19.8B en 3T26 <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>), frena originación hipotecaria/M&amp;A y eleva la tasa de descuento (Ke), comprimiendo el múltiplo P/TBV.</td></tr>
+        <tr><td><strong>2. Tasas abajo (recortes Fed sin recesión)</strong></td><td>Compresión del margen NII vs. reactivación de banca de inversión y valor de bonos.</td><td><strong>Favorable neto:</strong> Reduce presión sobre AOCI y costo de capital (Ke), destraba emisiones de deuda/M&amp;A en CIB y modera costos de fondeo, compensando parcialmente menor rendimiento de activos flotantes.</td></tr>
+        <tr><td><strong>3. Recesión (desempleo &gt;5.0%)</strong></td><td>Incremento en provisiones crediticias (ACL) y quebrantos (Card NCO &gt;4.5% y crédito mayorista).</td><td><strong>Negativo significativo en utilidades:</strong> Golpea CCB y crédito corporativo en CIB; sin embargo, el CET1 de 14.0% y reservas de $32.0B permiten a JPM ganar cuota de mercado frente a bancos más débiles.</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación persistente</strong></td><td>Volatilidad en tasas/divisas/energía, mayor inflación salarial y presión de RWA.</td><td><strong>Mixto:</strong> Impulsa ingresos de trading FICC/Equities en CIB y sostiene NII, pero presiona gastos operativos (guía 2027 ya subió a $116B–$117B <span class="tag">[HECHO]</span> <span class="ev">[E22]</span>) y castiga múltiplos bursátiles por tasas largas altas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-3">
+  <h2>Fase 3 — Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+  <p>En cumplimiento de las reglas sectoriales para bancos, los subcriterios <strong>(7) Deuda/caja neta y cobertura</strong>, <strong>(8) Conversión a FCF</strong> y <strong>(9) ROCE/ROIC</strong> se sustituyen explícitamente por métricas bancarias de Fase 2 (solvencia CET1/LCR/TLAC, generación orgánica de capital y retorno al accionista, y ROTCE/CAGR 3A), conservando las 10 casillas y pesos fijos. El momentum fundamental (sorpresas y guidance) se reporta por separado del moat.</p>
+
+  <figure>
+<div class="fig-title">JPMorgan Chase alcanza 84.5/100 en calidad Bull's Eye, con liderazgo absoluto en Moat y Salud Financiera</div>
+<svg viewBox="0 0 720 430" width="100%" role="img" aria-label="Puntuación Bull's Eye por los 10 subcriterios fijos">
+  <style>
+    .bg-bar { fill: #E6ECF2; }
+    .fg-moat { fill: #0F2342; }
+    .fg-grow { fill: #2B4C7E; }
+    .fg-hlth { fill: #9A7422; }
+    .lbl { font-family: -apple-system, sans-serif; font-size: 13px; fill: #111827; }
+    .val { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; fill: #0F2342; }
+    .grp { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; fill: #4B5563; }
+  </style>
+  <!-- Group headers -->
+  <text x="10" y="22" class="grp">MOAT (31.0 / 35) · CRECIMIENTO (31.5 / 40) · SALUD BANCARIA (22.0 / 25) · TOTAL: 84.5 / 100</text>
+  <!-- 10 rows, 38px spacing starting y=45 -->
+  <!-- 1. Ventaja 14/15 -->
+  <text x="10" y="58" class="lbl">1. Ventaja demostrable (Moat)</text>
+  <rect x="275" y="44" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="44" width="308" height="20" class="fg-moat"><title>14.0 / 15.0 (93.3%)</title></rect>
+  <text x="615" y="59" class="val">14.0 / 15</text>
+  <!-- 2. Márgenes 8.5/10 -->
+  <text x="10" y="96" class="lbl">2. Eficiencia y tendencia 4T</text>
+  <rect x="275" y="82" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="82" width="280.5" height="20" class="fg-moat"><title>8.5 / 10.0 (85.0%)</title></rect>
+  <text x="615" y="97" class="val">8.5 / 10</text>
+  <!-- 3. Concentración 8.5/10 -->
+  <text x="10" y="134" class="lbl">3. Baja concentración / dependencias</text>
+  <rect x="275" y="120" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="120" width="280.5" height="20" class="fg-moat"><title>8.5 / 10.0 (85.0%)</title></rect>
+  <text x="615" y="135" class="val">8.5 / 10</text>
+  <!-- 4. Ingresos 12/15 -->
+  <text x="10" y="172" class="lbl">4. Crecimiento ingresos YoY/QoQ</text>
+  <rect x="275" y="158" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="158" width="264" height="20" class="fg-grow"><title>12.0 / 15.0 (80.0%)</title></rect>
+  <text x="615" y="173" class="val">12.0 / 15</text>
+  <!-- 5. Sorpresas 7/10 -->
+  <text x="10" y="210" class="lbl">5. Sorpresas EPS/ingresos 4T</text>
+  <rect x="275" y="196" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="196" width="231" height="20" class="fg-grow"><title>7.0 / 10.0 (70.0%)</title></rect>
+  <text x="615" y="211" class="val">7.0 / 10</text>
+  <!-- 6. Guidance 12.5/15 -->
+  <text x="10" y="248" class="lbl">6. Guidance e historial cumplimiento</text>
+  <rect x="275" y="234" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="234" width="275" height="20" class="fg-grow"><title>12.5 / 15.0 (83.3%)</title></rect>
+  <text x="615" y="249" class="val">12.5 / 15</text>
+  <!-- 7. Capital/Liquidez 9/10 -->
+  <text x="10" y="286" class="lbl">7. Capital y liquidez (CET1/LCR)*</text>
+  <rect x="275" y="272" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="272" width="297" height="20" class="fg-hlth"><title>9.0 / 10.0 (90.0%)</title></rect>
+  <text x="615" y="287" class="val">9.0 / 10</text>
+  <!-- 8. Generación capital 4.5/5 -->
+  <text x="10" y="324" class="lbl">8. Generación capital y retorno*</text>
+  <rect x="275" y="310" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="310" width="297" height="20" class="fg-hlth"><title>4.5 / 5.0 (90.0%)</title></rect>
+  <text x="615" y="325" class="val">4.5 / 5</text>
+  <!-- 9. ROTCE y CAGR 5/5 -->
+  <text x="10" y="362" class="lbl">9. ROTCE y CAGR ingresos 3A*</text>
+  <rect x="275" y="348" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="348" width="330" height="20" class="fg-hlth"><title>5.0 / 5.0 (100.0%)</title></rect>
+  <text x="615" y="363" class="val">5.0 / 5</text>
+  <!-- 10. Gobierno 3.5/5 -->
+  <text x="10" y="400" class="lbl">10. Gobierno corporativo</text>
+  <rect x="275" y="386" width="330" height="20" class="bg-bar"/>
+  <rect x="275" y="386" width="231" height="20" class="fg-hlth"><title>3.5 / 5.0 (70.0%)</title></rect>
+  <text x="615" y="401" class="val">3.5 / 5</text>
+</svg>
+<figcaption>Barras normalizadas al % del máximo de cada subcriterio. *Subcriterios 7, 8 y 9 sustituidos por métricas bancarias declaradas (CET1/LCR, generación de capital/recompras y ROTCE/CAGR 3A). Cobertura oficial: 100% (10/10 subcriterios y 100/100 puntos).</figcaption>
+</figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subcriterio fijo (peso y dirección)</th><th class="num">Puntos</th><th>Evidencia verificada y justificación</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Ventaja demostrable — Moat</strong> (15; ↑ ventaja)</td><td class="num">14.0 / 15</td><td>Líder absoluto EE.UU. en activos ($5.09T), depósitos ($2.78T; $636B sin interés), tarjetas y banca de inversión; $5.2T AUM y foso regulatorio G-SIB <span class="tag">[HECHO]</span> <span class="ev">[E2][E3]</span>.</td></tr>
+        <tr><td><strong>2. Márgenes / Eficiencia y tendencia 4T</strong> (10; ↑ margen)</td><td class="num">8.5 / 10</td><td>Overhead ratio managed de 51% (4T25), 53% (1T26), 47% (2T26) y 54% (3T26) <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>, superando ampliamente a BAC (66%) y WFC (63%) <span class="tag">[HECHO]</span> <span class="ev">[E13][E15]</span>; se descuenta por presión de gastos hacia 2027 ($116B–$117B) <span class="tag">[HECHO]</span> <span class="ev">[E22]</span>.</td></tr>
+        <tr><td><strong>3. Concentración &gt;25% y dependencias</strong> (10; ↓ concentración)</td><td class="num">8.5 / 10</td><td>Sin cliente &gt;25% (sin hallazgo en notas revisadas); mezcla equilibrada CIB 44.7% / CCB 41.6% / AWM 13.6% <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>. Se descuenta 1.5 pts por sensibilidad cíclica a tasas y compromiso de compra Apple Card (~$104B exposición total) <span class="tag">[HECHO]</span> <span class="ev">[E8]</span>.</td></tr>
+        <tr><td><strong>4. Ingresos YoY / QoQ</strong> (15; ↑ crecimiento)</td><td class="num">12.0 / 15</td><td>Ingresos managed 3T26 $50,907M (+8% YoY; −12.3% QoQ por efecto base de ganancia Visa $4.6B en 2T26), 9M26 +15% YoY y FY25 +3% YoY <span class="tag">[HECHO]</span> <span class="ev">[E3][E5][E8]</span>; consenso FY27E modera a +4.93% <span class="tag">[HECHO]</span> <span class="ev">[E18]</span>.</td></tr>
+        <tr><td><strong>5. Sorpresas EPS/ingresos 4T</strong> (10; ↑ sorpresas)</td><td class="num">7.0 / 10</td><td>Superó consenso EPS en 4T25 (+3.48%), 1T26 (+7.95%) y 2T26 (+3.96%), pero falló en 3T26 (−2.85% EPS ajustado $5.75 vs $5.92; −1.44% ingresos managed $50.91B vs $51.65B) <span class="tag">[HECHO]</span> <span class="ev">[E21]</span>.</td></tr>
+        <tr><td><strong>6. Guidance e historial de cumplimiento</strong> (15; ↑ cumplimiento)</td><td class="num">12.5 / 15</td><td>Elevó NII total 2026 de ~$103B (ene) a ~$106.2B (oct), mejoró Card NCO de ~3.4% a ~3.2% y reafirmó ~$107B NII ex-Markets 2027 <span class="tag">[HECHO]</span> <span class="ev">[E21][E22]</span>. Descuento por alzas reiteradas en guía de gastos ($105B→$108.6B en 2026; $116B–$117B en 2027) <span class="tag">[HECHO]</span> <span class="ev">[E21][E22]</span>.</td></tr>
+        <tr><td><strong>7. Fortaleza capital y liquidez*</strong> (10; ↑ solvencia)</td><td class="num">9.0 / 10</td><td>CET1 14.0% (10-Q), SLR 5.5%, LCR 113% (banco 119%), TLAC $598.7B, LTD 57%, Fitch AA- (Estable), CDS 5Y 47.58 pb <span class="tag">[HECHO]</span> <span class="ev">[E3][E4][E35][E36]</span>. Descuento de 1 pt por AOCI en $(19.8B) <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>.</td></tr>
+        <tr><td><strong>8. Generación capital y retorno*</strong> (5; ↑ conversión)</td><td class="num">4.5 / 5</td><td>Utilidad neta 9M26 $52.95B, dividendo anualizado $6.60/acc (~28% payout) y recompras brutas $16.09B en 9M26 ($31.64B en FY25) bajo programa de $50B <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>; desaceleró recompras en 3T26 ($1.06B) <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>.</td></tr>
+        <tr><td><strong>9. ROTCE y CAGR ingresos 3A*</strong> (5; ↑ ambos)</td><td class="num">5.0 / 5</td><td>ROTCE de 20% en 3T26 y FY25 (24% en 9M26) y CAGR ingresos 3A FY22–FY25 de 12.34% reportado (11.95% managed) <span class="tag">[CÁLCULO]</span> <span class="ev">[E3][E8][E9]</span>, líder indiscutible del grupo comparable.</td></tr>
+        <tr><td><strong>10. Gobierno corporativo</strong> (5; ↑ gobierno)</td><td class="num">3.5 / 5</td><td>Sucesión ordenada de CFO (Bregje de Best sucede a Jeremy Barnum tras 1T27; Barnum sigue como Vice Chairman hasta 2028) y Consejo ampliado a 12 miembros <span class="tag">[HECHO]</span> <span class="ev">[E10][E11]</span>. Descuento por riesgo de sucesión de CEO (Jamie Dimon) y ventas de insiders ($126M en 12M sin compras) <span class="tag">[HECHO]</span> <span class="ev">[E12]</span>.</td></tr>
+        <tr class="highlight"><td><strong>TOTAL BULL'S EYE (Moat 31.0 · Crec. 31.5 · Salud 22.0)</strong></td><td class="num">84.5 / 100</td><td><strong>Dictamen A: EXCELENTE (≥80)</strong> · Cobertura subcriterios 10/10 (100%) · Cobertura puntos 100/100 (100%) · <strong>Cobertura oficial: 100%</strong> · Confianza: <strong>Alta</strong> <span class="tag">[CÁLCULO]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Tres factores que más pesan en el Dictamen A:</strong> (1) La combinación inigualable de escala de depósitos baratos y diversificación de ingresos (Moat 31.0/35); (2) la rentabilidad sobre capital tangible de 20% con un colchón CET1 de 14.0%, muy superior a sus pares; y (3) la disciplina en guía de NII parcialmente contrarrestada por la aceleración del gasto operativo proyectado hacia 2027 ($116B–$117B).</p>
+</section>
+
+<section id="fase-4">
+  <h2>Fase 4 — Valoración → Dictamen B</h2>
+  <h3>Tabla comparativa obligatoria frente a 2 pares bancarios (cierre 2026-12-18 y estados 3T26)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica</th>
+          <th class="num">JPM (Evaluada)</th>
+          <th class="num">BAC (Par 1)</th>
+          <th class="num">WFC (Par 2)</th>
+          <th>Fuente / Notas de comparabilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio cierre (18-dic-2026)</td><td class="num">$304.23</td><td class="num">$46.56</td><td class="num">$78.40</td><td>NYSE cierre oficial <span class="tag">[HECHO]</span> <span class="ev">[E1][E19][E20]</span></td></tr>
+        <tr><td>Capitalización bursátil</td><td class="num">$807.92B</td><td class="num">$321.27B</td><td class="num">$235.35B</td><td>Google Finance / cierres 18-dic <span class="tag">[HECHO]</span> <span class="ev">[E1]</span></td></tr>
+        <tr><td>CAGR Ventas/Ingresos 3A (FY22–25)</td><td class="num">12.34%</td><td class="num">6.00%</td><td class="num">4.29%</td><td>Base GAAP: (FY25/FY22)<sup>1/3</sup>−1 <span class="tag">[CÁLCULO]</span> <span class="ev">[E8][E9][E14][E16][E17][E19]</span></td></tr>
+        <tr><td>TBVPS / BVPS (3T26)</td><td class="num">$112.64 / $132.30</td><td class="num">$29.14 / $39.26</td><td class="num">$44.46 / $52.91</td><td>Suplementos 3T26 <span class="tag">[HECHO]</span> <span class="ev">[E3][E13][E15]</span></td></tr>
+        <tr class="highlight"><td>P/TBV (múltiplo bancario clave)</td><td class="num">2.70x</td><td class="num">1.60x</td><td class="num">1.76x</td><td>Precio ÷ TBVPS 3T26 <span class="tag">[CÁLCULO]</span> <span class="ev">[E1][E3][E13][E15]</span></td></tr>
+        <tr><td>P/B (Precio / Valor en libros)</td><td class="num">2.30x</td><td class="num">1.19x</td><td class="num">1.48x</td><td>Precio ÷ BVPS 3T26 <span class="tag">[CÁLCULO]</span> <span class="ev">[E1][E3][E13][E15]</span></td></tr>
+        <tr><td>ROTCE (3T26) / Eficiencia (3T26)</td><td class="num">20.0% / 54%</td><td class="num">12.6% / 66%</td><td class="num">16.3% / 63%</td><td>Suplementos 3T26 (BAC adj. 14.9%) <span class="tag">[HECHO]</span> <span class="ev">[E2][E13][E15]</span></td></tr>
+        <tr><td>CET1 Ratio Standardized (3T26)</td><td class="num">14.0%</td><td class="num">10.9%</td><td class="num">10.0%</td><td>10-Q / 8-K 3T26 <span class="tag">[HECHO]</span> <span class="ev">[E4][E13][E15]</span></td></tr>
+        <tr><td>P/E Forward (FY2027E consenso)</td><td class="num">11.87x</td><td class="num">9.01x</td><td class="num">9.80x</td><td>EPS FY27E: JPM $25.62, BAC $5.17, WFC $8.00 <span class="tag">[CÁLCULO]</span> <span class="ev">[E18][E19][E20]</span></td></tr>
+        <tr><td>PEG (P/E FY27E ÷ crec. EPS FY27E%)</td><td class="num">1.62x</td><td class="num">0.61x</td><td class="num">0.87x</td><td>Crec. FY27E: JPM +7.35%, BAC +14.79%, WFC +11.22% <span class="tag">[CÁLCULO]</span> <span class="ev">[E18][E19][E20]</span></td></tr>
+        <tr><td>Distancia a máximo 52 semanas</td><td class="num">−16.99%</td><td class="num">−28.62%</td><td class="num">−19.80%</td><td>Máx 52s: JPM $366.50, BAC $65.23, WFC $97.76 <span class="tag">[CÁLCULO]</span> <span class="ev">[E1]</span></td></tr>
+        <tr><td>FCF Yield / EV-EBITDA / ROCE</td><td class="num">[NO APLICABLE]</td><td class="num">[NO APLICABLE]</td><td class="num">[NO APLICABLE]</td><td>Sector bancario: sustituidos por P/TBV, ROTCE y Div Yield (2.17% / 2.75% / 2.55%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ranking comparativo de las 3:</strong> En <strong>calidad fundamental</strong> el orden es indiscutible: <strong>1.º JPM</strong> (ROTCE 20%, CET1 14.0%, CAGR 12.34%), <strong>2.º WFC</strong> (ROTCE 16.3%, eficiencia 63%) y <strong>3.º BAC</strong> (ROTCE 12.6% reportado / 14.9% ajustado). Sin embargo, en <strong>atractivo relativo de precio</strong>, JPM cotiza con una prima de <strong>+68.8% en P/TBV frente a BAC</strong> y <strong>+53.4% frente a WFC</strong> <span class="tag">[CÁLCULO]</span>, así como un PEG de 1.62x frente a 0.61x (BAC) y 0.87x (WFC), reflejando que el mercado ya paga por adelantado su superioridad operativa.</p>
+
+  <h3>Declaraciones metodológicas obligatorias: Vía SBC, Puente EV y Costo de Capital</h3>
+  <p><strong>Vía SBC (compensación en acciones) sin doble conteo:</strong> Se adopta explícitamente la <strong>Vía (b) — base totalmente diluida</strong> (<strong>2,683.0M</strong> acciones promedio diluidas en 3T26; al cierre 3T26, <strong>2,655.6M</strong> básicas + <strong>4.4M</strong> instrumentos dilutivos PSUs/RSUs/SARs = <strong>2,660.0M</strong> totalmente diluidas <span class="tag">[CÁLCULO]</span> <span class="ev">[E3]</span>), sin restar doblemente el gasto SBC en el numerador. <strong>Puente EV y ASC 842:</strong> En entidades bancarias la deuda y los depósitos constituyen insumo operativo y no estructura de financiamiento corporativo, por lo que <strong>EV/EBITDA, EV/EBITDAR y FCF tradicional son [NO APLICABLE]</strong>. Para trazabilidad del balance al 30-sep-2026: Capitalización bursátil (base diluida 2,660.0M × $304.23) = <strong>$809.25B</strong> <span class="tag">[CÁLCULO]</span> <span class="ev">[E1][E3]</span>; Acciones preferentes = <strong>$21.04B</strong>; Deuda de largo plazo = <strong>$460.16B</strong>; Préstamos de corto plazo = <strong>$71.34B</strong>; Depósitos = <strong>$2,780.79B</strong> <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>. La valoración se realiza directamente sobre el <strong>Valor del Capital Contable (Equity Value)</strong> por acción.</p>
+  <p><strong>Costo de Capital Propio (K<sub>e</sub>) y Costo Marginal de Deuda (K<sub>d</sub>):</strong> Usando tasa libre de riesgo <strong>R<sub>f</sub> = 4.98%</strong> (UST 10Y al 18-dic-2026 <span class="tag">[HECHO]</span> <span class="ev">[E27]</span>), <strong>Beta 5A mensual = 1.03</strong> (al 4-dic-2026 <span class="tag">[HECHO]</span> <span class="ev">[E25]</span>) y prima de riesgo de mercado EE.UU. <strong>ERP = 4.50%</strong> <span class="tag">[ESTIMACIÓN]</span>, resulta <strong>K<sub>e</sub> = 4.98% + (1.03 × 4.50%) = 9.62%</strong> <span class="tag">[CÁLCULO]</span> <span class="ev">[E25][E27]</span>. Como referencia de fondeo mayorista (jerarquía K<sub>d</sub> Nivel 1), el bono senior no garantizado JPM 5.14% 01/2031 (<code>US46647PEV40</code>) rinde <strong>YTM = 5.43% antes de impuestos</strong> (Z-spread 93.5 pb, Fitch AA- <span class="tag">[HECHO]</span> <span class="ev">[E35]</span>; corroborado por Nivel 2: UST 5Y 4.82% + CDS 5Y 47.58 pb = 5.30% <span class="tag">[CÁLCULO]</span> <span class="ev">[E27][E36]</span>). Aplicando el escudo fiscal una sola vez con tasa efectiva FY25 de 21.4% <span class="tag">[HECHO]</span> <span class="ev">[E8]</span>, K<sub>d</sub>·(1−t) = <strong>4.27%</strong> <span class="tag">[CÁLCULO]</span>.</p>
+
+  <h3>Valoración multimétodo (3 métodos aplicables) e intersección</h3>
+  <figure>
+<div class="fig-title">El cierre de $304.23 cotiza 3.61% sobre el valor justo central ($293.64) y 21.89% sobre el precio techo ($249.59)</div>
+<svg viewBox="0 0 720 350" width="100%" role="img" aria-label="Rangos de valoración por método, intersección, precio techo y cierre oficial">
+  <style>
+    .ax { stroke: #CBD5E1; stroke-width: 1; }
+    .ax-lbl { font-family: Consolas, monospace; font-size: 13px; fill: #4B5563; }
+    .m-lbl { font-family: -apple-system, sans-serif; font-size: 13.5px; fill: #111827; font-weight: 600; }
+    .bar-m { fill: #2B4C7E; opacity: 0.85; }
+    .bar-int { fill: #0F2342; }
+    .ln-price { stroke: #7F1D1D; stroke-width: 2.5; stroke-dasharray: 5,4; }
+    .ln-techo { stroke: #9A7422; stroke-width: 2.5; }
+    .tag-p { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; fill: #7F1D1D; }
+    .tag-t { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; fill: #9A7422; }
+    .val-r { font-family: Consolas, monospace; font-size: 12.5px; fill: #334155; }
+  </style>
+  <!-- Scale: $220 to $360 mapped to x=190..660 => 470px / 140 = 3.35714 px per $ -->
+  <!-- Gridlines: 220(190), 250(290.7), 280(391.4), 310(492.1), 340(592.9), 360(660) -->
+  <line x1="190" y1="45" x2="190" y2="285" class="ax"/>
+  <line x1="290.7" y1="45" x2="290.7" y2="285" class="ax"/>
+  <line x1="391.4" y1="45" x2="391.4" y2="285" class="ax"/>
+  <line x1="492.1" y1="45" x2="492.1" y2="285" class="ax"/>
+  <line x1="592.9" y1="45" x2="592.9" y2="285" class="ax"/>
+  <line x1="660" y1="45" x2="660" y2="285" class="ax"/>
+
+  <!-- Axis labels -->
+  <text x="174" y="305" class="ax-lbl">$220</text>
+  <text x="275" y="305" class="ax-lbl">$250</text>
+  <text x="375" y="305" class="ax-lbl">$280</text>
+  <text x="476" y="305" class="ax-lbl">$310</text>
+  <text x="577" y="305" class="ax-lbl">$340</text>
+  <text x="644" y="305" class="ax-lbl">$360</text>
+
+  <!-- Method 1: $250.31 (291.75) - $305.46 (476.90) -->
+  <text x="10" y="92" class="m-lbl">1. P/TBV - ROTCE</text>
+  <rect x="291.8" y="74" width="185.1" height="24" class="bar-m"><title>P/TBV-ROTCE: $250.31 - $305.46</title></rect>
+  <text x="484" y="91" class="val-r">$250.31–$305.46</text>
+
+  <!-- Method 2: $281.82 (397.54) - $333.06 (569.56) -->
+  <text x="10" y="148" class="m-lbl">2. P/E Fwd FY27E</text>
+  <rect x="397.5" y="130" width="172.0" height="24" class="bar-m"><title>P/E Forward: $281.82 - $333.06</title></rect>
+  <text x="576" y="147" class="val-r">$281.82–$333.06</text>
+
+  <!-- Method 3: $260.45 (325.80) - $307.95 (485.26) -->
+  <text x="10" y="204" class="m-lbl">3. Excess Return</text>
+  <rect x="325.8" y="186" width="159.5" height="24" class="bar-m"><title>Excess Return DCF: $260.45 - $307.95</title></rect>
+  <text x="492" y="203" class="val-r">$260.45–$307.95</text>
+
+  <!-- Intersection: $281.82 (397.54) - $305.46 (476.90), Mid $293.64 (437.22) -->
+  <text x="10" y="260" class="m-lbl">Intersección (3/3)</text>
+  <rect x="397.5" y="242" width="79.4" height="26" class="bar-int"><title>Intersección: $281.82 - $305.46 (Central: $293.64)</title></rect>
+  <circle cx="437.2" cy="255" r="5" fill="#FBF6EA" stroke="#9A7422" stroke-width="2"/>
+  <text x="484" y="260" class="val-r" font-weight="700">Central: $293.64</text>
+
+  <!-- Precio Techo $249.59 -> x = 190 + (249.59-220)*3.35714 = 289.34 -->
+  <line x1="289.3" y1="36" x2="289.3" y2="285" class="ln-techo"/>
+  <text x="200" y="28" class="tag-t">Techo: $249.59 (MoS 15%)</text>
+
+  <!-- Precio Actual $304.23 -> x = 190 + (304.23-220)*3.35714 = 472.77 -->
+  <line x1="472.8" y1="36" x2="472.8" y2="285" class="ln-price"/>
+  <text x="478" y="28" class="tag-p">Cierre: $304.23</text>
+</svg>
+<figcaption>Valores en USD por acción al cierre del 18-dic-2026 [E1]. Intersección completa de los 3 métodos aplicables = $281.82–$305.46; valor justo central = $293.64; precio techo con MoS exigido de 15% = $249.59.</figcaption>
+</figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método aplicable (Equity Value / acción)</th><th>Supuestos clave declarados</th><th class="num">Rango justo</th><th class="num">Punto medio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. P/TBV Justificado por ROTCE (Gordon-ROTCE)</strong></td><td>TBVPS 3T26 $112.64 <span class="ev">[E3]</span>; ROTCE sostenible 17.5%–19.5% <span class="tag">[ESTIMACIÓN]</span>; K<sub>e</sub> 9.4%–9.8%; g 3.5% ⇒ P/TBV 2.22x–2.71x <span class="tag">[CÁLCULO]</span>.</td><td class="num">$250.31 – $305.46</td><td class="num">$277.89</td></tr>
+        <tr><td><strong>2. P/E Forward Normalizado (FY2027E)</strong></td><td>EPS consenso FY2027E $25.62 <span class="ev">[E18]</span>; múltiplo 11.0x–13.0x (vs. media 10A Macrotrends 11.25x <span class="ev">[E23]</span> y pares 9.0x–9.8x) <span class="tag">[ESTIMACIÓN]</span>.</td><td class="num">$281.82 – $333.06</td><td class="num">$307.44</td></tr>
+        <tr><td><strong>3. Excess Return / Equity DCF Bancario (5A + Term.)</strong></td><td>TBVPS<sub>0</sub> $112.64 <span class="ev">[E3]</span>; ROTCE explícito 17.5%–20.0% convergiendo a 17.0%–18.0% terminal; crec. TBV 6%–7%; K<sub>e</sub> 9.4%–9.8%; g 3.5% <span class="tag">[ESTIMACIÓN]</span>.</td><td class="num">$260.45 – $307.95</td><td class="num">$284.20</td></tr>
+        <tr class="highlight"><td><strong>Intersección completa (3 de 3 métodos)</strong></td><td>max(extremos inferiores) a min(extremos superiores); <strong>Valor Justo Central = punto medio de intersección</strong> <span class="tag">[CÁLCULO]</span>.</td><td class="num">$281.82 – $305.46</td><td class="num">$293.64</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Expectativas implícitas (Reverse P/TBV-ROTCE, no entra en el rango):</strong> Al precio de $304.23 (P/TBV 2.70x) con K<sub>e</sub> = 9.62% y g = 3.5%, el mercado exige un <strong>ROTCE perpetuo implícito de 20.02%</strong> <span class="tag">[CÁLCULO]</span> <span class="ev">[E1][E3][E25][E27]</span>, igualando el pico cíclico actual y superando en +302 pb la meta de ciclo de la administración (17%). <strong>Escenarios sin probabilidades inventadas:</strong> <em>Bear ($225–$250)</em> si recesión eleva Card NCO &gt;4.5% y comprime ROTCE hacia 15%–16% con UST 10Y ≥5.0%; <em>Base ($282–$305)</em> con ROTCE convergiendo a 17.5%–19.0% y NII ex-Markets ~$107B en 2027; <em>Bull ($330–$355)</em> si tasas largas bajan a ~4.0%–4.25%, se reactiva M&amp;A global y JPM sostiene ROTCE ≥20% <span class="tag">[ESTIMACIÓN]</span>.</p>
+  <div class="callout">
+    <strong>Dictamen B: NEUTRAL</strong> — Margen de Seguridad <strong>MoS = ($293.64 − $304.23) ÷ $293.64 = −3.61%</strong> <span class="tag">[CÁLCULO]</span> (frontera excluyente −10% &lt; MoS &lt; +10%). Cobertura de métodos: <strong>3/3 (100%)</strong>; Confianza: <strong>Media</strong> (por sensibilidad a UST 10Y en 4.98% y 3 celdas de pares sin abrir). Referencia histórica 10A Macrotrends: P/E medio 11.25x (rango 8.75x–15.79x) y P/B medio 1.39x (rango 0.93x–2.35x; actual 2.30x cerca del techo de la década) <span class="tag">[HECHO]</span> <span class="ev">[E23][E24]</span>.
+  </div>
+</section>
+
+<section id="fase-5">
+  <h2>Fase 5 — Riesgos, alertas contables y notas (modo escéptico)</h2>
+  <h3>Riesgos estructurales, regulatorios e internos sostenidos por evidencia</h3>
+  <ul>
+    <li><strong>Inflación estructural de costos operativos (Riesgo interno):</strong> El 9-dic-2026 la gerencia elevó la proyección de gastos 2027 a <strong>$116B–$117B</strong> (frente a ~$108.6B en 2026 y $95.6B en 2025) por inversiones en consumo y ciberseguridad <span class="tag">[HECHO]</span> <span class="ev">[E8][E21][E22]</span>. <em>Por qué el consenso puede subestimarlo:</em> el mercado asume apalancamiento operativo positivo; si los mercados de capitales se enfrían mientras los gastos crecen +7%–8%, el ROTCE caerá bajo 18%. <em>Dato confirmatorio:</em> overhead ratio &gt;56% por dos trimestres consecutivos <span class="tag">[HIPÓTESIS]</span>.</li>
+    <li><strong>Exposición a tasas largas y deterioro de AOCI (Riesgo de balance):</strong> El AOCI (pérdidas no realizadas en cartera disponible para la venta) se amplió de <strong>$(4.29B)</strong> al cierre de 2025 a <strong>$(19.82B)</strong> al 30-sep-2026 <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>, antes del repunte adicional del UST 10Y hacia 4.98% en diciembre <span class="tag">[HECHO]</span> <span class="ev">[E27]</span>. <em>Dato confirmatorio:</em> AOCI superando $(25B) en el reporte 4T26 o nuevas pérdidas realizadas en valores &gt;$500M trimestrales <span class="tag">[HIPÓTESIS]</span>.</li>
+    <li><strong>Integración de cartera Apple Card y riesgo crediticio de consumo (Riesgo crediticio):</strong> JPM asumió una reserva inicial de <strong>$2.2B</strong> en 4T25 sobre un compromiso de compra estimado en <strong>~$104B de exposición crediticia total</strong> (~$23B de saldo dispuesto estimado, cierre en ~24 meses) <span class="tag">[HECHO]</span> <span class="ev">[E7][E8]</span>. Con nóminas enfriándose (−6,000 en nov 2026 <span class="tag">[HECHO]</span> <span class="ev">[E32]</span>), un repunte del desempleo elevaría los quebrantos sobre el nivel guiado de 3.2%. <em>Dato confirmatorio:</em> Card NCO &gt;3.75% o aumento de reservas en CCB &gt;$3.5B trimestrales <span class="tag">[HIPÓTESIS]</span>.</li>
+    <li><strong>Incertidumbre regulatoria Basilea III Endgame y transición directiva (Riesgo regulatorio/gobierno):</strong> Aunque el CET1 cayó de 15.7% (2024) a 14.0% (3T26) <span class="tag">[HECHO]</span> <span class="ev">[E4][E8]</span>, las reglas finales de capital EE.UU. y pruebas de estrés revisadas (2027) pueden limitar recompras futuras, coincidiendo con el relevo de CFO en 2T27 y la eventual sucesión de Jamie Dimon <span class="tag">[HIPÓTESIS]</span> <span class="ev">[E10]</span>.</li>
+  </ul>
+
+  <h3>Evaluación de banderas rojas (semáforo con texto)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera roja auditada</th><th>Estado</th><th>Evidencia verificada y efecto en dictámenes</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen / escalada de gastos</td><td><span class="badge b-amber">INDICIO</span></td><td>Overhead subió de 52% (FY25) a 54% (3T26) y guía de gastos 2027 sube a $116B–$117B <span class="tag">[HECHO]</span> <span class="ev">[E3][E22]</span>.</td></tr>
+        <tr><td>Ventas de insiders no programadas (ex 10b5-1)</td><td><span class="badge b-amber">NO EVALUABLE (parcial)</span></td><td>$126M en ventas (11 insiders, 0 compras en 12M al 7-dic-2026) <span class="tag">[HECHO]</span> <span class="ev">[E12]</span>; casilla 10b5-1 en XML Form 4 individuales no verificable directamente <span class="tag">[NO VERIFICABLE]</span>.</td></tr>
+        <tr><td>Cambio de auditor / CFO sin explicar</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Auditor PwC estable; relevo de CFO (Bregje de Best por Jeremy Barnum tras 1T27) anunciado con 4+ meses en Form 8-K y transición ordenada como Vice Chairman hasta 2028 <span class="tag">[HECHO]</span> <span class="ev">[E10]</span>. <strong>No activa tope severo.</strong></td></tr>
+        <tr><td>Restatement / Going concern / Vencimientos &lt;24M sin refinanciar</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Sin reexpresiones ni dudas de negocio en marcha; TLAC $598.7B, LCR 113%, acceso pleno a deuda AA- (YTM 5.43%) <span class="tag">[HECHO]</span> <span class="ev">[E3][E4][E35]</span>.</td></tr>
+        <tr><td>Cuentas por cobrar/inventarios, CapEx vs desaceleración, brecha FCF/SBC</td><td><span class="badge b-navy">NO APLICABLE / SIN EVIDENCIA</span></td><td>Estructura bancaria (sin inventarios industriales ni FCF operativo estándar). Dilución neta controlada (4.4M acciones dilutivas vs 2,655.6M básicas = 0.17%) <span class="tag">[CÁLCULO]</span> <span class="ev">[E3]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q (3T26) y suplementos</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rubro obligatorio</th><th>Hallazgo y nota / fuente consultada</th></tr></thead>
+      <tbody>
+        <tr><td>(i) Obligaciones de compra incondicionales y CapEx</td><td>Compromiso de compra de cartera Apple Card (~$104B exposición crediticia total; ~$23B saldo dispuesto estimado) <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>. Otras obligaciones en Nota 22 (p. 180 del 10-Q <span class="ev">[E4]</span>): <em>sin hallazgo en notas revisadas</em> por truncamiento de lectura HTML <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(ii) Compromisos fuera de balance y arrendamientos no iniciados</td><td>Compromisos de crédito fuera de balance al 30-sep-2026: <strong>$1,934,100M</strong> (Tarjetas $1,251,607M, Mayorista $634,825M, Consumo ex-tarjetas $47,668M) <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>. Detalle de garantías (Nota 22) y arrendamientos no iniciados (Nota 16, p. 172 <span class="ev">[E4]</span>): <em>sin hallazgo en notas revisadas</em> (truncado) <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(iii) Litigios y contingencias materiales</td><td>Gasto legal registrado: <strong>$63M</strong> en 3T26, <strong>$402M</strong> en 9M26 y <strong>$361M</strong> en FY25 <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>. Rango de pérdida razonablemente posible sobre reservas en Nota 24 (p. 184 <span class="ev">[E4]</span>): <em>sin hallazgo en notas revisadas</em> (truncado) <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(iv) Dilución potencial, SBC y recompras</td><td>Acciones dilutivas PSUs/RSUs/SARs: <strong>4.4M</strong> en 3T26 (0.17% del capital); emisiones a empleados 9M26: 11.7M ($1,132M); programa recompras vigente <strong>$50B</strong> (desde 1-jul-2026), ejecutados $16,088M brutos en 9M26 <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>. Gasto total SBC y acciones antidilutivas (Notas 8 y 18 <span class="ev">[E4]</span>): <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(v) CapEx, depreciación y cambios de vida útil</td><td>Saldo de inmuebles y equipo: <strong>$38,678M</strong> al 30-sep-2026 (vs $36,244M cierre 2025) <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>; depreciación de autos en leasing CCB: $2.4B en FY25 <span class="tag">[HECHO]</span> <span class="ev">[E8]</span>. Cambios de vida útil en notas 10-Q: <em>sin hallazgo en notas revisadas</em> (truncado) <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(vi) Deuda por vencimiento &lt;24 meses y covenants</td><td>Deuda LP $460,160M, CP $71,339M, TLAC elegible $598,651M <span class="tag">[HECHO]</span> <span class="ev">[E3]</span>. Calendario granular de vencimientos &lt;24M y covenants en notas 10-Q: <em>sin hallazgo en notas revisadas</em> (truncado) <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(vii) Concentración de clientes (&gt;25%) y contratos materiales</td><td>Contrato material de adquisición de cartera Apple Card (anunciado 7-ene-2026; impacto RWA revisado a ~$30B en 1T26) <span class="tag">[HECHO]</span> <span class="ev">[E3][E8]</span>. Concentración &gt;25%: <em>sin hallazgo en notas revisadas</em>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Earnings Quality (juicio cualitativo breve):</strong> <strong>Media-Alta</strong> <span class="tag">[HIPÓTESIS]</span>. La generación recurrente de NII y comisiones es sólida y transparente, con reconciliación clara entre GAAP y base managed/ajustada. Sin embargo, los resultados GAAP de 2024–2026 han incluido partidas no recurrentes materiales que distorsionan comparaciones intertrimestrales: ganancia Visa por <strong>$7.9B</strong> en 2T24 <span class="ev">[E8]</span>, reserva Apple Card por <strong>−$2.2B</strong> en 4T25 <span class="ev">[E7]</span>, ganancia Visa por <strong>+$4.6B</strong> y ganancias de capital por <strong>+$1.0B</strong> en 2T26 <span class="ev">[E5]</span>, y pérdidas de valores por <strong>−$658M</strong> en 3T26 <span class="ev">[E2]</span>. El flujo operativo GAAP en bancos refleja variaciones de cartera de trading y préstamos y no mide calidad del beneficio; sin efecto penalizador en A (ya descontado en crecimiento/márgenes), y en B se usan utilidades normalizadas/consenso FY27E excluyendo atípicos.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> Choque de estanflación (WTI &gt;$100 + UST 10Y &gt;5.5% + desempleo &gt;5.0%) → expansión de pérdidas AOCI y mayor costo de depósitos → aumento de quebrantos en tarjetas (&gt;4.5%) y préstamos comerciales → reducción de ROTCE desde 20% hacia ~14%–15% y compresión de P/TBV hacia 1.8x–2.0x (~$205–$225/acción, caída potencial de ~26%–32%) <span class="tag">[HIPÓTESIS]</span>. <strong>Efecto de banderas en dictámenes:</strong> Ninguna bandera roja confirmada de severidad alta; no se aplica tope de Mixta a Dictamen A ni recargo de MoS al 25%.</p>
+</section>
+
+<section id="fase-6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p>Análisis sustentado en serie diaria OHLCV fechada al cierre oficial del <strong>viernes 18 de diciembre de 2026</strong> (NYSE) <span class="tag">[HECHO]</span> <span class="ev">[E1][E37]</span>. Tras marcar un máximo histórico intradía de <strong>$366.50</strong> el 12-ago-2026 (cierre $363.37 <span class="tag">[HECHO]</span> <span class="ev">[E38]</span>), JPM inició una fase correctiva de −16.99% que perforó sus medias móviles clave y rompió el soporte de $301.00/$300.00 con expansión marcada de volumen el 14 y 15 de diciembre.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador técnico (al 2026-12-18)</th><th class="num">Nivel / Valor</th><th>Lectura operativa</th><th>Fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Precio de cierre / Volumen 18-dic</td><td class="num">$304.23 / 14.52M</td><td>Rebote técnico +1.11% en vencimiento de opciones (OpEx)</td><td><span class="tag">[HECHO]</span> <span class="ev">[E1]</span></td></tr>
+        <tr><td>SMA 50 / Distancia</td><td class="num">$326.51 / −6.82%</td><td>Tendencia intermedia bajista (precio bajo SMA 50)</td><td><span class="tag">[HECHO]</span> <span class="ev">[E37]</span></td></tr>
+        <tr><td>SMA 200 / Distancia</td><td class="num">$325.71 / −6.59%</td><td>Tendencia estructural vulnerada; a $0.80 de <em>Death Cross</em></td><td><span class="tag">[HECHO]</span> <span class="ev">[E37]</span></td></tr>
+        <tr><td>RSI (14) / MACD (12, 26, 9)</td><td class="num">42.72 / −8.71 (señal −7.99)</td><td>Momentum bajista activo (histograma −0.72)</td><td><span class="tag">[HECHO]</span> <span class="ev">[E37]</span></td></tr>
+        <tr><td>Ruptura de soporte con volumen</td><td class="num">$301.00 → $294.09 / $290.41</td><td>Roto el <strong>14-dic-2026</strong> (vol 13.99M, +75% vs 11-dic 7.99M) y <strong>15-dic</strong> (14.32M)</td><td><span class="tag">[HECHO]</span> <span class="ev">[E1]</span></td></tr>
+        <tr><td>Fuerza relativa vs. S&amp;P 500 (SPY)</td><td class="num">YTD −11.00 pp · 3M −8.06 pp</td><td>Debilidad relativa sostenida (JPM −3.76% vs SPY +7.24% YTD; 1Y −9.35 pp)</td><td><span class="tag">[CÁLCULO]</span> <span class="ev">[E38][E39]</span></td></tr>
+        <tr><td>Fuerza relativa vs. Sector (XLF)</td><td class="num">Oct 9–Dic 18: −8.97 pp</td><td>JPM −8.64% vs XLF +0.33% en 10 semanas (YTD XLF <span class="tag">[NO VERIFICABLE]</span>)</td><td><span class="tag">[CÁLCULO]</span> <span class="ev">[E1][E46]</span></td></tr>
+        <tr><td>Short Interest (liq. 30-nov-2026)</td><td class="num">25.95M acc. (0.98% float)</td><td>+8.86% quincenal; 3.32 días para cubrir (bajo, pero subiendo)</td><td><span class="tag">[HECHO]</span> <span class="ev">[E40]</span></td></tr>
+        <tr><td>Opciones: IV30 (18-dic) / P-C OI (16-dic)</td><td class="num">28.0% (Rank 86%) / 1.28</td><td>Volatilidad implícita elevada y cobertura bajista dominante en OI</td><td><span class="tag">[HECHO]</span> <span class="ev">[E41][E42]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Niveles clave anclados a la serie OHLCV <span class="ev">[E1][E38]</span>:</strong> Soportes en <strong>S1 $300.00–$301.72</strong> (mínimo 18-dic / 11-dic), <strong>S2 $288.09–$290.41</strong> (mínimos 15 y 16-dic) y <strong>S3 $279.10</strong> (mínimo 52 semanas, 11-mar-2026). Resistencias en <strong>R1 $309.18–$315.30</strong> (mínimo 20-nov / máximo 10-dic), <strong>R2 $322.96–$326.51</strong> (confluencia SMA 200 y SMA 50) y <strong>R3 $346.19–$366.50</strong> (máximo histórico).</p>
+  <div class="callout">
+    <strong>Dictamen C: DETERIORADO</strong> — Cobertura: <strong>9/10 indicadores (90%)</strong> · Confianza: <strong>Alta</strong>. Se activa el criterio cerrado de <em>Deteriorado</em> por cotizar debajo de SMA 50 y SMA 200 con fuerza relativa negativa y <strong>ruptura verificada del soporte de $301.00/$300.00 el 14–15 de diciembre de 2026 con volumen creciente (13.99M–14.32M vs. 7.99M previo)</strong> <span class="tag">[HECHO]</span> <span class="ev">[E1][E37]</span>. <strong>Disciplina de ejecución subordinada al techo:</strong> El precio techo fundamental de Fase 8 (<strong>$249.59</strong>) manda como límite superior. Toda zona de interés técnica actual ($288–$300) queda por encima del techo y <strong>no habilita compra</strong>. Solo se activaría disciplina técnica si una corrección llevara el precio a <strong>≤$249.59</strong> (zona de interés $230–$249.59), exigiendo confirmación de base/reversión (reclamo de SMA 50 o divergencia alcista en RSI con volumen), invalidación bajo $215 y objetivo hacia el valor central ($293.64–$305, relación riesgo/beneficio ≥2:1). Sin tamaño de posición.
+  </div>
+</section>
+
+<section id="fase-7">
+  <h2>Fase 7 — Bull vs. Bear y autocrítica</h2>
+  <div class="split-2">
+    <div class="col-block bull">
+      <h3>Tesis Bull (Alcista)</h3>
+      <ol>
+        <li><strong>Foso de escala y fondeo imbatible:</strong> $2.78T en depósitos ($636B sin interés) y $5.2T en AUM permiten sostener un ROTCE de 20% frente a 12.6%–16.3% de pares <span class="tag">[HECHO]</span> <span class="ev">[E2][E3][E13][E15]</span>. <em>Invalidación:</em> fuga sostenida de depósitos sin interés &gt;10% YoY o caída del ROTCE bajo 16%.</li>
+        <li><strong>Resiliencia del NII y guía 2027 visible:</strong> JPM elevó su guía NII 2026 tres veces hasta ~$106.2B y proyecta ~$107B NII ex-Markets en 2027 <span class="tag">[HECHO]</span> <span class="ev">[E21][E22]</span>. <em>Invalidación:</em> recorte de guía NII ex-Markets 2027 bajo $100B.</li>
+        <li><strong>Opcionalidad de capital y ciclo de CIB:</strong> Con CET1 de 14.0%, programa de recompras de $50B y crecimiento de CIB (+20% en ingresos 9M26; +32% en utilidad neta) <span class="tag">[HECHO]</span> <span class="ev">[E3][E4]</span>, un giro a tasas más bajas detonaría una ola de M&amp;A y revaluación de cartera de bonos. <em>Invalidación:</em> congelamiento de mercados de capitales o endurecimiento regulatorio que exija CET1 &gt;14.5%.</li>
+      </ol>
+    </div>
+    <div class="col-block bear">
+      <h3>Tesis Bear (Bajista)</h3>
+      <ol>
+        <li><strong>Valuación exigente con cero margen de error:</strong> A 2.70x P/TBV y 2.30x P/B (cerca del máximo de 10 años de 2.35x <span class="ev">[E24]</span>), el precio exige un ROTCE perpetuo de 20.02% <span class="tag">[CÁLCULO]</span>; cualquier normalización hacia el 17% histórico implica caída de 15%–20%. <em>Invalidación:</em> expansión sostenida del ROTCE &gt;21% con UST 10Y &lt;4.0%.</li>
+        <li><strong>Presión inflacionaria en gastos operativos:</strong> El salto de gastos de $95.6B (FY25) a ~$108.6B (FY26E) y $116B–$117B (guía FY27) <span class="tag">[HECHO]</span> <span class="ev">[E8][E21][E22]</span> limita el apalancamiento operativo justo cuando el crecimiento de ingresos consenso se frena a +4.93% en 2027 <span class="tag">[HECHO]</span> <span class="ev">[E18]</span>. <em>Invalidación:</em> overhead ratio volviendo por debajo de 50% en 2027.</li>
+        <li><strong>Riesgo crediticio y tasas largas en 4.98%:</strong> Nóminas negativas (−6,000 nov 2026), AOCI en $(19.8B), integración de Apple Card (~$104B exposición) y ruptura técnica bajo SMA 50/200 <span class="tag">[HECHO]</span> <span class="ev">[E3][E8][E27][E32][E37]</span> configuran un riesgo asimétrico a la baja. <em>Invalidación:</em> estabilización laboral (nóminas &gt;+150K) con Card NCO &lt;3.0% y caída de UST 10Y &lt;4.25%.</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>Asimetría que el mercado puede estar subestimando:</strong> El consenso mantiene un precio objetivo promedio de <strong>$371.83</strong> (+22% sobre el cierre <span class="tag">[HECHO]</span> <span class="ev">[E18]</span>), posiblemente anclado en tasas largas previas y múltiplos de 2025, subestimando el efecto matemático de un UST 10Y en <strong>4.98%</strong> sobre el costo de capital (K<sub>e</sub> = 9.62%) y la compresión simultánea que genera la guía de gastos 2027 de $116B–$117B <span class="tag">[HIPÓTESIS]</span>.</p>
+  <p><strong>Los 4 supuestos más frágiles del análisis y su impacto si fallan:</strong> (1) <em>UST 10Y / K<sub>e</sub>:</em> cada +50 pb adicionales en K<sub>e</sub> reduce el valor justo P/TBV-ROTCE en ~$22/acción; (2) <em>ROTCE sostenible (17.5%–19.5%):</em> si el ciclo crediticio comprime el ROTCE a 16%, el valor central caería hacia ~$240; (3) <em>EPS consenso FY2027E ($25.62):</em> un recorte de −10% por provisiones o gastos reduciría el método P/E en ~$30/acción; (4) <em>Notas truncadas del 10-Q (litigios Nota 24 y vencimientos):</em> una contingencia legal no revelada en los suplementos abriría un riesgo de cola puntual <span class="tag">[ESTIMACIÓN]</span>.</p>
+</section>
+
+<section id="fase-8">
+  <div class="band">
+    <div class="band-inner">
+      <h2>Fase 8 — Decisión final, veto y monitoreo</h2>
+      <p><strong>Evaluación estricta por orden de precedencia (BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA):</strong></p>
+      <ol>
+        <li><strong>¿BLOQUEO?</strong> No. Precio oficial $304.23 conciliado al 0.00% entre NYSE/Google Finance y StockAnalysis <span class="ev">[E1]</span>; diferencias contables (CET1 14.0% en 10-Q vs 13.9% est. en suplemento; EPS GAAP vs ajustado) conciliadas por definición.</li>
+        <li><strong>¿DESCARTAR (veto)?</strong> No. Dictamen A es Excelente (no Débil ni No evaluable) y Dictamen B es Neutral (no Evitar ni No evaluable).</li>
+        <li><strong>¿SOBRE TECHO?</strong> <strong>SÍ — SE DETIENE LA EVALUACIÓN AQUÍ.</strong> Con A Excelente, cobertura oficial 100% (≥80%) y cero banderas rojas confirmadas de severidad alta, el <strong>MoS exigido es 15%</strong> ⇒ <strong>Precio Techo = $293.64 × (1 − 0.15) = $249.59</strong> <span class="tag">[CÁLCULO]</span>. Dado que el precio de referencia (<strong>$304.23</strong>) supera el precio techo en <strong>+$54.64 (+21.89%)</strong>, aplica la señal única <strong>SOBRE TECHO</strong> (prevalece sobre ESPERAR aunque C sea Deteriorado y B Neutral).</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Tabla de cierre ejecutivo</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimensión</th><th>Resolución verificada</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Respuesta a Pregunta central</strong></td><td>El precio actual ($304.23) ya descuenta un escenario cercano al óptimo (ROTCE perpetuo implícito de 20.02%); con horizonte 3–5 años, la disciplina exige paciencia y no perseguir la acción por encima de $249.59 <span class="tag">[HIPÓTESIS]</span>.</td></tr>
+        <tr><td><strong>Dictamen A (Calidad)</strong></td><td><span class="badge b-green">EXCELENTE</span> · 84.5 / 100 · Cobertura oficial: 100% (10/10 y 100/100) · Confianza: Alta.</td></tr>
+        <tr><td><strong>Dictamen B (Valoración)</strong></td><td><span class="badge b-amber">NEUTRAL</span> · MoS: −3.61% · Cobertura: 100% (3/3 métodos) · Confianza: Media.</td></tr>
+        <tr><td><strong>Dictamen C (Técnico)</strong></td><td><span class="badge b-red">DETERIORADO</span> · Bajo SMA 50/200 + ruptura $301 con volumen · Cobertura: 90% · Confianza: Alta.</td></tr>
+        <tr><td><strong>Precio de referencia</strong></td><td><strong>$304.23 USD</strong> — cierre oficial NYSE, viernes 2026-12-18 16:00 ET <span class="tag">[HECHO]</span> <span class="ev">[E1]</span>.</td></tr>
+        <tr><td><strong>Rango justo y Valor central</strong></td><td>Rango intersectado (3/3): <strong>$281.82 – $305.46</strong> · Valor justo central: <strong>$293.64</strong> <span class="tag">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>MoS y Precio techo</strong></td><td>MoS actual: <strong>−3.61%</strong> · MoS exigido: <strong>15%</strong> · Precio techo: <strong>$249.59</strong> <span class="tag">[CÁLCULO]</span>.</td></tr>
+        <tr class="highlight"><td><strong>Señal operativa (catálogo único)</strong></td><td><span class="badge b-gold">SOBRE TECHO</span> (sin tamaño de posición).</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>JPMorgan Chase es el banco universal de mayor calidad, solvencia (CET1 14.0%) y rentabilidad (ROTCE 20%) de EE.UU. No obstante, a $304.23 (2.70x TBV) con el bono del Tesoro 10Y en 4.98% y gastos 2027 subiendo a $116B–$117B, el mercado ya paga su mejor versión. Con técnico deteriorado y precio 21.89% sobre techo, la postura disciplinada es vigilar desde fuera hasta ver precio ≤$249.59 o expansión fundamental del valor intrínseco.</td></tr>
+        <tr><td><strong>Línea de ruptura de tesis</strong></td><td>La tesis de «calidad excelente pero cara» se rompería al alza solo si JPM lograra sostener ROTCE ≥21% con gastos controlados (&lt;$112B) y UST 10Y &lt;4.0%; se rompería en calidad si el CET1 cayera bajo 12.5%, el ROTCE estructural bajara de 15% o surgiera una contingencia regulatoria/crediticia mayor en Apple Card o CIB.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tablero de monitoreo (10 indicadores adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador adelantado</th><th class="num">Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación operativa</th></tr></thead>
+      <tbody>
+        <tr><td>1. UST 10Y Yield</td><td class="num">4.98%</td><td>Diaria / U.S. Treasury <span class="ev">[E27]</span></td><td>&gt;5.25% o &lt;4.25%</td><td>Mueve directamente K<sub>e</sub> y valor justo P/TBV.</td></tr>
+        <tr><td>2. Card Services NCO Rate</td><td class="num">2.91% (3T26)</td><td>Trimestral / 10-Q JPM <span class="ev">[E3]</span></td><td>&gt;3.60%</td><td>Señal temprana de estrés del consumidor EE.UU.</td></tr>
+        <tr><td>3. AOCI (pérdidas no realizadas)</td><td class="num">$(19.82B)</td><td>Trimestral / 10-Q JPM <span class="ev">[E3]</span></td><td>&lt;$(25.0B)</td><td>Erosiona TBVPS y presiona capital tangible.</td></tr>
+        <tr><td>4. Gasto operativo anualizado</td><td class="num">$108.6B (26E)</td><td>Trimestral / Earnings <span class="ev">[E21][E22]</span></td><td>&gt;$117B guía 2027</td><td>Confirma compresión estructural de eficiencia.</td></tr>
+        <tr><td>5. CET1 Ratio (Standardized)</td><td class="num">14.0%</td><td>Trimestral / 10-Q <span class="ev">[E4]</span></td><td>&lt;13.0%</td><td>Reduce capacidad de recompras y margen de seguridad.</td></tr>
+        <tr><td>6. NII ex-Markets trimestral</td><td class="num">$24.73B (3T26)</td><td>Trimestral / Earnings <span class="ev">[E3]</span></td><td>&lt;$24.5B</td><td>Pone en duda la guía central de $107B para 2027.</td></tr>
+        <tr><td>7. Nóminas y desempleo EE.UU.</td><td class="num">−6K / 4.0%</td><td>Mensual / BLS <span class="ev">[E32]</span></td><td>Desempleo ≥4.5%</td><td>Anticipa salto en provisiones crediticias (ACL).</td></tr>
+        <tr><td>8. JPM 5Y CDS Spread</td><td class="num">47.58 pb</td><td>Diaria / Mercado CDS <span class="ev">[E36]</span></td><td>&gt;75 pb</td><td>Alerta temprana de estrés sistémico o crediticio.</td></tr>
+        <tr><td>9. Precio vs. SMA 50 / SMA 200</td><td class="num">$304 vs $326</td><td>Diaria / NYSE OHLCV <span class="ev">[E37]</span></td><td>Cruce SMA50 &lt; SMA200</td><td>Confirma <em>Death Cross</em> y debilidad técnica prolongada.</td></tr>
+        <tr><td>10. Transición CFO y reporte 4T26</td><td class="num">14-ene-2027 (est.)</td><td>Trimestral / IR JPM <span class="ev">[E10]</span></td><td>Recorte guía 2027</td><td>Catalizador inmediato de revisión de valor central.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE / NO VERIFICABLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato faltante o no verificable</th><th>Motivo técnico</th><th>Impacto en cobertura / confianza</th></tr></thead>
+      <tbody>
+        <tr><td>Notas 10-Q 3T26 truncadas (Notas 8, 16, 18, 22, 24: litigios rango $, SBC total, vencimientos &lt;24M, garantías)</td><td>Truncamiento de archivo SEC HTML extenso y bloqueo de política en subarchivos XBRL <code>R*.htm</code>.</td><td>No afecta cobertura oficial de A (100% vía suplementos 3T26/4T25), pero mantiene vigilancia en Fase 5.</td></tr>
+        <tr><td>Histórico 10A de P/TBV (GuruFocus) y Beta 5A de pares BAC/WFC</td><td>Bloqueo de política en acceso web directo (cifras de snippet descartadas por regla).</td><td>Baja confianza de Dictamen B de Alta a <strong>Media</strong>; se usó histórico 10A P/B y P/E verificados de Macrotrends <span class="ev">[E23][E24]</span>.</td></tr>
+        <tr><td>ROTCE FY2025 de BAC y fuerza relativa histórica YTD/1Y de XLF</td><td>PDF anual de BAC sin retorno completo y bloqueo en histórico largo de XLF.</td><td>Baja cobertura técnica de C a <strong>90% (9/10)</strong>; fuerza relativa vs SPY (100% verificada) y XLF 10 semanas sí se cubrieron.</td></tr>
+        <tr><td>Casilla Rule 10b5-1 en XML Form 4 individuales de 2026</td><td>Error de acceso en PDF Form 4 individual; solo agregado secundario abierto <span class="ev">[E12]</span>.</td><td>Bandera roja de insiders marcada <em>No evaluable (parcial)</em>; sin impacto en señal final.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (solo URLs abiertas en esta sesión)</h2>
+  <p>Límite declarado de corte temporal: la búsqueda web no garantiza filtrado absoluto por fecha; toda fuente abierta abajo cuenta con fecha de publicación o de observación verificada en o antes del <strong>2026-12-20</strong>.</p>
+  <ul class="sources-list">
+    <li><strong>[E1]</strong> StockAnalysis (S&amp;P Global Market Intelligence) — JPM Historical Data (cierre oficial 2026-12-18; corroborado con Google Finance): <a href="https://stockanalysis.com/stocks/jpm/history/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/jpm/history/</a></li>
+    <li><strong>[E2]</strong> JPMorgan Chase IR (Nivel 1) — 3Q26 Earnings Press Release (pub. 2026-10-13; periodo 3T26): <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/6c1f8114-1be4-4174-8292-f75bbb59bc21.pdf" target="_blank" rel="noopener noreferrer">3Q26 Press Release PDF</a></li>
+    <li><strong>[E3]</strong> JPMorgan Chase IR (Nivel 1) — 3Q26 Earnings Release Financial Supplement (pub. oct 2026; 3T25–3T26, 9M26): <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/c89c7479-82df-4c9f-a7be-957956430abd.pdf" target="_blank" rel="noopener noreferrer">3Q26 Financial Supplement PDF</a></li>
+    <li><strong>[E4]</strong> SEC EDGAR (Nivel 1) — JPMorgan Chase Form 10-Q 3Q26 (presentado 2026-11-03; al 2026-09-30): <a href="https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm</a></li>
+    <li><strong>[E5]</strong> JPMorgan Chase IR (Nivel 1) — 2Q26 Earnings Press Release (pub. 2026-07-14; periodo 2T26): <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/2nd-quarter/6cded9fd-a164-4e6c-8cff-377357cf105c.pdf" target="_blank" rel="noopener noreferrer">2Q26 Press Release PDF</a></li>
+    <li><strong>[E6]</strong> JPMorgan Chase IR (Nivel 1) — 1Q26 Earnings Press Release (pub. 2026-04-14; periodo 1T26): <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/1st-quarter/a5fd2d13-877b-43b2-8b58-81bad4399c87.pdf" target="_blank" rel="noopener noreferrer">1Q26 Press Release PDF</a></li>
+    <li><strong>[E7]</strong> JPMorgan Chase IR (Nivel 1) — 4Q25 Earnings Press Release (pub. 2026-01-13; periodo 4T25/FY25): <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/d868c7ef-1670-465d-ba75-c2b36ddbcc6b.pdf" target="_blank" rel="noopener noreferrer">4Q25 Press Release PDF</a></li>
+    <li><strong>[E8]</strong> JPMorgan Chase IR (Nivel 1) — 4Q25 Financial Supplement (pub. ene 2026; periodos FY24–FY25): <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/ff69a4a4-ab52-4a38-b82a-f153ba695e41.pdf" target="_blank" rel="noopener noreferrer">4Q25 Financial Supplement PDF</a></li>
+    <li><strong>[E9]</strong> SEC EDGAR (Nivel 1) — JPM 4Q23 Financial Supplement Ex. 99.2 (comparativo FY2022): <a href="https://www.sec.gov/Archives/edgar/data/19617/000001961724000049/a4q23erfex992supplement.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/19617/000001961724000049/a4q23erfex992supplement.htm</a></li>
+    <li><strong>[E10]</strong> SEC EDGAR (Nivel 1) — JPM Form 8-K Item 5.02 Transición de CFO (pub. 2026-11-17): <a href="https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm</a></li>
+    <li><strong>[E11]</strong> JPMorgan Chase IR (Nivel 1) — Elección de Paul Ryan al Consejo (pub. 2026-12-07): <a href="https://www.jpmorganchase.com/ir/news/2026/jpmc-elects-paul-ryan-to-its-board-of-directors" target="_blank" rel="noopener noreferrer">https://www.jpmorganchase.com/ir/news/2026/jpmc-elects-paul-ryan-to-its-board-of-directors</a></li>
+    <li><strong>[E12]</strong> GNG Research (Nivel 3) — JPM Insider Trading Form 4 Aggregator (12M al 2026-12-07): <a href="https://www.gngresearch.com/stock/JPM/insider-trading/" target="_blank" rel="noopener noreferrer">https://www.gngresearch.com/stock/JPM/insider-trading/</a></li>
+    <li><strong>[E13]</strong> Bank of America IR (Nivel 1) — 3Q26 Form 8-K Ex. 99.1 (pub. 2026-10-14; periodo 3T26): <a href="https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000481/bac09302026ex991.htm" target="_blank" rel="noopener noreferrer">BAC 3Q26 Ex. 99.1</a></li>
+    <li><strong>[E14]</strong> SEC EDGAR (Nivel 1) — Bank of America 4Q22 Form 8-K Ex. 99.1 (periodo FY2022): <a href="https://www.sec.gov/Archives/edgar/data/70858/000007085823000005/bac-12312022ex991.htm" target="_blank" rel="noopener noreferrer">BAC 4Q22 Ex. 99.1</a></li>
+    <li><strong>[E15]</strong> Wells Fargo IR (Nivel 1) — 3Q26 Earnings Supplement PDF (pub. 2026-10-13; periodo 3T26): <a href="https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/third-quarter-2026-earnings-supplement.pdf" target="_blank" rel="noopener noreferrer">WFC 3Q26 Supplement PDF</a></li>
+    <li><strong>[E16]</strong> Wells Fargo IR (Nivel 1) — 4Q25 Financial Results PDF (pub. 2026-01-14; FY2025): <a href="https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/fourth-quarter-2025-financial-results.pdf" target="_blank" rel="noopener noreferrer">WFC 4Q25 Results PDF</a></li>
+    <li><strong>[E17]</strong> Wells Fargo IR (Nivel 1) — 4Q22 Earnings Release PDF (pub. 2023-01-13; FY2022): <a href="https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/fourth-quarter-2022-earnings.pdf" target="_blank" rel="noopener noreferrer">WFC 4Q22 Results PDF</a></li>
+    <li><strong>[E18]</strong> StockAnalysis (Nivel 3) — JPM Consensus Forecast (act. 2026-12-17; FY26E–FY27E): <a href="https://stockanalysis.com/stocks/jpm/forecast/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/jpm/forecast/</a></li>
+    <li><strong>[E19]</strong> StockAnalysis (Nivel 3) — BAC Consensus Forecast (act. 2026-12-17; FY25, FY26E–FY27E): <a href="https://stockanalysis.com/stocks/bac/forecast/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/bac/forecast/</a></li>
+    <li><strong>[E20]</strong> StockAnalysis (Nivel 3) — WFC Consensus Forecast (act. 2026-12-18; FY26E–FY27E): <a href="https://stockanalysis.com/stocks/wfc/forecast/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/wfc/forecast/</a></li>
+    <li><strong>[E21]</strong> Money365 (Nivel 3) — JPM Q3 2026 Earnings &amp; Guidance Analysis (pub. 2026-10-13; sorpresas 4T25–3T26): <a href="https://www.money365.market/articles/jp-morgan-q3-2026-earnings-analysis" target="_blank" rel="noopener noreferrer">https://www.money365.market/articles/jp-morgan-q3-2026-earnings-analysis</a></li>
+    <li><strong>[E22]</strong> Investing.com (Nivel 3) — Transcripción JPM Goldman Sachs Conference (pub. 2026-12-09; guía 4T26 y 2027): <a href="https://www.investing.com/news/transcripts/jpmorgan-at-goldman-sachs-conference-steady-outlook-rising-costs-93CH-5076937" target="_blank" rel="noopener noreferrer">Investing.com JPM Conference Transcript</a></li>
+    <li><strong>[E23]</strong> Macrotrends (Nivel 3) — JPM Historical P/E Ratio (2016–2026, al 2026-12-18): <a href="https://www.macrotrends.net/stocks/charts/JPM/jpmorgan-chase/pe-ratio" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/JPM/jpmorgan-chase/pe-ratio</a></li>
+    <li><strong>[E24]</strong> Macrotrends (Nivel 3) — JPM Historical Price/Book Ratio (2016–2026, al 2026-12-18): <a href="https://www.macrotrends.net/stocks/charts/JPM/jpmorgan-chase/price-book" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/JPM/jpmorgan-chase/price-book</a></li>
+    <li><strong>[E25]</strong> Investment Visual (Nivel 3) — JPM Beta 5Y Mensual (act. 2026-12-04): <a href="https://www.investmentvisual.com/stocks/jpm" target="_blank" rel="noopener noreferrer">https://www.investmentvisual.com/stocks/jpm</a></li>
+    <li><strong>[E26]</strong> Federal Reserve Board (Nivel 2) — FOMC Statement (pub. 2026-12-09; tasa objetivo 4.00%–4.25%): <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</a></li>
+    <li><strong>[E27]</strong> U.S. Treasury (Nivel 2) — Daily Treasury Par Yield Curve Rates (datos al 2026-12-18): <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView" target="_blank" rel="noopener noreferrer">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView</a></li>
+    <li><strong>[E28]</strong> FRED (Nivel 2) — Effective Federal Funds Rate EFFR (obs. 2026-12-17, pub. 2026-12-18): <a href="https://fred.stlouisfed.org/series/EFFR" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/EFFR</a></li>
+    <li><strong>[E29]</strong> FRED (Nivel 2) — ICE BofA US High Yield Index OAS (obs. 2026-12-17, pub. 2026-12-18): <a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/bamlh0a0hym2</a></li>
+    <li><strong>[E30]</strong> FRED (Nivel 2) — ICE BofA US Corporate IG OAS (obs. 2026-12-14, pub. 2026-12-15): <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A0CM</a></li>
+    <li><strong>[E31]</strong> BLS (Nivel 2) — Consumer Price Index Summary (Nov 2026, pub. 2026-12-10): <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">https://www.bls.gov/cpi/</a></li>
+    <li><strong>[E32]</strong> BLS (Nivel 2) — Employment Situation Summary (Nov 2026, pub. 2026-12-04): <a href="https://www.bls.gov/news.release/empsit.nr0.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/news.release/empsit.nr0.htm</a></li>
+    <li><strong>[E33]</strong> BEA (Nivel 2) — GDP Second Estimate Q3 2026 (pub. 2026-11-25): <a href="https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026" target="_blank" rel="noopener noreferrer">BEA Q3 2026 GDP Second Estimate</a></li>
+    <li><strong>[E34]</strong> BEA (Nivel 2) — Personal Income &amp; Outlays Oct 2026 (pub. 2026-11-25): <a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">BEA Oct 2026 PCE</a></li>
+    <li><strong>[E35]</strong> BondbloX (Nivel 3) — JPM Senior Unsecured 5.14% 01/2031 (<code>US46647PEV40</code>, dic 2026): <a href="https://bondblox.com/bond-market/JPMorgan-Chase-&amp;-Co-US46647PEV40" target="_blank" rel="noopener noreferrer">https://bondblox.com/bond-market/JPMorgan-Chase-&amp;-Co-US46647PEV40</a></li>
+    <li><strong>[E36]</strong> Investing.com (Nivel 3) — JPM 5Y CDS Historical Data (obs. 2026-12-14): <a href="https://www.investing.com/rates-bonds/jp-morgan-cds-5-year-usd-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/rates-bonds/jp-morgan-cds-5-year-usd-historical-data</a></li>
+    <li><strong>[E37]</strong> Gotrade (Nivel 3) — JPM Technical Indicators (cierre 2026-12-18): <a href="https://www.heygotrade.com/en/us-stock/jpm/" target="_blank" rel="noopener noreferrer">https://www.heygotrade.com/en/us-stock/jpm/</a></li>
+    <li><strong>[E38]</strong> Macrotrends (Nivel 3) — JPM Stock Price History (ajustado 2025–2026): <a href="https://www.macrotrends.net/stocks/charts/JPM/jpmorgan-chase/stock-price-history" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/JPM/jpmorgan-chase/stock-price-history</a></li>
+    <li><strong>[E39]</strong> QuiverQuant (Nivel 3) — SPY Historical Prices (2025–2026 al 2026-12-18): <a href="https://www.quiverquant.com/stock/SPY/historical-prices/" target="_blank" rel="noopener noreferrer">https://www.quiverquant.com/stock/SPY/historical-prices/</a></li>
+    <li><strong>[E40]</strong> MarketBeat (Nivel 3) — JPM Short Interest (FINRA liq. 2026-11-30, pub. 2026-12-09): <a href="https://www.marketbeat.com/stocks/NYSE/JPM/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NYSE/JPM/short-interest/</a></li>
+    <li><strong>[E41]</strong> MarketChameleon (Nivel 3) — JPM Implied Volatility (cierre 2026-12-18): <a href="https://marketchameleon.com/Overview/JPM/IV/" target="_blank" rel="noopener noreferrer">https://marketchameleon.com/Overview/JPM/IV/</a></li>
+    <li><strong>[E42]</strong> Barchart (Nivel 3) — JPM Put/Call Ratios (al 2026-12-16): <a href="https://www.barchart.com/stocks/quotes/JPM/put-call-ratios" target="_blank" rel="noopener noreferrer">https://www.barchart.com/stocks/quotes/JPM/put-call-ratios</a></li>
+    <li><strong>[E43]</strong> Investing.com (Nivel 3) — US Dollar Index (DXY) Historical Data (al 2026-12-18): <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/indices/usdollar-historical-data</a></li>
+    <li><strong>[E44]</strong> Investing.com (Nivel 3) — WTI Crude Oil Futures Historical Data (al 2026-12-18): <a href="https://www.investing.com/commodities/crude-oil-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/commodities/crude-oil-historical-data</a></li>
+    <li><strong>[E45]</strong> StockAnalysis (Nivel 3) — SPY Historical Data (al 2026-12-18): <a href="https://stockanalysis.com/etf/spy/history/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/etf/spy/history/</a></li>
+    <li><strong>[E46]</strong> StockAnalysis (Nivel 3) — XLF Historical Data (al 2026-12-18): <a href="https://stockanalysis.com/etf/xlf/history/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/etf/xlf/history/</a></li>
+  </ul>
+</section>
+
+
+<section id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano listo para Sesión B Red Team)</h2>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — SESIÓN A (LISTO PARA SESIÓN B RED TEAM)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: JPMorgan Chase &amp; Co. | Ticker/Bolsa: JPM / NYSE
+- Pares comparables: Bank of America (BAC), Wells Fargo (WFC)
+- Corte: 2026-12-20 09:18 America/Mexico_City | Horizonte: 3-5 años | Moneda: USD
+- Perfil de riesgo: No proporcionado | Sin datos personales ni de portafolio
+- Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia conciliado
+- Precio: $304.23 USD (cierre oficial NYSE viernes 2026-12-18, 16:00:05 ET; corte domingo 2026-12-20)
+- Fuentes: StockAnalysis / S&amp;P Global Market Intelligence [E1] y Google Finance (divergencia 0.00%)
+
+## 3. Registro de Evidencia [E#]
+- 46 fuentes primarias y de mercado abiertas en esta sesión ([E1]–[E46]), todas con fecha de publicación/observación en o antes del 2026-12-20. Listado completo con URLs en la sección «Fuentes».
+
+## 4. Valoración multimétodo, valor central, MoS y precio techo
+- Vía SBC: Vía (b) acciones totalmente diluidas (2,660.0M cierre 3T26; 2,683.0M prom. 3T26). Puente EV/EBITDA: [NO APLICABLE] por sector bancario.
+- Ke = 9.62% (Rf UST 10Y 4.98% [E27] + Beta 1.03 [E25] x ERP 4.50% [ESTIMACIÓN]). Kd marginal Nivel 1 = 5.43% pre-tax [E35] (4.27% post-tax con t=21.4%).
+- Método 1 (P/TBV-ROTCE sobre TBVPS $112.64): $250.31 – $305.46 (medio $277.89)
+- Método 2 (P/E Forward 11.0x–13.0x sobre EPS FY27E $25.62): $281.82 – $333.06 (medio $307.44)
+- Método 3 (Excess Return / Equity DCF bancario 5A+Terminal): $260.45 – $307.95 (medio $284.20)
+- Intersección completa (3/3 métodos): $281.82 – $305.46
+- Valor justo central: $293.64 | Reverse P/TBV-ROTCE implícito a $304.23: 20.02%
+- MoS actual: ($293.64 - $304.23) / $293.64 = -3.61%
+- MoS exigido: 15% (A Excelente &gt;=80, cobertura oficial 100% &gt;=80%, 0 banderas rojas confirmadas de severidad alta)
+- Precio techo: $293.64 x (1 - 0.15) = $249.59
+
+## 5. Dictámenes A / B / C (con cobertura y confianza)
+- Dictamen A (Calidad): Excelente (84.5/100: Moat 31.0/35, Crecimiento 31.5/40, Salud bancaria 22.0/25) | Cobertura oficial: 100% (10/10 subcriterios; 100/100 puntos) | Confianza: Alta
+- Dictamen B (Valoración): Neutral (MoS -3.61%) | Cobertura: 100% (3/3 métodos) | Confianza: Media
+- Dictamen C (Técnico): Deteriorado (precio $304.23 &lt; SMA50 $326.51 y &lt; SMA200 $325.71; ruptura soporte $301 el 2026-12-14/15 con vol 13.99M-14.32M [E1]; FR vs SPY -11.00 pp YTD) | Cobertura: 90% (9/10 indicadores) | Confianza: Alta
+
+## 6. Señal operativa única
+- Señal: SOBRE TECHO (precedencia: no BLOQUEO, no DESCARTAR, precio $304.23 &gt; techo $249.59; prevalece sobre ESPERAR)
+
+## 7. Supuestos frágiles y Checklist final Sesión A (conteo verificado)
+- Supuestos frágiles: (1) UST 10Y en 4.98% / Ke 9.62%; (2) ROTCE sostenible 17.5%-19.5%; (3) EPS consenso FY27E $25.62; (4) notas 10-Q 3T26 truncadas (litigios Nota 24, vencimientos &lt;24M).
+- Conteo epistémico programático (Fases 1–8): 137 etiquetas epistémicas emitidas (93 [HECHO], 28 [CÁLCULO], 6 [ESTIMACIÓN], 10 [HIPÓTESIS]); 227 referencias trazables [E#] a 46 URLs abiertas en esta sesión; 8 huecos declarados explícitamente como [NO DISPONIBLE]/[NO VERIFICABLE] en tabla consolidada.
+- Verificación de integridad: (1) 100% de afirmaciones materiales etiquetadas; (2) 100% de cifras verificables/derivadas trazables a [E#] abiertos; (3) dictámenes y señal sin contradicción; (4) cero datos inventados; (5) todos los huecos declarados.
+
+RESUMEN_JPM: A=Excelente (84.5/100) | B=Neutral (MoS -3.61%) | C=Deteriorado | Señal=SOBRE TECHO | Valor central=$293.64 | MoS=-3.61% | Precio techo=$249.59</pre>
+</section>
+
+<div class="disclaimer">Análisis informativo, no asesoría financiera personalizada.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Team v2.0 — Taiwan Semiconductor Manufacturing (NYSE: TSM)</title>
+<style>
+/* Utilitarian · Finance / Institutional Red Team Audit · Answer-first editorial cover · RT-0→RT-5 + Evidence + Audit Block · System editorial serif/sans/mono (zero external requests) · Light financial palette (navy #0F2342 / ink #111827 / steel #4B5563 / discreet gold #7A5C18) · 0px radius · Verdict band · Dual-bar & range inline SVGs */
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F9;
+  --ink: #111827;
+  --ink2: #27303F;
+  --mute: #4B5563;
+  --hair: #D1D8E0;
+  --accent: #0F2342;
+  --accent-text: #0F2342;
+  --accent-2: #B08D3B;
+  --accent-2-text: #7A5C18;
+  --red-text: #8A1C1C;
+  --red-bg: #FDECEC;
+  --amber-text: #6E4706;
+  --amber-bg: #FEF5E7;
+  --green-text: #135634;
+  --green-bg: #EAF7F0;
+  --pad-x: clamp(24px, 8vw, 96px);
+  --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 52px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.62;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+header.cover, section, footer.doc-footer {
+  grid-column: 1 / -1;
+}
+header.cover {
+  border-top: 4px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 32px;
+  margin-bottom: 36px;
+}
+.meta-line {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0 0 12px;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin: 0 0 14px;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 18px;
+  line-height: 1.52;
+  color: var(--ink2);
+  max-width: 72ch;
+  margin: 0 0 24px;
+}
+.verdict-band {
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 24px var(--pad-x);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+.kpi-cell {
+  border-left: 2px solid var(--accent-2);
+  padding-left: 14px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: var(--mute);
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.kpi-val {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 4px;
+  white-space: nowrap;
+}
+.kpi-sub {
+  font-size: 13px;
+  color: var(--ink2);
+  margin: 0;
+}
+.sec {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+.sec:first-of-type {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.22;
+  color: var(--accent);
+  margin: 0 0 14px;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+h3 {
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 26px 0 10px;
+  font-weight: 700;
+}
+p {
+  margin: 0 0 14px;
+  max-width: 74ch;
+  color: var(--ink2);
+}
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 18px 0;
+}
+.split-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 18px 0;
+}
+.col-rule {
+  border-top: 2px solid var(--accent);
+  padding-top: 12px;
+}
+.col-rule-gold {
+  border-top: 2px solid var(--accent-2);
+  padding-top: 12px;
+}
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  max-width: 74ch;
+  color: var(--ink2);
+}
+li { margin-bottom: 8px; }
+strong { color: var(--ink); }
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--accent-2-text); }
+.tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.cite {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.pill-red { background: var(--red-bg); color: var(--red-text); border-left: 3px solid var(--red-text); }
+.pill-amber { background: var(--amber-bg); color: var(--amber-text); border-left: 3px solid var(--amber-text); }
+.pill-green { background: var(--green-bg); color: var(--green-text); border-left: 3px solid var(--green-text); }
+.pill-navy { background: var(--band); color: var(--accent); border-left: 3px solid var(--accent); }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+thead th {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--accent);
+  border-top: 2px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding: 10px 10px;
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+td.num, th.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.eq-block {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  border-left: 3px solid var(--accent-2);
+  padding: 10px 16px;
+  margin: 14px 0 18px;
+  background: var(--band);
+  max-width: 76ch;
+}
+blockquote.pull {
+  margin: 26px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--accent);
+  max-width: 60ch;
+}
+figure {
+  margin: 26px 0 30px;
+  padding: 0;
+}
+.fig-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+svg { display: block; width: 100%; height: auto; }
+svg .bar-group { transition: opacity 0.15s ease; }
+svg:hover .bar-group { opacity: 0.55; }
+svg .bar-group:hover { opacity: 1; }
+pre.audit-md {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.52;
+  color: var(--ink);
+  background: var(--band);
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 20px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 14px 0 22px;
+}
+.resumen-rt {
+  border-top: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent-2);
+  padding: 20px 0;
+  margin: 28px 0;
+}
+footer.doc-footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 2px solid var(--accent);
+  font-size: 13px;
+  color: var(--mute);
+}
+@media screen and (max-width: 900px) {
+  .verdict-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-2, .split-3 { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-band, .split-2, .split-3 { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <p class="meta-line">Auditoría Red Team v2.0 independiente (Prompt Maestro v3.5) · Corte: 2026-12-20 America/Mexico_City (último cierre oficial NYSE: viernes 2026-12-18 16:00 EST) · Horizonte: 3–5 años · Moneda: USD · Nivel: HÍBRIDO · Sin datos personales</p>
+  <h1>TSMC se degrada de SOBRE TECHO a DESCARTAR tras ajustar prima ADR, tasas al 4.99% y calidad contable</h1>
+  <p class="deck">La auditoría adversarial sobre Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM) confirma un monopolio manufacturero excepcional, pero reduce el valor justo central de $314.02 a $283.87 (-9.60%) y empuja el Margen de Seguridad a -25.08%, activando el veto operativo de valoración (B = Evitar).</p>
+  <div class="verdict-band">
+    <div class="kpi-cell">
+      <p class="kpi-label">Señal operativa v2.0</p>
+      <p class="kpi-val"><span class="pill pill-red">DESCARTAR (VETO B)</span></p>
+      <p class="kpi-sub">Sesión A: SOBRE TECHO (degradada)</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Precio de referencia</p>
+      <p class="kpi-val">$355.06</p>
+      <p class="kpi-sub">NYSE 2026-12-18 16:00 EST (+10.59% prima ADR)</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Valor justo central v2.0</p>
+      <p class="kpi-val">$283.87</p>
+      <p class="kpi-sub">Rango $256.77–$310.96 (Sesión A: $314.02)</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Margen de Seguridad (MoS)</p>
+      <p class="kpi-val">-25.08%</p>
+      <p class="kpi-sub">Umbral Evitar: ≤ -25% (Sesión A: -13.07%)</p>
+    </div>
+    <div class="kpi-cell">
+      <p class="kpi-label">Precio techo v2.0 (MoS 15%)</p>
+      <p class="kpi-val">$241.29</p>
+      <p class="kpi-sub">Sesión A: $266.92 (-9.60%)</p>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="rt0">
+  <h2>RT-0 · Integridad, precio único y distorsión por cotización dual (ADR vs. TWSE)</h2>
+  <p><span class="tag">[HECHO]</span> El corte del informe cae en domingo 2026-12-20; el último cierre oficial de la bolsa principal para el <em>ADR</em> (American Depositary Receipt, certificado negociado en EE.UU. que representa 5 acciones ordinarias) de Taiwan Semiconductor Manufacturing (NYSE: TSM) fue el viernes 2026-12-18 a las 16:00 EST en <strong>$355.06 USD</strong> (-0.56% diario, volumen 13.19 millones de títulos) <span class="cite">[E1][E6]</span>. <span class="tag">[CÁLCULO]</span> Contra el precio de referencia reportado en Sesión A ($355.06), la divergencia es <strong>0.00%</strong> (<code>($355.06 − $355.06) / $355.06</code> <span class="cite">[E1]</span>), por lo que <strong>no se activa BLOQUEO por precio</strong>.</p>
+
+  <p><span class="tag">[HECHO]</span> Sin embargo, la auditoría detecta una distorsión estructural de valoración omitida en el resumen de Sesión A: en la Bolsa de Taipéi (TWSE: 2330), la acción ordinaria cerró el viernes 2026-12-18 a las 13:30 +08:00 en <strong>NT$2,125</strong> (+1.67%), con tipo de cambio spot <strong>USD/TWD = 33.0935</strong> al 2026-12-18 23:58 UTC <span class="cite">[E1]</span>. <span class="tag">[CÁLCULO]</span> La paridad ordinaria por ADR es <code>5 × NT$2,125 ÷ 33.0935 = $321.06 USD</code> <span class="cite">[E1]</span>, lo que implica que el ADR en NYSE cotiza con una <strong>prima de +10.59%</strong> sobre la acción subyacente en Taiwán (<code>($355.06 ÷ $321.06) − 1</code> <span class="cite">[E1]</span>).</p>
+
+  <p><span class="tag">[CÁLCULO]</span> Sobre 25,932.365 millones de acciones ordinarias emitidas al 30-sep-2026 (equivalentes a 5,186.473 millones de ADRs) <span class="cite">[E4]</span>, la capitalización de mercado implícita del ADR es <strong>$1,841.51B USD</strong> (<code>5,186.473M × $355.06</code> <span class="cite">[E1][E4]</span>), frente a <strong>$1,665.17B USD</strong> en bolsa local (<code>25,932.365M × NT$2,125 ÷ 33.0935</code> <span class="cite">[E1][E4]</span>) y $1,660B reportados por agregadores como StockAnalysis <span class="cite">[E5]</span>. <span class="tag">[HIPÓTESIS]</span> Mezclar el Enterprise Value de plataformas basadas en acciones ordinarias ($1,580B, EV/EBITDA 13.96x <span class="cite">[E5]</span>) para justificar la compra del ADR a $355.06 subestima el valor empresa pagado por el inversor en Nueva York en <strong>$176.34B (+10.59%)</strong>.</p>
+
+  <p><span class="tag">[HECHO]</span> <strong>Estado RT-0:</strong> <span class="pill pill-green">APROBADO CON OBSERVACIÓN (SIN BLOQUEO)</span>. La ausencia del texto íntegro, Bloque de Auditoría y URLs de Sesión A en el insumo recibido se registra como <code>[NO VERIFICABLE]</code> conforme a la regla v3.5 y reduce la confianza comparativa, pero no constituye evidencia verificable de fabricación ni activa BLOQUEO. <strong>Límite temporal declarado:</strong> la búsqueda web no garantiza filtrado absoluto por fecha; toda fuente sin fecha verificable fue excluida del Registro de Evidencia <span class="cite">[E1]–[E16]</span>.</p>
+</section>
+
+<section class="sec" id="rt1">
+  <h2>RT-1 · Auditoría epistémica y matriz de hallazgos (Superconjunto v1.0)</h2>
+  <p><span class="tag">[HECHO]</span> Al recibirse únicamente los dictámenes y métricas de cierre de Sesión A (sin su cuerpo completo ni su Bloque de Auditoría), la trazabilidad epistémica original de Sesión A resulta <strong>[NO VERIFICABLE]</strong>. <span class="tag">[HIPÓTESIS]</span> Esta auditoría separa estrictamente los hallazgos críticos sobre los resultados de Sesión A (tabla siguiente) de la recalificación independiente ejecutada en RT-3 y RT-5.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Afirmación original (Sesión A)</th>
+          <th>Problema detectado en auditoría</th>
+          <th>Severidad</th>
+          <th>Corrección propuesta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Valor justo central $314.02 y MoS -13.07% sobre ADR $355.06</td>
+          <td><span class="tag">[CÁLCULO]</span> Omite el efecto combinado de la prima ADR (+10.59%, +$176.34B en Market Cap <span class="cite">[E1][E4]</span>), tasa libre de riesgo UST 10Y en 4.99% <span class="cite">[E7]</span>, prima geopolítica Taiwán y ajuste de utilidad no recurrente VIS (-$0.38/ADR <span class="cite">[E4]</span>).</td>
+          <td><span class="pill pill-red">ALTA</span></td>
+          <td>Recalcular en base ADR consistente bajo IFRS 16 vía (i) con WACC 12.06% y EBITDA TTM verificado ($112.97B <span class="cite">[E5]</span>) → central $283.87, MoS -25.08%.</td>
+        </tr>
+        <tr>
+          <td>Dictamen B = Poco atractiva y señal SOBRE TECHO</td>
+          <td><span class="tag">[CÁLCULO]</span> Al corregir el valor central a $283.87, el MoS cae a -25.08% (≤ -25.0%), cruzando el umbral excluyente de <strong>Evitar</strong> según el Anexo v3.5.</td>
+          <td><span class="pill pill-red">ALTA</span></td>
+          <td>Degradar Dictamen B a <strong>Evitar</strong> y degradar la señal operativa de SOBRE TECHO a <strong>DESCARTAR</strong> (veto B).</td>
+        </tr>
+        <tr>
+          <td>Dictamen A = Excelente 91.5/100</td>
+          <td><span class="tag">[HECHO]</span> Subpondera la concentración extrema: EE.UU. representa 78.9% de ingresos 3Q26, los 10 mayores clientes concentran 87% de cuentas por cobrar y HPC es 67.9% <span class="cite">[E4]</span>; además la conversión FCF/Utilidad Neta en 9M26 cayó a 54.4% por CapEx de $60B–$64B y nueva fab de $22.6B en Texas <span class="cite">[E4][E6]</span>.</td>
+          <td><span class="pill pill-amber">MEDIA</span></td>
+          <td>Ajustar Bull's Eye a <strong>87.5/100</strong> (se mantiene en rango <em>Excelente ≥ 80</em>, pero con penalización explícita en Concentración 4.0/10 y Conversión FCF 3.5/5).</td>
+        </tr>
+        <tr>
+          <td>Precio techo $266.92 (MoS exigido 15%)</td>
+          <td><span class="tag">[CÁLCULO]</span> Arrastra la sobreestimación del valor central ($314.02 × 0.85 = $266.92), exponiendo a pagar 10.6% por encima del techo recalificado.</td>
+          <td><span class="pill pill-amber">MEDIA</span></td>
+          <td>Reducir Precio techo v2.0 a <strong>$241.29</strong> (<code>$283.87 × 0.85</code>), conservando rama 15% por ausencia de bandera roja contable alta y cobertura A = 100%.</td>
+        </tr>
+        <tr>
+          <td>Dictamen C = Deteriorado</td>
+          <td><span class="tag">[HECHO]</span> Verificado y confirmado: cierre $355.06 &lt; SMA 50 ($383.40) &lt; SMA 200 ($401.85), MACD -12.24, tras rupturas bajistas con volumen masivo el 5-nov (-10.78%, 43.0M) y 20-nov (-9.48%, 37.3M) <span class="cite">[E6][E8]</span>.</td>
+          <td><span class="pill pill-green">BAJA</span></td>
+          <td>Mantener Dictamen C = <strong>Deteriorado</strong> con cobertura 100% y confianza Alta.</td>
+        </tr>
+        <tr>
+          <td>Trazabilidad de fuentes y Bloque de Auditoría de Sesión A</td>
+          <td><span class="tag">[HECHO]</span> No adjuntos en la entrada; imposible verificar si Sesión A abrió URLs primarias o si mezcló TTM vs. FY.</td>
+          <td><span class="pill pill-amber">MEDIA</span></td>
+          <td>Declarar <code>[NO VERIFICABLE]</code> sin activar BLOQUEO y reconstruir 100% de la evidencia desde cero con 16 fuentes abiertas <span class="cite">[E1]–[E16]</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="rt2">
+  <h2>RT-2 · Auditoría contable forense, puente EV (IFRS 16) y calidad de utilidades</h2>
+  <p><span class="tag">[HECHO]</span> TSMC reporta bajo <strong>Taiwan-IFRS (TIFRS)</strong>, revisado por Deloitte &amp; Touche al 30-sep-2026 <span class="cite">[E4]</span>. Bajo <strong>IFRS 16</strong> (norma que capitaliza todos los arrendamientos en el balance), el <em>EBITDA</em> reportado ya excluye el gasto por renta; conforme a la regla v3.5, se aplica exclusivamente la <strong>Vía (i)</strong>: se incluyen 100% de los pasivos por arrendamiento en el <em>Enterprise Value</em> (EV, valor total de la empresa incluyendo deuda y restando caja) y no se suma nada al EBITDA.</p>
+
+  <div class="eq-block">
+    <strong>Puente EV consistente con base ADR (al 30-sep-2026, tipo de cambio 33.0935 NT$/USD) [CÁLCULO] [E1][E4]:</strong><br>
+    Market Cap ADR ($1,841.51B) + Deuda financiera depurada ($31.17B) + Pasivos por arrendamiento IFRS 16 ($1.15B) + Preferentes ($0.00B) + Interés no controlador NCI ($1.37B) − Efectivo e inversiones de corto plazo ($121.38B) = <strong>EV ADR = $1,753.82B</strong><br>
+    → EV / EBITDA TTM ($112.97B <span class="cite">[E5]</span>) = <strong>15.52x</strong> (frente a 13.96x en base ordinaria de StockAnalysis <span class="cite">[E5]</span>).<br>
+    → Caja Neta (incl. arrendamientos) = <strong>+$89.06B</strong> (+$17.17/ADR); Ajuste neto de Equity (Caja − Deuda − Arrendamientos − NCI) = <strong>+$87.69B</strong> (+$16.91/ADR diluido).
+  </div>
+
+  <div class="split-2">
+    <div class="col-rule">
+      <h3>Calidad de utilidades (Earnings Quality) y no recurrentes</h3>
+      <ul>
+        <li><strong>Ganancia no recurrente VIS:</strong> <span class="tag">[HECHO]</span> En 2Q26 TSMC vendió 152 millones de acciones de Vanguard International Semiconductor (bajando participación de 28% a 19%) y registró una ganancia no operativa de <strong>NT$63,202M (~$1.98B)</strong> —incluyendo NT$56.40B de remedición a valor razonable sin entrada de efectivo— dentro de la utilidad neta de 9M26 <span class="cite">[E4]</span>. <span class="tag">[CÁLCULO]</span> Equivale a <strong>$0.38/ADR</strong> no recurrentes (<code>$1,982.5M ÷ 5,186.39M ADRs</code> <span class="cite">[E4]</span>).</li>
+        <li><strong>Subsidios y seguros:</strong> <span class="tag">[HECHO]</span> Recibió <strong>NT$167.59B (~$5.26B)</strong> en subsidios gubernamentales en 9M26 (crédito fiscal de inversión en Arizona elevado de 25% a 35% desde ene-2026) y NT$4.3B netos por seguro sísmico en 2Q26 <span class="cite">[E4]</span>.</li>
+        <li><strong>Devengos vs. flujo operativo y capitalización:</strong> <span class="tag">[CÁLCULO]</span> En 9M26 el flujo operativo (NT$2,402.12B) superó la utilidad neta (NT$2,042.92B) con razón <strong>OCF/NI = 1.18x</strong>, pero el FCF (NT$1,112.15B tras CapEx de NT$1,289.97B) representó solo <strong>54.4%</strong> de la utilidad neta <span class="cite">[E4]</span>. <span class="tag">[HECHO]</span> Intereses capitalizados en PP&amp;E: NT$7,510M (tasa 1.44%–3.34%) frente a NT$8,962M llevados a gasto financiero <span class="cite">[E4]</span>.</li>
+      </ul>
+    </div>
+    <div class="col-rule-gold">
+      <h3>Dilución, SBC, capital de trabajo y fuera de balance</h3>
+      <ul>
+        <li><strong>SBC y dilución prácticamente nulos:</strong> <span class="tag">[HECHO]</span> La compensación basada en acciones (<em>SBC</em>) liquidada en capital en 9M26 fue apenas NT$340.3M (~$10.6M, &lt;0.03% del OCF) y la dilución ponderada fue 0.005% (25,931.95M acciones diluidas vs. 25,930.73M básicas) <span class="cite">[E4]</span>. Se declara vía única de conteo diluido (5,186.39M ADRs) sin ajuste material a FCF ni doble conteo.</li>
+        <li><strong>Aceleración de cuentas por cobrar e inventarios:</strong> <span class="tag">[HECHO]</span> Cuentas por cobrar netas subieron +70.3% desde dic-2025 a NT$475.31B (top 10 clientes = <strong>87%</strong> del saldo vs. 84% al cierre 2025) e inventarios +48.5% a NT$427.75B (NT$322.04B en producto en proceso) <span class="cite">[E4]</span>. Los anticipos de clientes por reserva de capacidad casi se duplicaron a NT$359.48B <span class="cite">[E4]</span>.</li>
+        <li><strong>Vencimientos y fuera de balance:</strong> <span class="tag">[HECHO]</span> Deuda financiera &lt;1 año (NT$213.20B) está cubierta 17x por efectivo (NT$3,621.89B): <strong>sin bandera roja de refinanciamiento</strong> <span class="cite">[E4]</span>. Nota 33 revela acuerdo ITRI (derecho del gobierno de Taiwán hasta 35% de capacidad si no perjudica clientes, nunca invocado), compromiso mínimo 28% en SSMC, garantías por NT$510.64B (nov-2026) <span class="cite">[E3]</span> y terminación del litigio de patentes Marlin en ago-2026 <span class="cite">[E4]</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE / NO VERIFICABLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dato faltante o no verificable</th>
+          <th>Motivo de ausencia</th>
+          <th>Impacto en cobertura / confianza</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cuerpo completo, Bloque de Auditoría y URLs de Sesión A</td>
+          <td>No incluidos en el prompt de entrada (solo se proveyeron dictámenes y cifras clave).</td>
+          <td>Baja confianza comparativa en RT-1; no activa BLOQUEO ni reduce cobertura de los dictámenes recalculados en RT-5.</td>
+        </tr>
+        <tr>
+          <td>YTM de mercado secundario y G-spreads de bonos TSMC Arizona</td>
+          <td>El portal consultado (<code>bondterminal.com</code>) bloqueó acceso directo al navegador.</td>
+          <td><code>Kd</code> pre-tax (5.59%) se modela como <code>[ESTIMACIÓN]</code> (UST 10Y + 60 bps); efecto mínimo en WACC (&lt;2 bps) porque deuda = 1.73% del capital.</td>
+        </tr>
+        <tr>
+          <td>Transacciones de insiders (compras/ventas de directivos)</td>
+          <td>TSMC es emisor extranjero privado (6-K/20-F), exento de Form 4 SEC; sin fuente primaria TWSE abierta.</td>
+          <td>Evidencia contraria de insiders marcada <code>[NO DISPONIBLE]</code>; no afecta valoración ni Bull's Eye.</td>
+        </tr>
+        <tr>
+          <td>Montos anuales de compromisos de compra de equipo/energía</td>
+          <td>La Nota 33 del 3Q26 6-K <span class="cite">[E4]</span> menciona contratos sin cuantificar montos (reportados en 20-F anual).</td>
+          <td>Limitación cualitativa en RT-2; cubierta parcialmente vía supuesto de CapEx sostenido ($62B–$68B/año) en DCF.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="rt3">
+  <h2>RT-3 · Recálculo multimétodo, WACC con tasa al 4.99% y 5 supuestos vulnerables</h2>
+  <p><span class="tag">[HECHO]</span> El rendimiento del bono del Tesoro de EE.UU. a 10 años (<em>Rf</em>, tasa libre de riesgo) escaló a <strong>4.99%</strong> al 2026-12-17 según FRED (DGS10) <span class="cite">[E7]</span>, y la beta a 5 años de TSM es <strong>1.24</strong> <span class="cite">[E5]</span>. <span class="tag">[ESTIMACIÓN]</span> Aplicando una prima de riesgo de capital maduro (<em>ERP</em>) de 5.00% más una prima geopolítica específica de Taiwán (<em>CRP</em>) de 1.00% base (rango 0.00%–1.75%), el costo de capital propio (<em>Ke</em>) es <strong>12.19%</strong>. Con costo de deuda pre-impuestos estimado de 5.59% (4.99% + 60 bps) y tasa efectiva fiscal de 17.21% <span class="cite">[E5]</span> (escudo fiscal aplicado una sola vez: <code>Kd·(1−t) = 4.63%</code>), el <strong>WACC base resulta 12.06%</strong> (pesos de mercado: 98.27% capital, 1.73% deuda + arrendamientos; rango WACC 11.08%–12.80%) <span class="cite">[CÁLCULO]</span> <span class="cite">[E1][E4][E5][E7]</span>.</p>
+
+  <div class="split-3">
+    <div class="col-rule">
+      <h3>Método 1 · DCF 5 años + Valor Terminal</h3>
+      <p><span class="tag">[ESTIMACIÓN]</span> Proyección de flujo de caja libre (<em>FCF</em>) 2027–2031 desde ~$46B en FY26E (TTM $44.71B <span class="cite">[E5]</span>), reflejando crecimiento IA pero CapEx elevado ($62B–$68B/año por Arizona y fab de $22.6B en Texas <span class="cite">[E6]</span>) y arrastre de margen bruto exterior de 3%–4% <span class="cite">[E12]</span>. Caso base ($74B→$120B, WACC 12.06%, <em>g</em> = 3.5%): <strong>$241.15/ADR</strong>. <span class="tag">[CÁLCULO]</span> Rango conservador–optimista: <strong>$160.63 – $344.04</strong>. Sensibilidad al bono US 10Y (±100 bps): <strong>$216.69</strong> (5.99%) a <strong>$272.12</strong> (3.99%).</p>
+    </div>
+    <div class="col-rule">
+      <h3>Método 2 · EV/EBITDA Normalizado (IFRS 16)</h3>
+      <p><span class="tag">[HECHO]</span> En los últimos 10 años, TSM cotizó entre 6.45x y 20.19x EV/EBITDA, con <strong>mediana histórica de 10.75x</strong> (2023: 10.60x; 2024: 15.23x; 2025: 17.24x) <span class="cite">[E9]</span>. <span class="tag">[CÁLCULO]</span> Aplicando <strong>10.75x–13.50x</strong> (descuento frente al pico 2024–25 por tasas al 4.99% y riesgo geopolítico) sobre el EBITDA TTM verificado de <strong>$112.97B</strong> <span class="cite">[E5]</span> y sumando el ajuste neto de caja (+$87.69B <span class="cite">[E4]</span>) dividido entre 5,186.39M ADRs diluidos: <strong>$251.06 – $310.96</strong> (punto medio $281.01).</p>
+    </div>
+    <div class="col-rule">
+      <h3>Método 3 · P/E Normalizado (EPS limpio)</h3>
+      <p><span class="tag">[HECHO]</span> El P/E histórico de 10 años promedia 22.95x (mediana 22.10x, rango 11.94x–35.62x) <span class="cite">[E10]</span> y el consenso proyecta EPS FY26E de <strong>$17.50</strong> y FY27E de $23.40 <span class="cite">[E13]</span>. <span class="tag">[CÁLCULO]</span> Depurando la ganancia no recurrente VIS (-$0.38/ADR <span class="cite">[E4]</span>), el EPS limpio FY26E es <strong>$17.12</strong>. Aplicando <strong>15.0x–19.0x</strong> (acorde a ciclo pico y tasas altas): <strong>$256.77 – $325.24</strong> (punto medio $291.00).</p>
+    </div>
+  </div>
+
+  <div class="eq-block">
+    <strong>Regla de combinación (intersección completa de los 3 métodos) [CÁLCULO] [E1][E4][E5][E7][E9][E10][E13]:</strong><br>
+    Intersección = [máx($160.63, $251.06, $256.77) ; mín($344.04, $310.96, $325.24)] = <strong>$256.77 – $310.96</strong><br>
+    Valor justo central v2.0 = ($256.77 + $310.96) ÷ 2 = <strong>$283.87</strong> | MoS = ($283.87 − $355.06) ÷ $283.87 = <strong>-25.08%</strong> (≤ -25% ⇒ <strong>Evitar</strong>)<br>
+    <strong>Reverse DCF (expectativas implícitas, no es rango):</strong> A $355.06 (EV $1,753.8B) con WACC 12.06% y <em>g</em> = 3.5%, el mercado descuenta un crecimiento compuesto de FCF de <strong>33.9% anual durante 5 años</strong> (alcanzando $198B de FCF en 2031).<br>
+    <em>Nota de sensibilidad transparente:</em> Si en Método 2 se sustituyera EBITDA TTM verificado ($112.97B) por EBITDA FY26E estimado ($125B), la intersección subiría a $276.00–$325.24 (central $300.62, MoS -18.11% ⇒ Poco atractiva / SOBRE TECHO). La disciplina Red Team exige anclar el múltiplo al EBITDA reportado verificado.
+  </div>
+
+  <figure>
+    <p class="fig-title">La intersección multimétodo fija el valor justo en $283.87, dejando al ADR 25.1% sobrevalorado</p>
+    <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="Rangos de valoración por método frente al precio actual de TSM">
+      <line x1="190" y1="35" x2="190" y2="325" stroke="#D1D8E0" stroke-width="1"/>
+      <line x1="290" y1="35" x2="290" y2="325" stroke="#D1D8E0" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="390" y1="35" x2="390" y2="325" stroke="#D1D8E0" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="490" y1="35" x2="490" y2="325" stroke="#D1D8E0" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="590" y1="35" x2="590" y2="325" stroke="#D1D8E0" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- Scale: $100 = x190, $400 = x640 -> 1.5 px per dollar; x = 190 + (val - 100) * 1.5 -->
+      <!-- Vertical Reference: Precio Techo v2.0 $241.29 -> x = 190 + 141.29*1.5 = 401.9 -->
+      <line x1="402" y1="28" x2="402" y2="328" stroke="#135634" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="402" y="20" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#135634">Techo $241.29</text>
+      <!-- Vertical Reference: Sesión A Central $314.02 -> x = 190 + 214.02*1.5 = 511.0 -->
+      <line x1="511" y1="28" x2="511" y2="328" stroke="#7A5C18" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="511" y="20" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#7A5C18">Sesión A $314</text>
+      <!-- Vertical Reference: Precio ADR $355.06 -> x = 190 + 255.06*1.5 = 572.6 -->
+      <line x1="573" y1="28" x2="573" y2="328" stroke="#8A1C1C" stroke-width="2.2"/>
+      <text x="580" y="20" text-anchor="start" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#8A1C1C">ADR $355.06</text>
+
+      <!-- Row 1: M1 DCF $160.63 (280.9) - $344.04 (556.1), Base $241.15 (401.7) -->
+      <g class="bar-group">
+        <title>M1 DCF 5A + TV: $160.63 – $344.04 (Base $241.15)</title>
+        <text x="178" y="82" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#111827">M1 · DCF 5A + TV</text>
+        <rect x="281" y="65" width="275" height="24" fill="#94A3B8" opacity="0.55"/>
+        <circle cx="402" cy="77" r="5" fill="#0F2342"/>
+        <text x="275" y="82" text-anchor="end" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">$161</text>
+        <text x="562" y="82" text-anchor="start" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">$344</text>
+      </g>
+
+      <!-- Row 2: M2 EV/EBITDA TTM $251.06 (416.6) - $310.96 (506.4) -->
+      <g class="bar-group">
+        <title>M2 EV/EBITDA TTM (10.75x–13.5x): $251.06 – $310.96 (Medio $281.01)</title>
+        <text x="178" y="142" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#111827">M2 · EV/EBITDA TTM</text>
+        <rect x="417" y="125" width="89" height="24" fill="#64748B" opacity="0.65"/>
+        <circle cx="462" cy="137" r="5" fill="#0F2342"/>
+        <text x="410" y="142" text-anchor="end" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">$251</text>
+        <text x="513" y="142" text-anchor="start" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">$311</text>
+      </g>
+
+      <!-- Row 3: M3 P/E Clean $256.77 (425.2) - $325.24 (527.9) -->
+      <g class="bar-group">
+        <title>M3 P/E Clean FY26E (15x–19x): $256.77 – $325.24 (Medio $291.00)</title>
+        <text x="178" y="202" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="14" font-weight="600" fill="#111827">M3 · P/E Limpio FY26E</text>
+        <rect x="425" y="185" width="103" height="24" fill="#64748B" opacity="0.65"/>
+        <circle cx="477" cy="197" r="5" fill="#0F2342"/>
+        <text x="418" y="202" text-anchor="end" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">$257</text>
+        <text x="534" y="202" text-anchor="start" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">$325</text>
+      </g>
+
+      <!-- Row 4: Intersección v2.0 $256.77 (425.2) - $310.96 (506.4), Central $283.87 (465.8) -->
+      <g class="bar-group">
+        <title>Intersección Red Team v2.0: $256.77 – $310.96 | Central $283.87</title>
+        <text x="178" y="268" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F2342">Intersección v2.0</text>
+        <rect x="425" y="249" width="81" height="28" fill="#0F2342"/>
+        <circle cx="466" cy="263" r="6" fill="#FFFFFF" stroke="#B08D3B" stroke-width="2.5"/>
+        <text x="466" y="296" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700" fill="#0F2342">Central $283.87 (-25.1% MoS)</text>
+      </g>
+
+      <!-- X Axis -->
+      <line x1="190" y1="325" x2="640" y2="325" stroke="#111827" stroke-width="1.2"/>
+      <text x="190" y="346" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13" fill="#4B5563">$100</text>
+      <text x="340" y="346" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13" fill="#4B5563">$200</text>
+      <text x="490" y="346" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13" fill="#4B5563">$300</text>
+      <text x="640" y="346" text-anchor="middle" font-family="SFMono-Regular,Menlo,monospace" font-size="13" fill="#4B5563">$400</text>
+      <text x="415" y="374" text-anchor="middle" font-family="-apple-system,Arial,sans-serif" font-size="13" fill="#4B5563">Valor intrínseco por ADR (USD)</text>
+    </svg>
+    <figcaption>Unidades: USD por ADR diluido (5,186.39M ADRs). Puntos marcan el valor base o punto medio de cada método. Fuentes: SEC 6-K [E4], StockAnalysis [E5], FRED [E7], GuruFocus [E9], FullRatio [E10], Nasdaq [E13].</figcaption>
+  </figure>
+
+  <h3>Los 5 supuestos más vulnerables y su efecto en el rango justo</h3>
+  <ol>
+    <li><strong>Prima geopolítica y paridad del ADR (+10.59%):</strong> <span class="tag">[CÁLCULO]</span> Si la prima del ADR sobre TWSE:2330 se comprime a 0%, el precio cae inmediatamente hacia $321.06 (-9.6%) sin cambio alguno en fundamentales <span class="cite">[E1]</span>; elevar la prima de riesgo Taiwán de 1.0% a 2.0% recorta el DCF base en ~$24/ADR.</li>
+    <li><strong>Rendimiento del Tesoro EE.UU. 10Y (4.99%):</strong> <span class="tag">[CÁLCULO]</span> Cada +100 bps en el bono US 10Y (de 4.99% a 5.99%) reduce el DCF base de $241.15 a $216.69 (-10.1%), mientras una caída a 3.99% lo eleva a $272.12 (+12.8%) <span class="cite">[E7]</span>.</li>
+    <li><strong>Dilución de margen bruto por fabs en el exterior (3%–4%):</strong> <span class="tag">[HECHO]</span> La propia gerencia prevé que el arranque de plantas en EE.UU. (Arizona Fab 2 en 3Q27 y evaluación de Texas) reste 2% de margen bruto ahora y <strong>3%–4%</strong> a medida que escalen <span class="cite">[E12]</span>. <span class="tag">[CÁLCULO]</span> Sobre ventas anuales de ~$175B, -350 bps de margen equivalen a ~$6.1B menos de utilidad operativa anual (~$1.00/ADR o -$15 a -$19/ADR en múltiplo P/E).</li>
+    <li><strong>Persistencia del ciclo de CapEx de IA (HPC = 67.9% de ingresos):</strong> <span class="tag">[HECHO]</span> El segmento HPC representa 67.9% de ingresos 3Q26 y los 10 principales clientes suman 87% de cuentas por cobrar <span class="cite">[E4]</span>. Una pausa de inversión de hiperescaladores en 2027 desplazaría el FCF hacia el escenario conservador ($62B–$85B), hundiendo el DCF a ~$161/ADR <span class="cite">[CÁLCULO]</span>.</li>
+    <li><strong>Riesgo de aranceles y controles de exportación EE.UU.–China–Taiwán:</strong> <span class="tag">[HECHO]</span> Nuevas reglas estadounidenses imponen licencias por uso final en centros de datos vinculados a China, controles por destino en ASEAN/Brasil y presunciones más estrictas para <em>foundries</em> <span class="cite">[E14]</span>; el 18-dic post-cierre, declaraciones presidenciales confundiendo el origen de chips taiwaneses con China elevaron el riesgo regulatorio inmediato <span class="cite">[E12]</span>.</li>
+  </ol>
+</section>
+
+<section class="sec" id="contrarian">
+  <h2>Evidencia contraria: bonos, opciones, insiders y comparación con pares</h2>
+  <div class="split-2">
+    <div class="col-rule">
+      <h3>Opciones, derivados y sentimiento de mercado</h3>
+      <p><span class="tag">[HECHO]</span> Al cierre del 2026-12-18, las opciones de TSM muestran una volatilidad implícita a 30 días (<em>IV30</em>) de <strong>40.19%</strong> (IV Rank 27.3%) frente a una volatilidad histórica realizada de <strong>74.48%</strong>, tras un pico de IV de 66.08% durante el desplome del 20-nov <span class="cite">[E11]</span>. Aunque la razón <em>Put/Call</em> de volumen diario fue baja (0.58), la razón de interés abierto total es <strong>0.90</strong> y se dispara a <strong>1.95</strong> en el vencimiento de mar-2027 y a <strong>4.69</strong> en abr-2027 (122,210 contratos), señalando cobertura institucional agresiva ante riesgo de 1H 2027 <span class="cite">[E11]</span>. El <em>Max Pain</em> semanal ($345) y de ene-2027 ($350) se ubican por debajo del cierre de $355.06 <span class="cite">[E11]</span>. El interés corto es bajo (0.67% de acciones, 1.69 días para cubrir) <span class="cite">[E5]</span>.</p>
+      <h3>Bonos e insiders</h3>
+      <p><span class="tag">[HECHO]</span> <strong>Bonos:</strong> Los rendimientos secundarios en plataforma externa resultan <code>[NO VERIFICABLE]</code>; sin embargo, el balance primario SEC 6-K confirma $121.38B en efectivo e inversiones frente a $32.32B de deuda total con arrendamientos (caja neta +$89.06B) <span class="cite">[E4]</span>, descartando estrés crediticio. <strong>Insiders:</strong> <code>[NO DISPONIBLE]</code> por exención Form 4 de emisor extranjero privado.</p>
+    </div>
+    <div class="col-rule-gold">
+      <h3>Pares directos (UMC y GFS) — brecha de múltiplos y rentabilidad</h3>
+      <p><span class="tag">[HECHO]</span> Aunque United Microelectronics (UMC) y GlobalFoundries (GFS) operan en nodos maduros sin el monopolio sub-7nm de TSMC (79% de ventas de obleas y 8% en 2nm <span class="cite">[E2]</span>), ambos muestran cómo el mercado valora el riesgo de capital intensivo en semiconductores: UMC cotiza a <strong>8.14x EV/EBITDA</strong> y 13.72x Forward P/E (margen bruto 31.71%, ROIC 13.59%) <span class="cite">[E15]</span>, y GFS a <strong>10.33x EV/EBITDA</strong> y 17.04x Forward P/E (margen bruto 28.47%, ROIC 3.43%) <span class="cite">[E16]</span>. <span class="tag">[CÁLCULO]</span> En base ADR, TSM paga <strong>15.52x EV/EBITDA</strong> <span class="cite">[E1][E4][E5]</span> —una prima de +91% sobre UMC y +50% sobre GFS— justificada por su ROIC de 64.05% <span class="cite">[E5]</span>, pero vulnerable a compresión de múltiplos si los márgenes se normalizan.</p>
+      <p><span class="tag">[HECHO]</span> Incluso en el grupo ampliado de semiconductores en FullRatio (dic-2026), el P/E de TSM (23.4x) supera al de NVIDIA (14.7x), Qualcomm (13.1x) y Micron (11.4x) <span class="cite">[E10]</span>, desmontando la narrativa simplista de que TSM cotiza «barata» frente al ecosistema IA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rt4">
+  <h2>RT-4 · Steel-Man Bear Case y 3 gatillos cuantitativos de invalidación</h2>
+  <blockquote class="pull">«El riesgo bajista más sólido en TSM no es la pérdida de liderazgo tecnológico, sino comprar un pico cíclico de márgenes (66.4% bruto) con prima ADR (+10.6%), tasas al 4.99% y un muro de CapEx en EE.UU. que erosiona la rentabilidad marginal.»</blockquote>
+
+  <p><span class="tag">[HIPÓTESIS]</span> <strong>Tesis bajista estructural (Steel-Man):</strong> TSMC enfrenta una pinza de tres factores en 2027–2028: (1) <em>digestión de CapEx de IA</em> tras tres años de aceleración parabólica (+45.3% interanual ene–nov 2026 <span class="cite">[E3]</span>) en una base donde 10 clientes concentran 87% de las cuentas por cobrar <span class="cite">[E4]</span>; (2) <em>compresión estructural de margen bruto</em> de 300–400 bps conforme escalan Arizona Fab 2 y el potencial complejo de $22.6B en Texas <span class="cite">[E6][E12]</span>; y (3) <em>reprecio geopolítico y arancelario</em> acelerado por controles de exportación más estrictos <span class="cite">[E14]</span> y retórica presidencial que cuestiona el estatus de origen de Taiwán <span class="cite">[E12]</span>.</p>
+
+  <p><span class="tag">[CÁLCULO]</span> <strong>Impacto cuantificado en EPS y FCF:</strong> Si en 2027 los ingresos desaceleran al +12% (frente al consenso de +34% en EPS <span class="cite">[E13]</span>) y el margen bruto cede 350 bps hacia 62.5%, la utilidad neta caería ~18% frente al consenso de $23.40/ADR (hacia <strong>~$19.20/ADR</strong>) y el FCF se comprimiría hacia <strong>$60B–$65B</strong> bajo un CapEx rígido de $65B+. Aplicando el múltiplo P/E de fase bajista de 2022–2023 (12x–15x <span class="cite">[E10]</span>), el ADR corregiría al rango <strong>$230–$288</strong> (-19% a -35% desde $355.06).</p>
+
+  <h3>3 gatillos cuantitativos de invalidación (o activación bajista)</h3>
+  <ol>
+    <li><strong>Desaceleración mensual de ventas:</strong> Que el crecimiento interanual de ingresos mensuales en los reportes 6-K (próxima publicación: 8-ene-2027 <span class="cite">[E12]</span>) caiga por debajo de <strong>+20% YoY</strong> durante dos meses consecutivos (vs. +63.5% en nov-2026 <span class="cite">[E3]</span>).</li>
+    <li><strong>Quiebre de margen bruto:</strong> Que el margen bruto trimestral o la guía oficial perforen el piso de <strong>62.0%</strong> (vs. 66.4% en 3Q26 y guía 65%–67% en 4Q26 <span class="cite">[E2]</span>), confirmando erosión acelerada por plantas en el exterior.</li>
+    <li><strong>Expansión arancelaria o ruptura técnica de soporte:</strong> Imposición formal de aranceles estadounidenses ≥10% a semiconductores fabricados en Taiwán, o cierre semanal del ADR por debajo del mínimo reciente de <strong>$317.41</strong> (15-dic-2026 <span class="cite">[E6]</span>) con volumen superior a 25 millones de títulos.</li>
+  </ol>
+</section>
+
+<section class="sec" id="rt5">
+  <h2>RT-5 · Recalificación A/B/C, regla solo-degrada y tabla final obligatoria</h2>
+  <p><span class="tag">[CÁLCULO]</span> Conforme al protocolo v3.5, la recalificación utiliza únicamente evidencia verificada y respeta la regla <strong>solo-degrada</strong>. En <strong>Dictamen A (Bull's Eye 0–100)</strong>, la calificación baja de 91.5 a <strong>87.5/100</strong> (se mantiene <em>Excelente ≥ 80</em>, cobertura oficial 10/10 = 100%, confianza Alta) al penalizar la concentración geográfica/clientes (4.0/10) y la conversión de FCF comprimida por CapEx (3.5/5). En <strong>Dictamen B</strong>, el MoS recalculado de <strong>-25.08%</strong> cruza el umbral excluyente (≤ -25%) y degrada la valoración de <em>Poco atractiva</em> a <strong>Evitar</strong> (cobertura 100%, confianza Media-Alta). En <strong>Dictamen C</strong>, se ratifica <strong>Deteriorado</strong> ($355.06 &lt; SMA50 $383.40 &lt; SMA200 $401.85 <span class="cite">[E8]</span>, cobertura 100%, confianza Alta). Por precedencia única (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>), el veto de B = Evitar <strong>degrada la señal operativa de SOBRE TECHO a DESCARTAR</strong>.</p>
+
+  <figure>
+    <p class="fig-title">Concentración (4.0/10) y conversión FCF (3.5/5) rebajan Calidad A de 91.5 a 87.5/100</p>
+    <svg viewBox="0 0 700 415" width="100%" role="img" aria-label="Desglose de 10 subcriterios Bull's Eye para Dictamen A de TSM">
+      <!-- Left labels x=235, Bar start x=248, Max width = 340 (represents 100% of subcriterion weight) -->
+      <g class="bar-group"><title>Ventaja competitiva: 14.5 / 15.0 (96.7%)</title>
+        <text x="235" y="34" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Ventaja competitiva (Moat)</text>
+        <rect x="248" y="20" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="20" width="329" height="18" fill="#0F2342"/>
+        <text x="598" y="34" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">14.5 / 15</text>
+      </g>
+      <g class="bar-group"><title>Márgenes: 9.5 / 10.0 (95.0%)</title>
+        <text x="235" y="72" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Márgenes (GM 66.4%, OM 58.7%)</text>
+        <rect x="248" y="58" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="58" width="323" height="18" fill="#0F2342"/>
+        <text x="598" y="72" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">9.5 / 10</text>
+      </g>
+      <g class="bar-group"><title>Concentración (↓ mejor): 4.0 / 10.0 (40.0%) — Penalización principal</title>
+        <text x="235" y="110" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#8A1C1C">Concentración (↓ mejor)</text>
+        <rect x="248" y="96" width="340" height="18" fill="#FDECEC"/><rect x="248" y="96" width="136" height="18" fill="#8A1C1C"/>
+        <text x="598" y="110" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#8A1C1C">4.0 / 10</text>
+      </g>
+      <g class="bar-group"><title>Ingresos: 14.5 / 15.0 (96.7%)</title>
+        <text x="235" y="148" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Ingresos (+45.3% Ene–Nov)</text>
+        <rect x="248" y="134" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="134" width="329" height="18" fill="#0F2342"/>
+        <text x="598" y="148" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">14.5 / 15</text>
+      </g>
+      <g class="bar-group"><title>Sorpresas: 9.0 / 10.0 (90.0%)</title>
+        <text x="235" y="186" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Sorpresas (ajuste VIS)</text>
+        <rect x="248" y="172" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="172" width="306" height="18" fill="#0F2342"/>
+        <text x="598" y="186" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">9.0 / 10</text>
+      </g>
+      <g class="bar-group"><title>Guidance: 14.0 / 15.0 (93.3%)</title>
+        <text x="235" y="224" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Guidance 4Q26 ($52.3–$54.3B)</text>
+        <rect x="248" y="210" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="210" width="317" height="18" fill="#0F2342"/>
+        <text x="598" y="224" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">14.0 / 15</text>
+      </g>
+      <g class="bar-group"><title>Deuda/vencimientos/cobertura: 9.5 / 10.0 (95.0%)</title>
+        <text x="235" y="262" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Deuda y liquidez (+$89B neta)</text>
+        <rect x="248" y="248" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="248" width="323" height="18" fill="#0F2342"/>
+        <text x="598" y="262" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">9.5 / 10</text>
+      </g>
+      <g class="bar-group"><title>Conversión FCF: 3.5 / 5.0 (70.0%) — CapEx intensivo</title>
+        <text x="235" y="300" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#6E4706">Conversión FCF (54.4% 9M26)</text>
+        <rect x="248" y="286" width="340" height="18" fill="#FEF5E7"/><rect x="248" y="286" width="238" height="18" fill="#B08D3B"/>
+        <text x="598" y="300" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#6E4706">3.5 / 5</text>
+      </g>
+      <g class="bar-group"><title>ROCE/CAGR: 5.0 / 5.0 (100%)</title>
+        <text x="235" y="338" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">ROCE / ROIC (64.1%)</text>
+        <rect x="248" y="324" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="324" width="340" height="18" fill="#0F2342"/>
+        <text x="598" y="338" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">5.0 / 5</text>
+      </g>
+      <g class="bar-group"><title>Gobierno corporativo: 4.0 / 5.0 (80.0%)</title>
+        <text x="235" y="376" text-anchor="end" font-family="-apple-system,Arial,sans-serif" font-size="13.5" fill="#111827">Gobierno (SBC nulo, cláusula ITRI)</text>
+        <rect x="248" y="362" width="340" height="18" fill="#E5E9F0"/><rect x="248" y="362" width="272" height="18" fill="#0F2342"/>
+        <text x="598" y="376" font-family="SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0F2342">4.0 / 5</text>
+      </g>
+      <text x="248" y="405" font-family="SFMono-Regular,Menlo,monospace" font-size="12.5" fill="#4B5563">Ancho de barra = % del peso máximo de cada subcriterio · Total: 87.5 / 100 (Excelente ≥ 80)</text>
+    </svg>
+    <figcaption>Escala Bull's Eye v3.5 (10 subcriterios fijos, cobertura oficial 10/10 = 100%, 100/100 pts). Fuentes: SEC 6-K [E2][E3][E4], StockAnalysis [E5].</figcaption>
+  </figure>
+
+  <h3>Tabla final obligatoria RT-5</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Estado RT-0</th>
+          <th>Rango justo v2.0 y valor central</th>
+          <th class="num">MoS %</th>
+          <th class="num">Precio techo v2.0</th>
+          <th>Señal operativa</th>
+          <th>Dictámenes A, B y C reemitidos (cobertura y confianza)</th>
+          <th>Desacuerdos con Sesión A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill pill-green">APROBADO</span><br>Precio $355.06 conciliado (0.00%); prima ADR +10.59%; sin BLOQUEO.</td>
+          <td><strong>$256.77 – $310.96</strong><br>Central: <strong>$283.87</strong></td>
+          <td class="num"><strong>-25.08%</strong></td>
+          <td class="num"><strong>$241.29</strong><br>(MoS 15%)</td>
+          <td><span class="pill pill-red">DESCARTAR</span><br>(Veto B = Evitar; degradada desde SOBRE TECHO)</td>
+          <td>
+            <strong>A:</strong> <span class="pill pill-green">Excelente 87.5/100</span> (cob. 100%, conf. Alta)<br>
+            <strong>B:</strong> <span class="pill pill-red">Evitar</span> (cob. 100%, conf. Media-Alta)<br>
+            <strong>C:</strong> <span class="pill pill-red">Deteriorado</span> (cob. 100%, conf. Alta)
+          </td>
+          <td>Valor central -9.60% ($283.87 vs. $314.02); MoS -12.01 pp (-25.08% vs. -13.07%); Techo -$25.63 ($241.29 vs. $266.92); A -4.0 pts (87.5 vs. 91.5); B degradado (Evitar vs. Poco atractiva); Señal degradada (DESCARTAR vs. SOBRE TECHO).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="resumen-rt" id="resumen-rt-tsm">
+    <h2>RESUMEN_RT_TSM</h2>
+    <ul>
+      <li><strong>Señal operativa tras Red Team v2.0:</strong> <span class="pill pill-red">DESCARTAR</span> (degradada desde <strong>SOBRE TECHO</strong> de Sesión A por activación de veto de valoración <strong>B = Evitar</strong> al cruzar el umbral MoS ≤ -25.0%).</li>
+      <li><strong>Cambios cuantitativos clave:</strong> Valor justo central <code>$314.02 → $283.87</code> (-9.60%); rango justo v2.0 <code>$256.77–$310.96</code>; MoS <code>-13.07% → -25.08%</code>; Precio techo (MoS 15%) <code>$266.92 → $241.29</code> (-9.60%).</li>
+      <li><strong>Cambios en dictámenes:</strong> <strong>A</strong> baja de <code>Excelente 91.5/100</code> a <code>Excelente 87.5/100</code> (concentración y CapEx); <strong>B</strong> se degrada de <code>Poco atractiva</code> a <code>Evitar</code>; <strong>C</strong> se ratifica en <code>Deteriorado</code>.</li>
+      <li><strong>Motores del desacuerdo:</strong> Prima ADR (+10.59% / +$176.34B en Market Cap vs. TWSE:2330), tasa US 10Y en 4.99% + prima Taiwán (WACC 12.06%), depuración de ganancia no recurrente VIS (-$0.38/ADR) y compresión de margen bruto exterior (3%–4%).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="fuentes">
+  <h2>Fuentes · Registro de Evidencia [E1]–[E16]</h2>
+  <ol>
+    <li><span class="cite">[E1]</span> <strong>Google Finance (cotizaciones oficiales en sesión)</strong> — Cierre oficial 2026-12-18 16:00 EST (NYSE: TSM $355.06, UMC $13.38, GFS $40.12, SPY $727.39), 13:30 +08:00 (TWSE: 2330 NT$2,125) y 23:58 UTC (USD/TWD 33.0935). Nivel 2/3 (consulta directa verificada; cierre TSM corroborado en [E6]).</li>
+    <li><span class="cite">[E2]</span> <strong>SEC EDGAR — TSMC Form 6-K (3Q26 Earnings Release &amp; 4Q26 Guidance)</strong> — 2026-10-15 · Periodo: 3Q26 (TIFRS). Nivel 1 · <a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm" target="_blank" rel="noopener noreferrer">sec.gov/Archives/edgar/data/1046179/.../a3q26e_withguidancexfinal.htm</a></li>
+    <li><span class="cite">[E3]</span> <strong>SEC EDGAR — TSMC Form 6-K (November 2026 Revenue Report)</strong> — 2026-12-10 · Periodo: Nov 2026 y Ene–Nov 2026. Nivel 1 · <a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm" target="_blank" rel="noopener noreferrer">sec.gov/Archives/edgar/data/1046179/.../tsm-revenue20261210.htm</a></li>
+    <li><span class="cite">[E4]</span> <strong>SEC EDGAR — TSMC Form 6-K (9M/3Q 2026 Consolidated Financial Statements &amp; Notes, revisión Deloitte &amp; Touche)</strong> — 2026-11-10 · Periodo: 9M26 / al 30-sep-2026 (TIFRS). Nivel 1 · <a href="https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm" target="_blank" rel="noopener noreferrer">sec.gov/Archives/edgar/data/1046179/.../a2026q3consolidatedreport-.htm</a></li>
+    <li><span class="cite">[E5]</span> <strong>StockAnalysis — TSM Statistics &amp; Valuation</strong> — 2026-12-20 · Periodo: TTM al 3Q26 / cierre 2026-12-18. Nivel 3 · <a href="https://stockanalysis.com/stocks/tsm/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/tsm/statistics/</a></li>
+    <li><span class="cite">[E6]</span> <strong>StockAnalysis — TSM Historical Prices (OHLCV)</strong> — 2026-12-18 · Periodo: diario hasta cierre 2026-12-18. Nivel 3 · <a href="https://stockanalysis.com/stocks/tsm/history/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/tsm/history/</a></li>
+    <li><span class="cite">[E7]</span> <strong>FRED (Federal Reserve Bank of St. Louis) — DGS10</strong> — 2026-12-18 · Dato al 2026-12-17 (4.99%). Nivel 2 · <a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs10</a></li>
+    <li><span class="cite">[E8]</span> <strong>Financhill — TSM Technical Analysis</strong> — 2026-12-18 · Cierre 2026-12-18 (SMA50, SMA200, MACD, RSI). Nivel 3 · <a href="https://financhill.com/stock-price-chart/tsm-technical-analysis" target="_blank" rel="noopener noreferrer">financhill.com/stock-price-chart/tsm-technical-analysis</a></li>
+    <li><span class="cite">[E9]</span> <strong>GuruFocus — TSM 10-Year EV-to-EBITDA</strong> — 2026-12-16 · Periodo: 2016–2026. Nivel 3 · <a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/TSM" target="_blank" rel="noopener noreferrer">gurufocus.com/term/enterprise-value-to-ebitda/TSM</a></li>
+    <li><span class="cite">[E10]</span> <strong>FullRatio — TSM 10-Year P/E Ratio History</strong> — 2026-12-17 · Periodo: 2011–2026. Nivel 3 · <a href="https://fullratio.com/stocks/nyse-tsm/pe-ratio" target="_blank" rel="noopener noreferrer">fullratio.com/stocks/nyse-tsm/pe-ratio</a></li>
+    <li><span class="cite">[E11]</span> <strong>OptionCharts — TSM Options Overview &amp; Chain</strong> — 2026-12-18 · Cierre 2026-12-18. Nivel 3 · <a href="https://optioncharts.io/options/TSM" target="_blank" rel="noopener noreferrer">optioncharts.io/options/TSM</a></li>
+    <li><span class="cite">[E12]</span> <strong>24/7 Wall St. — Trump Calls TSMC's Taiwan Chips "Made in China"</strong> — 2026-12-20 09:37 ET · Periodo: dic 2026. Nivel 3 · <a href="https://247wallst.com/investing/2026/12/20/trump-calls-tsmcs-taiwan-chips-made-in-china/" target="_blank" rel="noopener noreferrer">247wallst.com/investing/2026/12/20/trump-calls-tsmcs-taiwan-chips-made-in-china/</a></li>
+    <li><span class="cite">[E13]</span> <strong>Nasdaq / The Motley Fool — TSM 2026–2027 Consensus EPS</strong> — 2026-12-17 15:30 EST · Periodo: FY26E–FY27E. Nivel 3 · <a href="https://www.nasdaq.com/articles/prediction-taiwan-semiconductors-stock-will-be-worth-much-2030" target="_blank" rel="noopener noreferrer">nasdaq.com/articles/prediction-taiwan-semiconductors-stock-will-be-worth-much-2030</a></li>
+    <li><span class="cite">[E14]</span> <strong>Fusion Worldwide — US Semiconductor Export Controls Reach Beyond AI</strong> — 2026 · Periodo: controles exportación 2026. Nivel 3 · <a href="https://www.fusionww.com/insights/us-semiconductor-export-controls-reach-beyond-ai" target="_blank" rel="noopener noreferrer">fusionww.com/insights/us-semiconductor-export-controls-reach-beyond-ai</a></li>
+    <li><span class="cite">[E15]</span> <strong>StockAnalysis — UMC Statistics &amp; Valuation</strong> — 2026-12-19 · Periodo: TTM / dic 2026. Nivel 3 · <a href="https://stockanalysis.com/stocks/umc/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/umc/statistics/</a></li>
+    <li><span class="cite">[E16]</span> <strong>StockAnalysis — GFS Statistics &amp; Valuation</strong> — 2026-12-18 · Periodo: TTM / dic 2026. Nivel 3 · <a href="https://stockanalysis.com/stocks/gfs/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/gfs/statistics/</a></li>
+  </ol>
+</section>
+
+<section class="sec" id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano)</h2>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — RED TEAM v2.0 (TSM)
+- **Parámetros efectivos:** Taiwan Semiconductor Manufacturing Company Limited (NYSE: TSM ADR; TWSE: 2330) | Pares: UMC, GFS | Corte: 2026-12-20 America/Mexico_City | Horizonte: 3–5 años (sin efecto en MoS/techo/señal) | Moneda: USD | Nivel: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO | Datos personales: ninguno.
+- **Precio de referencia:** $355.06 USD (cierre oficial NYSE viernes 2026-12-18 16:00 EST, [E1][E6]); TWSE: 2330 NT$2,125 (2026-12-18 13:30 +08:00), FX USD/TWD 33.0935 (2026-12-18 23:58 UTC), prima ADR +10.59%.
+- **Estado RT-0:** APROBADO CON OBSERVACIÓN (0.00% divergencia de precio; sin BLOQUEO).
+- **Registro de Evidencia:** [E1]–[E16] (15 URLs abiertas en sesión + [E1] cotización oficial directa). Huecos [NO DISPONIBLE / NO VERIFICABLE]: texto íntegro de Sesión A, YTM bonos secundarios (bondterminal.com bloqueado), Form 4 insiders (emisor extranjero exento), montos de compra LP Nota 33.
+- **Valoración multimétodo v2.0 (base ADR diluido 5,186.39M, IFRS 16 vía i, WACC 12.06%):**
+  - M1 DCF 5A + TV: $160.63 – $344.04 (base $241.15; sens. US 10Y ±100 bps: $216.69 – $272.12)
+  - M2 EV/EBITDA TTM ($112.97B @ 10.75x–13.50x): $251.06 – $310.96 (medio $281.01)
+  - M3 P/E Normalizado (EPS limpio FY26E $17.12 @ 15.0x–19.0x): $256.77 – $325.24 (medio $291.00)
+  - Reverse DCF (expectativas implícitas): 33.9% CAGR FCF a 5 años
+  - Intersección completa: $256.77 – $310.96 | Valor central v2.0: $283.87 | MoS: -25.08% | Precio techo v2.0 (MoS 15%): $241.29
+- **Dictámenes reemitidos:** A = Excelente 87.5/100 (cobertura 100%, confianza Alta) | B = Evitar (cobertura 100%, confianza Media-Alta) | C = Deteriorado (cobertura 100%, confianza Alta).
+- **Señal operativa v2.0:** DESCARTAR (degradada desde SOBRE TECHO por veto B = Evitar; regla solo-degrada cumplida).
+- **Supuestos frágiles:** (1) Prima ADR +10.59%; (2) UST 10Y 4.99% y CRP Taiwán; (3) dilución de margen bruto exterior 3%–4%; (4) concentración HPC 67.9% / top-10 AR 87%; (5) controles de exportación y aranceles EE.UU.
+- **Checklist epistémico verificado:** 51/51 afirmaciones materiales etiquetadas (128 citas [E#] trazables) ([HECHO]/[CÁLCULO]/[ESTIMACIÓN]/[HIPÓTESIS], 100%); 100% de cifras externas trazables a [E1]–[E16] con URL abierta o declaradas en tabla [NO DISPONIBLE / NO VERIFICABLE]; dictámenes y señal sin contradicción; cero datos inventados.</pre>
+</section>
+
+<footer class="doc-footer">
+  <p><strong>Aviso legal:</strong> «Análisis informativo, no asesoría financiera personalizada.»</p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SK Hynix (000660.KS) — Sesión A · Prompt Maestro v3.5</title>
+  <style>/* Utilitarian Deep Equity Research · Editorial Light · Navy/Black/Steel/Gold · System Serif + Sans + Mono · 100% Self-Contained (No CDN, No External Fonts, No JS) */
+:root {
+  --paper: #FFFFFF;
+  --tint: #F6F8FB;
+  --navy: #0F1F3D;
+  --ink: #111827;
+  --ink2: #2D3748;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0F1F3D;
+  --accent-text: #0F1F3D;
+  --gold: #9A7228;
+  --gold-soft: #FBF7EE;
+  --ok-bg: #ECFDF5;
+  --ok-tx: #065F46;
+  --warn-bg: #FFFBEB;
+  --warn-tx: #92400E;
+  --bad-bg: #FEF2F2;
+  --bad-tx: #991B1B;
+  --info-bg: #EFF6FF;
+  --info-tx: #1E3A8A;
+  --pad-x: clamp(20px, 7.5vw, 96px);
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; background: var(--paper); color: var(--ink); }
+body {
+  margin: 0;
+  padding: 52px var(--pad-x) 84px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Header / Cover */
+.cover {
+  border-top: 4px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 28px;
+  margin-bottom: 44px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+.cover-meta strong { color: var(--navy); font-weight: 600; }
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 72ch;
+  margin: 0 0 24px;
+}
+
+/* Dictamen Strip (Open Multi-Column Strip, 0 cards) */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+  margin-top: 18px;
+}
+.verdict-col {
+  border-left: 3px solid var(--navy);
+  padding-left: 14px;
+}
+.verdict-col.gold { border-left-color: var(--gold); }
+.verdict-col.bad { border-left-color: var(--bad-tx); }
+.verdict-col.warn { border-left-color: var(--warn-tx); }
+.verdict-col.ok { border-left-color: var(--ok-tx); }
+.v-label { font-size: 12.5px; color: var(--mute); font-weight: 600; margin-bottom: 4px; }
+.v-value { font-family: var(--font-serif); font-size: 23px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.v-sub { font-size: 12.5px; color: var(--ink2); margin-top: 4px; }
+
+/* Key Numbers Bar */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 0;
+  margin: 26px 0 40px;
+}
+.kpi-item .k-lbl { font-size: 12px; color: var(--mute); }
+.kpi-item .k-val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 3px; white-space: nowrap; }
+.kpi-item .k-sub { font-size: 12px; color: var(--mute); margin-top: 2px; }
+
+/* Sections */
+section.phase {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.8vw, 30px);
+  line-height: 1.22;
+  color: var(--navy);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 26px 0 10px;
+}
+p { margin: 0 0 14px; max-width: 74ch; color: var(--ink); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 74ch; }
+li { margin-bottom: 8px; color: var(--ink); }
+
+/* Epistemic Tags & Citations */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.t-h { background: var(--info-bg); color: var(--info-tx); }
+.t-c { background: #F1F5F9; color: var(--navy); }
+.t-e { background: var(--warn-bg); color: var(--warn-tx); }
+.t-p { background: #F5F3FF; color: #5B21B6; }
+.cite {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cite:hover { text-decoration: underline; }
+
+/* Semaphore pills (text + color, never color alone) */
+.sem {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.sem-ok { background: var(--ok-bg); color: var(--ok-tx); }
+.sem-warn { background: var(--warn-bg); color: var(--warn-tx); }
+.sem-bad { background: var(--bad-bg); color: var(--bad-tx); }
+.sem-info { background: var(--info-bg); color: var(--info-tx); }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+  padding: 10px 10px;
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink);
+}
+tbody tr.total-row td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  background: var(--tint);
+}
+td.num, th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Editorial Callout (hairline left rule, no box) */
+.callout {
+  border-left: 3px solid var(--gold);
+  padding: 4px 0 4px 18px;
+  margin: 20px 0 24px;
+  max-width: 72ch;
+}
+.callout p { margin: 0 0 6px; color: var(--ink2); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Two-column prose grid */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 16px 0 22px;
+}
+.col-block {
+  border-top: 2px solid var(--navy);
+  padding-top: 12px;
+}
+.col-block.bear { border-top-color: var(--bad-tx); }
+.col-block.bull { border-top-color: var(--ok-tx); }
+
+/* Figures & SVGs */
+figure {
+  margin: 28px 0 32px;
+  padding: 0;
+}
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figcaption {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.bar-row:hover rect.bar-fill { opacity: 0.82; }
+
+/* Full-bleed band (max 1) */
+.decision-band {
+  margin: 48px calc(-1 * var(--pad-x)) 36px;
+  padding: 32px var(--pad-x);
+  background: var(--tint);
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+
+/* Audit Markdown Block */
+pre.audit-md {
+  background: #F8FAFC;
+  border-left: 3px solid var(--navy);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Sources list */
+.sources-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 28px;
+  max-width: none;
+}
+.sources-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+.sources-list .src-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--navy);
+  margin-right: 6px;
+}
+.sources-list a {
+  color: #1D4ED8;
+  word-break: break-all;
+}
+
+/* Disclaimer footer */
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid var(--navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+@media screen and (max-width: 860px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 520px) {
+  .verdict-strip { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-strip, .kpi-strip { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="cover">
+      <div class="cover-meta">
+        <span><strong>SESIÓN A · PROMPT MAESTRO v3.5</strong></span>
+        <span>Emisor: <strong>SK Hynix Inc. (000660.KS · KRX)</strong></span>
+        <span>Corte: <strong>2026-12-20 09:31 America/Mexico_City</strong></span>
+        <span>Cierre oficial KRX: <strong>2026-12-18 15:30 KST</strong></span>
+        <span>Horizonte: <strong>3–5 años</strong></span>
+      </div>
+      <h1>SK Hynix cotiza en valor justo de ciclo, pero +16.8% por encima del precio techo y en tendencia deteriorada</h1>
+      <p class="deck">Evaluación independiente en 8 fases (K-IFRS, moneda KRW con conversión explícita a USD a ₩1,345.54/USD). La fortaleza de caja neta (₩96.33T) y el liderazgo HBM (44%) sostienen una calidad empresarial Buena (78/100), pero el margen de seguridad normalizado (+0.73%) es insuficiente para compensar la ciclicidad de memoria y el deterioro técnico vigente.</p>
+
+      <div class="verdict-strip">
+        <div class="verdict-col ok">
+          <div class="v-label">Dictamen A · Calidad (Bull's Eye)</div>
+          <div class="v-value">Buena (78/100)</div>
+          <div class="v-sub">Cobertura 100% · Confianza Alta</div>
+        </div>
+        <div class="verdict-col warn">
+          <div class="v-label">Dictamen B · Valoración</div>
+          <div class="v-value">Neutral (+0.73%)</div>
+          <div class="v-sub">Cobertura 100% (3/3) · Confianza Media</div>
+        </div>
+        <div class="verdict-col bad">
+          <div class="v-label">Dictamen C · Técnico</div>
+          <div class="v-value">Deteriorado</div>
+          <div class="v-sub">Precio &lt; SMA 50 &lt; SMA 200 · Conf. Alta</div>
+        </div>
+        <div class="verdict-col gold">
+          <div class="v-label">Señal Operativa (Catálogo Único)</div>
+          <div class="v-value">SOBRE TECHO</div>
+          <div class="v-sub">Precio ₩1,225,000 &gt; Techo ₩1,048,934</div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="k-lbl">Precio de referencia</div>
+          <div class="k-val">₩1,225,000</div>
+          <div class="k-sub">$910.42 USD (−59.0% vs 52s)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="k-lbl">Valor justo central</div>
+          <div class="k-val">₩1,234,040</div>
+          <div class="k-sub">$917.13 USD (intersección 3M)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="k-lbl">Margen de seguridad (MoS)</div>
+          <div class="k-val">+0.73%</div>
+          <div class="k-sub">Exigido: 15% (A Buena, sin veto)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="k-lbl">Precio techo operativo</div>
+          <div class="k-val">₩1,048,934</div>
+          <div class="k-sub">$779.56 USD (+16.79% abajo)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="k-lbl">Caja neta (incl. IFRS 16)</div>
+          <div class="k-val">₩96.33T</div>
+          <div class="k-sub">EV ₩775.38T · EV/EBITDA 3.59x</div>
+        </div>
+      </div>
+    </header>
+
+    
+<section class="phase" id="sec0">
+  <h2>Parámetros efectivos de la Sesión A (Sección 0)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Parámetro</th>
+          <th>Valor efectivo declarado</th>
+          <th>Nota metodológica / conciliación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Empresa</strong></td><td>SK Hynix Inc.</td><td>Emisor principal en Corea del Sur; norma contable K-IFRS (IFRS 16).</td></tr>
+        <tr><td><strong>Ticker y bolsa</strong></td><td><code>000660.KS</code> · Korea Exchange (KRX)</td><td>Sin homónimos. Cotización primaria en KRW; no se usan ADR/GDR.</td></tr>
+        <tr><td><strong>Competidores directos</strong></td><td>Micron Technology, Inc. (<code>MU</code>, NASDAQ, US GAAP) y Samsung Electronics Co., Ltd. (<code>005930.KS</code>, KRX, K-IFRS)</td><td>Elegidos por conformar el oligopolio global de memoria DRAM y HBM (&gt;95% de cuota combinada); se declaran asimetrías contables y de conglomerado en Fase 4.</td></tr>
+        <tr><td><strong>Fecha y hora de corte</strong></td><td>2026-12-20 09:31 America/Mexico_City</td><td>Corte en domingo; precio de referencia = último cierre oficial KRX previo: <strong>viernes 2026-12-18 15:30 KST</strong> (<code>₩1,225,000</code>).</td></tr>
+        <tr><td><strong>Horizonte y perfil de riesgo</strong></td><td>3–5 AÑOS · Perfil: <code>NO PROPORCIONADO</code></td><td>Sin datos personales, portafolio, capital ni tamaño de posición; el horizonte solo enmarca el ciclo de tesis, nunca altera MoS, techo ni señal.</td></tr>
+        <tr><td><strong>Moneda base y tipo de cambio</strong></td><td>KRW con conversión explícita a USD</td><td>Tipo de cambio primario: <strong>₩1,345.54 / USD</strong> (Google Finance, 2026-12-18 23:58 UTC) <a class="cite" href="#E5">[E5]</a>; cierre local de Seúl ₩1,338.10 / USD (diferencia −0.55%, &lt;1%) <a class="cite" href="#E4">[E4]</a>.</td></tr>
+        <tr><td><strong>Pregunta central</strong></td><td colspan="2">¿Es SK Hynix una oportunidad atractiva hoy en horizonte 3–5 años o el precio actual ya descuenta el mejor escenario del ciclo HBM/IA?</td></tr>
+        <tr><td><strong>Lenguaje y formato</strong></td><td><code>HÍBRIDO</code> · <code>HTML_EDITORIAL_CLARO</code></td><td>Rigor institucional con definición breve de conceptos clave en su primera mención; HTML único autocontenido sin scripts ni recursos externos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="phase" id="fase1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p>SK Hynix diseña, fabrica y comercializa semiconductores de memoria volátil <strong>DRAM</strong> (<em>Dynamic Random-Access Memory</em>, memoria de acceso rápido esencial para servidores e IA) —incluyendo memoria de alto ancho de banda <strong>HBM</strong> (<em>High Bandwidth Memory</em>, pilas verticales de chips usadas junto a aceleradores de IA)— y memoria no volátil <strong>NAND Flash</strong> (almacenamiento sólido empresarial y de consumo) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E7">[E7]</a>. Su motor de monetización combina contratos de suministro de largo plazo (<strong>LTA</strong>, acuerdos multianuales con bandas de precio y depósitos anticipados) en HBM de alta densidad con ventas por volumen en DRAM convencional y SSD empresariales (eSSD) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E15">[E15]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimensión operativa</th>
+          <th>Desglose verificado</th>
+          <th>Tendencia y sensibilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mezcla por producto</strong></td>
+          <td>3T 2026: ~75% DRAM (incl. HBM), 24% NAND, ~1% Otros <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E7">[E7]</a><a class="cite" href="#E15">[E15]</a>. Acumulado 9M 2026: 74.4% DRAM y 25.2% NAND <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>.</td>
+          <td>Expansión estructural de DRAM/HBM con márgenes operativos récord (79.66% en 3T 2026) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E7">[E7]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Geografía (9M 2026)</strong></td>
+          <td>EE.UU. 62.5%, China 23.7%, Resto de Asia 9.0%, Corea del Sur 2.6%, Europa 2.3% <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E17">[E17]</a>.</td>
+          <td>Fuerte concentración en hiperescaladores de EE.UU. y exposición geopolítica directa a controles de exportación hacia China <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Ciclo de ventas y LTA</strong></td>
+          <td>Acuerdos LTA a 5 años firmados con 14 clientes que cubren &gt;50% de la capacidad proyectada 2027–2028 con bandas de precio y depósitos <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E15">[E15]</a>.</td>
+          <td>Reduce parcialmente la ciclicidad clásica de memoria, pero clientes chinos (Alibaba, Tencent, ByteDance) buscan renegociar volúmenes/condiciones <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E22">[E22]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Sensibilidad al precio (ASP)</strong></td>
+          <td>Ingresos pasaron de ₩32.77T en la caída de FY2023 (EBIT −₩7.73T) a ₩97.15T en FY2025 y ₩269.34T en TTM al 3T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E11">[E11]</a><a class="cite" href="#E1">[E1]</a>.</td>
+          <td>Apalancamiento operativo extremo: al ser intensivo en capital fijo (PP&amp;E ₩97.21T <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>), variaciones en el precio promedio de venta (ASP) amplifican de forma no lineal el EBIT <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+  <div class="fig-title">Los ingresos trimestrales se triplicaron en cuatro trimestres y el margen operativo alcanzó 79.7%</div>
+  <svg viewBox="0 0 680 380" width="100%" role="img" aria-label="Ingresos y EBIT trimestrales de SK Hynix de 4T 2025 a 3T 2026">
+    <defs>
+      <style>
+        .ax { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; fill: #475569; }
+        .val { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13px; font-weight: 700; fill: #0F1F3D; }
+        .val-g { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13px; font-weight: 700; fill: #9A7228; }
+      </style>
+    </defs>
+    <!-- Y-axis gridlines (0 to 120T KRW; y=310 is 0, y=50 is 120 -> 2.1667 px per T) -->
+    <line x1="72" y1="310" x2="640" y2="310" stroke="#0F1F3D" stroke-width="1.5"/>
+    <line x1="72" y1="245" x2="640" y2="245" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="72" y1="180" x2="640" y2="180" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="72" y1="115" x2="640" y2="115" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="72" y1="50"  x2="640" y2="50"  stroke="#CBD5E1" stroke-width="1"/>
+    <text x="62" y="314" text-anchor="end" class="ax">₩0T</text>
+    <text x="62" y="249" text-anchor="end" class="ax">₩30T</text>
+    <text x="62" y="184" text-anchor="end" class="ax">₩60T</text>
+    <text x="62" y="119" text-anchor="end" class="ax">₩90T</text>
+    <text x="62" y="54"  text-anchor="end" class="ax">₩120T</text>
+
+    <!-- Legend -->
+    <rect x="72" y="14" width="14" height="14" fill="#0F1F3D" rx="2"/>
+    <text x="92" y="26" class="ax">Ingresos (₩ billones)</text>
+    <rect x="255" y="14" width="14" height="14" fill="#9A7228" rx="2"/>
+    <text x="275" y="26" class="ax">Utilidad operativa EBIT (₩ billones)</text>
+
+    <!-- Q4 2025: Rev 32.83 (h=71.1, y=238.9), EBIT 19.17 (h=41.5, y=268.5) -->
+    <g class="bar-row"><title>4T 2025: Ingresos ₩32.83T, EBIT ₩19.17T (margen 58.4%)</title>
+      <rect class="bar-fill" x="108" y="239" width="44" height="71" fill="#0F1F3D" rx="2"/>
+      <text x="130" y="231" text-anchor="middle" class="val">32.8</text>
+      <rect class="bar-fill" x="158" y="268" width="44" height="42" fill="#9A7228" rx="2"/>
+      <text x="180" y="260" text-anchor="middle" class="val-g">19.2</text>
+      <text x="155" y="334" text-anchor="middle" class="ax">4T 2025</text>
+      <text x="155" y="354" text-anchor="middle" class="ax">58.4% EBIT</text>
+    </g>
+
+    <!-- Q1 2026: Rev 52.58 (h=113.9, y=196.1), EBIT 37.61 (h=81.5, y=228.5) -->
+    <g class="bar-row"><title>1T 2026: Ingresos ₩52.58T, EBIT ₩37.61T (margen 71.5%)</title>
+      <rect class="bar-fill" x="242" y="196" width="44" height="114" fill="#0F1F3D" rx="2"/>
+      <text x="264" y="188" text-anchor="middle" class="val">52.6</text>
+      <rect class="bar-fill" x="292" y="229" width="44" height="81" fill="#9A7228" rx="2"/>
+      <text x="314" y="221" text-anchor="middle" class="val-g">37.6</text>
+      <text x="289" y="334" text-anchor="middle" class="ax">1T 2026</text>
+      <text x="289" y="354" text-anchor="middle" class="ax">71.5% EBIT</text>
+    </g>
+
+    <!-- Q2 2026: Rev 79.32 (h=171.9, y=138.1), EBIT 60.54 (h=131.2, y=178.8) -->
+    <g class="bar-row"><title>2T 2026: Ingresos ₩79.32T, EBIT ₩60.54T (margen 76.3%)</title>
+      <rect class="bar-fill" x="376" y="138" width="44" height="172" fill="#0F1F3D" rx="2"/>
+      <text x="398" y="130" text-anchor="middle" class="val">79.3</text>
+      <rect class="bar-fill" x="426" y="179" width="44" height="131" fill="#9A7228" rx="2"/>
+      <text x="448" y="171" text-anchor="middle" class="val-g">60.5</text>
+      <text x="423" y="334" text-anchor="middle" class="ax">2T 2026</text>
+      <text x="423" y="354" text-anchor="middle" class="ax">76.3% EBIT</text>
+    </g>
+
+    <!-- Q3 2026: Rev 104.62 (h=226.7, y=83.3), EBIT 83.33 (h=180.6, y=129.4) -->
+    <g class="bar-row"><title>3T 2026: Ingresos ₩104.62T, EBIT ₩83.33T (margen 79.7%)</title>
+      <rect class="bar-fill" x="510" y="83" width="44" height="227" fill="#0F1F3D" rx="2"/>
+      <text x="532" y="75" text-anchor="middle" class="val">104.6</text>
+      <rect class="bar-fill" x="560" y="129" width="44" height="181" fill="#9A7228" rx="2"/>
+      <text x="582" y="121" text-anchor="middle" class="val-g">83.3</text>
+      <text x="557" y="334" text-anchor="middle" class="ax">3T 2026</text>
+      <text x="557" y="354" text-anchor="middle" class="ax">79.7% EBIT</text>
+    </g>
+  </svg>
+  <figcaption>Unidades: billones de wones surcoreanos (₩T), norma K-IFRS. Acumulado últimos 12 meses (TTM): ingresos ₩269.34T y EBIT ₩200.66T (74.50%). Fuente: comunicados oficiales y Form 6-K de SK Hynix [E6][E7][E8][E9][E10].</figcaption>
+</figure>
+</section>
+
+<section class="phase" id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p>Al corte de diciembre de 2026, el entorno monetario volvió a endurecerse tanto en Estados Unidos como en Corea del Sur, encareciendo la tasa de descuento de activos tecnológicos de larga duración <span class="tag t-p">[HIPÓTESIS]</span>. La Reserva Federal elevó su tasa objetivo en +25 pb el 9 de diciembre de 2026 a un rango de <strong>4.00%–4.25%</strong> (tasa efectiva 4.14%) ante una inflación CPI interanual de <strong>3.70%</strong> en noviembre y desempleo de <strong>4.00%</strong> <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E26">[E26]</a>. El rendimiento del bono del Tesoro de EE.UU. a 10 años (UST 10Y) cerró el 18 de diciembre en <strong>4.98%</strong> (4.99% el 17 de diciembre en Fed H.15) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E26">[E26]</a>, con un diferencial 2Y–10Y positivo pero estrecho de <strong>+0.17% (+17 pb)</strong> <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E27">[E27]</a>. En Corea, el Banco de Corea (BOK) subió su tasa base +25 pb el 26 de noviembre de 2026 a <strong>3.25%</strong> y el bono soberano coreano a 10 años (KTB 10Y) cerró en <strong>3.686%</strong> el 18 de diciembre <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E28">[E28]</a>.</p>
+
+  <p>En divisas, el tipo de cambio cerró en <strong>₩1,345.54 / USD</strong> (cierre local Seúl ₩1,338.10, frente a ₩1,478.3 un año atrás y un máximo anual de ₩1,555.8 en julio) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E4">[E4]</a><a class="cite" href="#E5">[E5]</a>. Una apreciación del won frente al dólar reduce los ingresos convertidos a KRW —dado que 62.5% de las ventas provienen de EE.UU.— y generó pérdidas cambiarias de ₩11.6T en el 3T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E17">[E17]</a>. En el plano sectorial de semiconductores, los inventarios de SK Hynix subieron de ₩14.29T (cierre FY2025) a <strong>₩19.36T</strong> al 3T 2026 (+35.5%), ritmo mucho menor al de las ventas, mientras que la cuota global de HBM en 3T 2026 se situó en <strong>44% para SK Hynix</strong> frente a <strong>35% de Samsung</strong> y <strong>21% de Micron</strong>, estrechándose la ventaja de SK Hynix sobre Samsung de 33 puntos porcentuales a 9 pp en un año <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E18">[E18]</a>. En crédito, SK Hynix mantiene grado de inversión sólido: Moody's <strong>A3 (Estable)</strong>, S&amp;P <strong>A− (Positiva)</strong> y Fitch <strong>BBB+ (Estable)</strong> <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E12">[E12]</a>.</p>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (12 meses, sin probabilidades inventadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario macro (12M)</th>
+          <th>Variable transmisora clave</th>
+          <th>Impacto cualitativo en SK Hynix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Tasas arriba</strong></td>
+          <td>Costo de capital (WACC), múltiplos P/E y CapEx de hiperescaladores en IA.</td>
+          <td>Negativo en valoración: eleva el WACC sobre flujos futuros y presiona presupuestos de centros de datos; impacto mínimo en gasto financiero propio por posición de caja neta (₩96.33T) <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Tasas abajo</strong></td>
+          <td>Expansión de múltiplos y apetito de riesgo en semiconductores (SOX/KOSPI).</td>
+          <td>Positivo si responde a desinflación ordenada (alivia el WACC); mixto si deriva de recorte de emergencia por caída de demanda de servidores <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Recesión</strong></td>
+          <td>Recorte de CapEx en nube/IA, caída de ASP en DRAM/NAND y subutilización de plantas.</td>
+          <td>Fuertemente negativo: la historia de FY2023 (pérdida operativa de −₩7.73T) demuestra que los costos fijos de manufactura comprimen márgenes bruscamente si se rompen o renegocian los LTA <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Reaceleración con inflación</strong></td>
+          <td>Demanda nominal alta + costos de energía/equipos + apreciación/volatilidad de tasas largas.</td>
+          <td>Mixto: sostiene el volumen de bits y precios de memoria, pero el repunte de UST 10Y (&gt;5.2%) y BOK impone un techo al múltiplo EV/EBITDA y eleva el costo de equipos EUV/deposición <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="phase" id="fase3">
+  <h2>Fase 3 — Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+  <p>La evaluación sigue estrictamente los <strong>10 subcriterios fijos</strong> del marco Bull's Eye, donde más puntos indican mayor calidad empresarial. El <em>momentum</em> de precio se excluye por diseño; el momentum fundamental (sorpresas y cumplimiento de guía) se evalúa separado de la ventaja competitiva (<em>moat</em>, barrera estructural que protege los retornos).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># y Subcriterio fijo (Dirección)</th>
+          <th class="num">Puntos</th>
+          <th class="num">Máx.</th>
+          <th>Evidencia verificada y justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Ventaja demostrable</strong> (↑ ventaja)</td>
+          <td class="num">12</td>
+          <td class="num">15</td>
+          <td>Líder global en HBM (44% de cuota en 3T 2026) con escala oligopólica y 14 contratos LTA a 5 años (&gt;50% capacidad 2027–28) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E15">[E15]</a><a class="cite" href="#E18">[E18]</a>; se descuentan 3 pts porque Samsung recortó la brecha de cuota HBM de 33 pp a 9 pp <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E18">[E18]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Márgenes y tendencia 4T</strong> (↑ margen)</td>
+          <td class="num">9</td>
+          <td class="num">10</td>
+          <td>Expansión secuencial ininterrumpida del margen EBIT: 58.40% (4T 25) → 71.53% (1T 26) → 76.33% (2T 26) → 79.66% (3T 26); TTM 74.50% <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E7">[E7]</a><a class="cite" href="#E8">[E8]</a><a class="cite" href="#E9">[E9]</a><a class="cite" href="#E10">[E10]</a>. Se resta 1 pt por naturaleza cíclica de pico.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Concentración &gt;25% y dependencias</strong> (↓ conc. = +pts)</td>
+          <td class="num">5</td>
+          <td class="num">10</td>
+          <td>Los dos mayores clientes suman 24.87% en 9M 2026 (Cliente A 14.79%, bajando desde 26.98% en 9M 25; Cliente B 10.08%) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E17">[E17]</a>, pero persiste elevada dependencia geográfica (EE.UU. 62.5%, China 23.7%) y tensión en LTA chinos <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E17">[E17]</a><a class="cite" href="#E22">[E22]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Ingresos YoY / QoQ</strong> (↑ crecimiento)</td>
+          <td class="num">14</td>
+          <td class="num">15</td>
+          <td>Ingresos 3T 2026 de ₩104.62T (+31.9% QoQ vs ₩79.32T en 2T 26); ingresos TTM de ₩269.34T (+177.3% vs FY2025 ₩97.15T) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E7">[E7]</a><a class="cite" href="#E10">[E10]</a><a class="cite" href="#E11">[E11]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Sorpresas EPS/ingresos 4T</strong> (↑ sorpresas)</td>
+          <td class="num">6</td>
+          <td class="num">10</td>
+          <td>Superación en 1T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E9">[E9]</a>, reacción negativa/desilusión frente a expectativas en 2T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E23">[E23]</a> y 3T 2026 con fuerte EBIT pero ruido neto por pérdidas no operativas de valoración y FX (−₩34.5T combinados) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Guidance y cumplimiento</strong> (↑ cumplimiento)</td>
+          <td class="num">9</td>
+          <td class="num">15</td>
+          <td>La empresa no emite guía numérica trimestral formal de ingresos/EPS (solo metas operativas de bits, CapEx y LTA) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E15">[E15]</a>; sólida ejecución en expansión HBM, pero visibilidad penalizada por renegociaciones de LTA en China <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E22">[E22]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>7. Deuda/caja neta, vencimientos y cobertura</strong> (↓ deuda, ↑ cob.)</td>
+          <td class="num">10</td>
+          <td class="num">10</td>
+          <td>Efectivo e inversiones CP de ₩114.46T frente a deuda total incl. arrendamientos de ₩18.13T → <strong>caja neta de ₩96.33T</strong> (Deuda Neta/EBITDA −0.45x); vencimientos &lt;24m (deuda CP ₩4.56T) cubiertos 25.1× por liquidez <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E6">[E6]</a>. Grado de inversión A3 / A− <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E12">[E12]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>8. Conversión a FCF</strong> (↑ conversión)</td>
+          <td class="num">4</td>
+          <td class="num">5</td>
+          <td>FCF TTM de ₩123.63T (OCF ₩166.50T − CapEx ₩42.87T), equivalente a 61.6% del EBIT y 74.3% del OCF <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a>. Se resta 1 pt por el fuerte incremento de capital de trabajo (cuentas por cobrar a ₩59.12T) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>9. ROCE/ROIC y CAGR ventas 3A</strong> (↑ ambos)</td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td>CAGR de ventas 3 años (FY2022–FY2025) de <strong>+29.61%</strong> (₩44.62T → ₩97.15T) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E11">[E11]</a>; ROCE de cierre TTM de <strong>61.3%</strong> (EBIT ₩200.66T ÷ capital empleado cierre ₩327.22T) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>10. Gobierno corporativo</strong> (↑ calidad)</td>
+          <td class="num">4</td>
+          <td class="num">5</td>
+          <td>Consejo con 6/10 independientes, auditor KPMG Samjong sin salvedades ni cambios, CEO/CFO estables y plan de retorno al accionista de ₩100T (recompra de ₩20T completada el 16 dic) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E16">[E16]</a><a class="cite" href="#E21">[E21]</a>. Descuento de 1 pt por estructura <em>chaebol</em> (SK square 20.00%) y fuerte salto de SBC <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>.</td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL BULL'S EYE (Moat 26/35 · Crecimiento 29/40 · Salud 23/25)</td>
+          <td class="num">78.0</td>
+          <td class="num">100</td>
+          <td><span class="sem sem-ok">DICTAMEN A: BUENA (65 a &lt;80)</span> · Cobertura oficial: <strong>100%</strong> (min[10/10, 100%]) · Confianza: <strong>Alta</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+  <div class="fig-title">Salud financiera lidera con 23/25 mientras concentración y guía trimestral limitan el puntaje a 78/100</div>
+  <svg viewBox="0 0 680 460" width="100%" role="img" aria-label="Desglose de los 10 subcriterios fijos Bull's Eye de SK Hynix">
+    <defs>
+      <style>
+        .bl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13.5px; fill: #111827; }
+        .bs { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13px; font-weight: 700; fill: #0F1F3D; }
+      </style>
+    </defs>
+    <!-- Bar area x=255 to x=565 (width 310 = 100% of subcriterion max). Row height = 42 px -->
+    <!-- 1. Ventaja demostrable 12/15 (80%) -->
+    <g class="bar-row"><title>1. Ventaja demostrable (Moat): 12 / 15 (80%)</title>
+      <text x="245" y="32" text-anchor="end" class="bl">1. Ventaja demostrable</text>
+      <rect x="255" y="16" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="16" width="248" height="22" fill="#0F1F3D" rx="2"/>
+      <text x="577" y="32" class="bs">12 / 15</text>
+    </g>
+    <!-- 2. Márgenes 4T 9/10 (90%) -->
+    <g class="bar-row"><title>2. Márgenes y tendencia 4T: 9 / 10 (90%)</title>
+      <text x="245" y="74" text-anchor="end" class="bl">2. Márgenes 4 trimestres</text>
+      <rect x="255" y="58" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="58" width="279" height="22" fill="#0F1F3D" rx="2"/>
+      <text x="577" y="74" class="bs">9 / 10</text>
+    </g>
+    <!-- 3. Concentración 5/10 (50%) -->
+    <g class="bar-row"><title>3. Concentración y dependencias: 5 / 10 (50%)</title>
+      <text x="245" y="116" text-anchor="end" class="bl">3. Concentración / dependencia</text>
+      <rect x="255" y="100" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="100" width="155" height="22" fill="#9A7228" rx="2"/>
+      <text x="577" y="116" class="bs">5 / 10</text>
+    </g>
+    <!-- 4. Ingresos YoY/QoQ 14/15 (93.3%) -->
+    <g class="bar-row"><title>4. Ingresos YoY/QoQ: 14 / 15 (93.3%)</title>
+      <text x="245" y="162" text-anchor="end" class="bl">4. Ingresos YoY / QoQ</text>
+      <rect x="255" y="146" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="146" width="289" height="22" fill="#0F1F3D" rx="2"/>
+      <text x="577" y="162" class="bs">14 / 15</text>
+    </g>
+    <!-- 5. Sorpresas 4T 6/10 (60%) -->
+    <g class="bar-row"><title>5. Sorpresas EPS/ingresos 4T: 6 / 10 (60%)</title>
+      <text x="245" y="204" text-anchor="end" class="bl">5. Sorpresas 4 trimestres</text>
+      <rect x="255" y="188" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="188" width="186" height="22" fill="#9A7228" rx="2"/>
+      <text x="577" y="204" class="bs">6 / 10</text>
+    </g>
+    <!-- 6. Guidance 9/15 (60%) -->
+    <g class="bar-row"><title>6. Guidance y cumplimiento: 9 / 15 (60%)</title>
+      <text x="245" y="246" text-anchor="end" class="bl">6. Guidance y cumplimiento</text>
+      <rect x="255" y="230" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="230" width="186" height="22" fill="#9A7228" rx="2"/>
+      <text x="577" y="246" class="bs">9 / 15</text>
+    </g>
+    <!-- 7. Deuda/Caja/Vencimientos 10/10 (100%) -->
+    <g class="bar-row"><title>7. Deuda/caja neta y vencimientos: 10 / 10 (100%)</title>
+      <text x="245" y="292" text-anchor="end" class="bl">7. Caja neta y vencimientos</text>
+      <rect x="255" y="276" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="276" width="310" height="22" fill="#065F46" rx="2"/>
+      <text x="577" y="292" class="bs">10 / 10</text>
+    </g>
+    <!-- 8. Conversión FCF 4/5 (80%) -->
+    <g class="bar-row"><title>8. Conversión a FCF: 4 / 5 (80%)</title>
+      <text x="245" y="334" text-anchor="end" class="bl">8. Conversión a FCF</text>
+      <rect x="255" y="318" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="318" width="248" height="22" fill="#065F46" rx="2"/>
+      <text x="577" y="334" class="bs">4 / 5</text>
+    </g>
+    <!-- 9. ROCE y CAGR 3A 5/5 (100%) -->
+    <g class="bar-row"><title>9. ROCE y CAGR ventas 3A: 5 / 5 (100%)</title>
+      <text x="245" y="376" text-anchor="end" class="bl">9. ROCE y CAGR 3A</text>
+      <rect x="255" y="360" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="360" width="310" height="22" fill="#065F46" rx="2"/>
+      <text x="577" y="376" class="bs">5 / 5</text>
+    </g>
+    <!-- 10. Gobierno corporativo 4/5 (80%) -->
+    <g class="bar-row"><title>10. Gobierno corporativo: 4 / 5 (80%)</title>
+      <text x="245" y="418" text-anchor="end" class="bl">10. Gobierno corporativo</text>
+      <rect x="255" y="402" width="310" height="22" fill="#E2E8F0" rx="2"/>
+      <rect class="bar-fill" x="255" y="402" width="248" height="22" fill="#065F46" rx="2"/>
+      <text x="577" y="418" class="bs">4 / 5</text>
+    </g>
+  </svg>
+  <figcaption>Porcentaje obtenido respecto al máximo de cada subcriterio fijo (total 78/100; Moat 26/35, Crecimiento 29/40, Salud Financiera 23/25). Cobertura oficial: 100% (10/10 subcriterios y 100/100 puntos evaluables).</figcaption>
+</figure>
+
+  <div class="callout">
+    <p><strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) <strong>Fortaleza de balance excepcional</strong> (₩96.33T de caja neta que blindan la liquidez ante cualquier baja cíclica); (2) <strong>Escala y liderazgo tecnológico en HBM</strong> con contratos LTA multianuales que superan la mitad de la capacidad 2027–2028; y (3) <strong>Contrapeso cíclico y competitivo</strong> por el estrechamiento de la ventaja frente a Samsung en HBM (9 pp), la ausencia de guía numérica trimestral formal y la exposición a China/EE.UU. <span class="tag t-p">[HIPÓTESIS]</span></p>
+  </div>
+</section>
+
+<section class="phase" id="fase4">
+  <h2>Fase 4 — Valoración → Dictamen B</h2>
+
+  <h3>1. Comparativo obligatorio frente a 2 pares directos y advertencia de ciclicidad</h3>
+  <p>Se comparan los tres integrantes del oligopolio mundial de memoria DRAM/HBM: <strong>SK Hynix</strong> (K-IFRS, cierre dic), <strong>Samsung Electronics</strong> (K-IFRS, cierre dic) y <strong>Micron Technology</strong> (US GAAP, cierre fiscal agosto; TTM incluye 1T FY27 al 3 dic 2026) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E24">[E24]</a><a class="cite" href="#E25">[E25]</a>. <strong>Advertencia metodológica obligatoria en cíclicas:</strong> en un pico de márgenes de memoria (EBIT TTM de 74.5% en SK Hynix y 79.7% en Micron), los múltiplos <em>trailing</em> y el PEG (<em>Price/Earnings-to-Growth</em>, razón precio/utilidad dividida por el crecimiento esperado de utilidades) de 0.02–0.03x resultan engañosamente bajos porque proyectan ganancias pico; por ello la valoración central se normaliza a mitad de ciclo <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+  <p><strong>Declaración de comparabilidad:</strong> (a) <strong>Samsung Electronics</strong> es un conglomerado donde Semiconductores (DS) representó 35.8% de las ventas en FY2025 frente a 51.7% de electrónica de consumo (DX), por lo que su margen operativo consolidado y CAGR 3A no son estrictamente comparables al negocio puro de memoria <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E24">[E24]</a>; (b) <strong>Micron</strong> reporta bajo US GAAP y año fiscal terminado en agosto (su CAGR 3A FY23–FY26 es +104.64% al partir del piso FY23, frente a +6.71% en la ventana comparable FY22–FY25); además, Google Finance reporta Market Cap de $1,032.9B frente a ~$911.9B en Stockrow/StockAnalysis por diferencia de base accionaria, por lo que se utiliza la base homogénea de Stockrow/StockAnalysis para su FCF Yield y se declara la discrepancia <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E25">[E25]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (al 2026-12-18)</th>
+          <th class="num">SK Hynix (000660.KS)</th>
+          <th class="num">Samsung Elec. (005930.KS)</th>
+          <th class="num">Micron Tech. (MU)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Norma contable / Moneda</td><td class="num">K-IFRS / KRW</td><td class="num">K-IFRS / KRW</td><td class="num">US GAAP / USD</td></tr>
+        <tr><td>Market Cap (USD equiv. @ 1,345.54)</td><td class="num">$647.41B (₩871.12T) <a class="cite" href="#E1">[E1]</a></td><td class="num">$847.87B (₩1,140.85T) <a class="cite" href="#E24">[E24]</a></td><td class="num">$911.9B–$1,032.9B <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>CAGR Ventas 3A (FY22–FY25)</td><td class="num">+29.61% <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E11">[E11]</a></td><td class="num">+3.35%* <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E24">[E24]</a></td><td class="num">+6.71% (FY23–26: +104.6%) <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>P/E Forward / PEG (Consenso 3A)</td><td class="num">2.45x / 0.03 <a class="cite" href="#E1">[E1]</a></td><td class="num">2.57x / 0.02 <a class="cite" href="#E24">[E24]</a></td><td class="num">4.20x / [NO DISP.] <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>Margen Operativo (TTM)</td><td class="num">74.50% <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a></td><td class="num">46.13%* <a class="cite" href="#E24">[E24]</a></td><td class="num">79.70% <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>ROCE / ROIC (TTM)</td><td class="num">61.3% (ROCE cierre) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E6">[E6]</a></td><td class="num">41.67% ROCE / 58.18% ROIC <a class="cite" href="#E24">[E24]</a></td><td class="num">77.6% ROIC <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>Distancia a máximo 52 semanas</td><td class="num">−58.99% (₩2.987M) <a class="cite" href="#E3">[E3]</a></td><td class="num">−52.44% (₩374.5k) <a class="cite" href="#E24">[E24]</a></td><td class="num">−35.75% ($1,255) <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>FCF Yield (base declarada)</td><td class="num">13.63% (ajust. SBC vía a) <span class="tag t-c">[CÁLCULO]</span></td><td class="num">17.94% (sin ajust. SBC) <a class="cite" href="#E24">[E24]</a></td><td class="num">9.63% (ajust. SBC $3.18B) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E25">[E25]</a></td></tr>
+        <tr><td>EV / EBITDA (TTM)</td><td class="num">3.59x (K-IFRS vía i) <span class="tag t-c">[CÁLCULO]</span></td><td class="num">2.94x <a class="cite" href="#E24">[E24]</a></td><td class="num">7.5x (US GAAP) <a class="cite" href="#E25">[E25]</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ranking relativo de las 3 (calidad pura de memoria + valoración relativa):</strong> <strong>1.º SK Hynix</strong> (mejor combinación de liderazgo HBM 44%, caja neta de ₩96.33T y múltiplo EV/EBITDA TTM de 3.59x con un descuento de ~52% frente a Micron); <strong>2.º Micron</strong> (máximo margen operativo TTM de 79.7% y menor caída desde máximos, pero cotiza a más del doble de EV/EBITDA de SK Hynix); <strong>3.º Samsung Electronics</strong> (el más barato en EV/EBITDA con 2.94x y en rápida recuperación de cuota HBM a 35%, pero diluido por su división de electrónica de consumo) <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+
+  <h3>2. Vía SBC declarada, puente EV completo (IFRS 16 vía i) y WACC en KRW</h3>
+  <p><strong>Vía anti doble conteo de SBC (Compensación basada en acciones):</strong> se adopta la <strong>Vía (a)</strong> de forma estricta en todo el informe: se resta la SBC anualizada de ₩4.90T (₩3.675T reportados en 9M 2026 × 4/3 <span class="tag t-e">[ESTIMACIÓN]</span> <a class="cite" href="#E6">[E6]</a>) del FCF TTM de ₩123.63T para obtener un <strong>FCF ajustado TTM de ₩118.73T</strong> <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E6">[E6]</a>, y se utiliza la base de <strong>711,116,596 acciones básicas en circulación</strong> al 30 sep 2026 (730,492,365 emitidas − 19,375,769 en tesorería) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a> para el Market Cap (₩871.12T), el FCF Yield ajustado (13.63% = ₩118.73T ÷ ₩871.12T) y el valor justo por acción de todos los métodos EV (sin diluir nuevamente por los mismos instrumentos) <span class="tag t-c">[CÁLCULO]</span>. La recompra completada el 16 dic 2026 (16.31M acciones por ₩20.01T) es posterior al corte de balance del 30 sep 2026 y se documenta aparte sin mezclar acciones post-cierre con caja pre-recompra <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E21">[E21]</a>.</p>
+
+  <p><strong>Regla IFRS 16 sin mezcla:</strong> SK Hynix reporta bajo K-IFRS (IFRS 16), donde el EBITDA reportado ya excluye el gasto de arrendamiento; en cumplimiento estricto de la regla, se aplica exclusivamente la <strong>Vía (i)</strong>: todos los pasivos por arrendamiento (₩2.33T) se incluyen en el Enterprise Value (EV, valor total de la empresa) y se emparejan con el EBITDA reportado K-IFRS (₩216.23T) sin sumar nada <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E1">[E1]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente del Puente EV (al 2026-09-30 / precio 2026-12-18)</th>
+          <th class="num">KRW (₩T)</th>
+          <th class="num">USD ($B)</th>
+          <th>Fuente y conciliación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Market Cap (711.12M acciones básicas × ₩1,225,000)</td><td class="num">871.12</td><td class="num">647.41</td><td>Vía SBC (a), cierre KRX 2026-12-18 <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr><td>(+) Deuda financiera total depurada de arrendamientos</td><td class="num">15.80</td><td class="num">11.74</td><td>CP ₩4.555T + LP ₩11.244T (Form 6-K 3T 26) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr><td>(+) Pasivos por arrendamiento IFRS 16 (CP + LP)</td><td class="num">2.33</td><td class="num">1.73</td><td>CP ₩0.465T + LP ₩1.863T (concilia total ₩18.13T) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr><td>(+) Acciones preferentes</td><td class="num">0.00</td><td class="num">0.00</td><td>Sin acciones preferentes emitidas <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr><td>(+) Interés no controlante (NCI)</td><td class="num">0.59</td><td class="num">0.44</td><td>₩592,642M en balance 3T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr><td>(+) Otros pasivos tipo deuda declarados</td><td class="num">0.00</td><td class="num">0.00</td><td>Sin pasivos financieros adicionales tipo deuda <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr><td>(−) Efectivo, equivalentes e inversiones de corto plazo</td><td class="num">−114.46</td><td class="num">−85.07</td><td>Efectivo ₩38.32T + inst. fin. CP ₩37.93T + inv. CP ₩38.21T <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a></td></tr>
+        <tr class="total-row">
+          <td>Enterprise Value (EV, Vía i IFRS 16) · EV/EBITDA TTM = 3.59x</td>
+          <td class="num">775.38</td>
+          <td class="num">576.26</td>
+          <td>Caja neta (incl. arrendamientos): ₩96.33T; EBITDA TTM ₩216.23T <span class="tag t-c">[CÁLCULO]</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>WACC en KRW (Costo promedio ponderado de capital):</strong> <var>WACC</var> = E/(D+E)·K<sub>e</sub> + D/(D+E)·K<sub>d</sub>·(1 − t). Pesos a valor de mercado: E/(D+E) = <strong>97.96%</strong> (₩871.12T) y D/(D+E) = <strong>2.04%</strong> (₩18.13T incl. arrendamientos) <span class="tag t-c">[CÁLCULO]</span>. Tasa libre de riesgo local R<sub>f</sub> = KTB 10Y <strong>3.686%</strong> al 18 dic 2026 (referencia global UST 10Y = 4.98%) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E26">[E26]</a><a class="cite" href="#E28">[E28]</a>; prima de riesgo de capital Corea (ERP) = <strong>5.50%</strong> <span class="tag t-e">[ESTIMACIÓN]</span>; Beta 5A histórica = <strong>2.49</strong> <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a> (y Beta ajustada de Blume 0.67×2.49 + 0.33×1.0 = <strong>2.00</strong> <span class="tag t-c">[CÁLCULO]</span>), lo que arroja K<sub>e</sub> entre <strong>14.68% y 17.38%</strong> <span class="tag t-c">[CÁLCULO]</span>. Costo marginal de deuda K<sub>d</sub> (Jerarquía #1: YTM de bono propio vigente): bono SK Hynix 4.38% sep 2030 con YTM de <strong>5.446%</strong> antes de impuestos (18 dic 2026, conservador al ser curva USD) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E3">[E3]</a>; aplicando el escudo fiscal una sola vez con tasa efectiva 3T 2026 de <strong>21.56%</strong> <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>, K<sub>d</sub>·(1−t) = <strong>4.27%</strong> <span class="tag t-c">[CÁLCULO]</span>. Resultado: <strong>WACC KRW = 14.46% (Beta Blume) a 17.11% (Beta bruta 2.49)</strong> <span class="tag t-c">[CÁLCULO]</span>.</p>
+
+  <h3>3. Valoración multimétodo (3 métodos normalizados), intersección y Reverse DCF</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Método aplicado (todos sobre 711.12M acciones básicas)</th>
+          <th>Supuestos clave normalizados</th>
+          <th class="num">Rango justo (KRW)</th>
+          <th class="num">Rango justo (USD)</th>
+          <th class="num">Punto medio (KRW)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M1. EV/EBITDA normalizado</strong></td>
+          <td>EBITDA de mitad de ciclo ₩145T–₩185T (compresión −15 a −22 pp desde pico TTM 80.3%) × múltiplo 4.7x–5.5x (mediana 5A = 4.7x <a class="cite" href="#E29">[E29]</a>) + caja neta ₩96.33T − NCI ₩0.59T <span class="tag t-e">[ESTIMACIÓN]</span>.</td>
+          <td class="num">₩1,092,984 – ₩1,565,481</td>
+          <td class="num">$812.30 – $1,163.46</td>
+          <td class="num">₩1,329,232</td>
+        </tr>
+        <tr>
+          <td><strong>M2. EV/FCF ajustado (post-SBC)</strong></td>
+          <td>FCF normalizado post-CapEx mantenimiento (~₩40–45T) y post-SBC (~₩5T) de ₩80T–₩100T × múltiplo 9.0x–11.5x (yield EV 8.7%–11.1%) + caja neta − NCI <span class="tag t-e">[ESTIMACIÓN]</span>.</td>
+          <td class="num">₩1,147,124 – ₩1,751,807</td>
+          <td class="num">$852.54 – $1,301.94</td>
+          <td class="num">₩1,449,466</td>
+        </tr>
+        <tr>
+          <td><strong>M3. DCF cíclico 5 años (KRW)</strong></td>
+          <td>FCFF post-SBC ciclo base [135, 105, 85, 95, 105] ₩T (ajuste cíclico años 2–3, recuperación años 4–5), crecimiento terminal g = 3.0%, WACC 17.11% (bajo) a 14.46% (alto) <span class="tag t-e">[ESTIMACIÓN]</span>.</td>
+          <td class="num">₩1,105,944 – ₩1,320,956</td>
+          <td class="num">$821.93 – $981.73</td>
+          <td class="num">₩1,213,450</td>
+        </tr>
+        <tr class="total-row">
+          <td>INTERSECCIÓN COMPLETA (M1 ∩ M2 ∩ M3)</td>
+          <td>Intersección no vacía de los 3 métodos · Valor central = punto medio · MoS = +0.73% <span class="tag t-c">[CÁLCULO]</span></td>
+          <td class="num">₩1,147,124 – ₩1,320,956</td>
+          <td class="num">$852.54 – $981.73</td>
+          <td class="num">₩1,234,040 ($917.13)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+  <div class="fig-title">El precio actual (₩1.225M) iguala el valor central normalizado, pero cotiza 16.8% por encima del precio techo</div>
+  <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Rangos de valoración por método frente al precio actual y precio techo de SK Hynix">
+    <defs>
+      <style>
+        .vl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13.5px; fill: #111827; }
+        .vx { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; fill: #475569; }
+        .vn { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; font-weight: 700; }
+      </style>
+    </defs>
+
+    <!-- Intersection Shaded Band: ₩1,147,124 (x=330) to ₩1,320,956 (x=410) -->
+    <rect x="330" y="64" width="80" height="236" fill="#EFF6FF"/>
+    <text x="370" y="54" text-anchor="middle" class="vn" fill="#1E3A8A">Intersección</text>
+
+    <!-- Gridlines -->
+    <line x1="170" y1="64" x2="170" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="262" y1="64" x2="262" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="354" y1="64" x2="354" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="446" y1="64" x2="446" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="538" y1="64" x2="538" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="630" y1="64" x2="630" y2="300" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="170" y1="300" x2="630" y2="300" stroke="#0F1F3D" stroke-width="1.5"/>
+
+    <!-- X-axis ticks -->
+    <text x="170" y="322" text-anchor="middle" class="vx">₩0.8M</text>
+    <text x="262" y="322" text-anchor="middle" class="vx">₩1.0M</text>
+    <text x="354" y="322" text-anchor="middle" class="vx">₩1.2M</text>
+    <text x="446" y="322" text-anchor="middle" class="vx">₩1.4M</text>
+    <text x="538" y="322" text-anchor="middle" class="vx">₩1.6M</text>
+    <text x="630" y="322" text-anchor="middle" class="vx">₩1.8M</text>
+
+    <!-- Method 1: EV/EBITDA Normalizado (305 to 522) -->
+    <g class="bar-row"><title>Método 1 (EV/EBITDA Normalizado): ₩1,092,984 – ₩1,565,481</title>
+      <text x="158" y="108" text-anchor="end" class="vl">EV/EBITDA ciclo</text>
+      <rect class="bar-fill" x="305" y="90" width="217" height="26" fill="#0F1F3D" rx="3"/>
+      <text x="530" y="108" class="vn" fill="#0F1F3D">₩1.57M</text>
+    </g>
+
+    <!-- Method 2: EV/FCF Ajustado (330 to 608) -->
+    <g class="bar-row"><title>Método 2 (EV/FCF Ajustado post-SBC): ₩1,147,124 – ₩1,751,807</title>
+      <text x="158" y="176" text-anchor="end" class="vl">EV/FCF ajustado</text>
+      <rect class="bar-fill" x="330" y="158" width="278" height="26" fill="#334155" rx="3"/>
+      <text x="614" y="176" class="vn" fill="#334155">₩1.75M</text>
+    </g>
+
+    <!-- Method 3: DCF Cíclico 5A (311 to 410) -->
+    <g class="bar-row"><title>Método 3 (DCF Cíclico 5A en KRW): ₩1,105,944 – ₩1,320,956</title>
+      <text x="158" y="244" text-anchor="end" class="vl">DCF cíclico 5A</text>
+      <rect class="bar-fill" x="311" y="226" width="99" height="26" fill="#9A7228" rx="3"/>
+      <text x="418" y="244" class="vn" fill="#9A7228">₩1.32M</text>
+    </g>
+
+    <!-- Vertical marker: Precio Techo ₩1,048,934 (x=285) -->
+    <line x1="285" y1="64" x2="285" y2="300" stroke="#065F46" stroke-width="2.2" stroke-dasharray="5,4"/>
+    <text x="278" y="348" text-anchor="end" class="vn" fill="#065F46">Techo ₩1.049M</text>
+
+    <!-- Vertical marker: Precio Actual ₩1,225,000 (x=366) -->
+    <line x1="366" y1="64" x2="366" y2="300" stroke="#991B1B" stroke-width="2.5"/>
+    <text x="366" y="370" text-anchor="middle" class="vn" fill="#991B1B">Precio ₩1.225M</text>
+
+    <!-- Vertical marker: Valor Central ₩1,234,040 (x=370) -->
+    <line x1="370" y1="64" x2="370" y2="300" stroke="#1E3A8A" stroke-width="1.8" stroke-dasharray="2,3"/>
+    <text x="382" y="348" text-anchor="start" class="vn" fill="#1E3A8A">Central ₩1.234M</text>
+  </svg>
+  <figcaption>Escala en millones de wones (₩M) por acción básica (711.12M acciones, vía SBC a). Intersección completa de los 3 métodos: ₩1,147,124–₩1,320,956 ($852.54–$981.73 USD). Valor central: ₩1,234,040 ($917.13 USD). Precio techo (MoS exigido 15%): ₩1,048,934 ($779.56 USD).</figcaption>
+</figure>
+
+  <p><strong>Escenarios DCF Bear / Base / Bull (sin probabilidades inventadas):</strong> <strong>Bear</strong> (FCFF [115, 85, 65, 75, 85] ₩T @ WACC 17.11%): <strong>₩923,034</strong> ($686.00 USD) <span class="tag t-c">[CÁLCULO]</span>; <strong>Base central intersectado</strong>: <strong>₩1,234,040</strong> ($917.13 USD) <span class="tag t-c">[CÁLCULO]</span>; <strong>Bull</strong> (FCFF [155, 130, 110, 120, 135] ₩T @ WACC 14.46%): <strong>₩1,630,638</strong> ($1,211.88 USD) <span class="tag t-c">[CÁLCULO]</span>. Sensibilidad al costo de capital en torno al WACC medio (15.79%): −100 pb (14.79%) eleva el DCF base a ₩1,289,424; +100 pb (16.79%) lo reduce a ₩1,127,855 <span class="tag t-c">[CÁLCULO]</span>.</p>
+  <p><strong>Reverse DCF (expectativas implícitas únicamente, no genera rango):</strong> al EV actual de ₩775.38T y g = 3.0%, el mercado descuenta un flujo de caja libre perpetuo base de <strong>₩119.2T</strong> (+0.4% frente al FCF ajustado TTM de ₩118.73T) con WACC de 17.11%, o de <strong>₩97.3T</strong> (−18.0% frente al TTM) con WACC de 14.46% <span class="tag t-c">[CÁLCULO]</span>. En términos claros: el precio de ₩1,225,000 ya descuenta una normalización moderada (~18% de caída del FCF desde el pico actual), pero <em>no</em> ofrece un colchón de descuento significativo si el ciclo de memoria se contrae con mayor severidad <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+  <p><strong>Cierre de Dictamen B:</strong> MoS = (₩1,234,040 − ₩1,225,000) ÷ ₩1,234,040 = <strong>+0.73%</strong> <span class="tag t-c">[CÁLCULO]</span>. Al ubicarse dentro del intervalo excluyente −10% &lt; MoS &lt; +10%, corresponde <span class="sem sem-warn">DICTAMEN B: NEUTRAL</span> · Cobertura: <strong>100% (3/3 métodos)</strong> · Confianza: <strong>Media</strong> (por sensibilidad extrema al punto del ciclo de memoria y divergencia en los extremos superiores entre múltiplos y DCF).</p>
+</section>
+
+<section class="phase" id="fase5">
+  <h2>Fase 5 — Riesgos y alertas contables (modo escéptico)</h2>
+  <h3>1. Riesgos estructurales, geopolíticos e internos</h3>
+  <ul>
+    <li><strong>Compresión del liderazgo en HBM (Estructural):</strong> Samsung cerró la brecha de cuota HBM de 33 pp a 9 pp en un año (35% vs 44% en 3T 2026) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E18">[E18]</a>. El consenso puede subestimar la velocidad de erosión de precios en HBM4 cuando entren en volumen los tres fabricantes; se confirmaría si la cuota de SK Hynix cae por debajo de 40% o si el margen EBIT baja de 65% <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Renegociación de LTA chinos y controles de exportación (Regulatorio/Geopolítico):</strong> China aporta 23.7% de los ingresos 9M 2026 y gigantes chinos (Alibaba, Tencent, ByteDance) buscan reducir compromisos de memoria coreana <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E17">[E17]</a><a class="cite" href="#E22">[E22]</a>. El consenso puede asumir que los LTA son inquebrantables; se confirmaría con cancelaciones formales o devolución de depósitos en notas de 4T 2026 <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Volatilidad no operativa y exposición Kioxia/FX (Interno/Balance):</strong> las inversiones de largo plazo saltaron de ₩14.55T a ₩84.00T al 3T 2026 (incluyendo la ganancia de valoración de +₩63.3T en 2T 26 y pérdida de −₩22.9T en 3T 26, más la conversión prevista de bonos de Kioxia) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E20">[E20]</a>. Esto distorsiona la utilidad neta contable y el P/E reportado <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Litigio antimonopolio DRAM (Legal):</strong> continúa abierto un proceso antimonopolio contra Samsung, SK Hynix y Micron con fallo procesal relevante en noviembre de 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E19">[E19]</a>.</li>
+  </ul>
+
+  <h3>2. Banderas rojas y checklist obligatorio de notas al Form 6-K (3T 2026)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bandera roja / Rubro de nota auditado</th>
+          <th>Clasificación</th>
+          <th>Hallazgo verificado y referencia [E#]</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Compresión de margen</td><td><span class="sem sem-ok">Sin evidencia</span></td><td>Margen EBIT subió 4 trimestres seguidos hasta 79.66% en 3T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E7">[E7]</a>.</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="sem sem-ok">Sin evidencia</span></td><td>CapEx 9M 26 de ₩31.96T (TTM ₩42.87T) acompañado de ingresos +31.9% QoQ <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E1">[E1]</a>.</td></tr>
+        <tr><td>Ventas de insiders no programadas</td><td><span class="sem sem-info">No evaluable</span></td><td>Sin registro estructurado de ventas discrecionales de ejecutivos (ver tabla de huecos <code>[NO DISPONIBLE]</code>).</td></tr>
+        <tr><td>Cuentas por cobrar / inventarios sobre ventas</td><td><span class="sem sem-warn">Indicio</span></td><td>Cuentas por cobrar saltaron +224.8% (₩18.20T en FY25 → ₩59.12T en 3T 26; DSO TTM subió de 68.4d a 80.1d, aunque 51.6d sobre ventas anualizadas 3T) <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E6">[E6]</a>.</td></tr>
+        <tr><td>Brecha utilidad vs FCF por SBC</td><td><span class="sem sem-warn">Indicio</span></td><td>SBC 9M 26 saltó a ₩3.68T (vs ₩54.1B en 9M 25) y ₩10T de la recompra de oct 2026 se destinan a compensación accionaria <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E14">[E14]</a>.</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24m</td><td><span class="sem sem-ok">Sin evidencia</span></td><td>Caja neta ₩96.33T (Deuda Neta/EBITDA −0.45x); deuda CP ₩4.56T y bonos domésticos ≤2028 por ₩1.78T ampliamente cubiertos <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E3">[E3]</a>.</td></tr>
+        <tr><td>Restatement, going concern o cambio auditor/CFO</td><td><span class="sem sem-ok">Sin evidencia</span></td><td>Sin reexpresiones ni duda de negocio en marcha; KPMG Samjong y CFO Kim Woo-hyun sin cambios <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>.</td></tr>
+        <tr><td>Capitalización agresiva / cambios de vida útil</td><td><span class="sem sem-info">Sin hallazgo</span></td><td>KPMG destacó como asunto clave (CAM FY25) el momento de inicio de depreciación de maquinaria y equipo; sin cambios de vida útil reportados en 3T 2026 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Checklist explícito de los 7 rubros de notas al Form 6-K 3T 2026 (ninguno omitido):</strong> (i) <em>Obligaciones de compra y compromisos de CapEx</em>: CapEx ejecutado 9M 2026 de ₩31.96T y compromisos de expansión de plantas HBM; detalle exacto del calendario contractual incondicional post-2026 <code>[NO DISPONIBLE]</code> <a class="cite" href="#E6">[E6]</a>; (ii) <em>Fuera de balance y arrendamientos no iniciados</em>: sin hallazgo de pasivos fuera de balance materiales en las notas revisadas del Form 6-K 3T 2026; arrendamientos capitalizados IFRS 16 = ₩2.33T <a class="cite" href="#E6">[E6]</a>; (iii) <em>Litigios y contingencias</em>: demanda antimonopolio DRAM en curso <a class="cite" href="#E19">[E19]</a>; (iv) <em>Dilución potencial y SBC</em>: SBC 9M 26 de ₩3.68T, retiro de 23.69M acciones el 5 nov y recompra completada el 16 dic de 16.31M acciones (50% cancelación / 50% compensación empleados) <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E14">[E14]</a><a class="cite" href="#E21">[E21]</a>; (v) <em>CapEx total/mantenimiento y vida útil</em>: CapEx TTM ₩42.87T, D&amp;A TTM ₩15.57T (usado como piso de referencia; CapEx mantenimiento oficial no desglosado, estimado en ₩40–45T en Fase 4 <span class="tag t-e">[ESTIMACIÓN]</span>); sin cambio de vida útil en el periodo <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E6">[E6]</a>; (vi) <em>Deuda &lt;24m y covenants</em>: deuda CP ₩4.56T, bonos domésticos ≤2028 ₩1.78T, bono USD 5.50% ene 2027 (YTM 5.17%); sin hallazgo de incumplimiento de covenants <a class="cite" href="#E3">[E3]</a><a class="cite" href="#E6">[E6]</a>; (vii) <em>Concentración de clientes y contratos</em>: Top 2 clientes 24.87% en 9M 26 y 14 contratos LTA a 5 años <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E15">[E15]</a><a class="cite" href="#E17">[E17]</a>.</p>
+
+  <p><strong>Earnings Quality (juicio cualitativo, sin puntaje nuevo):</strong> <strong>Media</strong> <span class="tag t-p">[HIPÓTESIS]</span>. El flujo operativo (OCF TTM ₩166.50T) respalda el 83.0% del EBIT (₩200.66T), lo cual es sólido en plena expansión <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a>; sin embargo, la utilidad neta presenta distorsiones masivas por partidas no recurrentes (ganancia Kioxia +₩63.3T en 2T 26 y pérdidas de valoración/FX por −₩34.5T en 3T 26) y el saldo de cuentas por cobrar se triplicó en 9 meses <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a>. <em>Efecto en dictámenes:</em> justifica usar EBIT/FCF normalizado (no P/E contable) en Fase 4 y descontar 1 punto en conversión de FCF en Fase 3; no existe bandera roja confirmada de severidad alta que tope Dictamen A ni eleve el MoS exigido a 25%.</p>
+
+  <p><strong>Prueba de estrés (cadena causal):</strong> si los hiperescaladores de EE.UU. recortan el CapEx de servidores IA y los clientes chinos renegocian volúmenes LTA → caída de precios ASP de HBM/DRAM (−25% a −35%) → apalancamiento operativo inverso sobre base fija de PP&amp;E (₩97.21T) → compresión de FCF hacia el escenario Bear (₩65T–₩85T anuales) → valor justo DCF cae a ~₩923,000 (−24.7% frente al precio actual) <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+</section>
+
+<section class="phase" id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p><strong>Fuente OHLCV fechada verificada:</strong> cierre oficial KRX del viernes <strong>2026-12-18 15:30 KST</strong> vía StockAnalysis (actualización 2026-12-19) y TradingView <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a><a class="cite" href="#E3">[E3]</a>: Apertura ₩1,229,000 · Máximo ₩1,267,000 · Mínimo ₩1,194,000 · Cierre <strong>₩1,225,000</strong> (+0.08% vs ₩1,224,000) · Volumen 3,758,389 acciones (media 20 días: 3,656,533) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador técnico (serie diaria)</th>
+          <th class="num">Valor verificado</th>
+          <th>Lectura operativa y fuente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio vs SMA 50 y SMA 200</td><td class="num">₩1,225,000 &lt; ₩1,254,160 &lt; ₩1,558,290</td><td><strong>Estructura bajista confirmada</strong> (Precio &lt; SMA 50 &lt; SMA 200; −21.4% bajo SMA 200) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a>.</td></tr>
+        <tr><td>RSI (14 sesiones)</td><td class="num">49.80</td><td>Zona neutral sin sobreventa extrema que sugiera piso capitulado <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a>.</td></tr>
+        <tr><td>MACD (12, 26)</td><td class="num">−9,888.74</td><td>Señal de Venta al 15 dic 2026 (sesgo negativo persistente) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E30">[E30]</a>.</td></tr>
+        <tr><td>Soportes / Resistencias y volumen</td><td class="num">S: ₩1,101k / ₩1,022k · R: ₩1,270k / ₩1,431k</td><td>Rechazo en ₩1,431,000 el 4 dic (−6.28% con 5.72M acciones, 1.57× media 20d) y caída −11.05% el 25 nov a ₩1,030,000 <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E30">[E30]</a>.</td></tr>
+        <tr><td>Fuerza relativa 3M / 6M</td><td class="num">−32.32% / −56.62%</td><td>Fuerte debilidad relativa vs S&amp;P 500 (−4.56% / −2.66%), SOX (−14.49% / −28.92%) y KOSPI (−25.29% / −43.10%) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E3">[E3]</a>.</td></tr>
+        <tr><td>Short interest / Flujo extranjero</td><td class="num">461,320 acc. (₩567.0B)</td><td>Saldo en corto creció 45× entre el 30 nov y el 9 dic; 11 días seguidos de venta neta extranjera en KOSPI <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E31">[E31]</a>.</td></tr>
+        <tr><td>Mercado de opciones (skew / gamma)</td><td class="num">[NO DISPONIBLE]</td><td>Sin fuente fechada verificable para opciones individuales KRX (no se estima).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Dictamen C:</strong> por criterio operativo cerrado (<code>precio &lt; SMA 50 &lt; SMA 200</code>, fuerza relativa negativa y distribución con volumen creciente en rechazos), <span class="sem sem-bad">DICTAMEN C: DETERIORADO</span> · Cobertura: <strong>100% en indicadores OHLCV obligatorios (7/7 + short interest fechado; opciones no disponibles)</strong> · Confianza: <strong>Alta</strong>.</p>
+  <p><strong>Disciplina técnica subordinada al Precio Techo (₩1,048,934):</strong> dado que el precio techo de Fase 8 limita cualquier entrada por debajo de ₩1,048,934, la <strong>zona técnica de interés</strong> se sitúa entre <strong>₩1,000,000 y ₩1,045,000</strong> (confluencia con el soporte de noviembre ₩1,022,000–₩1,030,000 y estrictamente por debajo del techo) <span class="tag t-p">[HIPÓTESIS]</span>. <em>Condición de activación:</em> estabilización en zona de interés con recuperación de volumen comprador y fin de ventas netas extranjeras. <em>Invalidación técnica:</em> cierre semanal bajo ₩950,000. <em>Objetivo técnico:</em> ₩1,234,000 (valor justo central), ofreciendo una relación <strong>riesgo/beneficio de 2.55:1</strong> (desde ₩1,030,000: +₩204,000 objetivo vs −₩80,000 riesgo; cumple ≥2:1) <span class="tag t-c">[CÁLCULO]</span>. Sin tamaño de posición.</p>
+</section>
+
+<section class="phase" id="fase7">
+  <h2>Fase 7 — Bull vs Bear y autocrítica</h2>
+  <div class="two-col">
+    <div class="col-block bull">
+      <h3>Tesis Bull (3 argumentos con dato e invalidación)</h3>
+      <ol>
+        <li><strong>Caja neta y retorno masivo al accionista:</strong> ₩96.33T de caja neta (11.1% del Market Cap) y compromiso de ₩100T a accionistas tras completar la recompra de ₩20T <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E16">[E16]</a><a class="cite" href="#E21">[E21]</a>. <em>Invalidación:</em> consumo acelerado de caja por CapEx sin retorno que reduzca la caja neta bajo ₩50T.</li>
+        <li><strong>Visibilidad contractual inédita en memoria:</strong> 14 acuerdos LTA a 5 años cubren &gt;50% de la capacidad 2027–2028 con bandas de precio y depósitos <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E15">[E15]</a>. <em>Invalidación:</em> renegociaciones masivas que reduzcan la cobertura LTA bajo 35%.</li>
+        <li><strong>Descuento relativo frente a Micron:</strong> SK Hynix cotiza a 3.59x EV/EBITDA TTM y 13.63% FCF Yield ajustado frente a 7.5x EV/EBITDA y 9.63% FCF Yield en Micron <span class="tag t-c">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E25">[E25]</a>. <em>Invalidación:</em> pérdida de cuota HBM por debajo de 35%.</li>
+      </ol>
+    </div>
+    <div class="col-block bear">
+      <h3>Tesis Bear (3 argumentos con dato e invalidación)</h3>
+      <ol>
+        <li><strong>Erosión acelerada de cuota HBM frente a Samsung:</strong> la ventaja cayó de 33 pp a 9 pp en un año (44% vs 35%) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E18">[E18]</a>. <em>Invalidación:</em> defensa de cuota HBM ≥45% en los próximos dos trimestres con HBM4.</li>
+        <li><strong>Pico de ciclo con señal bajista de mercado:</strong> caída de −58.99% desde máximos de junio, ventas extranjeras por 11 días y aumento de 45× en ventas en corto <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E3">[E3]</a><a class="cite" href="#E31">[E31]</a>. <em>Invalidación:</em> recuperación sostenida sobre SMA 50 (₩1,254,160) con estabilización de precios DRAM.</li>
+        <li><strong>Fricción en China y calidad de utilidades:</strong> renegociación de LTA por clientes chinos (23.7% de ventas) y salto de cuentas por cobrar a ₩59.12T (+225% en 9M26) <span class="tag t-h">[HECHO]</span> <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E22">[E22]</a>. <em>Invalidación:</em> normalización de DSO bajo 60 días y cobro íntegro sin provisiones.</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>Asimetría que el mercado puede estar perdiendo:</strong> el fin de la recompra de ₩20T el 16 de diciembre retira un soporte técnico mecánico de corto plazo, lo que puede provocar una sobrerreacción bajista hacia ₩1.00M–₩1.05M donde la caja neta y los contratos LTA ofrecerían una asimetría atractiva a 3–5 años <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+  <p><strong>Los 4 supuestos más frágiles del modelo y su impacto si fallan:</strong> (1) <em>EBITDA normalizado de mitad de ciclo (₩145T–₩185T)</em>: si el ciclo se hunde hacia niveles de FY2025 (~₩60T–₩90T), el valor justo cae por debajo de ₩900,000; (2) <em>CapEx de mantenimiento (₩40T–₩45T)</em>: si la transición a HBM4/EUV exige &gt;₩55T recurrentes, el FCF normalizado cae ~15%; (3) <em>WACC KRW (14.46%–17.11%)</em>: cada +100 pb reduce el DCF base en ~₩75,000 por acción; (4) <em>Cumplimiento de LTA chinos</em>: rescisiones con descuento erosionarían tanto el margen EBIT como la cobranza de los ₩59.12T en cuentas por cobrar <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+</section>
+
+<div class="decision-band" id="fase8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+  <p><strong>Evaluación por precedencia estricta del catálogo único</strong> (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>):</p>
+  <ol>
+    <li><strong>BLOQUEO:</strong> No aplica. Precio de referencia (₩1,225,000) y cifras materiales conciliadas dentro de &lt;1% (FX −0.55%, volumen &lt;0.75%); sin ruptura de integridad <span class="tag t-h">[HECHO]</span>.</li>
+    <li><strong>DESCARTAR (veto):</strong> No aplica. Dictamen A = <strong>Buena</strong> (78/100, cobertura 100%) y Dictamen B = <strong>Neutral</strong> (+0.73% MoS, 3 métodos defendibles) <span class="tag t-c">[CÁLCULO]</span>.</li>
+    <li><strong>SOBRE TECHO:</strong> <strong>SE CUMPLE Y DETIENE LA EVALUACIÓN.</strong> Con A = Buena, cobertura oficial ≥80% (100%) y sin bandera roja confirmada de severidad alta, el <strong>MoS exigido es 15%</strong>. Precio techo = ₩1,234,040 × (1 − 0.15) = <strong>₩1,048,934 ($779.56 USD)</strong> <span class="tag t-c">[CÁLCULO]</span>. Como el precio de referencia (<strong>₩1,225,000</strong>) supera el precio techo en <strong>+16.79%</strong>, prevalece <strong>SOBRE TECHO</strong> sobre ESPERAR (aun cuando C es Deteriorado y B es Neutral) <span class="tag t-c">[CÁLCULO]</span>.</li>
+  </ol>
+
+  <h3>Tabla de cierre ejecutivo</h3>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td><strong>Respuesta a la pregunta central</strong></td><td>SK Hynix es un negocio de buena calidad (78/100) con balance blindado, pero a ₩1,225,000 ($910.42 USD) ofrece solo +0.73% de margen de seguridad sobre su valor normalizado de ciclo y cotiza +16.79% por encima del precio techo con tendencia técnica deteriorada: <strong>no es punto de entrada hoy</strong> <span class="tag t-p">[HIPÓTESIS]</span>.</td></tr>
+        <tr><td><strong>Dictámenes A / B / C</strong></td><td><strong>A:</strong> <span class="sem sem-ok">Buena (78/100)</span> (Cob. 100%, Conf. Alta) · <strong>B:</strong> <span class="sem sem-warn">Neutral (+0.73% MoS)</span> (Cob. 100%, Conf. Media) · <strong>C:</strong> <span class="sem sem-bad">Deteriorado</span> (Cob. 100% OHLCV, Conf. Alta).</td></tr>
+        <tr><td><strong>Precio de referencia</strong></td><td><strong>₩1,225,000</strong> ($910.42 USD @ ₩1,345.54/USD) · Cierre oficial KRX 2026-12-18 15:30 KST <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>.</td></tr>
+        <tr><td><strong>Rango justo y valor central</strong></td><td>Intersección: <strong>₩1,147,124 – ₩1,320,956</strong> ($852.54 – $981.73 USD) · Valor central: <strong>₩1,234,040 ($917.13 USD)</strong> <span class="tag t-c">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>MoS y Precio techo</strong></td><td>MoS actual: <strong>+0.73%</strong> · MoS exigido: <strong>15%</strong> · Precio techo: <strong>₩1,048,934 ($779.56 USD)</strong> <span class="tag t-c">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>Señal operativa del catálogo</strong></td><td><span class="sem sem-warn">SOBRE TECHO</span> (precedencia estricta sobre ESPERAR porque ₩1,225,000 &gt; ₩1,048,934).</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>(1) SK Hynix lidera el oligopolio HBM con ₩96.33T de caja neta y contratos LTA que amortiguan parte del ciclo. (2) Tras caer −59% desde máximos, el precio ya iguala el valor justo normalizado de ciclo pero sin margen de seguridad suficiente frente a la compresión competitiva de Samsung y la presión en China. (3) La disciplina exige esperar corrección por debajo de ₩1,048,934 y confirmación técnica antes de actuar <span class="tag t-p">[HIPÓTESIS]</span>.</td></tr>
+        <tr><td><strong>Línea de ruptura</strong></td><td>Esta tesis constructiva a 3–5 años se rompe si la cuota HBM cae por debajo de 35%, los LTA chinos se cancelan masivamente provocando un margen EBIT &lt;45% o las cuentas por cobrar generan deterioros significativos <span class="tag t-p">[HIPÓTESIS]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<section class="phase" id="monitoreo">
+  <h2>Panel de monitoreo (10 indicadores adelantados)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># Indicador adelantado</th>
+          <th class="num">Último dato</th>
+          <th>Frecuencia / Fuente</th>
+          <th>Umbral de alerta</th>
+          <th>Implicación en tesis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Precio vs Precio Techo</td><td class="num">₩1,225,000</td><td>Diaria / KRX <a class="cite" href="#E1">[E1]</a></td><td>≤ ₩1,048,934</td><td>Levanta condición SOBRE TECHO (pasa a evaluar C).</td></tr>
+        <tr><td>2. Estructura SMA 50 / SMA 200</td><td class="num">₩1.254M / ₩1.558M</td><td>Diaria / StockAnalysis <a class="cite" href="#E1">[E1]</a></td><td>Cierre &gt; SMA 50</td><td>Primer paso para salir de Dictamen C Deteriorado.</td></tr>
+        <tr><td>3. Cuota global de mercado HBM</td><td class="num">44% (3T 26)</td><td>Trimestral / Counterpoint <a class="cite" href="#E18">[E18]</a></td><td>&lt; 40% (o &lt; 35%)</td><td>Erosión de moat frente a Samsung/Micron.</td></tr>
+        <tr><td>4. Margen operativo (EBIT)</td><td class="num">79.66% (3T 26)</td><td>Trimestral / Form 6-K <a class="cite" href="#E7">[E7]</a></td><td>&lt; 65% (alerta) / &lt; 45% (ruptura)</td><td>Confirma velocidad de normalización del ciclo.</td></tr>
+        <tr><td>5. Cuentas por cobrar y DSO</td><td class="num">₩59.12T (80.1d TTM)</td><td>Trimestral / Form 6-K <a class="cite" href="#E6">[E6]</a></td><td>&gt; ₩70T o DSO &gt; 85d</td><td>Riesgo de calidad de ingresos o retraso en cobros.</td></tr>
+        <tr><td>6. Cobertura de LTA 2027–2028</td><td class="num">&gt;50% (14 clientes)</td><td>Trimestral / Call IR <a class="cite" href="#E15">[E15]</a></td><td>&lt; 40% o rescisión china</td><td>Reduce piso de ingresos en baja cíclica.</td></tr>
+        <tr><td>7. CapEx anualizado vs OCF</td><td class="num">₩42.87T / ₩166.50T</td><td>Trimestral / Form 6-K <a class="cite" href="#E1">[E1]</a></td><td>CapEx &gt; ₩55T con OCF a la baja</td><td>Comprime FCF normalizado por debajo de ₩80T.</td></tr>
+        <tr><td>8. Saldo de ventas en corto</td><td class="num">461,320 acc. (9 dic)</td><td>Semanal / KRX-prensa <a class="cite" href="#E31">[E31]</a></td><td>&gt; 750,000 acc.</td><td>Confirma presión institucional bajista persistente.</td></tr>
+        <tr><td>9. Rendimiento KTB 10Y / UST 10Y</td><td class="num">3.686% / 4.98%</td><td>Diaria / Investing-Fed <a class="cite" href="#E26">[E26]</a><a class="cite" href="#E28">[E28]</a></td><td>KTB &gt; 4.2% o UST &gt; 5.3%</td><td>Presiona WACC al alza y reduce valor DCF.</td></tr>
+        <tr><td>10. Tipo de cambio USD/KRW</td><td class="num">₩1,345.54</td><td>Diaria / FX <a class="cite" href="#E5">[E5]</a></td><td>&lt; ₩1,280 (won fuerte)</td><td>Viento en contra contable sobre ventas en USD.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla única consolidada de huecos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dato faltante [NO DISPONIBLE]</th>
+          <th>Por qué falta</th>
+          <th>Impacto en cobertura y confianza</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Calendario contractual exacto de obligaciones de compra incondicionales post-2026</td><td>No desglosado en el extracto del Form 6-K 3T 2026 abierto en sesión (remite a notas anuales FY2026 aún no publicadas).</td><td>Impacto bajo en Dictamen A; mitigado por caja neta de ₩96.33T.</td></tr>
+        <tr><td>CapEx de mantenimiento oficial desglosado</td><td>SK Hynix no separa contablemente CapEx de mantenimiento frente a expansión.</td><td>Modelado explícitamente como <code>[ESTIMACIÓN]</code> (₩40T–₩45T) en M2; contribuye a Confianza Media en B.</td></tr>
+        <tr><td>Registro de ventas de insiders no programadas (equivalente Form 4)</td><td>Sin fuente fechada estructurada de transacciones ejecutivas en KRX abierta en sesión.</td><td>Bandera clasificada como <em>No evaluable</em> en Fase 5; sin efecto en veto.</td></tr>
+        <tr><td>Mercado de opciones individuales (skew / gamma KRX)</td><td>Sin proveedor con serie fechada de opciones sobre 000660.KS abierto en sesión.</td><td>No se estima; Dictamen C se resuelve con 7/7 indicadores OHLCV + short interest (Confianza Alta).</td></tr>
+        <tr><td>PEG explícito de consenso para Micron (MU)</td><td>No publicado en las páginas abiertas de StockAnalysis/Stockrow para MU.</td><td>Declarado vacío en tabla de pares sin forzar ranking; no afecta la valoración de SK Hynix.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+    
+<section class="phase" id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E1]–[E31]</h2>
+  <p>Todas las URL listadas a continuación fueron abiertas y verificadas directamente en esta sesión (límite declarado: la búsqueda web no garantiza filtrado perfecto por fecha; solo se incluyen fuentes con fecha o periodo verificable en o antes del corte 2026-12-20).</p>
+  <ol class="sources-list">
+    <li id="E1"><span class="src-code">[E1]</span> StockAnalysis (Nivel 3) · Pub. 2026-12-19 · Periodo: cierre 2026-12-18 / TTM 3T 2026 · <a href="https://stockanalysis.com/quote/krx/000660/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/quote/krx/000660/statistics/</a></li>
+    <li id="E2"><span class="src-code">[E2]</span> StockAnalysis Quote Overview (Nivel 3) · Pub. 2026-12-18 · Periodo: cierre KRX 2026-12-18 · <a href="https://stockanalysis.com/quote/krx/000660/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/quote/krx/000660/</a></li>
+    <li id="E3"><span class="src-code">[E3]</span> TradingView KRX:000660 (Nivel 3) · Pub. 2026-12-18 · Periodo: cierre 2026-12-18 y bonos corporativos vigentes · <a href="https://www.tradingview.com/symbols/KRX-000660/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/symbols/KRX-000660/</a></li>
+    <li id="E4"><span class="src-code">[E4]</span> TokenPost FX Seoul Close (Nivel 3) · Pub. 2026-12-18 · Periodo: cierre onshore Seúl USD/KRW 2026-12-18 · <a href="https://www.tokenpost.com/news/investing/78248" target="_blank" rel="noopener noreferrer">https://www.tokenpost.com/news/investing/78248</a></li>
+    <li id="E5"><span class="src-code">[E5]</span> Google Finance Currency Feed API (Nivel 3, herramienta verificada en sesión sin URL web separada) · Pub. 2026-12-20 · Periodo: cierre FX USD/KRW 2026-12-18 23:58 UTC (₩1,345.54/USD).</li>
+    <li id="E6"><span class="src-code">[E6]</span> SEC EDGAR — SK Hynix Form 6-K (Nivel 1) · Pub. 2026-11-16 · Periodo: 3T 2026 y 9M 2026 al 2026-09-30 · <a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm</a></li>
+    <li id="E7"><span class="src-code">[E7]</span> SK Hynix Newsroom IR (Nivel 1) · Pub. 2026-10-28 · Periodo: 3T 2026 · <a href="https://news.skhynix.com/en/q3-2026-business-results/" target="_blank" rel="noopener noreferrer">https://news.skhynix.com/en/q3-2026-business-results/</a></li>
+    <li id="E8"><span class="src-code">[E8]</span> SK Hynix Newsroom IR (Nivel 1) · Pub. 2026-01-28 · Periodo: FY2025 y 4T 2025 · <a href="https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/" target="_blank" rel="noopener noreferrer">https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/</a></li>
+    <li id="E9"><span class="src-code">[E9]</span> SK Hynix Newsroom IR (Nivel 1) · Pub. 2026-04-22 · Periodo: 1T 2026 · <a href="https://news.skhynix.com/en/q1-2026-business-results/" target="_blank" rel="noopener noreferrer">https://news.skhynix.com/en/q1-2026-business-results/</a></li>
+    <li id="E10"><span class="src-code">[E10]</span> SK Hynix Newsroom IR (Nivel 1) · Pub. 2026-07-29 · Periodo: 2T 2026 · <a href="https://news.skhynix.com/en/q2-2026-business-results/" target="_blank" rel="noopener noreferrer">https://news.skhynix.com/en/q2-2026-business-results/</a></li>
+    <li id="E11"><span class="src-code">[E11]</span> SK Hynix IR — Estados Financieros Anuales (Nivel 1) · Pub. 2026 · Periodo: FY2022–FY2025 (K-IFRS) · <a href="https://www.skhynix.com/ir/UI-FR-IR07/" target="_blank" rel="noopener noreferrer">https://www.skhynix.com/ir/UI-FR-IR07/</a></li>
+    <li id="E12"><span class="src-code">[E12]</span> SK Hynix IR — Calificaciones Crediticias (Nivel 1) · Pub. 2026 · Periodo: vigentes 2026 · <a href="https://www.skhynix.com/ir/UI-FR-IR08/" target="_blank" rel="noopener noreferrer">https://www.skhynix.com/ir/UI-FR-IR08/</a></li>
+    <li id="E13"><span class="src-code">[E13]</span> SEC EDGAR — Form 6-K Dividendo en Efectivo (Nivel 1) · Pub. 2026-10-28 · Periodo: 3T 2026 · <a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526435015/d236994d6k.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/2120882/000119312526435015/d236994d6k.htm</a></li>
+    <li id="E14"><span class="src-code">[E14]</span> SEC EDGAR — Form 6-K Recompra de Acciones ₩20T (Nivel 1) · Pub. 2026-10-28 · Periodo: 4T 2026 · <a href="https://www.sec.gov/Archives/edgar/data/2120882/000119312526435019/d165312d6k.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/2120882/000119312526435019/d165312d6k.htm</a></li>
+    <li id="E15"><span class="src-code">[E15]</span> The Motley Fool — Transcripción Conferencia 3T 2026 (Nivel 3) · Pub. 2026-10-28 · Periodo: 3T 2026 · <a href="https://www.fool.com/earnings/call-transcripts/2026/10/28/sk-hynix-skhy-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener noreferrer">https://www.fool.com/earnings/call-transcripts/2026/10/28/sk-hynix-skhy-q3-2026-earnings-call-transcript/</a></li>
+    <li id="E16"><span class="src-code">[E16]</span> FSM Global Credit Update (Nivel 3) · Pub. 2026 · Periodo: TTM 3T 2026 (compromiso ₩100T) · <a href="https://fsm.global/sg/article/rcms407021/credit-update-sk-hynix-pledges-krw-100-trillion-to-shareholders-and-it" target="_blank" rel="noopener noreferrer">https://fsm.global/sg/article/rcms407021/credit-update-sk-hynix-pledges-krw-100-trillion-to-shareholders-and-it</a></li>
+    <li id="E17"><span class="src-code">[E17]</span> MLQ.ai Filing Summary (Nivel 3) · Pub. 2026-11 · Periodo: 9M 2026 (ventas EE.UU. y clientes) · <a href="https://mlq.ai/news/sk-hynix-booked-62-of-its-nine-month-sales-through-the-us-as-its-biggest-customers-purchases-doubled-filing-shows/" target="_blank" rel="noopener noreferrer">https://mlq.ai/news/sk-hynix-booked-62-of-its-nine-month-sales-through-the-us-as-its-biggest-customers-purchases-doubled-filing-shows/</a></li>
+    <li id="E18"><span class="src-code">[E18]</span> NeoTeo / Counterpoint Research (Nivel 3) · Pub. 2026-12-13 · Periodo: cuota HBM 3T 2026 · <a href="https://www.neoteo.com/en/samsung-narrows-hbm-share-gap-with-sk-hynix-in-q3-2026" target="_blank" rel="noopener noreferrer">https://www.neoteo.com/en/samsung-narrows-hbm-share-gap-with-sk-hynix-in-q3-2026</a></li>
+    <li id="E19"><span class="src-code">[E19]</span> Corporate INTL (Nivel 3) · Pub. 2026-11-15 · Periodo: litigio antimonopolio DRAM 2026 · <a href="https://corp-intl.com/news/dram-lawsuit-samsung-sk-hynix-micron-ruling" target="_blank" rel="noopener noreferrer">https://corp-intl.com/news/dram-lawsuit-samsung-sk-hynix-micron-ruling</a></li>
+    <li id="E20"><span class="src-code">[E20]</span> Korea JoongAng Daily (Nivel 3) · Pub. 2026-11-20 · Periodo: conversión de bonos Kioxia 2026 · <a href="https://www.koreajoongangdaily.com/business/sk-hynix-to-convert-kioxia-bonds-to-become-japanese-nand-firms-largest-indirect-shareholder/12983073" target="_blank" rel="noopener noreferrer">https://www.koreajoongangdaily.com/business/sk-hynix-to-convert-kioxia-bonds-to-become-japanese-nand-firms-largest-indirect-shareholder/12983073</a></li>
+    <li id="E21"><span class="src-code">[E21]</span> BigGo Finance (Nivel 3) · Pub. 2026-12-17 · Periodo: cierre recompra ₩20T al 2026-12-16 · <a href="https://finance.biggo.com/news/358423c2-db03-4dfe-b117-6f1d582cf7ea" target="_blank" rel="noopener noreferrer">https://finance.biggo.com/news/358423c2-db03-4dfe-b117-6f1d582cf7ea</a></li>
+    <li id="E22"><span class="src-code">[E22]</span> Futu News (Nivel 3) · Pub. 2026-12 · Periodo: 4T 2026 (renegociación LTA clientes chinos) · <a href="https://news.futunn.com/en/post/1007692228/alibaba-tencent-and-bytedance-seek-to-reduce-south-korean-memory" target="_blank" rel="noopener noreferrer">https://news.futunn.com/en/post/1007692228/alibaba-tencent-and-bytedance-seek-to-reduce-south-korean-memory</a></li>
+    <li id="E23"><span class="src-code">[E23]</span> XTB Market Analysis (Nivel 3) · Pub. 2026-07-29 · Periodo: resultados 2T 2026 · <a href="https://www.xtb.com/int/market-analysis/news-and-research/sk-hynix-earnings-did-market-over-sold" target="_blank" rel="noopener noreferrer">https://www.xtb.com/int/market-analysis/news-and-research/sk-hynix-earnings-did-market-over-sold</a></li>
+    <li id="E24"><span class="src-code">[E24]</span> StockAnalysis — Samsung Electronics 005930.KS (Nivel 3) · Pub. 2026-12-18 · Periodo: TTM / FY22–FY25 · <a href="https://stockanalysis.com/quote/krx/005930/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/quote/krx/005930/statistics/</a> y <a href="https://stockanalysis.com/quote/krx/005930/revenue/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/quote/krx/005930/revenue/</a></li>
+    <li id="E25"><span class="src-code">[E25]</span> StockAnalysis / Stockrow / MacroTrends — Micron MU (Nivel 3) · Pub. 2026-12-18 · Periodo: TTM 1T FY27 / FY22–FY26 · <a href="https://stockanalysis.com/stocks/mu/financials/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/mu/financials/</a> · <a href="https://stockrow.com/MU/metrics/ev-ebitda" target="_blank" rel="noopener noreferrer">https://stockrow.com/MU/metrics/ev-ebitda</a> · <a href="https://www.macrotrends.net/stocks/charts/MU/micron-technology/stock-based-compensation" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/MU/micron-technology/stock-based-compensation</a></li>
+    <li id="E26"><span class="src-code">[E26]</span> TradingEconomics &amp; Federal Reserve H.15 (Nivel 2/3) · Pub. 2026-12-18 / 2026-12-17 · Periodo: UST 10Y, Fed Funds y CPI nov 2026 · <a href="https://tradingeconomics.com/united-states/government-bond-yield" target="_blank" rel="noopener noreferrer">https://tradingeconomics.com/united-states/government-bond-yield</a> · <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/releases/h15/</a></li>
+    <li id="E27"><span class="src-code">[E27]</span> FRED St. Louis Fed — T10Y2Y (Nivel 2) · Pub. 2026-12-18 · Periodo: 2026-12-18 · <a href="https://fred.stlouisfed.org/series/t10y2y" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/t10y2y</a></li>
+    <li id="E28"><span class="src-code">[E28]</span> AsianBondsOnline (ADB) &amp; Investing.com (Nivel 2/3) · Pub. 2026-12-18 · Periodo: BOK Base Rate y KTB 10Y 2026-12-18 · <a href="https://asianbondsonline.adb.org/korea/" target="_blank" rel="noopener noreferrer">https://asianbondsonline.adb.org/korea/</a> · <a href="https://www.investing.com/rates-bonds/south-korea-10-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/rates-bonds/south-korea-10-year-bond-yield-historical-data</a></li>
+    <li id="E29"><span class="src-code">[E29]</span> Investing.com Pro — Múltiplos históricos 5A SK Hynix (Nivel 3) · Pub. 2026 · Periodo: FY21–FY25 · <a href="https://www.investing.com/pro/KOSE:A000660/explorer/pe_ltm" target="_blank" rel="noopener noreferrer">https://www.investing.com/pro/KOSE:A000660/explorer/pe_ltm</a> · <a href="https://mx.investing.com/pro/XNGS:SKHY/explorer/ev_to_ebitda_ltm" target="_blank" rel="noopener noreferrer">https://mx.investing.com/pro/XNGS:SKHY/explorer/ev_to_ebitda_ltm</a></li>
+    <li id="E30"><span class="src-code">[E30]</span> Investing.com Technicals &amp; Admiral Markets (Nivel 3) · Pub. 2026-12-15 / 2026-11-25 · Periodo: MACD y rupturas nov–dic 2026 · <a href="https://www.investing.com/equities/sk-hynix-inc-technical" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/sk-hynix-inc-technical</a> · <a href="https://admiralmarkets.com/analytics/traders-blog/sk-hynix-samsung-stock-plunge-memory-chips" target="_blank" rel="noopener noreferrer">https://admiralmarkets.com/analytics/traders-blog/sk-hynix-samsung-stock-plunge-memory-chips</a></li>
+    <li id="E31"><span class="src-code">[E31]</span> BigGo Finance &amp; IBTimes MX (Nivel 3) · Pub. 2026-12-13 / 2026-12 · Periodo: ventas en corto (30 nov–9 dic) y flujos extranjeros KOSPI · <a href="https://finance.biggo.com/news/82171745-9103-4017-af24-4a3717d00a51" target="_blank" rel="noopener noreferrer">https://finance.biggo.com/news/82171745-9103-4017-af24-4a3717d00a51</a> · <a href="https://mx.ibtimes.com/kospi-foreign-selling-chipmakers-6914" target="_blank" rel="noopener noreferrer">https://mx.ibtimes.com/kospi-foreign-selling-chipmakers-6914</a></li>
+  </ol>
+</section>
+
+    
+<section class="phase" id="auditoria">
+  <h2>Checklist final de Sesión A y Bloque de Auditoría (Markdown plano para Sesión B)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Control obligatorio de Sesión A (v3.5)</th>
+          <th>Resultado verificado</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Afirmaciones materiales etiquetadas (Fases 1–8)</td><td><strong>139/139 (100%)</strong>: 70 <code>[HECHO]</code>, 40 <code>[CÁLCULO]</code>, 7 <code>[ESTIMACIÓN]</code>, 22 <code>[HIPÓTESIS]</code>.</td><td><span class="sem sem-ok">Cumplido</span></td></tr>
+        <tr><td>2. Trazabilidad a fuentes abiertas [E#] / insumos</td><td><strong>177 referencias [E#]</strong> en cuerpo (30/31 códigos citados en texto + 31/31 listados con fecha/periodo/URL abierta en Fuentes); 5 huecos declarados <code>[NO DISPONIBLE]</code> aparte.</td><td><span class="sem sem-ok">Cumplido</span></td></tr>
+        <tr><td>3. Dictámenes A/B/C y señal sin contradicción</td><td>A = Buena (78/100) · B = Neutral (+0.73%) · C = Deteriorado · Techo ₩1,048,934 &lt; Precio ₩1,225,000 ⇒ <strong>SOBRE TECHO</strong>.</td><td><span class="sem sem-ok">Cumplido</span></td></tr>
+        <tr><td>4. Cero datos inventados y placeholders declarados</td><td>Sin URLs reconstruidas, sin probabilidades inventadas, sin datos personales ni tamaño de posición.</td><td><span class="sem sem-ok">Cumplido</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Bloque de Auditoría (listo para copiar y pegar en Sesión B — Red Team v1.0 / v2.0)</h3>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — SESIÓN A (SK Hynix Inc., 000660.KS)
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: SK Hynix Inc. | Ticker/Bolsa: 000660.KS / KRX | Norma: K-IFRS (IFRS 16)
+- Competidores directos: Micron Technology (MU, NASDAQ, US GAAP) y Samsung Electronics (005930.KS, KRX, K-IFRS)
+- Corte: 2026-12-20 09:31 America/Mexico_City | Horizonte: 3-5 AÑOS | Perfil: NO PROPORCIONADO (sin datos personales/portafolio)
+- Moneda base: KRW con conversión a USD @ ₩1,345.54/USD (Google Finance 2026-12-18 23:58 UTC [E5]; cierre Seúl ₩1,338.10 [E4], dif. -0.55%)
+- Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia conciliado
+- Último cierre oficial KRX previo al corte: ₩1,225,000 ($910.42 USD) el viernes 2026-12-18 15:30 KST [E1][E2][E3].
+- Base accionaria (Vía SBC a): 711,116,596 acciones básicas (Form 6-K 3T 2026 al 2026-09-30 [E6]) -> Market Cap ₩871.12T ($647.41B).
+- Puente EV (IFRS 16 Vía i): MCap ₩871.12T + Deuda depurada ₩15.80T + Arrendamientos IFRS 16 ₩2.33T + Pref ₩0 + NCI ₩0.59T - Caja/Inv.CP ₩114.46T = EV ₩775.38T ($576.26B). Caja neta incl. arrendamientos = ₩96.33T.
+
+## 3. Registro de Evidencia [E#]
+- Total fuentes abiertas y verificadas en sesión: 31 códigos ([E1] a [E31], ver sección «Fuentes» con fecha, periodo y URL completa).
+
+## 4. Valoración multimétodo, Valor Central, MoS y Precio Techo
+- M1 (EV/EBITDA normalizado 4.7x-5.5x sobre ₩145T-₩185T): ₩1,092,984 - ₩1,565,481 ($812.30 - $1,163.46)
+- M2 (EV/FCF ajustado post-SBC 9.0x-11.5x sobre ₩80T-₩100T): ₩1,147,124 - ₩1,751,807 ($852.54 - $1,301.94)
+- M3 (DCF cíclico 5A KRW, WACC 17.11%-14.46%, g=3.0%): ₩1,105,944 - ₩1,320,956 ($821.93 - $981.73)
+- Intersección completa (M1 ∩ M2 ∩ M3): ₩1,147,124 - ₩1,320,956 ($852.54 - $981.73)
+- Valor justo central: ₩1,234,040 ($917.13 USD)
+- Margen de Seguridad (MoS): +0.73% | MoS exigido: 15% (A Buena, cobertura 100%, sin bandera roja confirmada alta)
+- Precio techo: ₩1,048,934 ($779.56 USD) | Desviación precio vs techo: +16.79%
+
+## 5. Dictámenes A / B / C (cobertura y confianza)
+- Dictamen A (Calidad Bull's Eye): Buena (78.0/100; Moat 26/35, Crecimiento 29/40, Salud 23/25) | Cobertura oficial: 100% | Confianza: Alta
+- Dictamen B (Valoración): Neutral (MoS +0.73%) | Cobertura: 100% (3/3 métodos) | Confianza: Media
+- Dictamen C (Momento Técnico): Deteriorado (Precio ₩1,225,000 < SMA 50 ₩1,254,160 < SMA 200 ₩1,558,290) | Cobertura: 100% OHLCV (7/7 + short interest; opciones [NO DISPONIBLE]) | Confianza: Alta
+
+## 6. Señal operativa del catálogo único
+- SEÑAL: SOBRE TECHO (precedencia BLOQUEO > DESCARTAR > SOBRE TECHO > ESPERAR > EN ZONA; precio ₩1,225,000 > techo ₩1,048,934).
+
+## 7. Supuestos frágiles
+1. EBITDA de mitad de ciclo (₩145T-₩185T) frente a riesgo de baja severa de ASP en HBM/DRAM.
+2. CapEx de mantenimiento normalizado (₩40T-₩45T) ante transición EUV/HBM4.
+3. Sensibilidad del DCF al WACC KRW (14.46%-17.11%; ±100 pb = ±₩75k-₩87k/acción).
+4. Cumplimiento de LTA chinos (23.7% de ingresos) y cobranza de cuentas por cobrar (₩59.12T).
+
+## 8. Conteo explícito del Checklist final de Sesión A
+- Afirmaciones materiales etiquetadas en Fases 1-8: 139/139 (100%: 70 [HECHO], 40 [CÁLCULO], 7 [ESTIMACIÓN], 22 [HIPÓTESIS]).
+- Citas trazables a Registro de Evidencia [E#]: 177 menciones en cuerpo cubriendo 30/31 fuentes abiertas (100% de cifras externas/insumos trazables; 5 rubros declarados [NO DISPONIBLE] consolidados en tabla única, 0 cifras inventadas).
+- Coherencia de dictámenes y señal: Verificada sin contradicciones. Placeholders sustituidos/declarados: 100%.
+</pre>
+</section>
+
+
+    <footer class="disclaimer">
+      Análisis informativo, no asesoría financiera personalizada.
+    </footer>
+  </main>
+</body>
+</html>

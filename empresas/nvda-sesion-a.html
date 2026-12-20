@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Corporation (NASDAQ: NVDA) — Auditoría Institucional Deep Equity &amp; Macro Intelligence</title>
+<style>
+/* Utilitarian · Equity Research · Compact editorial cover · System Serif + Sans + Mono · Light Navy/Steel/Gold · 0px radius · Emphasis: Verdict & Signal · Signature: Multi-Method Valuation Intersection SVG · Charts: Bull's Eye Horizontal Bars, Quarterly Revenue/GM Combo, Valuation Intersection */
+:root {
+  --paper: #FFFFFF;
+  --tint: #F5F7FA;
+  --navy: #0F243E;
+  --ink: #111827;
+  --ink2: #243041;
+  --mute: #4B5563;
+  --hair: #D5DCE4;
+  --accent: #9A7428;
+  --accent-text: #6E4F12;
+  --green-bg: #ECFDF5;
+  --green-tx: #14532D;
+  --amber-bg: #FFFBEB;
+  --amber-tx: #78350F;
+  --red-bg: #FEF2F2;
+  --red-tx: #7F1D1D;
+  --blue-bg: #EFF6FF;
+  --blue-tx: #1E3A8A;
+  --pad-x: clamp(20px, 6vw, 84px);
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; background: var(--paper); color: var(--ink); }
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 80px;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+main { max-width: 1120px; margin: 0 auto; }
+
+/* Cover & Header */
+.cover {
+  border-top: 4px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 32px;
+  margin-bottom: 44px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--mute);
+  font-family: var(--font-mono);
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 26px;
+}
+
+/* Dictamen Strip (Open Canvas, Hairlines, No Cards) */
+.dictamen-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+.dict-col {
+  border-left: 3px solid var(--navy);
+  padding-left: 14px;
+}
+.dict-col.gold { border-left-color: var(--accent); }
+.dict-col.red { border-left-color: var(--red-tx); }
+.dict-col.amber { border-left-color: var(--amber-tx); }
+.dict-label {
+  font-size: 12px;
+  color: var(--mute);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.dict-val {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.dict-sub {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+
+/* Key Metrics Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+.kpi-item .k-lbl { font-size: 12px; color: var(--mute); }
+.kpi-item .k-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.kpi-item .k-note { font-size: 12px; color: var(--mute); }
+
+/* Badges (Color + Text always) */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green-tx); border: 1px solid #A7F3D0; }
+.b-amber { background: var(--amber-bg); color: var(--amber-tx); border: 1px solid #FDE68A; }
+.b-red { background: var(--red-bg); color: var(--red-tx); border: 1px solid #FECACA; }
+.b-blue { background: var(--blue-bg); color: var(--blue-tx); border: 1px solid #BFDBFE; }
+.b-gray { background: var(--tint); color: var(--ink2); border: 1px solid var(--hair); }
+
+/* Epistemic Tags */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Sections */
+section {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 2px solid var(--navy);
+}
+section.sub-band {
+  border-top: 1px solid var(--hair);
+}
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.8vw, 30px);
+  color: var(--navy);
+  margin: 0 0 14px;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 26px 0 10px;
+}
+p {
+  margin: 0 0 14px;
+  max-width: 78ch;
+  color: var(--ink);
+}
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  max-width: 78ch;
+}
+li { margin-bottom: 8px; }
+
+/* Callout / Pull Verdict (Hairline Left, No Box) */
+.callout {
+  border-left: 4px solid var(--accent);
+  padding: 6px 0 6px 18px;
+  margin: 20px 0;
+  max-width: 78ch;
+}
+.callout.alert { border-left-color: var(--red-tx); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Open Editorial Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding: 10px 10px 8px 0;
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink);
+}
+tbody tr.total-row td {
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  font-weight: 700;
+  color: var(--navy);
+}
+td.num, th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Two-Column Grid for Balanced Sections */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 18px 0;
+}
+.col-rule {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+/* Figures & Inline SVG */
+figure {
+  margin: 28px 0 32px;
+  padding: 0;
+}
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+}
+svg { display: block; width: 100%; height: auto; }
+.svg-bar { transition: opacity 0.15s ease; }
+.svg-bar:hover { opacity: 0.8; }
+
+/* Full-Bleed Band for Decision Summary */
+.decision-band {
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 36px var(--pad-x);
+  background: var(--tint);
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  margin-top: 48px;
+}
+.decision-band-inner { max-width: 1120px; margin: 0 auto; }
+
+/* Audit Markdown Block */
+pre.audit-md {
+  background: var(--tint);
+  border-left: 4px solid var(--navy);
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+/* Links */
+a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--accent-text); }
+
+/* Sources List */
+.sources-list {
+  font-size: 13px;
+  line-height: 1.55;
+  padding-left: 0;
+  list-style: none;
+  max-width: none;
+}
+.sources-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.src-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--navy);
+  margin-right: 6px;
+}
+
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font-size: 13px;
+  color: var(--mute);
+  font-style: italic;
+}
+
+@media screen and (max-width: 820px) {
+  .dictamen-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 520px) {
+  .dictamen-strip { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .dictamen-strip, .kpi-strip { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ==================== PORTADA Y RESUMEN EJECUTIVO ==================== -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>SESIÓN A · PROMPT MAESTRO v3.5</span>
+    <span>CORTE: 2026-12-20 09:30 America/Mexico_City</span>
+    <span>CIERRE OFICIAL NASDAQ: 2026-12-18 16:00:01 EST ($141.22 USD)</span>
+    <span>HORIZONTE: 3-5 AÑOS · MONEDA: USD · LENGUAJE: HÍBRIDO</span>
+  </div>
+  <h1>NVIDIA (NVDA): potencia operativa histórica opacada por crisis de control interno y prima de riesgo sin margen de seguridad</h1>
+  <p class="deck">A pesar de duplicar ingresos en el Q3 FY2027 ($115.8B, +103% YoY) y caer 42% desde su máximo de 52 semanas, la combinación de debilidades materiales en controles internos (ICFR), tasa libre de riesgo en 4.98% y deterioro técnico mantiene a la acción por encima de su precio techo disciplinado ($101.44).</p>
+
+  <div class="dictamen-strip">
+    <div class="dict-col amber">
+      <div class="dict-label">Dictamen A · Calidad Empresarial</div>
+      <div class="dict-val">Mixta <span class="badge b-amber">TOPEADA</span></div>
+      <div class="dict-sub">Bruto 82.0/100 · Tope por bandera roja alta (ICFR) · Cob. 100% · Conf. Media-Alta</div>
+    </div>
+    <div class="dict-col gold">
+      <div class="dict-label">Dictamen B · Valoración</div>
+      <div class="dict-val">Neutral <span class="badge b-amber">MoS -4.41%</span></div>
+      <div class="dict-sub">Rango $132.07–$138.42 · Central $135.25 · Cob. 100% (3/3) · Conf. Media</div>
+    </div>
+    <div class="dict-col red">
+      <div class="dict-label">Dictamen C · Momento Técnico</div>
+      <div class="dict-val">Deteriorado <span class="badge b-red">BAJISTA</span></div>
+      <div class="dict-sub">Precio &lt; SMA50 &lt; SMA200 · Rupturas con volumen · Cob. 89% · Conf. Alta</div>
+    </div>
+    <div class="dict-col red">
+      <div class="dict-label">Señal Operativa Única</div>
+      <div class="dict-val">SOBRE TECHO <span class="badge b-red">$141.22 &gt; $101.44</span></div>
+      <div class="dict-sub">Sin veto · MoS exigido 25% · Precio excede techo en +39.2%</div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="k-lbl">Precio de Referencia</div>
+      <div class="k-num">$141.22</div>
+      <div class="k-note">Cierre NASDAQ 18 dic 2026</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Valor Justo Central</div>
+      <div class="k-num">$135.25</div>
+      <div class="k-note">Intersección 3 métodos</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Margen de Seguridad</div>
+      <div class="k-num">-4.41%</div>
+      <div class="k-note">Exigido: 25.0%</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Precio Techo</div>
+      <div class="k-num">$101.44</div>
+      <div class="k-note">$135.25 × (1 − 0.25)</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Market Cap (Vía a)</div>
+      <div class="k-num">$3.40T</div>
+      <div class="k-note">24,106M acc. básicas</div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== SECCIÓN 0: PARÁMETROS EFECTIVOS ==================== -->
+<section class="sub-band" id="sec0">
+  <h2>Parámetros efectivos de la auditoría y reglas de corte</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Parámetro</th><th>Valor efectivo aplicado</th><th>Justificación / Nota metodológica</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Empresa / Ticker y bolsa</td><td><strong>NVIDIA Corporation</strong> (NASDAQ: NVDA)</td><td>The Nasdaq Global Select Market, moneda USD [E1][E2].</td></tr>
+        <tr><td>Competidores directos (pares)</td><td><strong>AMD</strong> (NASDAQ) y <strong>AVGO</strong> (NASDAQ)</td><td>Elegidos por modelo comparable en aceleradores de IA e infraestructura de centros de datos, norma US GAAP y escala mega-cap [E1][E26].</td></tr>
+        <tr><td>Fecha y hora de corte</td><td>2026-12-20 09:30 America/Mexico_City</td><td>Corte en domingo; precio de referencia fijado en el último cierre oficial previo: <strong>viernes 2026-12-18 16:00:01 EST ($141.22 USD)</strong> [E1].</td></tr>
+        <tr><td>Horizonte / Moneda / Perfil</td><td>3-5 años / USD / NO PROPORCIONADO</td><td>Sin datos personales ni de cartera; horizonte y perfil solo modulan tono/timing, nunca MoS exigido, techo, dictámenes ni señal.</td></tr>
+        <tr><td>Pregunta central</td><td>¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</td><td>Evaluada en Fase 8 sobre la tensión entre fundamentos explosivos y prima de riesgo de gobernanza/tasas.</td></tr>
+        <tr><td>Lenguaje / Formato</td><td>HÍBRIDO / HTML_EDITORIAL_CLARO</td><td>Rigor institucional con breve traducción en la primera aparición de términos clave; HTML 100% autocontenido sin recursos externos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 1: ANATOMÍA DEL NEGOCIO ==================== -->
+<section id="fase1">
+  <h2>Fase 1 — Anatomía del negocio: infraestructura de cómputo de IA a escala de centro de datos</h2>
+  <p><span class="tag">[HECHO]</span> NVIDIA diseña y comercializa plataformas completas de cómputo acelerado e inteligencia artificial —combinando unidades de procesamiento gráfico (GPU), interconexiones de red, sistemas integrados en rack (como Vera Rubin NVL72) y la capa de software CUDA— bajo un modelo <em>fabless</em> (diseña el silicio y terceriza la manufactura) [E2][E3]. <span class="tag">[HECHO]</span> Su motor de monetización se concentra en ventas de hardware de alto margen acoplado a software propietario y contratos de gran escala con hiperescaladores (grandes nubes públicas) y nubes especializadas de IA (<em>neoclouds</em>), generando en los últimos doce meses (TTM terminados el 25 de octubre de 2026) ingresos por $361,807M y un margen bruto GAAP de 74.92% <span class="tag">[CÁLCULO]</span> (suma Q4 FY26–Q3 FY27 de [E2][E4][E5][E6]).</p>
+
+  <h3>Segmentos, plataformas y tendencia trimestral</h3>
+  <p><span class="tag">[HECHO]</span> A partir del Q3 FY2027, NVIDIA consolidó su reporte en dos segmentos contables (<em>Compute &amp; Networking</em> y <em>Graphics</em>) y dos plataformas de mercado (<em>Data Center</em> y <em>Edge Computing</em>), dejando de desglosar por separado Gaming, Visualización Profesional y Automotriz en sus anexos trimestrales [E3][E11]. <span class="tag">[HECHO]</span> En el Q3 FY2027, <em>Data Center</em> aportó $107.6B —equivalente al <span class="tag">[CÁLCULO]</span> 92.9% de los ingresos totales ($107.6B ÷ $115.844B [E2])—, creciendo +110% interanual (YoY) y +21% secuencial (QoQ), impulsado por el despliegue inicial de la arquitectura Vera Rubin NVL72 [E2][E3].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Plataforma / Segmento</th>
+          <th class="num">Q3 FY26 ($B)</th>
+          <th class="num">Q2 FY27 ($B)</th>
+          <th class="num">Q3 FY27 ($B)</th>
+          <th class="num">% Total Q3 FY27</th>
+          <th class="num">Var. QoQ</th>
+          <th class="num">Var. YoY</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Data Center (Total)</strong> <span class="tag">[HECHO]</span> [E2][E11]</td><td class="num">$51.2</td><td class="num">$89.0</td><td class="num">$107.6</td><td class="num">92.9%</td><td class="num">+21%</td><td class="num">+110%</td></tr>
+        <tr><td>&nbsp;&nbsp;— Hyperscale <span class="tag">[HECHO]</span> [E3][E11]</td><td class="num">$35.1</td><td class="num">$48.7</td><td class="num">$60.1</td><td class="num">51.9%</td><td class="num">+23%</td><td class="num">+71%</td></tr>
+        <tr><td>&nbsp;&nbsp;— AI Clouds, Industrial &amp; Enterprise (ACIE) <span class="tag">[HECHO]</span> [E3][E11]</td><td class="num">$16.1</td><td class="num">$40.3</td><td class="num">$47.5</td><td class="num">41.0%</td><td class="num">+18%</td><td class="num">+195%</td></tr>
+        <tr><td><strong>Edge Computing</strong> (Gaming, ProViz, Auto, Robótica) <span class="tag">[HECHO]</span> [E2][E11]</td><td class="num">$5.8</td><td class="num">$7.2</td><td class="num">$8.2</td><td class="num">7.1%</td><td class="num">+14%</td><td class="num">+42%</td></tr>
+        <tr class="total-row"><td>Ingresos Totales <span class="tag">[HECHO]</span> [E2][E4]</td><td class="num">$57.0</td><td class="num">$96.2</td><td class="num">$115.8</td><td class="num">100.0%</td><td class="num">+20%</td><td class="num">+103%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="fig-title">Los ingresos trimestrales se duplicaron en un año hasta $115.8B, pero el margen bruto guía a 71.5% en Q4 FY27</div>
+    <svg viewBox="0 0 700 340" role="img" aria-label="Evolución trimestral de ingresos y margen bruto de NVIDIA">
+      <!-- Gridlines -->
+      <line x1="70" y1="260" x2="640" y2="260" stroke="#0F243E" stroke-width="1.5"/>
+      <line x1="70" y1="210" x2="640" y2="210" stroke="#D5DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="70" y1="160" x2="640" y2="160" stroke="#D5DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="70" y1="110" x2="640" y2="110" stroke="#D5DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="70" y1="60" x2="640" y2="60" stroke="#D5DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- Y-axis Left (Revenue $B: 0 to 140 -> 260 down to 60, scale 1.4286 px/$B) -->
+      <text x="60" y="264" text-anchor="end" font-size="13" fill="#4B5563" font-family="monospace">$0</text>
+      <text x="60" y="214" text-anchor="end" font-size="13" fill="#4B5563" font-family="monospace">$35B</text>
+      <text x="60" y="164" text-anchor="end" font-size="13" fill="#4B5563" font-family="monospace">$70B</text>
+      <text x="60" y="114" text-anchor="end" font-size="13" fill="#4B5563" font-family="monospace">$105B</text>
+      <text x="60" y="64" text-anchor="end" font-size="13" fill="#4B5563" font-family="monospace">$140B</text>
+      <!-- Y-axis Right (Gross Margin %: 68% to 78% -> 260 down to 60, 20 px/pt) -->
+      <text x="650" y="264" text-anchor="start" font-size="13" fill="#6E4F12" font-family="monospace">68%</text>
+      <text x="650" y="164" text-anchor="start" font-size="13" fill="#6E4F12" font-family="monospace">73%</text>
+      <text x="650" y="64" text-anchor="start" font-size="13" fill="#6E4F12" font-family="monospace">78%</text>
+      <!-- Bars (Revenue) -->
+      <g class="svg-bar"><title>Q3 FY26: $57.0B | GM 73.4%</title><rect x="92" y="178.6" width="56" height="81.4" fill="#0F243E"/><text x="120" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E" font-family="monospace">$57.0</text></g>
+      <g class="svg-bar"><title>Q4 FY26: $68.1B | GM 75.0%</title><rect x="184" y="162.7" width="56" height="97.3" fill="#0F243E"/><text x="212" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E" font-family="monospace">$68.1</text></g>
+      <g class="svg-bar"><title>Q1 FY27: $81.6B | GM 74.9%</title><rect x="276" y="143.4" width="56" height="116.6" fill="#0F243E"/><text x="304" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E" font-family="monospace">$81.6</text></g>
+      <g class="svg-bar"><title>Q2 FY27: $96.2B | GM 75.0%</title><rect x="368" y="122.6" width="56" height="137.4" fill="#0F243E"/><text x="396" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E" font-family="monospace">$96.2</text></g>
+      <g class="svg-bar"><title>Q3 FY27: $115.8B | GM 74.8%</title><rect x="460" y="94.5" width="56" height="165.5" fill="#0F243E"/><text x="488" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E" font-family="monospace">$115.8</text></g>
+      <g class="svg-bar"><title>Q4 FY27 Guía: $130.0B (14 sem) | GM 71.5% medio</title><rect x="552" y="74.3" width="56" height="185.7" fill="#64748B" stroke="#0F243E" stroke-dasharray="4,2"/><text x="580" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E" font-family="monospace">$130.0*</text></g>
+      <!-- Gross Margin Line (68%=260, 73.4%=152, 75.0%=120, 74.9%=122, 75.0%=120, 74.8%=124, 71.5%=190) -->
+      <polyline points="120,152 212,120 304,122 396,120 488,124 580,190" fill="none" stroke="#9A7428" stroke-width="3"/>
+      <circle cx="120" cy="152" r="4.5" fill="#9A7428"/><text x="120" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#6E4F12" font-family="monospace">73.4%</text>
+      <circle cx="212" cy="120" r="4.5" fill="#9A7428"/><text x="212" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#6E4F12" font-family="monospace">75.0%</text>
+      <circle cx="304" cy="122" r="4.5" fill="#9A7428"/><text x="304" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#6E4F12" font-family="monospace">74.9%</text>
+      <circle cx="396" cy="120" r="4.5" fill="#9A7428"/><text x="396" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#6E4F12" font-family="monospace">75.0%</text>
+      <circle cx="488" cy="124" r="4.5" fill="#9A7428"/><text x="488" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#6E4F12" font-family="monospace">74.8%</text>
+      <circle cx="580" cy="190" r="5" fill="#7F1D1D"/><text x="580" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#7F1D1D" font-family="monospace">71.5%</text>
+      <!-- X labels -->
+      <text x="120" y="282" text-anchor="middle" font-size="13" fill="#111827">Q3 FY26</text>
+      <text x="212" y="282" text-anchor="middle" font-size="13" fill="#111827">Q4 FY26</text>
+      <text x="304" y="282" text-anchor="middle" font-size="13" fill="#111827">Q1 FY27</text>
+      <text x="396" y="282" text-anchor="middle" font-size="13" fill="#111827">Q2 FY27</text>
+      <text x="488" y="282" text-anchor="middle" font-size="13" fill="#111827">Q3 FY27</text>
+      <text x="580" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#0F243E">Q4 FY27E*</text>
+      <!-- Legend -->
+      <rect x="70" y="305" width="14" height="12" fill="#0F243E"/><text x="90" y="315" font-size="13" fill="#243041">Ingresos reales ($B)</text>
+      <rect x="235" y="305" width="14" height="12" fill="#64748B"/><text x="255" y="315" font-size="13" fill="#243041">*Guía Q4 (14 semanas, ±3%)</text>
+      <line x1="460" y1="311" x2="480" y2="311" stroke="#9A7428" stroke-width="3"/><text x="488" y="315" font-size="13" fill="#6E4F12">Margen bruto GAAP (%)</text>
+    </svg>
+    <figcaption>Fuente: Comunicados oficiales de resultados de NVIDIA Q3 FY26–Q3 FY27 y guía Q4 FY27 [E2][E4][E5][E6]. *Q4 FY27 incluye una semana adicional y asume cero ingresos de cómputo Data Center desde China.</figcaption>
+  </figure>
+
+  <p><span class="tag">[HECHO]</span> <strong>Geografía y sensibilidad al precio:</strong> Por sede del cliente directo en Q3 FY2027, Estados Unidos representó $72,899M (62.9%), Taiwán $30,295M (26.2%), China incluyendo Hong Kong $11,050M (9.5%, incluyendo $2.4B de chips Hopper bajo licencia que ya dejaron de enviarse) y Otros $1,600M (1.4%), tras cambiar la atribución geográfica desde facturación hacia sede del cliente (lo que eliminó a Singapur como línea separada) [E11][E34]. <span class="tag">[HIPÓTESIS]</span> El ciclo de ventas es largo e intensivo en capital (ligado a ciclos de CapEx —inversión en capital— de hiperescaladores y rampa anual de arquitecturas Blackwell → Vera Rubin), con poder de fijación de precios aún muy elevado en entrenamiento de frontera, pero con presión incipiente en márgenes por complejidad de racks y costos de memoria HBM (guía Q4 FY27 de 71.0%–72.0% frente a 74.8% en Q3) [E2][E3].</p>
+</section>
+
+<!-- ==================== FASE 2: MACRO, SECTOR E INTERMERCADO ==================== -->
+<section id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado: tasas restrictivas al alza y ciclo de semiconductores exigente</h2>
+  <p><span class="tag">[HECHO]</span> Al cierre del 18 de diciembre de 2026, el entorno macroeconómico estadounidense opera en un régimen de tasas nuevamente restrictivo: el 9 de diciembre de 2026 la Reserva Federal elevó por unanimidad (12–0) la tasa de fondos federales en +25 puntos base (pb) al rango de <strong>4.00%–4.25%</strong> [E14], ante un repunte inflacionario persistente con CPI general de <strong>3.7%</strong> YoY (subyacente <strong>2.9%</strong>) en noviembre de 2026 y PCE general de <strong>3.8%</strong> YoY (PCE subyacente <strong>3.3%</strong>) en octubre de 2026 [E17]. <span class="tag">[HECHO]</span> El rendimiento del bono del Tesoro a 10 años (UST 10Y) cerró el 18 de diciembre en <strong>4.98%</strong> (4.99% en FRED H.15 del 17 dic) frente al UST 2Y en <strong>4.81%</strong> —una curva ligeramente positiva de <span class="tag">[CÁLCULO]</span> <strong>+17 a +18 pb</strong> [E15][E16]—, mientras el dólar (DXY) cotiza fuerte en <strong>106.29</strong>, el petróleo WTI en $81.05 y el VIX en 17.39 [E18]. <span class="tag">[HECHO]</span> En crédito corporativo, los diferenciales ajustados por opción (OAS, prima sobre el Tesoro) se sitúan en <strong>371 pb</strong> en High Yield, <strong>101 pb</strong> en Grado de Inversión y <strong>74 pb</strong> en emisores AA [E19].</p>
+
+  <p><span class="tag">[HECHO]</span> <strong>Impacto en semiconductores y en NVIDIA:</strong> En semiconductores, los indicadores sectoriales clave muestran inventarios de NVIDIA en <strong>$39,724M</strong> al 25 de octubre de 2026 (+85.6% frente a $21,403M de enero de 2026, con materias primas cuadruplicadas a $15,802M para soportar la rampa de Vera Rubin) y compromisos de suministro y capacidad por <strong>$390B</strong> [E2][E3]; la tasa de utilización de fundición externa (TSMC) no se divulga por NVIDIA (<span class="tag">[NO DISPONIBLE]</span>). <span class="tag">[HIPÓTESIS]</span> Para NVIDIA, un UST 10Y rozando 5.0% golpea por dos vías simultáneas: (1) eleva la tasa de descuento (WACC) aplicable a flujos de largo plazo, comprimiendo múltiplos; y (2) encarece el financiamiento de deuda de las <em>neoclouds</em> (clientes ACIE, 41% de ingresos) que dependen de capital externo para desplegar centros de datos [E3][E34].</p>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (próximos 12 meses)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Escenario macro (12M)</th><th>Variable transmisora clave</th><th>Impacto esperado en NVIDIA <span class="tag">[HIPÓTESIS]</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td><td>WACC y costo de fondeo de <em>neoclouds</em></td><td>Negativo en valoración (en DCF Base, +100 pb en UST 10Y reduce valor justo ~8.4% [CÁLCULO]) y riesgo de retraso en financiamiento de los $32B contingentes de <em>neoclouds</em> [E34].</td></tr>
+        <tr><td><strong>2. Tasas abajo</strong> (desinflación y recortes Fed)</td><td>Expansión de múltiplos y menor costo de deuda</td><td>Positivo: reduce Ke/WACC (UST 10Y a 4.0% eleva DCF Base a $133.39 [CÁLCULO]) y alivia la prima de crédito de clientes apalancados y de los bonos propios de NVDA.</td></tr>
+        <tr><td><strong>3. Recesión</strong> (contracción CapEx corporativo)</td><td>Presupuestos de CapEx de hiperescaladores y CxC</td><td>Muy negativo: una pausa en CapEx de IA expondría compromisos fijos de suministro por $390B y garantías de $118B a desapalancamiento operativo y riesgo de crédito en CxC ($81.0B) [E2][E3].</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación</strong> (energía/aranceles)</td><td>Costos de energía eléctrica, memoria HBM y tasas</td><td>Mixto-negativo: la demanda nominal de IA resiste, pero el cuello de botella energético en centros de datos, inflación de componentes y Fed restrictiva comprimen márgenes y múltiplos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 3: CALIDAD BULL'S EYE → DICTAMEN A ==================== -->
+<section id="fase3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p><span class="tag">[HECHO]</span> Evaluamos los 10 subcriterios fijos en el orden auditado del protocolo (más puntos = mejor calidad). <span class="tag">[CÁLCULO]</span> Los 10 subcriterios cuentan con evidencia verificada (<strong>10/10 = 100%</strong>) y 100 de 100 puntos son evaluables (<strong>100%</strong>), por lo que la <strong>cobertura oficial de A es 100%</strong> (el mínimo entre ambas, ≥80%). El puntaje bruto operativo alcanza <strong>82.0 / 100</strong> (escala nominal Excelente), pero el <strong>Dictamen A queda topeado a Mixta</strong> en aplicación obligatoria de la regla de Fase 5 por bandera roja confirmada de severidad alta en control interno (ICFR) y gobernanza [E10][E11]. El momento fundamental (sorpresas y cumplimiento de guía: 23.5/25) se reporta separado del foso competitivo (<em>moat</em>: 26.5/35).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Bloque y subcriterio fijo</th>
+          <th class="num">Puntaje</th>
+          <th class="num">Máx.</th>
+          <th>Evidencia clave y dirección</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Moat</strong> · Ventaja demostrable (↑)</td><td class="num">14.0</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Ecosistema CUDA + escala sistema Vera Rubin NVL72 + 92.9% ingresos en Data Center (+110% YoY) [E2][E3].</td></tr>
+        <tr><td>2</td><td><strong>Moat</strong> · Márgenes y tendencia 4T (↑)</td><td class="num">8.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> GM GAAP 4T: 75.0%, 74.9%, 75.0%, 74.8%; margen op. Q3 66.9%. Descuento por guía Q4 GM 71.0%–72.0% [E2][E4][E5][E6].</td></tr>
+        <tr><td>3</td><td><strong>Moat</strong> · Concentración &gt;25% y dependencias (↓ conc.)</td><td class="num">4.0</td><td class="num">10</td><td><span class="tag">[HECHO]</span> 3 clientes directos = 36% ingresos Q3 (14%, 11%, 11%); 2 clientes = 35% CxC (18%, 17%); dependencia TSMC/HBM ($390B) y geopolítica Taiwán/China [E3][E11].</td></tr>
+        <tr><td>4</td><td><strong>Crecimiento</strong> · Ingresos YoY/QoQ (↑)</td><td class="num">15.0</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Q3 FY27 $115,844M (+103.2% YoY, +20.4% QoQ); 9M FY27 $293,681M (+98.7% YoY) [E2].</td></tr>
+        <tr><td>5</td><td><strong>Crecimiento</strong> · Sorpresas EPS/ingresos 4T (↑)</td><td class="num">10.0</td><td class="num">10</td><td><span class="tag">[HECHO]</span> 4/4 beats consecutivos en ingresos y EPS Non-GAAP (Q4 FY26 a Q3 FY27; Q3 $115.84B vs $109.10B LSEG y EPS $2.68 vs $2.48) [E35].</td></tr>
+        <tr><td>6</td><td><strong>Crecimiento</strong> · Guidance y cumplimiento (↑)</td><td class="num">13.5</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Superó guía en Q1 ($81.6B vs $78B), Q2 ($96.2B vs $91B) y Q3 ($115.8B vs $108B); guía Q4 $130B ±3% con semana extra y cero China [E2][E35].</td></tr>
+        <tr><td>7</td><td><strong>Salud</strong> · Deuda/caja neta, vencimientos y cobertura (↓ deuda)</td><td class="num">7.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Efectivo + deuda negociable $53,512M vs deuda $32,371M ($0 CP) ⇒ <span class="tag">[CÁLCULO]</span> caja neta $21,141M [E2]. Penalizado por garantías $118B y S&amp;P CreditWatch Neg. [E3][E31].</td></tr>
+        <tr><td>8</td><td><strong>Salud</strong> · Conversión a FCF (↑)</td><td class="num">3.5</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> FCF TTM $148,572M / NI TTM $226,256M = 65.7% (FCF adj. SBC 62.3%), drenada por salto de CxC a $81,033M (DSO 64d) [E2][E6][E11].</td></tr>
+        <tr><td>9</td><td><strong>Salud</strong> · ROCE/ROIC y CAGR ventas 3A (↑)</td><td class="num">5.0</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> CAGR ventas 3A (FY23→FY26) = 100.05% [E6][E7]; ROCE TTM = $239,089M ÷ $246,233.5M = 97.10% [E2][E4][E5][E6].</td></tr>
+        <tr><td>10</td><td><strong>Salud</strong> · Gobierno corporativo (↑)</td><td class="num">1.0</td><td class="num">5</td><td><span class="tag">[HECHO]</span> Renuncia/restitución CEO en 11 días por falta de franqueza, 3 debilidades materiales ICFR, retiro opinión ICFR PwC, indagatoria SEC/DOJ y venta insider $946.6M [E8][E10][E12][E33].</td></tr>
+        <tr class="total-row"><td colspan="2">Total Bruto Bull's Eye (sin tope) · Cobertura oficial 100%</td><td class="num">82.0</td><td class="num">100</td><td><strong>Dictamen A efectivo: Mixta (topeado por bandera roja confirmada severidad alta en ICFR/gobernanza) · Confianza: Media-Alta</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="fig-title">La calidad operativa bruta es sobresaliente (82/100), pero gobernanza (1/5) y concentración (4/10) fracturan el perfil</div>
+    <svg viewBox="0 0 700 390" role="img" aria-label="Puntaje Bull's Eye por subcriterio de NVIDIA">
+      <!-- 10 rows, y = 24 + i*34, bar x starts at 260, max width 340 (=100% of subcriterion) -->
+      <line x1="260" y1="15" x2="260" y2="362" stroke="#0F243E" stroke-width="1.5"/>
+      <line x1="430" y1="15" x2="430" y2="362" stroke="#D5DCE4" stroke-dasharray="3,3"/>
+      <line x1="600" y1="15" x2="600" y2="362" stroke="#D5DCE4" stroke-dasharray="3,3"/>
+      <!-- Row 1: 14/15 = 93.3% -> 317 -->
+      <g class="svg-bar"><title>1. Ventaja demostrable: 14.0/15 (93%)</title><text x="250" y="34" text-anchor="end" font-size="13" fill="#111827">1. Ventaja demostrable</text><rect x="260" y="21" width="317" height="18" fill="#0F243E"/><text x="585" y="35" font-size="13" font-family="monospace" fill="#0F243E" font-weight="700">14.0/15</text></g>
+      <!-- Row 2: 8.5/10 = 85% -> 289 -->
+      <g class="svg-bar"><title>2. Márgenes 4T: 8.5/10 (85%)</title><text x="250" y="68" text-anchor="end" font-size="13" fill="#111827">2. Márgenes 4 trimestres</text><rect x="260" y="55" width="289" height="18" fill="#0F243E"/><text x="557" y="69" font-size="13" font-family="monospace" fill="#0F243E" font-weight="700">8.5/10</text></g>
+      <!-- Row 3: 4/10 = 40% -> 136 -->
+      <g class="svg-bar"><title>3. Concentración clientes: 4.0/10 (40%)</title><text x="250" y="102" text-anchor="end" font-size="13" fill="#7F1D1D" font-weight="700">3. Concentración y dep.</text><rect x="260" y="89" width="136" height="18" fill="#9A7428"/><text x="404" y="103" font-size="13" font-family="monospace" fill="#6E4F12" font-weight="700">4.0/10</text></g>
+      <!-- Row 4: 15/15 = 100% -> 340 -->
+      <g class="svg-bar"><title>4. Ingresos YoY/QoQ: 15.0/15 (100%)</title><text x="250" y="136" text-anchor="end" font-size="13" fill="#111827">4. Ingresos YoY/QoQ</text><rect x="260" y="123" width="340" height="18" fill="#0F243E"/><text x="608" y="137" font-size="13" font-family="monospace" fill="#0F243E" font-weight="700">15.0/15</text></g>
+      <!-- Row 5: 10/10 = 100% -> 340 -->
+      <g class="svg-bar"><title>5. Sorpresas 4T: 10.0/10 (100%)</title><text x="250" y="170" text-anchor="end" font-size="13" fill="#111827">5. Sorpresas EPS/Ing. 4T</text><rect x="260" y="157" width="340" height="18" fill="#0F243E"/><text x="608" y="171" font-size="13" font-family="monospace" fill="#0F243E" font-weight="700">10.0/10</text></g>
+      <!-- Row 6: 13.5/15 = 90% -> 306 -->
+      <g class="svg-bar"><title>6. Guidance y cumplimiento: 13.5/15 (90%)</title><text x="250" y="204" text-anchor="end" font-size="13" fill="#111827">6. Guidance y cumplimiento</text><rect x="260" y="191" width="306" height="18" fill="#0F243E"/><text x="574" y="205" font-size="13" font-family="monospace" fill="#0F243E" font-weight="700">13.5/15</text></g>
+      <!-- Row 7: 7.5/10 = 75% -> 255 -->
+      <g class="svg-bar"><title>7. Deuda/caja neta y cobertura: 7.5/10 (75%)</title><text x="250" y="238" text-anchor="end" font-size="13" fill="#111827">7. Deuda/caja y vencim.</text><rect x="260" y="225" width="255" height="18" fill="#334155"/><text x="523" y="239" font-size="13" font-family="monospace" fill="#243041" font-weight="700">7.5/10</text></g>
+      <!-- Row 8: 3.5/5 = 70% -> 238 -->
+      <g class="svg-bar"><title>8. Conversión FCF: 3.5/5 (70%)</title><text x="250" y="272" text-anchor="end" font-size="13" fill="#111827">8. Conversión a FCF</text><rect x="260" y="259" width="238" height="18" fill="#334155"/><text x="506" y="273" font-size="13" font-family="monospace" fill="#243041" font-weight="700">3.5/5</text></g>
+      <!-- Row 9: 5/5 = 100% -> 340 -->
+      <g class="svg-bar"><title>9. ROCE y CAGR 3A: 5.0/5 (100%)</title><text x="250" y="306" text-anchor="end" font-size="13" fill="#111827">9. ROCE y CAGR 3A</text><rect x="260" y="293" width="340" height="18" fill="#0F243E"/><text x="608" y="307" font-size="13" font-family="monospace" fill="#0F243E" font-weight="700">5.0/5</text></g>
+      <!-- Row 10: 1/5 = 20% -> 68 -->
+      <g class="svg-bar"><title>10. Gobierno corporativo: 1.0/5 (20%) — Tope Mixta</title><text x="250" y="340" text-anchor="end" font-size="13" fill="#7F1D1D" font-weight="700">10. Gobierno corporativo</text><rect x="260" y="327" width="68" height="18" fill="#7F1D1D"/><text x="336" y="341" font-size="13" font-family="monospace" fill="#7F1D1D" font-weight="700">1.0/5 (TOPE MIXTA)</text></g>
+      <text x="260" y="380" font-size="12" fill="#4B5563" font-family="monospace">0%</text>
+      <text x="430" y="380" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">50% del máximo</text>
+      <text x="600" y="380" text-anchor="end" font-size="12" fill="#4B5563" font-family="monospace">100%</text>
+    </svg>
+    <figcaption>Barras expresadas como % del puntaje máximo de cada subcriterio. Puntaje bruto: 82.0/100; Dictamen A efectivo topeado a Mixta por bandera roja confirmada de severidad alta en Fase 5 [E10][E11].</figcaption>
+  </figure>
+
+  <p><strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) el dominio operativo y financiero extraordinario (crecimiento +103% YoY, ROCE 97.1%, margen operativo 66.9% [E2]); (2) la crisis grave de gobierno corporativo y control interno (3 debilidades materiales ICFR, retiro de opinión ICFR de PwC e investigaciones regulatorias [E10][E11]) que activa el tope prudencial a <strong>Mixta</strong>; y (3) la concentración en 3 clientes (36% de ventas) junto con compromisos de suministro ($390B) y garantías fuera de balance ($118B) [E3][E11].</p>
+</section>
+
+<!-- ==================== FASE 4: VALORACIÓN → DICTAMEN B ==================== -->
+<section id="fase4">
+  <h2>Fase 4 — Valoración multimétodo y puente EV → Dictamen B</h2>
+
+  <h3>1. Declaración de vía SBC, regla ASC 842 y Puente EV completo</h3>
+  <p><strong>Vía anti doble conteo SBC (compensación basada en acciones) declarada: Vía (a)</strong> — utilizamos <em>FCF ajustado = FCF TTM − SBC TTM</em> (<span class="tag">[CÁLCULO]</span> $148,572M − $7,675M = <strong>$140,897M</strong> [E2][E6]) combinado exclusivamente con <strong>acciones básicas actuales</strong> (24,106M promedio básico Q3 FY27 [E2]), evitando diluir doblemente por los mismos instrumentos. Esta base fija la capitalización de mercado del puente EV (<span class="tag">[CÁLCULO]</span> $141.22 × 24,106M = <strong>$3,404,249M</strong>; nota de conciliación: Google Finance reporta $3,389,280M por recompras intra-trimestre hacia ~24.0B acciones, diferencia de 0.44% &lt;1% [E1]), el FCF Yield ajustado (<strong>4.14%</strong>) y el valor por acción de todos los métodos EV.</p>
+  <p><strong>Regla ASC 842 declarada: Vía (ii)</strong> — bajo US GAAP, el EBITDA reportado ya deduce el costo de arrendamientos operativos; por consistencia sin mezcla, el EV principal excluye pasivos por arrendamientos operativos ($5,777M de largo plazo; porción de corto plazo y arrendamientos financieros <span class="tag">[NO DISPONIBLE]</span> en balance condensado [E2]). También reportamos el EV de la Vía (i) como referencia informativa, aclarando que el costo de arrendamiento operativo requerido para EBITDAR es <span class="tag">[NO DISPONIBLE]</span>. Las inversiones en acciones negociables ($44,219M, de las cuales $21.0B tienen restricción de venta / <em>lock-up</em> [E11]) no se restan como caja por prudencia conservadora.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Componente del Puente EV (al 2026-10-25 / precio 2026-12-18)</th><th class="num">Monto ($M)</th><th>Fuente / Nota</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Market Cap — Vía (a) ($141.22 × 24,106M acciones básicas) <span class="tag">[CÁLCULO]</span></td><td class="num">$3,404,249</td><td>Precio [E1], acciones básicas Q3 FY27 [E2].</td></tr>
+        <tr><td>(+) Deuda total (CP $0 + LP $32,371M, depurada de arrendamientos) <span class="tag">[HECHO]</span></td><td class="num">$32,371</td><td>Balance Q3 FY27; pagó $1,000M CP en Q3 [E2].</td></tr>
+        <tr><td>(+) Acciones preferentes / Interés no controlante (NCI) / Otros pasivos deuda</td><td class="num">$0</td><td><span class="tag">[NO DISPONIBLE]</span> / no reportados en balance condensado [E2].</td></tr>
+        <tr><td>(−) Efectivo y equivalentes ($29,089M) y deuda negociable CP ($24,423M) <span class="tag">[HECHO]</span></td><td class="num">$(53,512)</td><td>Excluye $44,219M en renta variable por volatilidad/lock-up [E2][E11].</td></tr>
+        <tr class="total-row"><td>Enterprise Value (EV) — Vía (ii) [par consistente con EBITDA GAAP] <span class="tag">[CÁLCULO]</span></td><td class="num">$3,383,108</td><td>Deuda neta = $(21,141)M (caja neta). EV/EBITDA TTM = <strong>13.91x</strong>.</td></tr>
+        <tr><td>(+) Arrendamientos operativos LP capitalizados (ASC 842) <span class="tag">[HECHO]</span></td><td class="num">$5,777</td><td>Pasivo operativo LP en balance Q3 FY27 [E2].</td></tr>
+        <tr><td>Enterprise Value (EV) — Vía (i) [referencia informativa para EBITDAR] <span class="tag">[CÁLCULO]</span></td><td class="num">$3,388,885</td><td>No usado en múltiplos por falta de costo operativo ASC 842 (<span class="tag">[NO DISPONIBLE]</span>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2. Tabla obligatoria frente a 2 pares directos (US GAAP, al cierre 2026-12-18)</h3>
+  <p><span class="tag">[HECHO]</span> Seleccionamos a <strong>AMD</strong> y <strong>Broadcom (AVGO)</strong> por ser los dos rivales directos más relevantes en aceleradores de IA e infraestructura de centro de datos, ambos cotizados en NASDAQ bajo US GAAP [E1][E26]. <em>Nota de comparabilidad:</em> AMD aún atraviesa fase de escalamiento en GPUs de IA (margen operativo 17.7% vs 66.1% NVDA) y AVGO combina semiconductores con software de infraestructura (~VMware); el PEG comparable de AMD queda excluido por falta de crecimiento EPS forward verificado en fuente abierta (<span class="tag">[NO DISPONIBLE]</span>) [E26].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (cierre 2026-12-18)</th>
+          <th class="num">NVIDIA (NVDA)</th>
+          <th class="num">AMD</th>
+          <th class="num">Broadcom (AVGO)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Market Cap (USD) <span class="tag">[HECHO]</span>/<span class="tag">[CÁLCULO]</span></td><td class="num">$3.40T (Vía a) / $3.39T [E1]</td><td class="num">$841.1B [E1][E26]</td><td class="num">$1.87T [E1][E26]</td></tr>
+        <tr><td>CAGR Ventas 3A <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>100.1%</strong> (FY23–26) [E6][E7]</td><td class="num">13.6% (FY22–25) [E26]</td><td class="num">37.5% (3A rep.) [E26]</td></tr>
+        <tr><td>P/E Forward <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>14.62x</strong> FY27e / 8.48x FY28e [E23]</td><td class="num">28.88x [E26]</td><td class="num">19.88x [E26]</td></tr>
+        <tr><td>PEG (P/E Fwd ÷ Crec. EPS%) <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>0.20x</strong> (FY27→28 +72.4%) [E23]</td><td class="num">[NO DISPONIBLE]</td><td class="num">1.60x [E26]</td></tr>
+        <tr><td>Margen Operativo GAAP (TTM) <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>66.08%</strong> [E2][E4][E5][E6]</td><td class="num">17.72% [E26]</td><td class="num">51.39% (FY26) [E26]</td></tr>
+        <tr><td>ROCE / ROIC (TTM) <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>97.10%</strong> ROCE [E2][E6]</td><td class="num">10.5% ROIC [E26]</td><td class="num">33.96% ROCE / 30.45% ROIC [E26]</td></tr>
+        <tr><td>Distancia a Máximo 52 semanas <span class="tag">[CÁLCULO]</span></td><td class="num">-41.97% ($243.37) [E1]</td><td class="num">-22.12% ($658.52) [E1]</td><td class="num">-21.00% ($495.00) [E1]</td></tr>
+        <tr><td>FCF Yield (Post-SBC / Sin aj.) <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>4.14%</strong> adj. (Vía a) [E2][E6]</td><td class="num">0.59% adj. / 0.83% sin aj. [E26]</td><td class="num">1.98% adj. / 2.42% sin aj. [E26]</td></tr>
+        <tr><td>EV / EBITDA (TTM) <span class="tag">[CÁLCULO]</span>/<span class="tag">[HECHO]</span></td><td class="num"><strong>13.91x</strong> (Vía ii) [E2][E6]</td><td class="num">75.6x [E26]</td><td class="num">29.69x [E26]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ranking relativo de las 3:</strong> <span class="tag">[HIPÓTESIS]</span> (1) <strong>NVIDIA</strong> lidera de forma aplastante en rentabilidad operativa (ROCE 97.1%, margen 66.1%) y baratura relativa (EV/EBITDA 13.9x, FCF Yield 4.14%), pero cotiza con un descuento severo por riesgo idiosincrático de gobernanza; (2) <strong>Broadcom (AVGO)</strong> ofrece el mejor equilibrio calidad-gobernanza (ROCE 34.0%, margen 51.4%, Fwd P/E 19.9x); (3) <strong>AMD</strong> presenta la valuación más exigente (EV/EBITDA 75.6x, FCF Yield 0.59% adj.) pese a su aceleración reciente.</p>
+
+  <h3>3. Costo de capital (WACC) y costo de deuda marginal (Kd)</h3>
+  <p><span class="tag">[HECHO]</span> Siguiendo la jerarquía obligatoria de <strong>Kd marginal (Nivel 1 — YTM de bonos vigentes propios)</strong>: el bono senior no garantizado de NVIDIA 4.95% con vencimiento el 15 de junio de 2036 (<code>US67066GAT13</code>, $4.0B emitidos en junio de 2026) cotizaba el 15 de diciembre de 2026 a 91.99 con un <strong>rendimiento al vencimiento (YTM) de 6.07%</strong> [E20] —+35 pb por encima del rendimiento genérico corporativo AA (<span class="tag">[CÁLCULO]</span> UST 10Y 4.98% + AA OAS 0.74% = 5.72% [E16][E19]), reflejando la prima por CreditWatch Negativo de S&amp;P [E31].</p>
+  <p><span class="tag">[CÁLCULO]</span> <strong>Fórmula WACC</strong> (escudo fiscal aplicado una sola vez sobre Kd antes de impuestos):
+  <code>Ke = Rf (4.98% [E16]) + Beta 5A (2.32 [E21]) × ERP (4.23% [E22]) = 14.79%</code>;
+  <code>Kd·(1−t) = 6.07% [E20] × (1 − 0.17 [E2]) = 5.04%</code> (usando punto medio de guía fiscal FY27 de 16%–18%);
+  pesos de mercado <code>E/(D+E) = 99.06%</code> y <code>D/(D+E) = 0.94%</code> ⇒ <strong>WACC = 14.70%</strong>.</p>
+
+  <h3>4. Valoración agregable (3 métodos) e intersección completa</h3>
+  <p><span class="tag">[ESTIMACIÓN]</span> Para no depender de un solo enfoque, aplicamos tres métodos consistentes sobre la Vía (a) (24,106M acciones básicas) y Vía (ii) EV:</p>
+  <ul>
+    <li><strong>Método 1 — DCF 5 años (FY28–FY32):</strong> <span class="tag">[ESTIMACIÓN]</span> Parte de ingresos de consenso FY28e ($726.5B [E23]) y FY29e ($921.7B [E24]), desacelerando a +8%, +5% y +4% en FY30–FY32, con margen FCF ajustado (post-SBC) moderando de 38.9% TTM a 35.0% en FY32; descontado a WACC 14.70% (±100 pb: 13.70%–15.70%) y crecimiento perpetuo <em>g</em> de 3.0%–4.0% (Base 3.5%). <span class="tag">[CÁLCULO]</span> <strong>Rango: $108.75 – $138.42</strong> (Base puntual: $121.63; VP flujos $1,140.3B + VP valor terminal $1,770.6B = EV $2,910.9B).</li>
+    <li><strong>Método 2 — Múltiplos normalizados EV/EBITDA TTM:</strong> <span class="tag">[ESTIMACIÓN]</span> Rango conservador de <strong>13.0x – 16.5x</strong> sobre EBITDA GAAP TTM de $243,279M [E2][E4][E5][E6] (descuento sustancial frente a la mediana 10A de NVDA de 42.72x [E25] y AVGO 29.69x [E26], reconociendo ciclicidad de CapEx IA y riesgo de gobernanza). <span class="tag">[CÁLCULO]</span> <strong>Rango: $132.07 – $167.40</strong>.</li>
+    <li><strong>Método 3 — EV/FCF Ajustado post-CapEx mantenimiento:</strong> <span class="tag">[ESTIMACIÓN]</span> CapEx de mantenimiento no divulgado, aproximado por D&amp;A TTM ($4,190M [E2][E6]), pero aplicamos el múltiplo sobre el FCF ajustado total ($140,897M, más conservador al incluir todo el CapEx de $10,291M) a <strong>22.0x – 28.0x</strong> (yield exigido 3.6%–4.5% vs 1.98% AVGO). <span class="tag">[CÁLCULO]</span> <strong>Rango: $129.46 – $164.53</strong>.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Combinación por intersección de los 3 métodos <span class="tag">[CÁLCULO]</span>:</strong> <code>máx($108.75, $132.07, $129.46) = $132.07</code> a <code>mín($138.42, $167.40, $164.53) = $138.42</code> ⇒ <strong>Rango justo: $132.07 – $138.42</strong> · <strong>Valor justo central: $135.25</strong> · <strong>Margen de Seguridad (MoS): ($135.25 − $141.22) ÷ $135.25 = −4.41%</strong> ⇒ <strong>Dictamen B: Neutral</strong> (−10% &lt; MoS &lt; +10%). Cobertura B: 3/3 (100%). Confianza: <strong>Media</strong> (por divergencia estructural entre el DCF penalizado por WACC 14.70% y los múltiplos deprimidos frente a la historia de 10 años).</p>
+  </div>
+
+  <figure>
+    <div class="fig-title">La intersección de los 3 métodos ($132.07–$138.42) deja a NVDA ($141.22) sin margen de seguridad y 39% sobre el techo</div>
+    <svg viewBox="0 0 700 285" role="img" aria-label="Rangos de valoración multimétodo e intersección de NVIDIA">
+      <!-- Scale: $50 to $190 => width 500px (x=150 to x=650), 3.5714 px/$ -->
+      <line x1="150" y1="225" x2="650" y2="225" stroke="#0F243E" stroke-width="1.5"/>
+      <!-- Grid ticks: 60(185.7), 80(257.1), 100(328.6), 120(400), 140(471.4), 160(542.9), 180(614.3) -->
+      <line x1="186" y1="25" x2="186" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="186" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$60</text>
+      <line x1="257" y1="25" x2="257" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="257" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$80</text>
+      <line x1="329" y1="25" x2="329" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="329" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$100</text>
+      <line x1="400" y1="25" x2="400" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="400" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$120</text>
+      <line x1="471" y1="25" x2="471" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="471" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$140</text>
+      <line x1="543" y1="25" x2="543" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="543" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$160</text>
+      <line x1="614" y1="25" x2="614" y2="225" stroke="#D5DCE4" stroke-dasharray="3,3"/><text x="614" y="244" text-anchor="middle" font-size="12" fill="#4B5563" font-family="monospace">$180</text>
+      <!-- Intersection highlight band: $132.07 (443.1) to $138.42 (465.8) -->
+      <rect x="443" y="25" width="23" height="200" fill="#FFFBEB" stroke="#9A7428" stroke-width="1"/>
+      <!-- Techo line $101.44 -> x=333.7 -->
+      <line x1="334" y1="25" x2="334" y2="225" stroke="#14532D" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="334" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#14532D" font-family="monospace">Techo $101.44</text>
+      <!-- Current Price line $141.22 -> x=475.8 -->
+      <line x1="476" y1="25" x2="476" y2="225" stroke="#7F1D1D" stroke-width="2.5"/>
+      <text x="482" y="18" text-anchor="start" font-size="12" font-weight="700" fill="#7F1D1D" font-family="monospace">Precio $141.22</text>
+      <!-- Method 1 DCF: 108.75 (359.8) to 138.42 (465.8) -->
+      <g class="svg-bar"><title>DCF 5A: $108.75–$138.42 (Base $121.63)</title>
+        <text x="142" y="64" text-anchor="end" font-size="13" fill="#111827">DCF 5A (WACC 14.7%)</text>
+        <rect x="360" y="50" width="106" height="20" fill="#0F243E"/>
+        <circle cx="406" cy="60" r="4" fill="#FFFFFF"/>
+        <text x="354" y="64" text-anchor="end" font-size="12" fill="#0F243E" font-family="monospace">$108.8</text>
+      </g>
+      <!-- Method 2 EV/EBITDA: 132.07 (443.1) to 167.40 (569.3) -->
+      <g class="svg-bar"><title>EV/EBITDA (13.0x–16.5x): $132.07–$167.40</title>
+        <text x="142" y="114" text-anchor="end" font-size="13" fill="#111827">EV/EBITDA TTM</text>
+        <rect x="443" y="100" width="126" height="20" fill="#334155"/>
+        <text x="575" y="114" font-size="12" fill="#243041" font-family="monospace">$167.4</text>
+      </g>
+      <!-- Method 3 EV/FCF Adj: 129.46 (433.8) to 164.53 (559.0) -->
+      <g class="svg-bar"><title>EV/FCF Ajustado (22x–28x): $129.46–$164.53</title>
+        <text x="142" y="164" text-anchor="end" font-size="13" fill="#111827">EV/FCF Ajustado</text>
+        <rect x="434" y="150" width="125" height="20" fill="#475569"/>
+        <text x="565" y="164" font-size="12" fill="#243041" font-family="monospace">$164.5</text>
+      </g>
+      <!-- Intersection bar -->
+      <g class="svg-bar"><title>Intersección 3 métodos: $132.07–$138.42 · Central $135.25</title>
+        <text x="142" y="206" text-anchor="end" font-size="13" font-weight="700" fill="#6E4F12">Intersección (Central)</text>
+        <rect x="443" y="193" width="23" height="18" fill="#9A7428"/>
+        <text x="482" y="207" font-size="13" font-weight="700" fill="#6E4F12" font-family="monospace">$135.25 ($132.07–$138.42)</text>
+      </g>
+      <text x="150" y="272" font-size="12" fill="#4B5563">Todos los rangos expresados en USD por acción sobre base de 24,106M acciones básicas (Vía a).</text>
+    </svg>
+    <figcaption>Cálculos propios en USD/acción con WACC 14.70%, EBITDA TTM $243.3B y FCF ajustado TTM $140.9B [E1][E2][E6][E16][E20][E21][E22][E23][E24].</figcaption>
+  </figure>
+
+  <p><strong>Reverse DCF (expectativas implícitas, no da rango) <span class="tag">[CÁLCULO]</span>:</strong> Al EV actual de $3,383.1B, con WACC 14.70% y <em>g</em> terminal de 3.5%, el precio de $141.22 descuenta una <strong>tasa compuesta anual (CAGR) del FCF ajustado de 29.3% durante 5 años</strong> partiendo del nivel TTM ($140.9B) —exigente frente a la normalización histórica de ciclos de hardware, aunque inferior al ritmo de consenso de 2 años.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Escenario (sin probabilidades inventadas)</th><th>Supuestos clave (FY28–FY32, FCF Adj., WACC, g) <span class="tag">[ESTIMACIÓN]</span></th><th class="num">Valor/Acción <span class="tag">[CÁLCULO]</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Bear</strong> (freno CapEx IA + sanción)</td><td>Ingresos FY28 +35%, FY29 +10%, FY30–32 +3%/+2%/+2%; margen FCF 34%→30%; WACC 15.70%, g 3.0%.</td><td class="num">$60.86</td></tr>
+        <tr><td><strong>Base</strong> (consenso 2A + normalización)</td><td>Ingresos FY28 $726.5B, FY29 $921.7B, FY30–32 +8%/+5%/+4%; margen FCF 38%→35%; WACC 14.70%, g 3.5%.</td><td class="num">$121.63</td></tr>
+        <tr><td><strong>Bull</strong> (superciclo IA + resolución ICFR)</td><td>Ingresos FY28 $726.5B, FY29 $921.7B, FY30–32 +15%/+10%/+8%; margen FCF 40%→38%; WACC 13.70%, g 4.0%.</td><td class="num">$168.10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 5: RIESGOS Y ALERTAS CONTABLES ==================== -->
+<section id="fase5">
+  <h2>Fase 5 — Riesgos, alertas contables y auditoría forense (modo escéptico)</h2>
+
+  <h3>1. Riesgos estructurales, regulatorios/geopolíticos e internos</h3>
+  <ul>
+    <li><strong>Riesgo interno — Crisis de gobernanza y control interno (ICFR):</strong> <span class="tag">[HECHO]</span> El 10-Q Q3 FY27 (presentado tarde el 9 de diciembre tras Form 12b-25) reveló <strong>3 debilidades materiales en ICFR</strong>: tono en la alta dirección y conflictos de interés no revelados, falla de flujo de información al Comité de Divulgación y falta de escalamiento de reportes en la línea ética (<em>Speak Up</em>), conllevando el <strong>retiro de confianza en la opinión ICFR FY26 de gerencia y de PwC</strong> (sin restatement financiero) [E10][E13]. <span class="tag">[HIPÓTESIS]</span> El consenso puede subestimar que la remediación carece de calendario estimado y podría derivar en multas o restricciones operativas de SEC/DOJ/Comercio; lo confirmaría una acción formal de cumplimiento o una degradación de S&amp;P desde CreditWatch Negativo antes de finales de febrero de 2027 [E10][E31].</li>
+    <li><strong>Riesgo geopolítico/regulatorio — Controles de exportación y Taiwán/China:</strong> <span class="tag">[HECHO]</span> La guía Q4 FY27 asume <strong>$0 de cómputo Data Center en China</strong>, el Consejo investiga posibles violaciones a controles de exportación (caso Megaspeed) y NVIDIA reevalúa envíos de productos controlados en Taiwán (26.2% de sus ingresos Q3) [E2][E11][E34]. <span class="tag">[HIPÓTESIS]</span> Un freno aduanal en Taiwán o sanciones secundarias golpearían tanto suministro como facturación; lo confirmaría una caída secuencial de ingresos en Taiwán o una orden restrictiva del Departamento de Comercio.</li>
+    <li><strong>Riesgo estructural — Financiamiento circular y compromisos fuera de balance:</strong> <span class="tag">[HECHO]</span> NVIDIA acumula <strong>$518B en compromisos core</strong> ($390B suministro, $74B arrendamientos de centros de datos no iniciados, $28B nube, $20B inversiones en capital, $6B CapEx), más <strong>$32B contingentes en <em>neoclouds</em></strong> y <strong>$118B en garantías máximas</strong> ($105B ligadas a SB Energy/OpenAI en Ohio) [E3][E34], además de haber invertido $58.1B en valores de renta variable en 9M FY27 [E2]. <span class="tag">[HIPÓTESIS]</span> El mercado puede subestimar la asimetría si un gran cliente de IA incumple pagos; lo confirmaría la ejecución de cualquier tramo de garantías o deterioros adicionales a los $1.8B registrados en valores no negociables en Q3 [E3].</li>
+  </ul>
+
+  <h3>2. Semáforo de banderas rojas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Bandera roja auditada</th><th>Estado</th><th>Evidencia verificada y efecto en dictámenes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Debilidades materiales ICFR / retiro opinión ICFR PwC</td><td><span class="badge b-red">CONFIRMADA · ALTA</span></td><td><span class="tag">[HECHO]</span> Item 4 Q3 FY27 10-Q; controles divulgación inefectivos; investigación SEC/DOJ/Comercio (sin restatement) [E10][E11]. <strong>Activa tope A máximo Mixta y MoS exigido 25%.</strong></td></tr>
+        <tr><td>Cuentas por cobrar e inventarios creciendo sobre ventas</td><td><span class="badge b-amber">CONFIRMADA · MEDIA</span></td><td><span class="tag">[HECHO]</span> CxC +142.7% YoY a $81,033M (DSO sube de 60 a 64 días) vs ventas +103.2% YoY; inventarios $39,724M (+85.6% vs ene 2026) [E2][E11].</td></tr>
+        <tr><td>Ventas de insiders no programadas (excl. 10b5-1)</td><td><span class="badge b-amber">CONFIRMADA · MEDIA</span></td><td><span class="tag">[HECHO]</span> El director Mark A. Stevens vendió 4,236,740 acciones por $946.6M (31 ago–18 sep 2026) sin plan 10b5-1 [E33].</td></tr>
+        <tr><td>Compresión de margen</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> GM estable en 74.8% en Q3, pero guía Q4 FY27 cae a 71.0%–72.0% (−330 pb en punto medio) por rampa Rubin [E2].</td></tr>
+        <tr><td>Brecha utilidad vs FCF por SBC / capital de trabajo</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[CÁLCULO]</span> FCF TTM/NI = 65.7% (y 62.3% post-SBC); el drenaje principal es capital de trabajo (CxC), más que SBC ($7.7B = 2.1% ventas) [E2][E6].</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> CapEx Q3 subió a $4,422M, pero con ingresos acelerando +103% YoY [E2].</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24 meses</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> Caja neta de $21.1B; deuda CP = $0 tras pago de $1,000M en Q3; vencimientos emisión $25B desde 2028 [E2][E34].</td></tr>
+        <tr><td>Cambios de auditor / CFO sin explicar</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> PwC sigue como auditor y Colette Kress sigue como CFO (fue CEO interina 11 días) [E10][E12].</td></tr>
+        <tr><td>Capitalización agresiva de costos</td><td><span class="badge b-gray">NO EVALUABLE</span></td><td><span class="tag">[NO DISPONIBLE]</span> Sin acceso directo a notas detalladas de capitalización en 10-Q por bloqueo de <code>sec.gov</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Checklist obligatorio de notas al 10-Q Q3 FY27 / 10-K FY26</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Rubro obligatorio</th><th>Hallazgo verificado (fuente abierta) o declaración explícita</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>(i) Obligaciones de compra incondicionales y CapEx</td><td><span class="tag">[HECHO]</span> $518B compromisos core al 25 oct 2026: $390B suministro/capacidad (memoria multianual), $28B nube, $74B arrendamientos DC no iniciados, $20B inversiones equity y $6B CapEx (Resto FY27: $82B; FY28: $222B; FY29: $103B) [E3][E11].</td></tr>
+        <tr><td>(ii) Compromisos fuera de balance y arrendamientos no iniciados</td><td><span class="tag">[HECHO]</span> Arrendamientos DC no iniciados por $74B (plazos hasta 20 años, inicio Q4 FY27–FY33), compromisos contingentes <em>neoclouds</em> por $32B y garantías máximas por $118.0B ($105B SB Energy/OpenAI Ohio; $0 pagado a la fecha) [E3][E34]. Costo de arrendamiento operativo ASC 842: <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(iii) Litigios y contingencias materiales</td><td><span class="tag">[HECHO]</span> Indagatorias activas de SEC, DOJ, Dept. de Comercio y estados de EE. UU.; DOJ antimonopolio (citaciones 2024 + RFI sep 2026 por acuerdo Groq); Francia (investigación avanzada); China SAMR (hallazgo preliminar sep 2025 por Mellanox); UE anuló el 16 dic 2026 la remisión de Run:ai por tecnicismo de plazo; propuesta compra Hugging Face por $11.9B [E11][E34].</td></tr>
+        <tr><td>(iv) Dilución potencial y SBC</td><td><span class="tag">[HECHO]</span> SBC Q3 FY27 $2,088M, 9M FY27 $6,042M, FY26 $6,386M (<span class="tag">[CÁLCULO]</span> TTM $7,675M) [E2][E6]. Acciones promedio Q3: básicas 24,106M, diluidas 24,186M [E2]. Tabla completa de RSUs no devengados y gasto SBC no reconocido: <span class="tag">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(v) CapEx total/mantenimiento y vida útil de activos</td><td><span class="tag">[HECHO]</span> CapEx total (PP&amp;E + intangibles + pagos principal): Q3 $4,476M, 9M $9,003M, FY26 $6,143M (<span class="tag">[CÁLCULO]</span> TTM $10,291M) [E2][E6]. Desglose de CapEx de mantenimiento y vida útil contable interna de GPUs/servidores (o cambios en el periodo): <span class="tag">[NO DISPONIBLE]</span> en anexos abiertos.</td></tr>
+        <tr><td>(vi) Deuda por vencimiento &lt;24M y covenants</td><td><span class="tag">[HECHO]</span> Deuda CP $0 y deuda LP $32,371M al 25 oct 2026 tras liquidar $1,000M en Q3; emisión de junio 2026 (~$25B) vence entre 2028 y 2056 (bono 2028 de $3.5B + $1.25B 1.55% jun 2028) [E2][E20][E34]. Covenants detallados y programa de papel comercial: <span class="tag">[NO DISPONIBLE]</span> en fuentes abiertas.</td></tr>
+        <tr><td>(vii) Concentración de clientes y contratos materiales</td><td><span class="tag">[HECHO]</span> Q3 FY27: 3 clientes directos = 36% de ingresos (14%, 11%, 11%); 9M FY27: 4 clientes = 48% (13%, 12%, 12%, 11%); CxC al 25 oct 2026: 2 clientes = 35% (18% y 17%) [E11].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Earnings Quality (juicio cualitativo, no métrica) — Calidad: Media <span class="tag">[HIPÓTESIS]</span>:</strong> <span class="tag">[HECHO]</span> Positivo: desde Q1 FY27 NVIDIA dejó de excluir el SBC de sus cifras Non-GAAP, reduciendo la brecha cosmética (EPS GAAP $2.70 vs Non-GAAP $2.68 en Q3) [E2][E5]. Negativo: la utilidad neta GAAP incluye alta volatilidad por ganancias/pérdidas no operativas en valores de renta variable (+$16.4B en Q1, +$7.8B en Q2 y +$1.5B neto en Q3 tras un deterioro de $1.8B en privadas [E3][E11]), el flujo operativo convierte solo 65.7% de la utilidad neta TTM por la expansión de CxC a $81.0B, y existen debilidades materiales en ICFR [E2][E10]. <em>Efecto en dictámenes:</em> respalda el tope de Dictamen A en Mixta y justifica exigir MoS de 25% en Fase 8.</p>
+
+  <p><strong>Prueba de estrés <span class="tag">[HIPÓTESIS]</span>:</strong> <em>Cadena causal (severidad Alta):</em> si la investigación de SEC/DOJ/Comercio deriva en restricciones de exportación hacia clientes en Taiwán o en una rebaja de S&amp;P desde CreditWatch Negativo → se amplían los CDS (ya tocaron 147.27 pb el 25 nov [E32]) y se encarece el crédito a <em>neoclouds</em> → se retrasa la cobranza de los $81.0B en CxC y se frena el despliegue de los $32B contingentes → la sobrecapacidad frente a los $390B comprometidos en suministro comprimiría el margen bruto por debajo de 65% y arrastraría la valuación hacia el escenario Bear ($60.86 [CÁLCULO]).</p>
+</section>
+
+<!-- ==================== FASE 6: TÉCNICO Y EJECUCIÓN → DICTAMEN C ==================== -->
+<section id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p><span class="tag">[HECHO]</span> Verificado sobre la serie diaria OHLCV fechada al 18 de diciembre de 2026 (50 sesiones oct 9–dic 18 en StockAnalysis [E27] e indicadores diarios en Financhill [E28]; conciliada la discrepancia frente a la tabla intradía por defecto de Investing.com). Cobertura de C: <strong>8/9 indicadores (88.9%)</strong> (faltan línea de señal/histograma de MACD y skew/gamma de opciones por vencimiento); confianza: <strong>Alta</strong> por frescura diaria al cierre oficial.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Indicador técnico (cierre 2026-12-18)</th><th class="num">Valor verificado</th><th>Lectura operativa</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio de cierre / Máx.–Mín. 52s <span class="tag">[HECHO]</span></td><td class="num">$141.22 ($243.37 / $118.25)</td><td>−41.97% desde pico (6 oct 2026); rebote +19.42% desde mínimo (16 dic) [E1][E27].</td></tr>
+        <tr><td>SMA 20 / SMA 50 / SMA 200 <span class="tag">[HECHO]</span></td><td class="num">$139.39 / $174.14 / $198.93</td><td><strong>Precio &lt; SMA 50 (−18.9%) &lt; SMA 200 (−29.0%)</strong>; cruce bajista activo [E27][E28].</td></tr>
+        <tr><td>RSI (14) / MACD (12,26) <span class="tag">[HECHO]</span></td><td class="num">46.08 / −12.08</td><td>Momentum débil bajo 50; MACD negativo (señal/histograma <span class="tag">[NO DISPONIBLE]</span>) [E28].</td></tr>
+        <tr><td>Volumen 18 dic vs prom. 20d / 50d <span class="tag">[CÁLCULO]</span></td><td class="num">379.4M (1.14x / 1.47x)</td><td>Volumen estructuralmente triplicado desde nov 9; rupturas bajistas con volumen creciente el 4 dic (345.8M, −7.8%) y 15 dic (304.3M, rompiendo soporte $124.50) [E27].</td></tr>
+        <tr><td>Fuerza relativa vs S&amp;P 500 y SOXX <span class="tag">[CÁLCULO]</span></td><td class="num">3M: −31.9 pp / −20.2 pp</td><td>Debilidad estructural severa: 1A −28.8 pp vs SPX y −70.8 pp vs SOXX (solo rebote 1M +6.8 pp vs SPX) [E1].</td></tr>
+        <tr><td>Short Interest (al 2026-11-30) <span class="tag">[HECHO]</span></td><td class="num">333.7M acc. (1.44% float)</td><td>+9.31% quincenal; 0.84 días para cubrir; $50.91B vendidos en corto [E29].</td></tr>
+        <tr><td>Opciones: Put/Call Vol / OI / IV <span class="tag">[HECHO]</span></td><td class="num">0.40 / 0.73 / IV 51.6%</td><td>IV Percentil 88%; HV 30d 110.7% (skew/gamma <span class="tag">[NO DISPONIBLE]</span>) [E30].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout alert">
+    <p><strong>Dictamen C: Deteriorado <span class="badge b-red">CONFIRMADO</span></strong> — cumple ambas condiciones cerradas de deterioro: <code>Precio ($141.22) &lt; SMA 50 ($174.14) &lt; SMA 200 ($198.93)</code> [E27][E28] y ruptura confirmada de soporte ($124.50 del 20 nov roto al cierre de $119.22 el 15 dic con volumen creciente de 304.3M vs 213.4M del 14 dic [E27]).</p>
+  </div>
+
+  <p><strong>Disciplina de ejecución subordinada al techo (sin tamaño de posición) <span class="tag">[HIPÓTESIS]</span>:</strong> Soportes clave en $138.81–$139.39 (pivote/SMA20), $124.50 (mínimo 20 nov) y $118.25 (mínimo 52s del 16 dic); resistencias en $150.57–$156.67, $165.05–$174.14 (SMA50) y $198.93 (SMA200) [E27][E28]. <strong>Regla de subordinación al precio techo:</strong> dado que el precio techo fundamental es <strong>$101.44</strong>, cualquier zona técnica actual ($118–$141) queda por encima del techo y <strong>manda el techo</strong>. Solo una corrección a la zona de interés <strong>≤ $101.44</strong> (activación: base de consolidación con RSI &gt; 40 y recuperación de soporte sin ruptura en volumen; invalidación técnica: cierre semanal &lt; $88.00; objetivo hacia valor central $135.25 ⇒ <span class="tag">[CÁLCULO]</span> relación riesgo/beneficio = ($135.25 − $101.44) ÷ ($101.44 − $88.00) = <strong>2.52:1 ≥ 2:1</strong>) habilitaría disciplina de entrada una vez resuelto el deterioro técnico.</p>
+</section>
+
+<!-- ==================== FASE 7: BULL VS BEAR Y AUTOCRÍTICA ==================== -->
+<section id="fase7">
+  <h2>Fase 7 — Bull vs. Bear, asimetrías y autocrítica de supuestos frágiles</h2>
+  <div class="grid-2">
+    <div class="col-rule">
+      <h3>Tesis Alcista (Bull) — 3 argumentos</h3>
+      <ol>
+        <li><strong>Escala y crecimiento sin paralelo:</strong> <span class="tag">[HECHO]</span> Ingresos Q3 FY27 de $115.8B (+103% YoY), rampa de Vera Rubin NVL72 y consenso FY28e de $726.5B (+71.7%) [E2][E23]. <em>Invalidación:</em> crecimiento secuencial de Data Center &lt; 5% o guía Q1 FY28 bajo consenso.</li>
+        <li><strong>Valuación deprimida frente a historia y pares:</strong> <span class="tag">[HECHO]</span> Cotiza a 14.6x P/E FY27e (8.5x FY28e) y 13.9x EV/EBITDA TTM vs mediana 10A de 42.7x y AVGO 29.7x [E23][E25][E26]. <em>Invalidación:</em> compresión de EPS FY28e &gt; 25% por caída de demanda o margen.</li>
+        <li><strong>Potencia de retorno de capital y ausencia de restatement:</strong> <span class="tag">[HECHO]</span> $227.3B remanentes en autorización de recompras, $61.2B recomprados en 9M FY27 y estados financieros GAAP confirmados sin reexpresión por PwC [E2][E10]. <em>Invalidación:</em> suspensión de recompras o restatement contable.</li>
+      </ol>
+    </div>
+    <div class="col-rule">
+      <h3>Tesis Bajista (Bear) — 3 argumentos</h3>
+      <ol>
+        <li><strong>Riesgo regulatorio y de gobernanza no acotado:</strong> <span class="tag">[HECHO]</span> 3 debilidades materiales ICFR, retiro de opinión ICFR PwC, indagatorias SEC/DOJ/Comercio, S&amp;P CreditWatch Negativo y CDS en 147 pb [E10][E11][E31][E32]. <em>Invalidación:</em> remediación ICFR certificada, salida de CreditWatch sin rebaja y cierre sin sanción material.</li>
+        <li><strong>Apalancamiento operativo oculto y concentración:</strong> <span class="tag">[HECHO]</span> $518B compromisos core + $118B garantías ($105B OpenAI/SB Energy) + CxC en $81.0B (+142.7% YoY) y 3 clientes = 36% de ventas [E3][E11]. <em>Invalidación:</em> DSO cae bajo 55 días y garantías se reducen sin desembolsos.</li>
+        <li><strong>Compresión de margen y tasas altas:</strong> <span class="tag">[HECHO]</span> Guía de margen bruto Q4 baja a 71.0%–72.0% (−330 pb) en un régimen de UST 10Y en 4.98% y Fed subiendo tasas a 4.00%–4.25% [E2][E14][E16]. <em>Invalidación:</em> margen bruto rebota &gt; 74% en FY28 y UST 10Y retrocede &lt; 4.25%.</li>
+      </ol>
+    </div>
+  </div>
+
+  <p><strong>Asimetría que el mercado puede estar pasando por alto <span class="tag">[HIPÓTESIS]</span>:</strong> El mercado suele tratar la crisis actual como un dilema binario (fraude contable vs. rebote en V), ignorando el escenario intermedio más probable: que los estados financieros sigan intactos pero las nuevas restricciones de cumplimiento (<em>Fleet Intelligence</em>, revisión de envíos en Taiwán y escrutinio sobre financiamiento circular) impongan una <strong>prima de riesgo permanente en el múltiplo</strong> (13x–16x EV/EBITDA en lugar de 35x–40x).</p>
+
+  <h3>Los 4 supuestos más frágiles y su impacto si fallan</h3>
+  <ol>
+    <li><strong>Beta 5A bruta (2.32) ⇒ WACC 14.70%:</strong> <span class="tag">[ESTIMACIÓN]</span> Si la beta revierte hacia 1.88 (ajuste Blume) tras estabilizarse la crisis, el WACC bajaría a 12.88% y el DCF Base subiría de $121.63 a $145.50 (+19.6%) <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong>Ingresos consenso FY28e–FY29e ($726.5B / $921.7B):</strong> <span class="tag">[ESTIMACIÓN]</span> Si el CapEx de hiperescaladores o la revisión de Taiwán recorta 20% el crecimiento FY28, el DCF cae hacia el escenario Bear ($60.86) <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong>Ausencia de ejecución de garantías ($118B) y cobrabilidad de CxC ($81B):</strong> <span class="tag">[HIPÓTESIS]</span> Un incumplimiento de una <em>neocloud</em> o proyecto garantizado destruiría la posición de caja neta ($21.1B) y obligaría a rebajar el EV.</li>
+    <li><strong>Márgenes FCF ajustados normalizados (35%–38%):</strong> <span class="tag">[ESTIMACIÓN]</span> Cada 300 pb de compresión sostenida de margen FCF por costos de memoria/competencia ASIC recorta ~8.5% el valor intrínseco en DCF <span class="tag">[CÁLCULO]</span>.</li>
+  </ol>
+</section>
+
+<!-- ==================== FASE 8: DECISIÓN, VETO Y MONITOREO ==================== -->
+<div class="decision-band" id="fase8">
+  <div class="decision-band-inner">
+    <h2>Fase 8 — Decisión, precedencia de veto y monitoreo</h2>
+    <p><strong>Evaluación estricta por precedencia (BLOQUEO → DESCARTAR → SOBRE TECHO → ESPERAR → EN ZONA):</strong></p>
+    <ol>
+      <li><strong>BLOQUEO:</strong> <span class="badge b-green">NO ACTIVO</span> — Precio de referencia único conciliado ($141.22 al 2026-12-18 16:00:01 EST [E1]); cifras comparables conciliadas (&lt;1%); ausencia de <code>sec.gov</code> directo declarada como <code>[NO DISPONIBLE]</code> sin ruptura de trazabilidad.</li>
+      <li><strong>DESCARTAR (veto):</strong> <span class="badge b-green">NO ACTIVO</span> — Dictamen A = Mixta (no Débil ni No evaluable) y Dictamen B = Neutral (no Evitar ni No evaluable).</li>
+      <li><strong>SOBRE TECHO:</strong> <span class="badge b-red">ACTIVO — SEÑAL FINAL</span> — Sin veto, pero <strong>precio de referencia ($141.22) &gt; precio techo ($101.44)</strong>. Aunque concurren condiciones de ESPERAR (A Mixta, B Neutral, C Deteriorado), por regla estricta del protocolo <strong>prevalece SOBRE TECHO</strong> porque ESPERAR exige precio ≤ techo.</li>
+    </ol>
+
+    <h3>Tabla de cierre institucional</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Campo de decisión</th><th>Resultado verificado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Respuesta a la Pregunta central (1 línea)</strong></td><td>No es oportunidad disciplinada hoy: aunque la caída del 42% eliminó la euforia, a $141.22 el precio sigue 39.2% sobre el techo ($101.44) exigido para compensar la crisis de ICFR/gobernanza y tasas al 4.98%.</td></tr>
+          <tr><td><strong>Dictamen A · Calidad Empresarial</strong></td><td><strong>Mixta</strong> (bruto 82.0/100, topeado por bandera roja confirmada alta ICFR) · Cobertura 100% · Confianza Media-Alta</td></tr>
+          <tr><td><strong>Dictamen B · Valoración</strong></td><td><strong>Neutral</strong> (MoS −4.41%) · Cobertura 100% (3/3 métodos) · Confianza Media</td></tr>
+          <tr><td><strong>Dictamen C · Momento Técnico</strong></td><td><strong>Deteriorado</strong> (Precio &lt; SMA50 &lt; SMA200 + ruptura soporte con volumen) · Cobertura 88.9% (8/9) · Confianza Alta</td></tr>
+          <tr><td><strong>Precio de referencia</strong></td><td><strong>$141.22 USD</strong> (NASDAQ cierre oficial 2026-12-18 16:00:01 EST) [E1]</td></tr>
+          <tr><td><strong>Rango justo / Valor central</strong></td><td><strong>$132.07 – $138.42 USD</strong> · Valor justo central: <strong>$135.25 USD</strong> <span class="tag">[CÁLCULO]</span></td></tr>
+          <tr><td><strong>MoS actual / MoS exigido / Precio techo</strong></td><td>MoS actual: <strong>−4.41%</strong> · MoS exigido: <strong>25.0%</strong> (A Mixta + bandera roja alta) · Precio techo: <strong>$101.44 USD</strong> <span class="tag">[CÁLCULO]</span></td></tr>
+          <tr><td><strong>Señal operativa del catálogo</strong></td><td><span class="badge b-red">SOBRE TECHO</span> (sin tamaño de posición; horizonte 3-5A sugiere paciencia hasta ver remediación o precio ≤ $101.44)</td></tr>
+          <tr><td><strong>Tesis en 3 líneas</strong></td><td>NVIDIA mantiene un monopolio operativo extraordinario en infraestructura de IA (+103% ingresos YoY, ROCE 97%). Sin embargo, 3 debilidades materiales en ICFR, indagatorias de SEC/DOJ/Comercio, $118B en garantías y tasas UST 10Y en 4.98% elevan el WACC a 14.70% y exigen un MoS de 25%. A $141.22, la acción cotiza 39% sobre el precio techo ($101.44) con estructura técnica deteriorada.</td></tr>
+          <tr><td><strong>Línea de ruptura</strong></td><td>La tesis alcista de largo plazo se rompe definitivamente si aparece un <em>restatement</em> financiero, si el Dept. de Comercio bloquea envíos a clientes en Taiwán o si se ejecutan garantías de <em>neoclouds</em>/OpenAI (&gt;$10B) con margen bruto cayendo sostenidamente bajo 65%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MONITOREO Y TABLA ÚNICA DE HUECOS ==================== -->
+<section class="sub-band" id="monitoreo">
+  <h2>Indicadores adelantados de monitoreo (10 gatillos)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Indicador adelantado</th><th>Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación en tesis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Resolución S&amp;P CreditWatch</td><td>AA Watch Neg. (25 nov) [E31]</td><td>Ad-hoc (~feb 2027) / S&amp;P</td><td>Rebaja ≥1 escalón</td><td>Sube Kd y confirma deterioro de gobernanza.</td></tr>
+        <tr><td>2. Remediación ICFR (Item 9A)</td><td>3 debilidades (9 dic) [E10]</td><td>Anual (10-K FY27) / SEC</td><td>Persistencia sin fecha o restatement</td><td>Mantiene tope A Mixta o activa veto DESCARTAR.</td></tr>
+        <tr><td>3. Margen bruto GAAP Q4 FY27</td><td>Guía 71.0%–72.0% [E2]</td><td>Trimestral (feb 2027) / IR</td><td>&lt; 70.0%</td><td>Confirma erosión estructural de precios/costos Rubin.</td></tr>
+        <tr><td>4. DSO (Días Cuentas por Cobrar)</td><td>64 días ($81.0B) [E2][E11]</td><td>Trimestral / 10-Q</td><td>&gt; 70 días</td><td>Señal de estrés de liquidez en <em>neoclouds</em>/clientes.</td></tr>
+        <tr><td>5. CDS 5 años de NVIDIA</td><td>Pico 147.27 pb (25 nov) [E32]</td><td>Diario / Mercado crédito</td><td>&gt; 160 pb sostenido</td><td>Mercado de crédito descuenta sanción o ejecución de garantías.</td></tr>
+        <tr><td>6. Garantías ejecutadas ($118B)</td><td>$0 pagado (25 oct) [E3]</td><td>Trimestral / 10-Q</td><td>&gt; $1B desembolsado</td><td>Ruptura de tesis de balance limpio; golpea caja neta.</td></tr>
+        <tr><td>7. Ingresos Taiwán (% total)</td><td>26.2% ($30.3B Q3) [E11]</td><td>Trimestral / 10-Q</td><td>Caída QoQ &gt; 20%</td><td>Confirma impacto real de revisión de envíos en Taiwán.</td></tr>
+        <tr><td>8. Bono UST 10 años (Rf)</td><td>4.98% (18 dic) [E16]</td><td>Diario / FRED-Tesoro</td><td>&gt; 5.50% o &lt; 4.25%</td><td>Recalcula WACC y rango justo DCF (±10%).</td></tr>
+        <tr><td>9. Posición vs SMA 50 y soporte</td><td>$141.22 vs $174.14 [E27]</td><td>Diario / NASDAQ OHLCV</td><td>Cierre &lt; $118.25 o &gt; $174.14</td><td>Confirma capitulación hacia techo ($101.44) o giro técnico.</td></tr>
+        <tr><td>10. Indagatorias SEC / DOJ / Comercio</td><td>Activas (9 dic) [E11]</td><td>Ad-hoc / 8-K y reguladores</td><td>Cargos formales o multa &gt; $5B</td><td>Riesgo de cambio directivo forzado o veto de exportación.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de datos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dato faltante</th><th>Por qué falta</th><th>Impacto en cobertura / confianza</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Números exactos de Notas 10-Q/10-K, acciones exactas en portada 10-Q, tabla RSUs no devengados y covenants/papel comercial</td><td>Política de acceso bloqueó lectura directa de HTML en <code>sec.gov</code>; se usaron comunicados IR oficiales, CFO Commentary PDF y resúmenes abiertos.</td><td>No afecta cobertura oficial de A (100%), pero impide evaluar capitalización agresiva y reduce confianza de notas detalladas a Media-Alta.</td></tr>
+        <tr><td>Costo de arrendamiento operativo ASC 842 (TTM), pasivos por arrendamiento CP y arrendamientos financieros</td><td>No desglosados en balance condensado ni CFO Commentary abiertos [E2][E3].</td><td>Descarta uso de EV/EBITDAR (Vía i); valoración anclada consistentemente en Vía (ii) (EV/EBITDA GAAP).</td></tr>
+        <tr><td>CapEx de mantenimiento declarado y vida útil contable interna de GPUs/servidores</td><td>No divulgados en comunicados ni anexos abiertos.</td><td>Aproximado mediante D&amp;A ($4,190M [ESTIMACIÓN]) y cubierto usando FCF total post-CapEx completo en Método 3.</td></tr>
+        <tr><td>Crecimiento EPS forward y PEG de AMD; EV/EBITDA forward de NVDA</td><td>Dominios de agregadores de consenso restringidos en sesión.</td><td>Excluido PEG de AMD en tabla de pares (declarado); cobertura de B se mantiene 3/3 (100%).</td></tr>
+        <tr><td>Línea de señal/histograma MACD y skew/gamma de opciones por vencimiento</td><td>No disponibles en vistas abiertas de Financhill y Barchart [E28][E30].</td><td>Baja cobertura de C a 8/9 (88.9%), sin alterar Dictamen C (Deteriorado).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FUENTES (REGISTRO DE EVIDENCIA [E#]) ==================== -->
+<section class="sub-band" id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (solo URLs abiertas en esta sesión)</h2>
+  <ul class="sources-list">
+    <li><span class="src-code">[E1]</span> Google Finance / NASDAQ (Nivel 2/3) · 2026-12-20 (cierre oficial 2026-12-18 16:00:01 EST) · NVDA ($141.22), AMD ($512.84), AVGO ($391.05), SPX (7,301.33), SOXX ($148.74) y series semanales 1M–1A (feed en sesión).</li>
+    <li><span class="src-code">[E2]</span> NVIDIA IR (Nivel 1) · 2026-11-17 · Q3 &amp; 9M FY2027 (term. 2026-10-25) · <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank" rel="noopener noreferrer">investor.nvidia.com — Q3 FY27 Earnings Release</a></li>
+    <li><span class="src-code">[E3]</span> NVIDIA IR (Nivel 1) · 2026-11-17 · Q3 FY2027 CFO Commentary PDF · <a href="https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf" target="_blank" rel="noopener noreferrer">s201.q4cdn.com — Q3FY27-CFO-Commentary.pdf</a></li>
+    <li><span class="src-code">[E4]</span> NVIDIA Newsroom (Nivel 1) · 2026-08-26 · Q2 &amp; H1 FY2027 (term. 2026-07-26) · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027" target="_blank" rel="noopener noreferrer">nvidianews.nvidia.com — Q2 FY27 Results</a></li>
+    <li><span class="src-code">[E5]</span> NVIDIA Newsroom (Nivel 1) · 2026-05-20 · Q1 FY2027 (term. 2026-04-26) · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027" target="_blank" rel="noopener noreferrer">nvidianews.nvidia.com — Q1 FY27 Results</a></li>
+    <li><span class="src-code">[E6]</span> NVIDIA Newsroom (Nivel 1) · 2026-02-25 · Q4 &amp; FY2026 (term. 2026-01-25) · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026" target="_blank" rel="noopener noreferrer">nvidianews.nvidia.com — Q4 &amp; FY26 Results</a></li>
+    <li><span class="src-code">[E7]</span> NVIDIA Newsroom (Nivel 1) · 2023-02-22 · Q4 &amp; FY2023 (term. 2023-01-29) · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023" target="_blank" rel="noopener noreferrer">nvidianews.nvidia.com — Q4 &amp; FY23 Results</a></li>
+    <li><span class="src-code">[E8]</span> NVIDIA Newsroom (Nivel 1) · 2026-11-23 · Restitución de Jensen Huang · <a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener noreferrer">nvidianews.nvidia.com — Board Reinstates CEO</a></li>
+    <li><span class="src-code">[E9]</span> NVIDIA Newsroom (Nivel 1) · 2026-11-30 · Programa de cumplimiento y control de exportaciones · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs" target="_blank" rel="noopener noreferrer">nvidianews.nvidia.com — Export Controls Compliance</a></li>
+    <li><span class="src-code">[E10]</span> Finrep (Nivel 3 sobre 10-Q) · 2026-12-17 · Q3 FY27 Item 4 Material Weaknesses &amp; ICFR · <a href="https://www.finrep.ai/blog/icfr-conclusion-no-longer-relied-upon-nvidia-and-organon" target="_blank" rel="noopener noreferrer">finrep.ai — ICFR Conclusion No Longer Relied Upon</a></li>
+    <li><span class="src-code">[E11]</span> Crowdfunded Wealth (Nivel 3 sobre 8-K/10-Q) · 2026-11-17 (act. 2026-12-10) · Q3 FY27 · <a href="https://www.crowdfundedwealth.com/articles/nvidia-q3-fiscal-2027-results-8-k-what-the-filing-says" target="_blank" rel="noopener noreferrer">crowdfundedwealth.com — Q3 FY27 Filing Analysis</a></li>
+    <li><span class="src-code">[E12]</span> Crowdfunded Wealth (Nivel 3 sobre 8-K) · 2026-12-10 · Salario $1 Huang y RSUs retención · <a href="https://www.crowdfundedwealth.com/articles/jensen-huang-1-salary-nvidia-8-k-december-2026-kress-retention-awards" target="_blank" rel="noopener noreferrer">crowdfundedwealth.com — Dec 2026 8-K</a></li>
+    <li><span class="src-code">[E13]</span> Quantisnow (Nivel 3) · 2026-12-09 · Confirmación presentación Form 10-Q Q3 FY27 · <a href="https://quantisnow.com/insight/sec-form-10-q-filed-by-nvidia-corporation-6822848" target="_blank" rel="noopener noreferrer">quantisnow.com — Form 10-Q Q3 FY27</a></li>
+    <li><span class="src-code">[E14]</span> Federal Reserve (Nivel 2) · 2026-12-09 · Decisión FOMC (4.00%–4.25%) · <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">federalreserve.gov — FOMC Dec 9, 2026</a></li>
+    <li><span class="src-code">[E15]</span> FRED St. Louis Fed (Nivel 2) · act. 2026-12-18 (dato 2026-12-17) · DGS10 (4.99%) y DGS2 (4.81%) · <a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs10</a> | <a href="https://fred.stlouisfed.org/series/dgs2" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs2</a></li>
+    <li><span class="src-code">[E16]</span> ETFdb (Nivel 3) · 2026-12-18 · Cierre UST 10Y (4.98%) y 2Y (4.81%) · <a href="https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/" target="_blank" rel="noopener noreferrer">etfdb.com — Treasury Yields Snapshot Dec 18, 2026</a></li>
+    <li><span class="src-code">[E17]</span> BLS &amp; BEA (Nivel 2) · Nov/Oct 2026 · CPI (3.7%/2.9%) y PCE (3.8%/3.3%) · <a href="https://www.bls.gov/charts/consumer-price-index/" target="_blank" rel="noopener noreferrer">bls.gov — CPI Charts</a> | <a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">bea.gov — Oct 2026 PCE</a></li>
+    <li><span class="src-code">[E18]</span> Investing.com (Nivel 3) · 2026-12-18 · DXY (106.29), VIX (17.39), WTI ($81.05) · <a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">investing.com — US Dollar Index Historical</a></li>
+    <li><span class="src-code">[E19]</span> FRED St. Louis Fed (Nivel 2) · 2026-12-14 a 2026-12-17 · HY OAS (371 pb), IG OAS (101 pb), AA OAS (74 pb) · <a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">BAMLH0A0HYM2</a> | <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener noreferrer">BAMLC0A0CM</a> | <a href="https://fred.stlouisfed.org/series/BAMLC0A2CAA" target="_blank" rel="noopener noreferrer">BAMLC0A2CAA</a></li>
+    <li><span class="src-code">[E20]</span> Bondfish (Nivel 3 mercado bonos) · 2026-12-15 · Bono NVDA 4.95% 2036 (YTM 6.07%) · <a href="https://bondfish.com/en/bonds/US67066GAT13" target="_blank" rel="noopener noreferrer">bondfish.com — US67066GAT13</a></li>
+    <li><span class="src-code">[E21]</span> Investing.com Pro (Nivel 3) · Dic 2026 · Beta 5 años NVDA (2.32) · <a href="https://www.investing.com/pro/NASDAQGS:NVDA/explorer/beta" target="_blank" rel="noopener noreferrer">investing.com/pro — NVDA Beta</a></li>
+    <li><span class="src-code">[E22]</span> BVResources (Nivel 3 / Damodaran) · 2026-01-21 · US ERP implícito 2026 (4.23%) · <a href="https://www.bvresources.com/articles/bvwire/damodaran-posts-his-first-data-update-for-2026" target="_blank" rel="noopener noreferrer">bvresources.com — Damodaran 2026 ERP</a></li>
+    <li><span class="src-code">[E23]</span> GNG Research (Nivel 3) · act. 2026-12-18 · Consenso NVDA FY27e–FY28e · <a href="https://www.gngresearch.com/stock/NVDA/forecast/" target="_blank" rel="noopener noreferrer">gngresearch.com — NVDA Forecast</a></li>
+    <li><span class="src-code">[E24]</span> TradingView / MarketBeat (Nivel 3) · 2026-12-07 · Consenso NVDA FY29e ($921.7B / $21.53) · <a href="https://www.tradingview.com/news/marketbeat:f5f330f38094b:0-despite-new-risks-to-its-growth-story-nvidia-s-valuation-is-hard-to-ignore/" target="_blank" rel="noopener noreferrer">tradingview.com — MarketBeat FY29e</a></li>
+    <li><span class="src-code">[E25]</span> GuruFocus (Nivel 3) · 2026-12-19/20 · Históricos 10A P/E Forward y EV/EBITDA de NVDA · <a href="https://www.gurufocus.com/term/forward-pe-ratio/NVDA" target="_blank" rel="noopener noreferrer">gurufocus.com — NVDA Fwd P/E</a> | <a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/NVDA" target="_blank" rel="noopener noreferrer">gurufocus.com — NVDA EV/EBITDA</a></li>
+    <li><span class="src-code">[E26]</span> Pares AMD &amp; AVGO (Nivel 1 y 3) · 2026-12-18 · <a href="https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener noreferrer">AMD Q3 2026 IR</a> | <a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026" target="_blank" rel="noopener noreferrer">AVGO FY26 IR</a> | <a href="https://www.gurufocus.com/stock/AVGO/summary" target="_blank" rel="noopener noreferrer">GuruFocus AVGO</a> | <a href="https://www.gurufocus.com/term/forward-pe-ratio/AMD" target="_blank" rel="noopener noreferrer">GuruFocus AMD</a> | <a href="https://www.clarifo.com/companies/advanced-micro-devices" target="_blank" rel="noopener noreferrer">Clarifo AMD</a> | <a href="https://www.mexc.com/compare/amd-vs-avgo" target="_blank" rel="noopener noreferrer">MEXC AMD vs AVGO</a></li>
+    <li><span class="src-code">[E27]</span> StockAnalysis (Nivel 3) · 2026-12-18 · Serie diaria OHLCV NVDA (Oct 9–Dic 18, 2026) · <a href="https://stockanalysis.com/stocks/nvda/history/" target="_blank" rel="noopener noreferrer">stockanalysis.com — NVDA History</a></li>
+    <li><span class="src-code">[E28]</span> Financhill (Nivel 3) · 2026-12-17/18 · Indicadores técnicos diarios NVDA (SMA 20/50/200, RSI, MACD) · <a href="https://financhill.com/stock-price-chart/nvda-technical-analysis" target="_blank" rel="noopener noreferrer">financhill.com — NVDA Technicals</a></li>
+    <li><span class="src-code">[E29]</span> MarketBeat / FINRA (Nivel 3) · pub. 2026-12-09 (corte 2026-11-30) · Short Interest NVDA · <a href="https://www.marketbeat.com/stocks/NASDAQ/NVDA/short-interest/" target="_blank" rel="noopener noreferrer">marketbeat.com — NVDA Short Interest</a></li>
+    <li><span class="src-code">[E30]</span> Barchart (Nivel 3) · 2026-12-18/20 · Put/Call Ratios e IV de NVDA · <a href="https://www.barchart.com/stocks/quotes/nvda/put-call-ratios" target="_blank" rel="noopener noreferrer">barchart.com — NVDA Put/Call</a></li>
+    <li><span class="src-code">[E31]</span> Agencias de Crédito (Nivel 3) · 2026-11-18 y 2026-11-25 · Moody's Aa1 Estable / S&amp;P AA CreditWatch Negativo · <a href="https://www.morningstar.com/news/dow-jones/202611189420/moodys-lowers-nvidia-rating-outlook-following-huang-departure" target="_blank" rel="noopener noreferrer">morningstar.com — Moody's</a> | <a href="https://www.gurufocus.com/news/9227491/moodys-affirms-nvidias-aa1-rating-sp-places-aa-on-credit-watch-negative-nvda" target="_blank" rel="noopener noreferrer">gurufocus.com — S&amp;P Watch Neg</a></li>
+    <li><span class="src-code">[E32]</span> BigGo Finance (Nivel 3) · 2026-12-06 · CDS 5A 147.27 pb, garantías $118B y testimonios Congreso · <a href="https://finance.biggo.com/news/6fbe437b-5175-4c41-8e22-ac947fd4c1e1" target="_blank" rel="noopener noreferrer">finance.biggo.com — NVDA Credit &amp; Hearings</a></li>
+    <li><span class="src-code">[E33]</span> ClashReport (Nivel 3 sobre Form 4) · 2026-11-14 · Venta Mark A. Stevens $946.6M (sin 10b5-1) · <a href="https://clashreport.com/world/articles/nvidia-director-sells-nearly-947-million-in-stock-before-huang-exit-yj0uamhezw" target="_blank" rel="noopener noreferrer">clashreport.com — Director Sale</a></li>
+    <li><span class="src-code">[E34]</span> Compromisos, deuda y litigios (Nivel 3) · Jun–Dic 2026 · <a href="https://www.neoteo.com/en/nvidias-32-billion-neocloud-commitments-hinge-on-financing" target="_blank" rel="noopener noreferrer">Neoteo ($32B neoclouds)</a> | <a href="https://ailawsuittracker.com/cases/doj-antitrust-investigation-into-nvidia-subpoenas-issued-september-2024-no-formal-case-number/" target="_blank" rel="noopener noreferrer">AI Lawsuit Tracker</a> | <a href="https://www.courthousenews.com/nvidia-wins-eu-fight-over-ai-startup-but-regulators-see-a-larger-victory" target="_blank" rel="noopener noreferrer">Courthouse News (EU Run:ai)</a> | <a href="https://theedgemalaysia.com/node/828579" target="_blank" rel="noopener noreferrer">The Edge Malaysia (Singapur/Taiwán)</a> | <a href="https://www.indmoney.com/blog/us-stocks/nvidia-stock-25-billion-bond-issue-explained" target="_blank" rel="noopener noreferrer">INDmoney ($25B bonos)</a></li>
+    <li><span class="src-code">[E35]</span> Historial de sorpresas y guía Q4 FY26–Q3 FY27 (Nivel 3) · Mar–Nov 2026 · <a href="https://fsm.global/sg/article/rcms358240/nvidia-q426-the-secret-everyone-knows" target="_blank" rel="noopener noreferrer">FSM Global Q4 FY26</a> | <a href="https://www.jasonandjarvis.org/nvidia-1q-fy27-earnings-review-reality-stepped-up-visibility-stretched-forward/" target="_blank" rel="noopener noreferrer">Jason &amp; Jarvis Q1 FY27</a> | <a href="https://www.nextgcomm.com/financials-nvidia-q2-earning-results-deep-analysis/" target="_blank" rel="noopener noreferrer">NextGComm Q2 FY27</a> | <a href="https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says" target="_blank" rel="noopener noreferrer">UseLuminix Q3 FY27</a></li>
+  </ul>
+</section>
+
+<!-- ==================== BLOQUE DE AUDITORÍA (MARKDOWN PLANO PARA SESIÓN B) ==================== -->
+<section class="sub-band" id="auditoria">
+  <h2>Bloque de Auditoría final (Markdown plano — listo para Sesión B Red Team)</h2>
+  <pre class="audit-md">### BLOQUE DE AUDITORÍA — SESIÓN A (PROMPT MAESTRO v3.5)
+1. **Parámetros efectivos (Sección 0):**
+   - Empresa: NVIDIA Corporation | Ticker/Bolsa: NVDA / NASDAQ
+   - Pares: AMD (NASDAQ), AVGO (NASDAQ) — US GAAP, aceleradores IA / Data Center
+   - Corte: 2026-12-20 09:30 America/Mexico_City | Horizonte: 3-5 años | Moneda: USD | Perfil: NO PROPORCIONADO | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+2. **Precio de referencia:**
+   - $141.22 USD — último cierre oficial NASDAQ previo al corte: viernes 2026-12-18 16:00:01 EST (15:00:01 America/Mexico_City) [E1][E27].
+3. **Registro de Evidencia [E#]:**
+   - [E1]–[E35] documentados en la sección «Fuentes» con fuente, fecha de publicación, periodo y URL abierta en sesión (sin URLs reconstruidas; `sec.gov` directo bloqueado por política, suplido con IR oficial, CFO Commentary PDF y trackers abiertos).
+4. **Valoración (Vía a SBC: 24,106M acc. básicas; ASC 842 Vía ii: EV $3,383,108M sin arr. op.):**
+   - WACC: 14.70% (Rf 4.98% [E16], ERP 4.23% [E22], Beta 5A 2.32 [E21] =&gt; Ke 14.79%; Kd pre-tax 6.07% [E20], t 17% [E2] =&gt; Kd(1-t) 5.04%; E 99.06% / D 0.94%).
+   - Método 1 (DCF 5A, WACC 14.70% ±100 pb, g 3.0%–4.0%): $108.75 – $138.42 (Base $121.63)
+   - Método 2 (EV/EBITDA TTM 13.0x–16.5x sobre $243,279M): $132.07 – $167.40
+   - Método 3 (EV/FCF Ajustado TTM 22.0x–28.0x sobre $140,897M): $129.46 – $164.53
+   - Intersección completa (3 métodos): $132.07 – $138.42 | Valor justo central: $135.25
+   - MoS actual: -4.41% | MoS exigido: 25.0% (A Mixta + bandera roja confirmada alta) | Precio techo: $101.44
+5. **Dictámenes A/B/C (cobertura y confianza):**
+   - Dictamen A: Mixta (puntaje bruto 82.0/100, topeado a Mixta por bandera roja confirmada severidad alta en ICFR/gobernanza) | Cobertura oficial: 100% (10/10 subcriterios y 100% puntos) | Confianza: Media-Alta
+   - Dictamen B: Neutral (MoS -4.41%) | Cobertura: 100% (3/3 métodos) | Confianza: Media
+   - Dictamen C: Deteriorado (Precio $141.22 &lt; SMA50 $174.14 &lt; SMA200 $198.93 + rupturas soporte con volumen) | Cobertura: 88.9% (8/9 indicadores) | Confianza: Alta
+6. **Señal operativa del catálogo:**
+   - SOBRE TECHO (sin BLOQUEO ni veto DESCARTAR; $141.22 &gt; $101.44; prevalece sobre ESPERAR).
+7. **Supuestos frágiles (Top 4):**
+   - (a) Beta 5A bruta 2.32 (WACC 14.70%; con Blume 1.88 el DCF Base sube a $145.50); (b) Consenso ingresos FY28e–FY29e ($726.5B/$921.7B) expuesto a Taiwán/CapEx IA; (c) Cero ejecución de garantías ($118B) y cobrabilidad CxC ($81B); (d) Sostenibilidad del margen FCF ajustado en 35%–38%.
+8. **Checklist final obligatorio de Sesión A (conteo verificado):**
+   - Afirmaciones materiales etiquetadas en Fases 1–8: 130/130 (100% — 66 [HECHO], 43 [CÁLCULO], 9 [ESTIMACIÓN], 12 [HIPÓTESIS]); trazabilidad verificable: 253 citas [E#] a URLs abiertas en sesión + insumos en derivados [CÁLCULO] (100% sobre cifras verificables); 16 huecos [NO DISPONIBLE] declarados y consolidados.
+   - Dictámenes y señal sin contradicción: SÍ | Ningún dato inventado: SÍ | Placeholders sustituidos o declarados [NO DISPONIBLE]: SÍ.</pre>
+</section>
+
+<p class="disclaimer">Análisis informativo, no asesoría financiera personalizada.</p>
+
+</main>
+</body>
+</html>

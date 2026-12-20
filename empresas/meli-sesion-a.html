@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MercadoLibre (MELI) — Deep Equity &amp; Macro Intelligence v3.5 (2026-12-20)</title>
+<style>
+/* Utilitarian Editorial Financial · HTML_EDITORIAL_CLARO · System Serif + Sans + Mono (Zero External CDN/Fonts) · Navy/Black/Steel/Discreet Gold · 3 Inline SVG Charts */
+:root {
+  --paper: #F9FAFB;
+  --surface: #FFFFFF;
+  --navy: #0F2537;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --steel: #475569;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0F2537;
+  --accent-text: #0F2537;
+  --gold: #855E14;
+  --gold-line: #9A7222;
+  --pad-x: clamp(20px, 7vw, 96px);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+body { padding: 48px var(--pad-x) 84px; }
+.cover {
+  border-top: 4px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding: 24px 0 28px;
+  margin-bottom: 44px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  color: var(--steel);
+  letter-spacing: 0.03em;
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 24px;
+}
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+.v-item { padding-right: 12px; border-right: 1px solid var(--hair); }
+.v-item:last-child { border-right: none; padding-right: 0; }
+.v-label {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  color: var(--steel);
+  margin-bottom: 4px;
+}
+.v-val {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.v-sub { font-size: 13px; color: var(--steel); }
+
+.sec { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair); }
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(22px, 2.5vw, 29px);
+  line-height: 1.22;
+  color: var(--navy);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 26px 0 10px;
+}
+.measure { max-width: 78ch; margin: 0 0 16px; color: var(--ink2); }
+ul, ol { max-width: 78ch; padding-left: 22px; margin: 0 0 18px; }
+li { margin-bottom: 8px; color: var(--ink2); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 18px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+}
+thead th {
+  text-align: left;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 10px 10px;
+  border-bottom: 1.5px solid var(--navy);
+  background: #F1F5F9;
+}
+tbody td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink);
+}
+td.num {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tag-good { color: #166534; font-weight: 700; }
+.tag-amber { color: #92400E; font-weight: 700; }
+.tag-red { color: #991B1B; font-weight: 700; }
+.tag-steel { color: #334155; font-weight: 700; }
+
+figure {
+  margin: 26px 0 28px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.fig-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--steel);
+  margin-top: 8px;
+}
+
+.sources-list { font-size: 13.5px; line-height: 1.55; max-width: 92ch; }
+.sources-list a { color: var(--navy); text-decoration: underline; word-break: break-all; }
+
+.audit-md {
+  background: #F1F5F9;
+  border-left: 3px solid var(--gold-line);
+  padding: 16px 18px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.disclaimer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+@media screen and (max-width: 820px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-item { border-right: none; border-bottom: 1px solid var(--hair); padding-bottom: 10px; }
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <div class="cover-meta">
+    <span>PROMPT MAESTRO v3.5 · SESIÓN A · COMITÉ DE EQUITY RESEARCH</span>
+    <span>CORTE: 2026-12-20 09:36 AMERICA/MEXICO_CITY · CIERRE NASDAQ: 2026-12-18</span>
+  </div>
+  <h1>MercadoLibre, Inc. (NASDAQ: MELI)</h1>
+  <p class="deck">¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario? Excelencia operativa de crecimiento acelerado (+45% YoY) frente a compresión de margen EBIT (6.29%), riesgo regulatorio en Brasil y un precio de $1,456.64 que aún cotiza +11.82% por encima de nuestro precio techo institucional ($1,302.65).</p>
+
+  <div class="verdict-strip">
+    <div class="v-item">
+      <div class="v-label">DICTAMEN A · CALIDAD</div>
+      <div class="v-val tag-good">BUENA (74.12 / 100)</div>
+      <div class="v-sub">Cobertura oficial 85.0% · Confianza Alta</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">DICTAMEN B · VALORACIÓN</div>
+      <div class="v-val tag-amber">NEUTRAL (MoS +4.95%)</div>
+      <div class="v-sub">Central $1,532.53 · Techo $1,302.65</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">DICTAMEN C · TÉCNICO</div>
+      <div class="v-val tag-red">DETERIORADO</div>
+      <div class="v-sub">Precio &lt; SMA 50 &lt; SMA 200 · RS −34 pp</div>
+    </div>
+    <div class="v-item v-signal">
+      <div class="v-label">SEÑAL OPERATIVA (CATÁLOGO v3.5)</div>
+      <div class="v-val tag-red">SOBRE TECHO</div>
+      <div class="v-sub">Cierre $1,456.64 &gt; Techo $1,302.65</div>
+    </div>
+  </div>
+</header>
+
+<section id="sec-0" class="sec">
+  <h2>0. Parámetros de Entrada y Alcance del Corte</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor Efectivo</th><th>Observación de Gobernanza</th></tr></thead>
+      <tbody>
+        <tr><td>Empresa / Ticker / Bolsa</td><td>MercadoLibre, Inc. · NASDAQ: MELI</td><td>Identificación unívoca, acción ordinaria clase única (US GAAP) [HECHO] [E2][E9].</td></tr>
+        <tr><td>Competidores directos (pares)</td><td>Sea Limited (NYSE: SE) y Amazon.com, Inc. (NASDAQ: AMZN)</td><td>Elegidos por solapamiento directo en e-commerce/logística en Brasil y México, modelo híbrido comercio+fintech (SE) y norma común US GAAP [HECHO] [E13][E14].</td></tr>
+        <tr><td>Fecha y hora de corte</td><td>2026-12-20 09:36 America/Mexico_City</td><td>Domingo; precio de referencia = último cierre oficial NASDAQ del viernes 2026-12-18 a las 16:00 ET (15:00 CST): <strong>$1,456.64 USD</strong> [HECHO] [E1].</td></tr>
+        <tr><td>Horizonte / Moneda / Perfil</td><td>3–5 AÑOS · USD · Perfil NO PROPORCIONADO</td><td>Sin datos personales ni de cartera. Horizonte y perfil solo matizan tono y timing, nunca alteran MoS exigido, precio techo ni señal.</td></tr>
+        <tr><td>Pregunta central</td><td colspan="2">¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</td></tr>
+        <tr><td>Nivel de lenguaje / Formato</td><td>HÍBRIDO · HTML_EDITORIAL_CLARO</td><td>Rigor institucional con definición breve de conceptos técnicos clave; CSS autocontenido sin recursos externos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-1" class="sec">
+  <h2>Fase 1 — Anatomía del Negocio</h2>
+  <p class="measure">MercadoLibre opera el mayor ecosistema integrado de comercio electrónico y servicios financieros digitales (<em>fintech</em>) de América Latina, combinando un mercado en línea (<em>marketplace</em>), red logística propia (Mercado Envíos), publicidad digital (Mercado Ads) y una plataforma de pagos, cuentas remuneradas y crédito (Mercado Pago) [HECHO] [E2][E4]. La compañía monetiza mediante comisiones por transacción (<em>take rate</em>, porcentaje cobrado sobre el volumen bruto vendido), tarifas de envío y cumplimiento logístico (<em>fulfillment</em>), venta de inventario propio (1P), publicidad patrocinada e intereses netos sobre su cartera de crédito y préstamos con tarjeta [HECHO] [E2][E3].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Segmento / Geografía</th><th>FY2024 ($M / %)</th><th>FY2025 ($M / %)</th><th>9M 2026 ($M / %)</th><th>Q3 2026 ($M / %)</th><th>Contribución Directa 9M 2026</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Commerce</strong> (Marketplace, 1P, Ads, Envíos)</td><td class="num">$12,159 (58.5%)</td><td class="num">$16,294 (56.4%)</td><td class="num">$16,771 (56.3%)</td><td class="num">$6,141 (57.1%)</td><td class="num">— [HECHO] [E2][E7]</td></tr>
+        <tr><td><strong>Fintech</strong> (Mercado Pago, Crédito, Adquirencia)</td><td class="num">$8,618 (41.5%)</td><td class="num">$12,599 (43.6%)</td><td class="num">$12,993 (43.7%)</td><td class="num">$4,609 (42.9%)</td><td class="num">— [HECHO] [E2][E7]</td></tr>
+        <tr><td><strong>Total Ingresos Netos e Ing. Financieros</strong></td><td class="num"><strong>$20,777 (100%)</strong></td><td class="num"><strong>$28,893 (100%)</strong></td><td class="num"><strong>$29,764 (100%)</strong></td><td class="num"><strong>$10,750 (100%)</strong></td><td class="num"><strong>$4,431M</strong> [HECHO] [E2]</td></tr>
+        <tr><td>Brasil</td><td class="num">$11,406 (54.9%)</td><td class="num">$15,201 (52.6%)</td><td class="num">$16,305 (54.8%)</td><td class="num">$6,001 (55.8%)</td><td class="num">$1,418M (32.0%) [HECHO] [E2]</td></tr>
+        <tr><td>México</td><td class="num">$4,664 (22.4%)</td><td class="num">$6,475 (22.4%)</td><td class="num">$6,742 (22.7%)</td><td class="num">$2,429 (22.6%)</td><td class="num">$996M (22.5%) [HECHO] [E2]</td></tr>
+        <tr><td>Argentina</td><td class="num">$3,818 (18.4%)</td><td class="num">$5,962 (20.6%)</td><td class="num">$5,355 (18.0%)</td><td class="num">$1,818 (16.9%)</td><td class="num">$1,843M (41.6%) [HECHO] [E2]</td></tr>
+        <tr><td>Otros países (Chile, Colombia, Uruguay, etc.)</td><td class="num">$889 (4.3%)</td><td class="num">$1,255 (4.3%)</td><td class="num">$1,362 (4.6%)</td><td class="num">$502 (4.7%)</td><td class="num">$174M (3.9%) [HECHO] [E2]</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure">En escala operativa, el GMV (<em>Gross Merchandise Volume</em>, valor bruto de mercancía vendida) alcanzó $22,818M en Q3 2026 (+38% USD / +33% FX-neutral YoY) con 867M de artículos vendidos (+36% YoY) y 94M de compradores activos únicos (+22% YoY) [HECHO] [E3][E4]. En Fintech, el TPV (<em>Total Payment Volume</em>, volumen total procesado) ascendió a $108,801M (+53% USD YoY), los usuarios activos mensuales (MAUs) llegaron a 93M (+29% YoY; México &gt;18M), los activos bajo gestión (AUM) crecieron +67% YoY hasta $25B y la cartera bruta de crédito alcanzó $17,884M (+62% YoY, de los cuales $8,467M son tarjetas de crédito) [HECHO] [E2][E3][E4]. Mercado Ads creció +58% YoY en USD (+51% FX-neutral) apalancado en alianzas con TikTok y Netflix [HECHO] [E4]. El ciclo de ventas es de alta frecuencia y ticket medio bajo-moderado, con alta sensibilidad al precio en categorías de consumo masivo donde MELI subsidia envíos gratuitos (79% de entregas rápidas en &lt;48h) y enfrenta competencia directa asiática y local [HECHO] [E4][E26]. Destaca una asimetría geográfica crucial: Argentina genera 18.0% de los ingresos de 9M 2026 pero 41.6% de la contribución directa consolidada ($1,843M de $4,431M), lo que acentúa la sensibilidad a su entorno cambiario y de consumo [CÁLCULO: 1,843 ÷ 4,431 = 41.6%] [E2].</p>
+</section>
+
+<section id="fase-2" class="sec">
+  <h2>Fase 2 — Macro, Sector e Intermercado</h2>
+  <p class="measure">El régimen macroeconómico al cierre del 18 de diciembre de 2026 es abiertamente restrictivo para activos de crecimiento emergentes: la Reserva Federal elevó la tasa de fondos federales en +25 pbs el 9 de diciembre hasta el rango 4.00%–4.25% (votación unánime 12–0) ante una inflación CPI de noviembre en +3.7% YoY (subyacente +2.9% YoY) [HECHO] [E20]. El bono del Tesoro EE. UU. a 10 años cerró el 18 de diciembre en 4.98% (FRED DGS10 4.99% al 17-dic) y el de 2 años en 4.81%, con una pendiente 10Y–2Y ligeramente positiva de +17 pbs y diferenciales de crédito moderados (HY OAS 371 pbs; IG OAS 101 pbs) [HECHO] [E19].</p>
+
+  <p class="measure">En los tres mercados troncales de MELI, el costo del dinero y el tipo de cambio imponen vientos en contra diferenciados: en <strong>Brasil</strong> (55.8% ingresos Q3'26), el Banco Central mantuvo la tasa Selic en un nivel contractivo de 13.75% el 9 de diciembre con IPCA de noviembre en 4.82% YoY y USD/BRL en 5.6776 [HECHO] [E21]; en <strong>México</strong> (22.6%), Banxico mantuvo su tasa en 6.25% el 17 de diciembre (voto 4–1 con disidencia alcista) ante CPI en 3.88% YoY y USD/MXN en 20.1199 [HECHO] [E21]; y en <strong>Argentina</strong> (16.9%), el BCRA opera bajo un régimen de agregados monetarios y bandas cambiarias (piso ARS 689.48 / techo ARS 2,014.41; mayorista 1,622.94 ARS/USD; spot 1,628.92 ARS/USD) con reservas internacionales de $50,251M e inflación INDEC desacelerando a 1.5% MoM y 31.9% YoY en noviembre [HECHO] [E21].</p>
+
+  <p class="measure"><strong>Métricas sectoriales adaptativas (e-commerce + fintech):</strong> MELI expandió capacidad de <em>fulfillment</em> casi +20% QoQ en Q3 2026 [HECHO] [E4]; en crédito, el NIMAL (<em>Net Interest Margin After Losses</em>, margen financiero neto tras pérdidas crediticias) se situó en 20.1% en Q3 2026 (vs 21.0% Q3'25 y 28.2% FY24 por mayor peso de tarjetas), la morosidad temprana de 15–90 días (NPL 15–90d) cerró en 7.01% ($1,254M sobre $17,884M), pero la cartera &gt;90 días vencida alcanzó 19.3% al 30 de septiembre (castigos contables a los 360 días: $2,180M en 9M 2026 vs $1,205M en 9M 2025) y las reservas para pérdidas crediticias representan 27.09% de la cartera bruta ($4,844M) [HECHO] [E2][E3][E15].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario Macro 12M</th><th>Impacto Cualitativo en MELI</th><th>Variable Transmisora Principal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tasas arriba</strong> (Fed &gt;4.5%, Selic &gt;14.5%)</td><td>Negativo severo en múltiplo y costo de fondeo fintech; presión en capacidad de pago de tarjetahabientes [HIPÓTESIS].</td><td>WACC (tasa US 10Y &gt;5.25%), costo de CDs/letras en Brasil (Selic) y morosidad 15–90d / provisiones.</td></tr>
+        <tr><td><strong>Tasas abajo</strong> (recortes Fed y BCB)</td><td>Positivo dual: re-expansión de múltiplos de valoración y menor costo de fondeo de la cartera de $17.9B [HIPÓTESIS].</td><td>Tasa descuento (US 10Y), expansión de NIMAL y aceleración de consumo discrecional en Brasil/México.</td></tr>
+        <tr><td><strong>Recesión regional</strong></td><td>Negativo alto en crédito y margen EBIT; el comercio electrónico retiene participación frente al retail físico pero sufre caída de ticket [HIPÓTESIS].</td><td>Aumento de NPL &gt;90d y provisiones (apalancamiento operativo negativo sobre $17.9B de cartera) y depreciación BRL/MXN.</td></tr>
+        <tr><td><strong>Reaceleración con inflación</strong></td><td>Mixto: impulsa GMV y TPV nominales en moneda local, pero deteriora conversión a USD y fuerza tasas reales altas [HIPÓTESIS].</td><td>Tipos de cambio (BRL, MXN, ARS vs USD) y compresión de poder adquisitivo en categorías no esenciales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-3" class="sec">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p class="measure">La calidad empresarial de MercadoLibre combina un foso competitivo (<em>moat</em>) dominante y un crecimiento de ingresos excepcional (+45% YoY en Q3 2026, 31 trimestres seguidos &gt;30%) con dos fricciones transitorias pero tangibles en 2026: compresión de margen EBIT de 10.15% (Q4 2025) a 6.29% (Q3 2026) por inversión logística/marketing y tres fallos consecutivos de EPS frente al consenso en cuatro trimestres [HECHO] [E2][E4][E22]. Dado que MELI mantiene una política explícita de no emitir <em>guidance</em> cuantitativo formal de ingresos ni EPS [HECHO] [E6], el subcriterio (6) se declara <strong>No evaluable</strong> (no cero) y se renormaliza la puntuación sobre los 85 puntos evaluables.</p>
+
+  <figure>
+    <div class="fig-title">MELI obtiene 74.12 / 100 (Buena): foso e ingresos lideran, pero sorpresas EPS y márgenes restan</div>
+    
+<svg viewBox="0 0 700 410" width="100%" role="img" aria-label="Puntuación Bull's Eye por subcriterio">
+  <style>
+    .be-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #111827; }
+    .be-val { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #0F2537; }
+    .be-sub { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #475569; }
+    .be-bar:hover { opacity: 0.85; }
+  </style>
+  <line x1="280" y1="20" x2="280" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="460" y1="20" x2="460" y2="380" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="620" y1="20" x2="620" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="280" y="398" class="be-sub" text-anchor="middle">0%</text>
+  <text x="450" y="398" class="be-sub" text-anchor="middle">50%</text>
+  <text x="620" y="398" class="be-sub" text-anchor="middle">100%</text>
+
+  <!-- 10 rows, y step = 35 -->
+  <g class="be-bar"><title>1. Ventaja demostrable (Moat): 14/15 (93.3%)</title>
+    <text x="270" y="42" class="be-lbl" text-anchor="end">1. Ventaja demostrable (15)</text>
+    <rect x="280" y="28" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="28" width="317.3" height="18" fill="#0F2537" rx="2"/>
+    <text x="628" y="42" class="be-val">14/15</text>
+  </g>
+  <g class="be-bar"><title>2. Márgenes y tendencia 4T: 5/10 (50.0%)</title>
+    <text x="270" y="77" class="be-lbl" text-anchor="end">2. Márgenes y tendencia 4T (10)</text>
+    <rect x="280" y="63" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="63" width="170" height="18" fill="#9A7222" rx="2"/>
+    <text x="628" y="77" class="be-val">5/10</text>
+  </g>
+  <g class="be-bar"><title>3. Concentración clientes/dep.: 8/10 (80.0%)</title>
+    <text x="270" y="112" class="be-lbl" text-anchor="end">3. Concentración y dep. (10)</text>
+    <rect x="280" y="98" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="98" width="272" height="18" fill="#0F2537" rx="2"/>
+    <text x="628" y="112" class="be-val">8/10</text>
+  </g>
+  <g class="be-bar"><title>4. Crecimiento ingresos YoY/QoQ: 15/15 (100%)</title>
+    <text x="270" y="147" class="be-lbl" text-anchor="end">4. Ingresos YoY / QoQ (15)</text>
+    <rect x="280" y="133" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="133" width="340" height="18" fill="#166534" rx="2"/>
+    <text x="628" y="147" class="be-val">15/15</text>
+  </g>
+  <g class="be-bar"><title>5. Sorpresas EPS/Ingresos 4T: 3/10 (30.0%)</title>
+    <text x="270" y="182" class="be-lbl" text-anchor="end">5. Sorpresas EPS 4T (10)</text>
+    <rect x="280" y="168" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="168" width="102" height="18" fill="#991B1B" rx="2"/>
+    <text x="628" y="182" class="be-val">3/10</text>
+  </g>
+  <g class="be-bar"><title>6. Guidance y cumplimiento: No evaluable (sin guidance formal)</title>
+    <text x="270" y="217" class="be-lbl" text-anchor="end">6. Guidance y cumplimiento (15)</text>
+    <rect x="280" y="203" width="340" height="18" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4,3" rx="2"/>
+    <text x="450" y="216" class="be-sub" text-anchor="middle">No evaluable (política sin guidance)</text>
+    <text x="628" y="217" class="be-val">N/E</text>
+  </g>
+  <g class="be-bar"><title>7. Deuda, vencimientos y cobertura: 6/10 (60.0%)</title>
+    <text x="270" y="252" class="be-lbl" text-anchor="end">7. Deuda, venc. y cobertura (10)</text>
+    <rect x="280" y="238" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="238" width="204" height="18" fill="#9A7222" rx="2"/>
+    <text x="628" y="252" class="be-val">6/10</text>
+  </g>
+  <g class="be-bar"><title>8. Conversión a FCF: 3/5 (60.0%)</title>
+    <text x="270" y="287" class="be-lbl" text-anchor="end">8. Conversión a FCF (5)</text>
+    <rect x="280" y="273" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="273" width="204" height="18" fill="#9A7222" rx="2"/>
+    <text x="628" y="287" class="be-val">3/5</text>
+  </g>
+  <g class="be-bar"><title>9. ROCE/ROIC y CAGR Ventas 3A: 5/5 (100%)</title>
+    <text x="270" y="322" class="be-lbl" text-anchor="end">9. ROCE/ROIC y CAGR 3A (5)</text>
+    <rect x="280" y="308" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="308" width="340" height="18" fill="#166534" rx="2"/>
+    <text x="628" y="322" class="be-val">5/5</text>
+  </g>
+  <g class="be-bar"><title>10. Gobierno corporativo: 4/5 (80.0%)</title>
+    <text x="270" y="357" class="be-lbl" text-anchor="end">10. Gobierno corporativo (5)</text>
+    <rect x="280" y="343" width="340" height="18" fill="#E2E8F0" rx="2"/>
+    <rect x="280" y="343" width="272" height="18" fill="#0F2537" rx="2"/>
+    <text x="628" y="357" class="be-val">4/5</text>
+  </g>
+</svg>
+
+    <figcaption>Puntuación Bull's Eye por subcriterio (máximo 85 pts evaluables; renormalizado sobre 100). Cobertura oficial = min(9/10, 85/100) = 85.0%. Fuentes: [E2]–[E10], [E12], [E22], [E23].</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Los ingresos trimestrales subieron a $10.75B en Q3 2026 mientras el margen EBIT cayó a 6.29%</div>
+    
+<svg viewBox="0 0 700 300" width="100%" role="img" aria-label="Ingresos trimestrales vs compresión de margen EBIT Q4 2025 a Q3 2026">
+  <style>
+    .mg-ax { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; fill: #475569; }
+    .mg-val { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; font-weight: 700; }
+    .mg-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #111827; font-weight: 600; }
+  </style>
+  <!-- Left Y: Revenue $0 to $12B (y=245 to y=55 => 190px / 12 = 15.833 px/$B) -->
+  <!-- Right Y: EBIT Margin 0% to 12% (y=245 to y=55 => 190px / 12 = 15.833 px/%) -->
+  <line x1="70" y1="245" x2="620" y2="245" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="70" y1="181.7" x2="620" y2="181.7" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="70" y1="118.3" x2="620" y2="118.3" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="70" y1="55" x2="620" y2="55" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="62" y="249" class="mg-ax" text-anchor="end">$0B</text>
+  <text x="62" y="185" class="mg-ax" text-anchor="end">$4B</text>
+  <text x="62" y="122" class="mg-ax" text-anchor="end">$8B</text>
+  <text x="62" y="59" class="mg-ax" text-anchor="end">$12B</text>
+
+  <text x="628" y="249" class="mg-ax" text-anchor="start">0%</text>
+  <text x="628" y="185" class="mg-ax" text-anchor="start">4%</text>
+  <text x="628" y="122" class="mg-ax" text-anchor="start">8%</text>
+  <text x="628" y="59" class="mg-ax" text-anchor="start">12%</text>
+
+  <!-- Bars: Q4'25 $8.759B (h=138.7, y=106.3), Q1'26 $8.845B (h=140.0, y=105.0), Q2'26 $10.169B (h=161.0, y=84.0), Q3'26 $10.750B (h=170.2, y=74.8) -->
+  <g><title>Q4 2025: Ingresos $8,759M | Margen EBIT 10.15%</title>
+    <rect x="115" y="106.3" width="66" height="138.7" fill="#CBD5E1" rx="2"/>
+    <text x="148" y="232" class="mg-val" fill="#0F2537" text-anchor="middle">$8.76B</text>
+    <text x="148" y="268" class="mg-lbl" text-anchor="middle">Q4 2025</text>
+  </g>
+  <g><title>Q1 2026: Ingresos $8,845M | Margen EBIT 6.91%</title>
+    <rect x="245" y="105.0" width="66" height="140.0" fill="#CBD5E1" rx="2"/>
+    <text x="278" y="232" class="mg-val" fill="#0F2537" text-anchor="middle">$8.85B</text>
+    <text x="278" y="268" class="mg-lbl" text-anchor="middle">Q1 2026</text>
+  </g>
+  <g><title>Q2 2026: Ingresos $10,169M | Margen EBIT 6.72%</title>
+    <rect x="375" y="84.0" width="66" height="161.0" fill="#CBD5E1" rx="2"/>
+    <text x="408" y="232" class="mg-val" fill="#0F2537" text-anchor="middle">$10.17B</text>
+    <text x="408" y="268" class="mg-lbl" text-anchor="middle">Q2 2026</text>
+  </g>
+  <g><title>Q3 2026: Ingresos $10,750M | Margen EBIT 6.29%</title>
+    <rect x="505" y="74.8" width="66" height="170.2" fill="#0F2537" rx="2"/>
+    <text x="538" y="232" class="mg-val" fill="#FFFFFF" text-anchor="middle">$10.75B</text>
+    <text x="538" y="268" class="mg-lbl" text-anchor="middle">Q3 2026</text>
+  </g>
+
+  <!-- Line: EBIT Margin 10.15% (y=84.3), 6.91% (y=135.6), 6.72% (y=138.6), 6.29% (y=145.4) -->
+  <polyline points="148,84.3 278,135.6 408,138.6 538,145.4" fill="none" stroke="#9A7222" stroke-width="3"/>
+  <circle cx="148" cy="84.3" r="5" fill="#9A7222"/>
+  <text x="148" y="72" class="mg-val" fill="#9A7222" text-anchor="middle">10.15%</text>
+  <circle cx="278" cy="135.6" r="5" fill="#9A7222"/>
+  <text x="278" y="156" class="mg-val" fill="#9A7222" text-anchor="middle">6.91%</text>
+  <circle cx="408" cy="138.6" r="5" fill="#9A7222"/>
+  <text x="408" y="160" class="mg-val" fill="#9A7222" text-anchor="middle">6.72%</text>
+  <circle cx="538" cy="145.4" r="5" fill="#9A7222"/>
+  <text x="538" y="167" class="mg-val" fill="#FFFFFF" text-anchor="middle">6.29%</text>
+
+  <!-- Legend -->
+  <rect x="195" y="18" width="12" height="12" fill="#0F2537" rx="2"/>
+  <text x="213" y="29" class="mg-ax">Ingresos netos ($B, eje izq.)</text>
+  <line x1="415" y1="24" x2="435" y2="24" stroke="#9A7222" stroke-width="3"/>
+  <text x="441" y="29" class="mg-ax">Margen EBIT (%, eje der.)</text>
+</svg>
+
+    <figcaption>Evolución trimestral Q4 2025 – Q3 2026 (USD miles de millones y % margen operativo GAAP). Fuente: SEC Form 10-Q/Ex 99.1 [E2][E5][E6][E8].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Subcriterio Bull's Eye (Máx)</th><th>Puntos</th><th>Evidencia Verificada y Dirección de Puntuación</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ventaja demostrable — Moat (15)</td><td class="num"><strong>14 / 15</strong></td><td>Efecto red bidireccional líder en LatAm: 94M compradores, 93M MAUs Mercado Pago, 79% entregas &lt;48h, Ads +58% YoY [HECHO] [E4].</td></tr>
+        <tr><td>2</td><td>Márgenes y tendencia 4T (10)</td><td class="num"><strong>5 / 10</strong></td><td>Compresión secuencial 4T: margen bruto 43.20%→40.78%; margen EBIT 10.15% (Q4'25) → 6.91% (Q1'26) → 6.72% (Q2'26) → 6.29% (Q3'26) [HECHO] [E2][E5][E6][E8].</td></tr>
+        <tr><td>3</td><td>Concentración clientes &gt;25% y dep. (10)</td><td class="num"><strong>8 / 10</strong></td><td>Ningún cliente supera 5.0% de ingresos [HECHO] [E6]. Descuento de 2 pts por concentración geográfica (Brasil 55.8% ingresos; Argentina 41.6% DC) [CÁLCULO] [E2].</td></tr>
+        <tr><td>4</td><td>Ingresos YoY / QoQ (15)</td><td class="num"><strong>15 / 15</strong></td><td>Q3 2026: $10,750M (+45.0% YoY; +5.7% QoQ vs $10,169M Q2'26); TTM $38,523M; 31 trimestres &gt;30% YoY [HECHO] [E2][E4][E5].</td></tr>
+        <tr><td>5</td><td>Sorpresas EPS / Ingresos 4T (10)</td><td class="num"><strong>3 / 10</strong></td><td>Momentum fundamental débil en utilidad: 3 fallos de EPS en 4T (Q4'25 −6.29%, Q1'26 −6.26%, Q2'26 +5.75%, Q3'26 −6.16%) [HECHO] [E22].</td></tr>
+        <tr><td>6</td><td>Guidance y cumplimiento (15)</td><td class="num"><strong>No eval.</strong></td><td>MELI no emite <em>guidance</em> cuantitativo formal de ingresos/EPS (confirmado en Q1 2026 10-Q MD&amp;A) [HECHO] [E6]. Se excluye del denominador.</td></tr>
+        <tr><td>7</td><td>Deuda, vencimientos y cobertura (10)</td><td class="num"><strong>6 / 10</strong></td><td>Grado de inversión (BBB−/Baa3/BBB−), cobertura EBIT/Intereses 12.17x ($2,859M ÷ $235M), RCF $400M sin uso [HECHO] [E2][E11]; pero deuda CP $6,909M (fondeo fintech rotativo) y morosidad &gt;90d en 19.3% [HECHO] [E2][E15].</td></tr>
+        <tr><td>8</td><td>Conversión a FCF (5)</td><td class="num"><strong>3 / 5</strong></td><td>GAAP OCF−CapEx ($12,254M TTM) inflado por flotante; Adjusted FCF de MELI ($1,206M TTM) equivale a 63.8% del Net Income ($1,890M) por fuerte originación de crédito [CÁLCULO] [E2][E3][E8].</td></tr>
+        <tr><td>9</td><td>ROCE/ROIC y CAGR Ventas 3A (5)</td><td class="num"><strong>5 / 5</strong></td><td>ROCE 16.03%, ROIC 15.69% y CAGR Ventas 3A (FY22–FY25) de 38.90% ($10.78B→$28.89B) [HECHO][CÁLCULO] [E12].</td></tr>
+        <tr><td>10</td><td>Gobierno corporativo (5)</td><td class="num"><strong>4 / 5</strong></td><td>Acción clase única (sin dual-class), 7/9 consejeros independientes, transición ordenada CEO (Ariel Szarfsztejn Ene 2026), EY estable desde 2022 y compras netas de insiders ($6.32M vs $1.81M); resta 1 pt el consejo escalonado [HECHO] [E9][E10][E23].</td></tr>
+        <tr><td colspan="2"><strong>TOTAL EVALUABLE Y RENORMALIZADO</strong></td><td class="num"><strong>63 / 85 = 74.12</strong></td><td><strong>Dictamen A: BUENA</strong> (escala 65 a &lt;80). Cobertura oficial = min(9/10 = 90%, 85/100 = 85%) = <strong>85.0%</strong> (≥80%). Confianza: <strong>Alta</strong> [CÁLCULO].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Separación Moat vs. Momentum Fundamental:</strong> el bloque estructural de Moat puntúa 27/35 (77.1%) y Salud Financiera 18/25 (72.0%), mientras el Momentum Fundamental de corto plazo (sorpresas EPS) puntúa 3/10 (30.0%) [CÁLCULO]. <strong>Tres factores que más pesan en A:</strong> (1) la supremacía de escala y red logística/fintech en LatAm, (2) el crecimiento compuesto de ingresos (+38.9% CAGR 3A y +45% YoY), y (3) la compresión de márgenes EBIT (6.29%) y fallos consecutivos de EPS por el ciclo agresivo de reinversión.</p>
+</section>
+
+<section id="fase-4" class="sec">
+  <h2>Fase 4 — Valoración y Puente EV → Dictamen B</h2>
+
+  <h3>4.1 Tabla Comparativa Obligatoria vs. 2 Pares Directos (al cierre 2026-12-18)</h3>
+  <p class="measure">Los dos pares elegidos —<strong>Sea Limited (SE)</strong> y <strong>Amazon.com (AMZN)</strong>— operan bajo <strong>US GAAP</strong> [HECHO] [E13][E14] y compiten directamente con MELI en Brasil y México. Limitación declarada: el SBC TTM de SE no figura en fuentes primarias abiertas, por lo que su FCF Yield se reporta sin ajuste SBC; en AMZN el FCF TTM es negativo (−$46.89B) por el ciclo de CapEx en IA ($215.19B TTM), lo que distorsiona su FCF Yield [HECHO] [E14].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Métrica (cierre 2026-12-18, US GAAP)</th><th>MELI (MercadoLibre)</th><th>SE (Sea Limited)</th><th>AMZN (Amazon)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio cierre / Market Cap (USD)</td><td class="num">$1,456.64 / $73.85B [E1]</td><td class="num">$74.94 / $45.90B* [E1][E13]</td><td class="num">$264.38 / $2,858.8B [E1][E14]</td></tr>
+        <tr><td>CAGR Ventas 3A (FY2022–FY2025)</td><td class="num"><strong>38.90%</strong> [CÁLCULO] [E12]</td><td class="num">22.60% [CÁLCULO] [E13]</td><td class="num">11.73% [CÁLCULO] [E14]</td></tr>
+        <tr><td>P/E Forward (SA) / Crec. EPS 3A / <strong>PEG</strong></td><td class="num">32.80x / 22.80% / <strong>1.44</strong> [CÁLCULO] [E12]</td><td class="num">18.12x / 25.99% / <strong>0.70</strong> [CÁLCULO] [E13]</td><td class="num">26.71x / 25.12% / <strong>1.06</strong> [CÁLCULO] [E14]</td></tr>
+        <tr><td>Margen Operativo TTM (EBIT / Ventas)</td><td class="num">7.42% [HECHO] [E2][E12]</td><td class="num">8.16% [HECHO] [E13]</td><td class="num"><strong>13.09%</strong> [HECHO] [E14]</td></tr>
+        <tr><td>ROCE / ROIC (TTM)</td><td class="num"><strong>16.03%</strong> / 15.69% [HECHO] [E12]</td><td class="num">15.10% / <strong>24.09%</strong> [HECHO] [E13]</td><td class="num">10.59% / 13.06% [HECHO] [E14]</td></tr>
+        <tr><td>Distancia a Máximo 52 semanas</td><td class="num">−37.80% ($2,342) [CÁLCULO] [E1]</td><td class="num">−49.45% ($148.26) [CÁLCULO] [E1]</td><td class="num">−7.93% ($287.16) [CÁLCULO] [E1]</td></tr>
+        <tr><td>FCF Yield (Vía b, sin ajustar; MELI Adj.)</td><td class="num">16.59% GAAP / <strong>1.63% Adj.</strong> [CÁLCULO] [E2]</td><td class="num">8.68% (SBC [NO DISP.]) [HECHO] [E13]</td><td class="num">−1.64% (CapEx IA) [HECHO] [E14]</td></tr>
+        <tr><td>EV / EBITDA TTM (MELI Vía ii)</td><td class="num">20.21x [CÁLCULO] [E1][E2]</td><td class="num"><strong>14.56x</strong> [HECHO] [E13]</td><td class="num">16.60x [HECHO] [E14]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure"><em>*Nota de conciliación:</em> Google Finance reporta Market Cap de SE en $42.49B vs StockAnalysis $45.90B (612.48M acciones × $74.94) por base accionaria básica vs ADS totales [HECHO] [E1][E13]. <strong>Ranking relativo de valoración-crecimiento (3 pares):</strong> 1.º <strong>SE</strong> (PEG 0.70, EV/EBITDA 14.56x, ROIC 24.09%, mayor descuento); 2.º <strong>AMZN</strong> (PEG 1.06, EV/EBITDA 16.60x, mayor margen operativo 13.09% pero FCF negativo por CapEx IA); 3.º <strong>MELI</strong> (líder indiscutible en crecimiento de ingresos 38.90% CAGR, pero cotiza con prima relativa en P/E Forward 32.80x, PEG 1.44 y EV/EBITDA 20.21x frente a ambos pares) [HIPÓTESIS].</p>
+
+  <h3>4.2 Anti Doble Conteo SBC, Puente EV Obligatorio y Regla ASC 842</h3>
+  <p class="measure"><strong>Vía SBC declarada — Vía (b):</strong> En MELI, el programa de compensación de largo plazo (LTRP = $286M TTM) se liquida <strong>100% en efectivo</strong> (<em>cash-settled</em>) y ya se descuenta en el EBIT y el flujo operativo; no hubo concesiones de acciones a ejecutivos en 2025 y las únicas RSU vigentes (directores no ejecutivos) añaden apenas 112 acciones diluidas [HECHO] [E2][E9]. Por ello, adoptamos la <strong>Vía (b)</strong>: FCF sin restar adicionalmente SBC sobre <strong>acciones totalmente diluidas (50,697,106 = 50.6971M)</strong> [HECHO] [E2]. Esta misma base accionaria fija el Market Cap del puente EV y el valor por acción de todos los métodos EV.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente EV (al 30 Sep 2026; precio 18 Dic 2026)</th><th>Monto ($M)</th><th>Fuente y Conciliación Contable</th></tr></thead>
+      <tbody>
+        <tr><td>Market Cap (Vía b: 50.697106M acc. diluidas × $1,456.64)</td><td class="num">$73,847.4</td><td>[CÁLCULO] [E1][E2] (concilia con $73.85B GF/SA).</td></tr>
+        <tr><td>(+) Deuda financiera depurada de arrendamientos</td><td class="num">$13,074.0</td><td>Loans payable &amp; fin. liab. $13,190M − arrend. fin. $116M [CÁLCULO] [E2].</td></tr>
+        <tr><td>(+) Arrendamientos financieros capitalizados</td><td class="num">$116.0</td><td>CP $51M + LP $65M (incluidos dentro de loans payable en 10-Q) [HECHO] [E2].</td></tr>
+        <tr><td>(+) Arrendamientos operativos capitalizados (ASC 842)</td><td class="num">$2,964.0</td><td>Línea separada: CP $599M + LP $2,365M [HECHO] [E2].</td></tr>
+        <tr><td>(+) Acciones preferentes / NCI / Otros pasivos deuda</td><td class="num">$0.0</td><td>$0 preferentes, $0 NCI; flotante de clientes ($17,400M) excluido con efectivo restringido [HECHO] [E2].</td></tr>
+        <tr><td>(−) Efectivo sin restricción ($4,162M) e Inv. CP ($3,213M)</td><td class="num">($7,375.0)</td><td>Excluye $14,559M efectivo restringido regulatorio y $1,456M inv. LP [HECHO] [E2].</td></tr>
+        <tr><td><strong>(=) Enterprise Value — Vía (i) [con arrend. op. y fin.]</strong></td><td class="num"><strong>$82,626.4</strong></td><td>[CÁLCULO] [E1][E2] (concilia con $82.63B en StockAnalysis [E12]).</td></tr>
+        <tr><td>(−) Exclusión de arrendamientos operativos capitalizados</td><td class="num">($2,964.0)</td><td>Ajuste para par consistente ASC 842 Vía (ii) [HECHO] [E2].</td></tr>
+        <tr><td><strong>(=) Enterprise Value — Vía (ii) [par adoptado]</strong></td><td class="num"><strong>$79,662.4</strong></td><td><strong>Par consistente:</strong> EV Vía (ii) $79,662.4M ÷ EBITDA post-arrend. op. $3,941.0M = <strong>20.21x</strong> [CÁLCULO] [E1][E2].</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure"><strong>Regla ASC 842 sin mezcla:</strong> Bajo US GAAP, el costo de arrendamiento operativo ya está restado del EBIT ($2,859M TTM) y del EBITDA reportado ($2,859M + $1,082M D&amp;A = $3,941M TTM) [CÁLCULO] [E2]. Como el costo anualizado TTM de arrendamiento operativo no se publicó completo en los extractos abiertos (solo Q1 2026 = $133M [E6]), aplicamos estrictamente la <strong>Vía (ii)</strong>: EV sin arrendamientos operativos ($79,662.4M; Deuda Neta Vía ii = $5,815.0M) sobre EBITDA tras costo de arrendamiento operativo ($3,941.0M) = <strong>20.21x</strong>, evitando toda mezcla con EBITDAR (que queda [NO DISPONIBLE]).</p>
+
+  <h3>4.3 Costo de Capital (WACC) y Costo de Deuda Marginal (Kd)</h3>
+  <p class="measure">Siguiendo la jerarquía obligatoria de <var>K</var><sub>d</sub> marginal, utilizamos el <strong>Nivel 1 (rendimiento al vencimiento de bonos propios vigentes)</strong>: los Senior Unsecured Notes de MELI 3.125% con vencimiento 14 de enero de 2031 (ISIN US58733RAF91) cotizan a 88.89% del par con un <strong>YTM de 6.25%</strong> antes de impuestos (G-spread 153.49 bps) [HECHO] [E18]. Aplicando el escudo fiscal <strong>una sola vez</strong> con la tasa impositiva efectiva TTM ($680M ÷ $2,570M = 26.46% [E2]), resulta <var>K</var><sub>d</sub> · (1 − <var>t</var>) = 6.25% × (1 − 0.2646) = <strong>4.60%</strong> [CÁLCULO]. Para el costo del capital propio (<var>K</var><sub>e</sub>), incorporamos la tasa libre de riesgo US 10Y (<var>R</var><sub>f</sub> = 4.98% al 18-dic-2026 [E19]), Beta 5A mensual (β = 1.39 [E12]), ERP de mercado maduro (4.23% [E17]) y la prima de riesgo país (CRP) ponderada por la mezcla de ingresos 9M 2026 de MELI (Brasil 54.78%×3.24% + México 22.65%×2.46% + Argentina 17.99%×9.71% + Otros 4.58%×1.98% = <strong>4.17%</strong> [CÁLCULO] [E2][E17]): <var>K</var><sub>e</sub> = 4.98% + 1.39 × 4.23% + 4.17% = <strong>15.03%</strong> [CÁLCULO]. Con pesos a valor de mercado Vía (ii) (<var>E</var> = $73,847.4M = 84.85%; <var>D</var> = $13,190.0M = 15.15%), el <strong>WACC</strong> resultante es: 0.8485 × 15.03% + 0.1515 × 4.60% = <strong>13.45%</strong> [CÁLCULO] [E1][E2][E12][E17][E18][E19].</p>
+
+  <h3>4.4 Valoración Multimétodo, Intersección y Reverse DCF</h3>
+  <p class="measure">Combinamos tres métodos aplicables y verificables (cobertura B = 3/3 = 100%). En el DCF proyectamos 10 años (FY27E–FY36E) de FCFF operativo normalizado (evitando la distorsión del flotante de clientes del OCF GAAP), partiendo de ingresos FY26E consenso $41,820M [E12], desacelerando crecimiento de 28.5% (FY27E, consenso $53.73B [E12]) y 23.6% (FY28E, consenso $66.4B [E15]) hasta 7.0% en FY36E, con recuperación gradual del margen EBIT desde 8.5% (FY27E) hasta 12.5% estacionario, tasa fiscal 26.5% y reinversión neta (CapEx de mantenimiento estimado igual a D&amp;A [ESTIMACIÓN] + CapEx neto de crecimiento y capital de trabajo ex-flotante) de 1.5% sobre ventas [ESTIMACIÓN].</p>
+
+  <figure>
+    <div class="fig-title">La intersección de los tres métodos fija el valor central en $1,532.53 y el techo en $1,302.65</div>
+    
+<svg viewBox="0 0 700 320" width="100%" role="img" aria-label="Campo de fútbol de valoración MELI por método">
+  <style>
+    .vf-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #111827; font-weight: 600; }
+    .vf-num { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; fill: #0F2537; }
+    .vf-ax  { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; fill: #475569; }
+    .vf-tag { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 700; }
+  </style>
+  <!-- Scale: $1,000 -> x=210, $2,200 -> x=650 => 440px / 1200 = 0.36667 px/$ -->
+  <!-- Gridlines: 1000(210), 1200(283.3), 1400(356.7), 1600(430), 1800(503.3), 2000(576.7), 2200(650) -->
+  <line x1="210" y1="40" x2="210" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="283.3" y1="40" x2="283.3" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="356.7" y1="40" x2="356.7" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="430" y1="40" x2="430" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="503.3" y1="40" x2="503.3" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="576.7" y1="40" x2="576.7" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="650" y1="40" x2="650" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="210" y="290" class="vf-ax" text-anchor="middle">$1,000</text>
+  <text x="283.3" y="290" class="vf-ax" text-anchor="middle">$1,200</text>
+  <text x="356.7" y="290" class="vf-ax" text-anchor="middle">$1,400</text>
+  <text x="430" y="290" class="vf-ax" text-anchor="middle">$1,600</text>
+  <text x="503.3" y="290" class="vf-ax" text-anchor="middle">$1,800</text>
+  <text x="576.7" y="290" class="vf-ax" text-anchor="middle">$2,000</text>
+  <text x="650" y="290" class="vf-ax" text-anchor="middle">$2,200</text>
+
+  <!-- Intersection band: $1,502.06 (x=394.1) to $1,563.01 (x=416.4) -->
+  <rect x="394.1" y="40" width="22.3" height="230" fill="#9A7222" opacity="0.22"/>
+
+  <!-- Method 1: DCF 10Y [$1,191.29 -> 280.1, $1,563.01 -> 416.4] -->
+  <g><title>M1 DCF 10A FCFF (WACC 13.45%): $1,191.29 – $1,563.01</title>
+    <text x="198" y="82" class="vf-lbl" text-anchor="end">M1. DCF 10A (FCFF)</text>
+    <rect x="280.1" y="66" width="136.3" height="22" fill="#0F2537" rx="2"/>
+    <text x="424" y="82" class="vf-num">$1,191 – $1,563</text>
+  </g>
+
+  <!-- Method 2: Forward P/E 25x-32x [$1,315.75 -> 325.8, $1,684.16 -> 460.9] -->
+  <g><title>M2 Forward P/E FY27E (25x–32x): $1,315.75 – $1,684.16</title>
+    <text x="198" y="138" class="vf-lbl" text-anchor="end">M2. Forward P/E FY27E</text>
+    <rect x="325.8" y="122" width="135.1" height="22" fill="#334155" rx="2"/>
+    <text x="468" y="138" class="vf-num">$1,316 – $1,684</text>
+  </g>
+
+  <!-- Method 3: EV/EBITDA Vía(ii) 13.5x-17.5x [$1,502.06 -> 394.1, $1,981.10 -> 569.7] -->
+  <g><title>M3 EV/EBITDA Vía (ii) FY27E (13.5x–17.5x): $1,502.06 – $1,981.10</title>
+    <text x="198" y="194" class="vf-lbl" text-anchor="end">M3. EV/EBITDA Vía (ii)</text>
+    <rect x="394.1" y="178" width="175.6" height="22" fill="#64748B" rx="2"/>
+    <text x="577" y="194" class="vf-num">$1,502 – $1,981</text>
+  </g>
+
+  <!-- Intersection Row -->
+  <g><title>Intersección de 3 métodos: $1,502.06 – $1,563.01 (Central $1,532.53)</title>
+    <text x="198" y="246" class="vf-lbl" text-anchor="end">Intersección (Central)</text>
+    <rect x="394.1" y="230" width="22.3" height="22" fill="#9A7222" rx="2"/>
+    <circle cx="405.3" cy="241" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+    <text x="424" y="246" class="vf-num" font-weight="700">$1,532.53 ($1,502–$1,563)</text>
+  </g>
+
+  <!-- Reference vertical lines: Precio Techo $1,302.65 (x=321.0) & Precio Actual $1,456.64 (x=377.4) -->
+  <line x1="321.0" y1="36" x2="321.0" y2="270" stroke="#166534" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="316" y="28" class="vf-tag" fill="#166534" text-anchor="end">Techo $1,302.65</text>
+
+  <line x1="377.4" y1="36" x2="377.4" y2="270" stroke="#991B1B" stroke-width="2.2"/>
+  <text x="382" y="28" class="vf-tag" fill="#991B1B" text-anchor="start">Precio $1,456.64</text>
+</svg>
+
+    <figcaption>Rangos justos por acción (USD, base 50.6971M diluidas) frente al cierre del 18-dic-2026 ($1,456.64) y el precio techo con MoS 15% ($1,302.65). Fuente: [CÁLCULO] propio con insumos [E1][E2][E12][E15][E17]–[E19].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método de Valoración</th><th>Supuestos Clave Declarados</th><th>Rango Justo ($/acc.)</th><th>Punto Medio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>M1. DCF 10A (FCFF operativo)</strong></td><td>WACC 13.45% (±75 pbs), g terminal 4.0% (±0.5%), EBIT estacionario 12.5%, base $41.82B [ESTIMACIÓN] [E2][E12][E17]–[E19].</td><td class="num">$1,191.29 – $1,563.01</td><td class="num">$1,377.15</td></tr>
+        <tr><td><strong>M2. Forward P/E Normalizado</strong></td><td>25.0x – 32.0x sobre EPS consenso FY27E ($52.63 [E12]; piso histórico MELI 30x Mar'26 [E15], pares SE 18.1x / AMZN 26.7x).</td><td class="num">$1,315.75 – $1,684.16</td><td class="num">$1,499.95</td></tr>
+        <tr><td><strong>M3. EV/EBITDA Vía (ii) FY27E</strong></td><td>13.5x – 17.5x sobre EBITDA FY27E est. $6,071.5M (8.5% EBIT + 2.8% D&amp;A sobre $53.73B [ESTIMACIÓN]), menos Deuda Neta Vía ii $5,815M.</td><td class="num">$1,502.06 – $1,981.10</td><td class="num">$1,741.58</td></tr>
+        <tr><td><strong>INTERSECCIÓN (TODOS LOS MÉTODOS)</strong></td><td><code>[max(mínimos), min(máximos)]</code> = <strong>[$1,502.06 – $1,563.01]</strong> [CÁLCULO].</td><td class="num"><strong>$1,502.06 – $1,563.01</strong></td><td class="num"><strong>$1,532.53</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Margen de Seguridad y Dictamen B:</strong> MoS = ($1,532.53 − $1,456.64) ÷ $1,532.53 = <strong>+4.95%</strong> [CÁLCULO] [E1]. Al ubicarse en el intervalo excluyente −10% &lt; MoS &lt; 10%, el <strong>Dictamen B es NEUTRAL</strong> (cobertura 3/3 = 100%, confianza <strong>Media</strong> por sensibilidad del DCF al WACC LatAm y dispersión entre múltiplos y flujo descontado). <strong>Reverse DCF (expectativas implícitas, no entra en el rango):</strong> al precio de $1,456.64 y WACC de 13.45%, el mercado descuenta un crecimiento compuesto de ingresos cercano al 18%–20% anual durante 10 años con expansión del margen EBIT hasta 10.5%–11.5% (o bien un WACC sin prima país plena cercano al 10.2% con crecimiento moderado del 14% y margen de 9.5%) [CÁLCULO]. <strong>Escenarios DCF (sin probabilidades inventadas):</strong> <em>Bear</em> <strong>$560.49</strong> (WACC 14.45%, margen EBIT techo 9.5%, desaceleración rápida + shock regulatorio Brasil); <em>Base</em> <strong>$1,353.32</strong> (WACC 13.45%, EBIT 12.5%); <em>Bull</em> <strong>$2,115.17</strong> (WACC 12.45% por recortes de tasas, EBIT 14.0% por escala de Ads y crédito sano) [ESTIMACIÓN].</p>
+</section>
+
+<section id="fase-5" class="sec">
+  <h2>Fase 5 — Riesgos, Alertas Contables y Checklist de Notas (Modo Escéptico)</h2>
+  <p class="measure"><strong>Riesgos estructurales, regulatorios y geopolíticos sostenidos por evidencia:</strong> (1) <strong>Impuesto CIDE Digital 5% en Brasil</strong>: proyecto introducido el 7-dic-2026 con urgencia aprobada el 8-dic-2026 sobre comisiones de intermediación 3P (excluyendo 1P); el consenso puede subestimar su efecto margen al esperar traslado íntegro al vendedor, pero MELI estimó un sobrecosto de R$1,500M en 2027 e Itaú BBA proyecta un golpe de 8%–16% al beneficio neto global de 2027 (hasta $387M/año); dato confirmatorio: aprobación legislativa definitiva antes de abril 2027 [HECHO] [E25]. (2) <strong>Reforma Tributaria Brasil (IBS/CBS) y Pix Automático</strong>: la entrada de CBS plena en enero 2027 y el mecanismo de <em>split payment</em> reducen el capital de trabajo/flotante, mientras Pix Automático (&gt;160M usuarios sin tarifa inter-participante) presiona comisiones de pagos recurrentes [HECHO] [E25]. (3) <strong>Deterioro crediticio en expansión agresiva</strong>: cartera bruta creció +62% YoY a $17.88B con tarjetas +76% ($8.47B) y préstamos &gt;90 días en 19.3%, mientras las tasas Selic (13.75%) y la debilidad en Argentina/Brasil presionan al deudor; dato confirmatorio: NPL 15–90d superando 8.5% o NIMAL cayendo bajo 18% [HECHO] [E2][E4][E15][E21]. (4) <strong>Competencia asiática (Temu/Shein) y Shopee/Amazon</strong>: Temu alcanzó 105M MAUs en LatAm (+143% YoY), obligando a MELI a subsidiar envíos y elevar marketing, comprimiendo el margen EBIT a 6.29% [HECHO] [E4][E26]. (5) <strong>Retraso de licencia bancaria en México (CNBV)</strong>: sin fecha definida al corte ("a mitad del proceso"), postergando fondeo barato por portabilidad de nómina [HECHO] [E26].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera Roja Evaluada</th><th>Estado</th><th>Evidencia y Evaluación Escéptica</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen</td><td><span class="tag-amber">CONFIRMADA (Media)</span></td><td>Margen EBIT cayó de 11.48% (9M'25) a 6.62% (9M'26) y 6.29% en Q3'26 por inversión en <em>fulfillment</em> y marketing [HECHO] [E2].</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="tag-good">SIN EVIDENCIA</span></td><td>CapEx subió a $1,215M (9M'26 vs $900M 9M'25), pero ingresos aceleraron +45% YoY (sin desaceleración de demanda) [HECHO] [E2][E4].</td></tr>
+        <tr><td>Ventas de insiders no programadas</td><td><span class="tag-good">SIN EVIDENCIA</span></td><td>Insiders son compradores netos en últimos 12M ($6.32M compras vs $1.81M ventas; compra de $5.03M por Dir. Sanders el 8-dic-2026) [HECHO] [E23].</td></tr>
+        <tr><td>CxC / Inventarios creciendo sobre ventas</td><td><span class="tag-amber">INDICIO</span></td><td>Cartera bruta de crédito (+62% YoY) y tarjetas (+76% YoY) crecen más rápido que ingresos (+45% YoY), elevando riesgo de balance [HECHO] [E2][E4].</td></tr>
+        <tr><td>Brecha utilidad vs FCF por SBC</td><td><span class="tag-good">SIN EVIDENCIA</span></td><td>LTRP ($286M TTM) se liquida en efectivo; la brecha entre OCF GAAP ($13.9B) y Adjusted FCF ($1.21B) obedece al flotante fintech y originación de crédito, no a SBC [HECHO] [E2][E3][E9].</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24M</td><td><span class="tag-amber">INDICIO</span></td><td>Deuda neta Vía ii / EBITDA = 1.48x ($5,815M ÷ $3,941M) manejable, pero deuda CP $6,909M exige refinanciación continua de fondeo fintech [CÁLCULO] [E2].</td></tr>
+        <tr><td>Cambios de auditor / CFO / Restatement</td><td><span class="tag-good">SIN EVIDENCIA</span></td><td>Auditor EY sin cambios desde FY2022; CFO Martín de los Santos estable desde Ene 2024; transición de CEO planificada y anunciada en May 2025 [HECHO] [E9][E10].</td></tr>
+        <tr><td>Capitalización agresiva</td><td><span class="tag-steel">NO EVALUABLE</span></td><td>Extracto de FY2025 10-K se truncó antes de Nota 2 (vidas útiles PP&amp;E y política de capitalización de software) [NO DISPONIBLE] [E7].</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure"><strong>Efecto en dictámenes:</strong> no existe ninguna bandera roja confirmada de severidad alta (sin <em>restatement</em>, <em>going concern</em>, salida inexplicada de auditor/CFO ni vencimientos sin refinanciar; los bonos 2026 por $367M fueron pagados en enero 2026 y se emitieron $1,000M a 2036 en septiembre 2026 [HECHO] [E2][E11]). Por tanto, no aplica tope sobre Dictamen A ni recargo de MoS al 25%.</p>
+
+  <h3>Checklist Obligatorio de Notas al 10-Q Q3 2026 y 10-K FY2025</h3>
+  <ul>
+    <li><strong>(i) Obligaciones de compra incondicionales y CapEx (10-Q Nota 8):</strong> Contratos cloud/tecnología/IA por $3,522M totales ($1,695M remanentes); contrato aéreo Gol Linhas Aéreas 10 años $378M ($263M remanentes); compromisos incondicionales de CapEx $34M ($1M remanente) [HECHO] [E2].</li>
+    <li><strong>(ii) Compromisos fuera de balance y arrendamientos no iniciados (10-Q Notas 4 y 8):</strong> Líneas de crédito de tarjetas aprobadas y no utilizadas por <strong>$14,892M</strong> (vs $9,001M al 31-dic-2025; provisión $51M); arrendamientos de bodegas no iniciados por <strong>$2,116M</strong> (2–16 años); responsabilidad secundaria por vehículos subarrendados en Brasil $441M sin provisión [HECHO] [E2].</li>
+    <li><strong>(iii) Litigios y contingencias materiales (10-Q Nota 8):</strong> Provisionados probables $179M (neto de depósitos judiciales); posibles no provisionados hasta <strong>$768M</strong>; IRRF Brasil-Argentina provisionado $664M (neto de $625M en depósitos judiciales); beneficios ICMS (Ley 14,789) $187M disputados sin provisión; ISS en PIS/COFINS $96M provisionado (fallo favorable STF Tema 118 el 21-oct-2026); bonos proveedores PIS/COFINS $94M sin provisión; Programa Protección Comprador exposición máx. $9,182M (provisión $22M) [HECHO] [E2].</li>
+    <li><strong>(iv) Dilución potencial y SBC (10-Q Nota 9; DEF 14A):</strong> LTRP 100% liquidado en efectivo ($235M 9M'26); 988,833 acciones autorizadas disponibles bajo Plan 2009; solo 112–119 acciones diluidas incrementales por RSUs a directores; cero deuda convertible vigente [HECHO] [E2][E9].</li>
+    <li><strong>(v) CapEx total/mantenimiento y vida útil de activos:</strong> CapEx total $1,215M (9M'26) y $1,327M (FY25 excl. activos digitales) [HECHO] [E2][E8]; desglose mantenimiento vs crecimiento y tabla de vidas útiles / cambios de vida útil: <strong>[NO DISPONIBLE]</strong> (10-K FY25 truncado antes de Nota 2) [E7].</li>
+    <li><strong>(vi) Deuda por vencimiento &lt;24 meses y covenants (10-Q Nota 10):</strong> Deuda financiera corriente (&lt;12 meses) = $6,909M ($2,354M letras/CDs, $1,982M deuda colateralizada, $1,690M préstamos bancarios, $325M pagarés, $231M líneas garantizadas, $231M notas comerciales, $51M arrend. fin.); RCF $400M venc. 2028 ($0 dispuesto); desglose exacto de vencimientos 2027/2028 y ratios de <em>covenants</em>: <strong>[NO DISPONIBLE]</strong> (10-Q truncado dentro de Nota 10) [HECHO] [E2][E6].</li>
+    <li><strong>(vii) Concentración de clientes y contratos materiales (10-Q MD&amp;A / Nota 2):</strong> Ningún cliente &gt;5.0% de ingresos; programa de financiamiento a proveedores (<em>supplier finance</em>) por $902M al 30-sep-2026 (vs $616M al 31-dic-2025) [HECHO] [E2][E6].</li>
+  </ul>
+
+  <p class="measure"><strong>Earnings Quality (breve, juicio cualitativo): MEDIA.</strong> Aunque el reconocimiento de ingresos es limpio y el LTRP se paga en efectivo sin dilución, el flujo operativo GAAP ($13.90B TTM) sobreestima masivamente la caja libre real al incluir $3.82B (9M'26) de crecimiento en fondos por pagar a clientes, mientras el flujo libre ajustado ($1.21B TTM) representa apenas 63.8% de la utilidad neta por la intensa absorción de capital en el libro de crédito [HECHO][HIPÓTESIS] [E2][E3]. Además, las provisiones de crédito ($4,844M) y los castigos a 360 días introducen juicios significativos de devengo. Efecto: limita la nota de Conversión FCF en A (3/5) y obliga a usar FCFF operativo normalizado (no OCF GAAP) en B. <strong>Prueba de estrés (cadena causal):</strong> aprobación de CIDE Digital 5% en Brasil + repunte de desempleo con Selic en 13.75% → caída del margen EBIT consolidado de 6.3% hacia ~4.5% y aumento de provisiones sobre $17.9B de crédito → compresión de EPS FY27E en ~15%–25% (solo efecto CIDE estimado por Itaú BBA en 8%–16% sobre utilidad neta 2027 [E25]) → desplazamiento hacia el escenario Bear ($560–$950/acc.) [HIPÓTESIS].</p>
+</section>
+
+<section id="fase-6" class="sec">
+  <h2>Fase 6 — Técnico y Ejecución → Dictamen C</h2>
+  <p class="measure">Con base en serie fechada OHLCV de NASDAQ/Google Finance al cierre del <strong>18 de diciembre de 2026</strong> ($1,456.64; apertura $1,440.37, máximo $1,463.49, mínimo $1,436.00, volumen 603,461 acciones = 107.1% del promedio de 563,477) [HECHO] [E1][E24] y lectura técnica fechada de Financhill/Barchart/MarketBeat [E24], la estructura técnica de MELI es claramente bajista (<em>Death Cross</em> activo).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador Técnico (Fuente Fechada)</th><th>Valor al Corte (18 Dic 2026)</th><th>Lectura Operativa</th></tr></thead>
+      <tbody>
+        <tr><td>Precio cierre vs. SMA 50 y SMA 200</td><td class="num">$1,456.64 vs $1,585.01 / $1,725.30</td><td><strong>Precio &lt; SMA 50 (−8.10%) &lt; SMA 200 (−15.57%)</strong> → Tendencia bajista primaria [HECHO][CÁLCULO] [E1][E24].</td></tr>
+        <tr><td>RSI (14) y MACD (12,26)</td><td class="num">RSI 45.65 · MACD −35.7</td><td>Momentum débil-bajista sin sobreventa extrema (línea señal/histograma [NO DISPONIBLE]) [HECHO] [E24].</td></tr>
+        <tr><td>Soportes y Resistencias clave</td><td class="num">Sop: $1,373 / $1,333.54 · Res: $1,482 / $1,560</td><td>Mínimo 52s en $1,333.54 (+9.23% abajo); techo de 1M en $1,559.86 y SMA 50 en $1,585 [HECHO] [E1][E24].</td></tr>
+        <tr><td>Fuerza Relativa vs. S&amp;P 500 (SPY) y Sector (XLY)</td><td class="num">1A: −33.96 pp vs SPY / −23.65 pp vs XLY</td><td>Fuerza relativa negativa en 1A, YTD (−32.7 pp vs SPY), 6M (−8.3 pp) y 3M (−14.0 pp) [CÁLCULO] [E1].</td></tr>
+        <tr><td>Short Interest (FINRA al 30-nov-2026)</td><td class="num">1.356M acc. (2.68% float; 2.01 DTC)</td><td>Alza rápida de +11.46% quincenal y desde 1.6% en julio 2026; opciones IV/Put-Call [NO DISPONIBLE] [HECHO] [E24].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure"><strong>Dictamen C: DETERIORADO</strong> (cumple directamente el criterio cerrado: <code>Precio $1,456.64 &lt; SMA 50 $1,585.01 &lt; SMA 200 $1,725.30</code> y fuerza relativa negativa en todos los plazos). Cobertura de C = 7/8 indicadores con fuente fechada (<strong>87.5%</strong>; falta opciones IV/Put-Call); Confianza = <strong>Media-Alta</strong> (ligero rezago de 1–2 días en tabla de pivotes Barchart y ausencia de histograma MACD). <strong>Disciplina de ejecución (subordinada al precio techo de $1,302.65):</strong> dado que el soporte técnico inmediato de 52 semanas ($1,333.54) se encuentra <em>por encima</em> del precio techo de Fase 8 ($1,302.65), <strong>manda el techo ($1,302.65)</strong>. Zona de interés disciplinada: <strong>$1,220 – $1,300</strong> (coincidente con pivote S3 $1,296 y RSI 30% en $1,290 [E24]); condición de activación: recuperación de estructura alcista con cierre sostenido sobre SMA 50 o formación de piso con volumen decreciente por debajo de $1,302.65; invalidación técnica: ruptura confirmada de $1,180; objetivo conservador en el rango justo central ($1,532.53) a alto ($1,684) con relación riesgo/beneficio ≥2:1 (ej. entrada $1,280, invalidación $1,180, riesgo $100, objetivo $1,532, beneficio $252 = 2.52:1) [HIPÓTESIS]. Sin tamaño de posición.</p>
+</section>
+
+<section id="fase-7" class="sec">
+  <h2>Fase 7 — Bull vs. Bear y Autocrítica</h2>
+  <div class="two-col">
+    <div>
+      <h3>Caso Alcista (Bull)</h3>
+      <ul>
+        <li><strong>Efecto red imparable y monetización publicitaria:</strong> Ingresos +45% YoY a $10.75B en Q3'26, 94M compradores y Mercado Ads +58% YoY [HECHO] [E4]. <em>Invalidación:</em> desaceleración de ingresos consolidados &lt;20% YoY o Ads &lt;25% YoY por 2 trimestres seguidos.</li>
+        <li><strong>Ciclo de inversión transitorio con apalancamiento futuro:</strong> La expansión de +20% QoQ en <em>fulfillment</em> comprime margen EBIT hoy (6.29%) igual que en ciclos previos antes de cosechar escala [HECHO][HIPÓTESIS] [E4]. <em>Invalidación:</em> margen EBIT estancado &lt;7% en H2 2027 pese a menor ritmo de apertura de bodegas.</li>
+        <li><strong>Descuento relativo frente a su propia historia:</strong> P/E Forward de 32.8x está ~45% debajo de su promedio 5A de 60x y compras netas de insiders ($5.03M en dic-2026) respaldan valor de largo plazo [HECHO] [E15][E23]. <em>Invalidación:</em> recortes adicionales de EPS FY27E por debajo de $45.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Caso Bajista (Bear)</h3>
+      <ul>
+        <li><strong>Choque fiscal y regulatorio en Brasil:</strong> CIDE Digital 5% (costo R$1,500M / golpe 8%–16% al beneficio neto 2027 según Itaú BBA) y <em>split payment</em> IBS/CBS [HECHO] [E25]. <em>Invalidación:</em> archivo definitivo o exclusión de marketplaces locales del proyecto CIDE Digital.</li>
+        <li><strong>Riesgo latente en libro de crédito de $17.9B:</strong> Crecimiento +62% YoY con tarjetas +76%, préstamos &gt;90d en 19.3% y líneas no usadas por $14.89B bajo tasas Selic de 13.75% [HECHO] [E2][E15][E21]. <em>Invalidación:</em> estabilidad de NPL 15–90d &lt;7.0% y NIMAL &gt;20% durante un año completo con desaceleración en Brasil.</li>
+        <li><strong>Competencia estructural comprime márgenes permanentemente:</strong> Temu (105M MAUs LatAm), Shein, Shopee y Amazon impiden recuperar márgenes EBIT &gt;11%–12% [HECHO][HIPÓTESIS] [E26]. <em>Invalidación:</em> recuperación de margen EBIT &gt;10% con crecimiento GMV FX-neutral &gt;25%.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="measure"><strong>Asimetrías que el mercado puede estar subestimando:</strong> (a) la dependencia de Argentina en la rentabilidad operativa (41.6% de la contribución directa de 9M 2026 con solo 18.0% de ingresos [CÁLCULO] [E2]), y (b) el costo de capital real con US 10Y en 4.98% y prima país LatAm de 4.17%, que vuelve exigente pagar &gt;32x utilidades futuras [HIPÓTESIS]. <strong>Supuestos más frágiles (4):</strong> (1) WACC de 13.45% (±100 pbs mueve el DCF ~$220/acc.); (2) normalización del margen EBIT desde 6.29% hasta 12.5% estacionario (si se estanca en 9.5%, el DCF cae a ~$980); (3) cumplimiento del salto de EPS consenso FY27E (+43.5% a $52.63); (4) no materialización severa de CIDE Digital 5% en Brasil [ESTIMACIÓN][HIPÓTESIS].</p>
+</section>
+
+<section id="fase-8" class="sec">
+  <h2>Fase 8 — Decisión, Veto, Monitoreo y Checklist Final</h2>
+  <p class="measure">Evaluación estricta por precedencia del catálogo único v3.5 (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>): (1) <strong>BLOQUEO</strong>: No aplica; precio conciliado en $1,456.64 al cierre oficial 2026-12-18 y discrepancias de agregadores reconciliadas por definición. (2) <strong>DESCARTAR</strong>: No aplica; Dictamen A = Buena (74.12) y Dictamen B = Neutral (+4.95% MoS), sin vetos. (3) <strong>SOBRE TECHO</strong>: <strong>SE CUMPLE</strong>. Con A Buena, cobertura oficial 85.0% (≥80%) y sin bandera roja confirmada de severidad alta, el MoS exigido es <strong>15%</strong>, fijando el <strong>precio techo en $1,302.65</strong> (<code>$1,532.53 × 0.85</code>). Al cerrar en <strong>$1,456.64</strong> (+11.82% sobre el techo), la señal operativa es <strong>SOBRE TECHO</strong> (prevalece sobre ESPERAR por B Neutral y C Deteriorado).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Campo de Cierre</th><th>Resultado Oficial Sesión A</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Respuesta a Pregunta Central</strong></td><td>Hoy NO ofrece margen de seguridad suficiente: la calidad es Buena, pero el precio ($1,456.64) cotiza +11.82% sobre el techo ($1,302.65) con momento técnico deteriorado y riesgo regulatorio en Brasil (en horizonte 3–5 años, conviene vigilar retrocesos bajo el techo con confirmación técnica).</td></tr>
+        <tr><td><strong>Dictámenes A / B / C</strong></td><td><strong>A: Buena</strong> (74.12/100; cob. 85.0%; conf. Alta) · <strong>B: Neutral</strong> (cob. 100%; conf. Media) · <strong>C: Deteriorado</strong> (cob. 87.5%; conf. Media-Alta).</td></tr>
+        <tr><td><strong>Precio de Referencia</strong></td><td><strong>$1,456.64 USD</strong> — Cierre oficial NASDAQ, viernes 2026-12-18 16:00 ET [HECHO] [E1].</td></tr>
+        <tr><td><strong>Rango Justo / Valor Central / MoS / Techo</strong></td><td>Rango intersectado <strong>$1,502.06 – $1,563.01</strong> · Valor central <strong>$1,532.53</strong> · MoS <strong>+4.95%</strong> · Precio techo (MoS 15%) <strong>$1,302.65</strong> [CÁLCULO].</td></tr>
+        <tr><td><strong>Señal Operativa (Catálogo v3.5)</strong></td><td><span class="tag-red">SOBRE TECHO</span></td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>MercadoLibre es el campeón estructural indiscutible de comercio y pagos en LatAm (+45% ingresos YoY, ROIC 15.7%), pero atraviesa un ciclo de compresión de margen EBIT (6.29%) y expansión acelerada de crédito (+62% YoY) en un régimen de tasas altas (US 10Y 4.98%, Selic 13.75%). Aunque la caída de −37.8% desde máximos moderó el múltiplo a 27.7x FY27E, el margen de seguridad (+4.95%) es insuficiente para absorber el riesgo fiscal de Brasil y el deterioro técnico. Disciplina: esperar corrección bajo $1,302.65 y estabilización de márgenes/tendencia.</td></tr>
+        <tr><td><strong>Línea de ruptura de tesis</strong></td><td>Aprobación íntegra de CIDE Digital 5% en Brasil sin traslado al vendedor acompañada de NPL 15–90d &gt;9.0% y margen EBIT &lt;5.5% durante dos trimestres consecutivos, lo que quebraría la trayectoria de retorno sobre capital hacia el escenario Bear.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tablero de Monitoreo (10 Indicadores Adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador Adelantado</th><th>Último Dato</th><th>Frecuencia / Fuente</th><th>Umbral de Alerta</th><th>Implicación en Tesis</th></tr></thead>
+      <tbody>
+        <tr><td>1. Margen EBIT consolidado</td><td class="num">6.29% (Q3'26) [E2]</td><td>Trimestral / 10-Q</td><td>&lt; 6.0% en Q4'26–Q1'27</td><td>Valida compresión estructural; baja A y DCF.</td></tr>
+        <tr><td>2. Morosidad NPL 15–90 días</td><td class="num">7.01% (Q3'26) [E2]</td><td>Trimestral / 10-Q</td><td>&gt; 8.5%</td><td>Deterioro crediticio real en cartera $17.9B.</td></tr>
+        <tr><td>3. NIMAL consolidado</td><td class="num">20.1% (Q3'26) [E3]</td><td>Trimestral / Ex 99.1</td><td>&lt; 18.0%</td><td>Compresión de rentabilidad ajustada por riesgo.</td></tr>
+        <tr><td>4. Avance CIDE Digital 5% Brasil</td><td class="num">Urgencia 8-dic-26 [E25]</td><td>Evento / Congreso BR</td><td>Aprobación Cámara/Senado</td><td>Recorte de 8%–16% en EPS 2027E (recalcular B).</td></tr>
+        <tr><td>5. Tasa US 10Y Treasury (DGS10)</td><td class="num">4.98% (18-dic-26) [E19]</td><td>Diaria / FRED</td><td>&gt; 5.35% sostenido</td><td>Eleva WACC &gt;13.8% y reduce valor justo DCF.</td></tr>
+        <tr><td>6. Tasa Selic Brasil (BCB)</td><td class="num">13.75% (9-dic-26) [E21]</td><td>Cada 45d / BCB</td><td>Alza a ≥ 14.25%</td><td>Encarece fondeo fintech y frena consumo BR.</td></tr>
+        <tr><td>7. Crecimiento Mercado Ads (USD)</td><td class="num">+58% YoY (Q3'26) [E4]</td><td>Trimestral / IR</td><td>&lt; +30% YoY</td><td>Debilita motor principal de recuperación de margen.</td></tr>
+        <tr><td>8. Contribución Directa Argentina</td><td class="num">41.6% DC (9M'26) [E2]</td><td>Trimestral / 10-Q</td><td>Caída &gt;25% QoQ en USD</td><td>Expone fragilidad de utilidades en Brasil/México.</td></tr>
+        <tr><td>9. Licencia bancaria México (CNBV)</td><td class="num">En trámite (Sep'26) [E26]</td><td>Evento / CNBV</td><td>Rechazo o pausa &gt;2027</td><td>Posterga fondeo barato de nómina en México.</td></tr>
+        <tr><td>10. Precio vs Techo y SMA 50</td><td class="num">$1,456.64 / $1,585 [E1][E24]</td><td>Diaria / NASDAQ</td><td>Precio ≤ $1,302.65 o &gt;SMA 50</td><td>Habilita transición de SOBRE TECHO a ESPERAR/EN ZONA.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla Consolidada de Huecos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato [NO DISPONIBLE]</th><th>Por qué falta</th><th>Impacto en Cobertura / Confianza</th></tr></thead>
+      <tbody>
+        <tr><td>Guidance cuantitativo ingresos/EPS</td><td>Política oficial de MELI de no emitir guidance formal [E6].</td><td>Reduce cobertura oficial de A a 85.0% (9/10; 85/100 pts); se renormaliza.</td></tr>
+        <tr><td>Costo anualizado arrendamiento operativo TTM (ASC 842)</td><td>10-Q Q3'26 truncado antes de Nota 12 (solo Q1'26 = $133M verificado [E6]).</td><td>Impide EV/EBITDAR Vía (i); se usa Vía (ii) consistente sin mezcla.</td></tr>
+        <tr><td>Desglose CapEx mantenimiento vs crecimiento y vidas útiles PP&amp;E</td><td>10-K FY25 truncado antes de Nota 2 [E7].</td><td>Se estima CapEx mantenimiento ≈ D&amp;A en DCF; bandera capitalización queda No evaluable.</td></tr>
+        <tr><td>Vencimientos exactos de deuda 2027/2028 y ratios de covenants</td><td>10-Q Q3'26 truncado dentro de Nota 10 [E2].</td><td>Limita visibilidad granular de amortizaciones 12–24 meses (deuda CP &lt;12m sí verificada).</td></tr>
+        <tr><td>SBC TTM de Sea Limited (SE)</td><td>No publicado en agregadores abiertos y 6-K no desglosa TTM completo.</td><td>FCF Yield de SE se reporta sin ajuste SBC en tabla comparativa.</td></tr>
+        <tr><td>Opciones MELI (IV / Put-Call) e histograma MACD</td><td>Sin fuente abierta fechada al 18-dic-2026.</td><td>Cobertura de C = 87.5% (7/8); no altera veredicto técnico Deteriorado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist Final Obligatorio de Sesión A (Conteo Auditado)</h3>
+  <p class="measure" id="checklist-summary">Conteo auditado sobre el cuerpo analítico (Fases 1–8, excluyendo encabezados y sección Fuentes): <strong>141/141 (100%)</strong> bloques de afirmación material llevan etiqueta epistémica explícita ([HECHO]: 88, [CÁLCULO]: 35, [ESTIMACIÓN]: 6, [HIPÓTESIS]: 12). Trazabilidad: <strong>228</strong> citas directas [E#] cubriendo <strong>25/27</strong> fuentes únicas del Registro de Evidencia (todas abiertas en esta sesión), más <strong>8</strong> marcas [NO DISPONIBLE] consolidadas aparte que ajustan cobertura/confianza. Dictámenes A/B/C y señal SOBRE TECHO sin contradicción; cero datos inventados; cero placeholders sin declarar.</p>
+</section>
+
+<section id="fuentes" class="sec">
+  <h2>Fuentes — Registro de Evidencia [E1]–[E27]</h2>
+  <p class="measure"><em>Nota de corte temporal:</em> toda URL listada fue abierta y verificada en esta sesión con límite de corte 2026-12-20 America/Mexico_City. La búsqueda web no garantiza filtrado perfecto por fecha; no se incluyeron fuentes sin fecha verificable salvo cotizaciones de bonos en tiempo real identificadas.</p>
+  <ol class="sources-list">
+    <li><strong>[E1] NASDAQ / Google Finance (herramienta de mercado en vivo)</strong> — Captura 2026-12-20; cierre oficial 2026-12-18 16:00 ET. Cotizaciones MELI ($1,456.64), SE ($74.94), AMZN ($264.38), SPY ($727.39), XLY ($117.67) y serie semanal 1A.</li>
+    <li><strong>[E2] SEC EDGAR — MercadoLibre, Inc. Form 10-Q (Q3 2026)</strong> — Pub. 2026-11-04; periodo 3M y 9M terminados 2026-09-30. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000029/meli-20260930.htm" target="_blank" rel="noopener noreferrer">meli-20260930.htm</a></li>
+    <li><strong>[E3] SEC EDGAR — MercadoLibre Exhibit 99.1 Carta a Accionistas Q3 2026</strong> — Pub. 2026-11-04; periodo Q3 2026. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000027/meli-20260930xex991.htm" target="_blank" rel="noopener noreferrer">meli-20260930xex991.htm</a></li>
+    <li><strong>[E4] MercadoLibre Investor Relations — Resultados Q3 2026</strong> — Pub. 2026-11-04; periodo Q3 2026. <a href="https://news.mercadolibre.com/en/financial-results-3erd-quarter-2026" target="_blank" rel="noopener noreferrer">news.mercadolibre.com/en/financial-results-3erd-quarter-2026</a></li>
+    <li><strong>[E5] SEC EDGAR — MercadoLibre Form 10-Q (Q2 2026)</strong> — Periodo terminado 2026-06-30. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000023/meli-20260630.htm" target="_blank" rel="noopener noreferrer">meli-20260630.htm</a></li>
+    <li><strong>[E6] SEC EDGAR — MercadoLibre Form 10-Q (Q1 2026)</strong> — Periodo terminado 2026-03-31. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000017/meli-20260331.htm" target="_blank" rel="noopener noreferrer">meli-20260331.htm</a></li>
+    <li><strong>[E7] SEC EDGAR — MercadoLibre Form 10-K (FY2025)</strong> — Pub. 2026-02-25; periodo FY2025. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000006/meli-20251231.htm" target="_blank" rel="noopener noreferrer">meli-20251231.htm</a></li>
+    <li><strong>[E8] SEC EDGAR — MercadoLibre Exhibit 99.1 Carta Q4 2025</strong> — Pub. 2026-02-24; periodo Q4/FY2025. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000003/meli-20260224xex991.htm" target="_blank" rel="noopener noreferrer">meli-20260224xex991.htm</a></li>
+    <li><strong>[E9] SEC EDGAR — MercadoLibre Proxy Statement DEF 14A 2026</strong> — Pub. 2026-04-23; gobierno y compensación FY2025/2026. <a href="https://www.sec.gov/Archives/edgar/data/1099590/000109959026000010/meli-20260423.htm" target="_blank" rel="noopener noreferrer">meli-20260423.htm</a></li>
+    <li><strong>[E10] MercadoLibre IR — Transición de Liderazgo CEO</strong> — Pub. 2025-05-21; efectivo 2026-01-01. <a href="https://news.mercadolibre.com/en/mercado-libre-leadership-transition-uruguay" target="_blank" rel="noopener noreferrer">mercado-libre-leadership-transition-uruguay</a></li>
+    <li><strong>[E11] Business Wire — Emisión Senior Notes 2036 ($1,000M, 5.85%) y Calificaciones</strong> — Pub. 2026-09-10. <a href="https://www.businesswire.com/news/home/20260910659419/en/Mercado-Libre-Successfully-Issues-USD-1000-Million-of-2036-Senior-Unsecured-Notes" target="_blank" rel="noopener noreferrer">businesswire.com/2036-Senior-Unsecured-Notes</a></li>
+    <li><strong>[E12] StockAnalysis — Estadísticas y Consenso MELI</strong> — Act. 2026-12-16 a 2026-12-19; TTM y FY26E–FY27E. <a href="https://stockanalysis.com/stocks/meli/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/meli/statistics/</a> · <a href="https://stockanalysis.com/stocks/meli/forecast/" target="_blank" rel="noopener noreferrer">forecast/</a></li>
+    <li><strong>[E13] StockAnalysis &amp; SEC EDGAR — Sea Limited (SE)</strong> — Act. 2026-12-14 a 2026-12-20; Form 20-F US GAAP. <a href="https://stockanalysis.com/stocks/se/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/se/statistics/</a> · <a href="https://www.sec.gov/Archives/edgar/data/1703399/000119312525084311/d940352d20f.htm" target="_blank" rel="noopener noreferrer">SE Form 20-F</a></li>
+    <li><strong>[E14] StockAnalysis — Amazon.com, Inc. (AMZN)</strong> — Act. 2026-12-14 a 2026-12-20. <a href="https://stockanalysis.com/stocks/amzn/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/amzn/statistics/</a> · <a href="https://stockanalysis.com/stocks/amzn/forecast/" target="_blank" rel="noopener noreferrer">forecast/</a></li>
+    <li><strong>[E15] TIKR — Forward P/E Histórico, Consenso FY28E y Cartera Crédito MELI</strong> — Pub. 2026-12-11. <a href="https://www.tikr.com/blog/mercadolibres-forward-p-e-is-33x-45-below-its-5-year-average-of-60x-is-the-discount-earned" target="_blank" rel="noopener noreferrer">tikr.com/blog/mercadolibres-forward-p-e</a></li>
+    <li><strong>[E16] FullRatio &amp; GuruFocus — Múltiplos Históricos MELI</strong> — Act. 2026-12-18. <a href="https://fullratio.com/stocks/nasdaq-meli/pe-ratio" target="_blank" rel="noopener noreferrer">fullratio.com/nasdaq-meli/pe-ratio</a> · <a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/MELI" target="_blank" rel="noopener noreferrer">gurufocus.com/ev-to-ebitda/MELI</a></li>
+    <li><strong>[E17] Aswath Damodaran (NYU Stern) — Country Risk Premiums &amp; ERP</strong> — Act. 2026-01-05; FY2026. <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html" target="_blank" rel="noopener noreferrer">stern.nyu.edu/~adamodar/ctryprem.html</a></li>
+    <li><strong>[E18] TradingView &amp; Cbonds — Bono MELI 3.125% venc. 2031 (US58733RAF91)</strong> — Consulta 2026-12-20; YTM 6.25%, G-spread 153.49 bps. <a href="https://www.tradingview.com/symbols/BONDSCOM-US58733RAF91/" target="_blank" rel="noopener noreferrer">tradingview.com/BONDSCOM-US58733RAF91</a> · <a href="https://cbonds.com/bonds/914959/" target="_blank" rel="noopener noreferrer">cbonds.com/bonds/914959</a></li>
+    <li><strong>[E19] ETFdb &amp; FRED — Curva Tesoro EE. UU. y Spreads Crédito</strong> — Act. 2026-12-17 a 2026-12-18. <a href="https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/" target="_blank" rel="noopener noreferrer">etfdb.com/treasury-yields-dec-18-2026</a> · <a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">FRED DGS10</a> · <a href="https://fred.stlouisfed.org/series/t10y2y" target="_blank" rel="noopener noreferrer">FRED T10Y2Y</a> · <a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">FRED HY OAS</a></li>
+    <li><strong>[E20] Reserva Federal (FOMC) &amp; BLS — Tasa Fed y CPI EE. UU.</strong> — Pub. 2026-12-09 y 2026-12-10; Nov/Dic 2026. <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">federalreserve.gov/monetary20261209a</a> · <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">bls.gov/cpi</a></li>
+    <li><strong>[E21] BCB, IBGE, Banxico, BCRA &amp; INDEC — Macro y FX LatAm</strong> — Pub. 2026-12-09 a 2026-12-18. <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements" target="_blank" rel="noopener noreferrer">BCB Copom</a> · <a href="https://agenciadenoticias.ibge.gov.br/en/agencia-press-room/2185-news-agency/releases-en/49024-ipca-stays-at-0-36-in-november" target="_blank" rel="noopener noreferrer">IBGE IPCA</a> · <a href="https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/%7B2954585B-EE9C-3D26-2139-0C732DF119DE%7D.pdf" target="_blank" rel="noopener noreferrer">Banxico PDF</a> · <a href="https://www.bcra.gob.ar/en/statistics-indicators/" target="_blank" rel="noopener noreferrer">BCRA</a> · <a href="https://www.indec.gob.ar/uploads/informesdeprensa/ipc_12_26B18011914A.pdf" target="_blank" rel="noopener noreferrer">INDEC IPC</a></li>
+    <li><strong>[E22] Unusual Whales — Historial Sorpresas EPS MELI</strong> — Act. 2026-12-16; Q4'25–Q3'26. <a href="https://unusualwhales.com/stock/MELI/earnings" target="_blank" rel="noopener noreferrer">unusualwhales.com/stock/MELI/earnings</a></li>
+    <li><strong>[E23] MLQ.ai — Operaciones Form 4 Insiders MELI</strong> — Act. 2026-12-08; últimos 12M. <a href="https://mlq.ai/companies/mercadolibre-inc/insider-trades/" target="_blank" rel="noopener noreferrer">mlq.ai/mercadolibre-inc/insider-trades</a></li>
+    <li><strong>[E24] Financhill, Barchart &amp; MarketBeat — Técnico y Short Interest MELI</strong> — Act. 2026-12-14 a 2026-12-18. <a href="https://financhill.com/stock-price-chart/meli-technical-analysis" target="_blank" rel="noopener noreferrer">financhill.com/meli-technical-analysis</a> · <a href="https://www.barchart.com/stocks/quotes/MELI/cheat-sheet" target="_blank" rel="noopener noreferrer">barchart.com/MELI/cheat-sheet</a> · <a href="https://www.marketbeat.com/stocks/NASDAQ/MELI/short-interest/" target="_blank" rel="noopener noreferrer">marketbeat.com/MELI/short-interest</a></li>
+    <li><strong>[E25] El Fondo / Brazil Journal, TaxUp &amp; BCB — Regulatorio Brasil</strong> — Pub. 2026-12-07 a Dic 2026. <a href="https://www.el-fondo.com/es/news/mercadolibre-advierte-que-nuevo-impuesto-costaria-r-1500-millones" target="_blank" rel="noopener noreferrer">el-fondo.com/cide-digital</a> · <a href="https://taxup.com.br/en/solutions/tax-reform/" target="_blank" rel="noopener noreferrer">taxup.com.br/tax-reform</a> · <a href="https://www.bcb.gov.br/estabilidadefinanceira/pix-automatico" target="_blank" rel="noopener noreferrer">bcb.gov.br/pix-automatico</a></li>
+    <li><strong>[E26] El Economista &amp; Marketing4eCommerce — CNBV México y Competencia</strong> — Pub. 2026-09-09 y 2026-05-20. <a href="https://www.eleconomista.com.mx/sectorfinanciero/mercado-pago-aun-fecha-licencia-bancaria-ve-oportunidad-portabilidad-nomina-20260909-832747.html" target="_blank" rel="noopener noreferrer">eleconomista.com.mx/mercado-pago-licencia</a> · <a href="https://marketing4ecommerce.mx/tendencias-en-el-ecommerce-2026/" target="_blank" rel="noopener noreferrer">marketing4ecommerce.mx/2026</a></li>
+    <li><strong>[E27] Walnut Invest &amp; 10kvi — Revisiones Analistas y Recast FY2023</strong> — Pub. 2026-11-08 y 2026-12-02. <a href="https://walnutinvest.com/stocks/meli/forecast" target="_blank" rel="noopener noreferrer">walnutinvest.com/stocks/meli/forecast</a> · <a href="https://10kvi.com/azienda/mercadolibre/" target="_blank" rel="noopener noreferrer">10kvi.com/azienda/mercadolibre</a></li>
+  </ol>
+</section>
+
+<section id="auditoria" class="sec">
+  <h2>Bloque de Auditoría (Markdown Plano — Listo para Sesión B Red Team)</h2>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — SESIÓN A (MERCADOLIBRE, INC. · NASDAQ: MELI)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: MercadoLibre, Inc. | Ticker/Bolsa: MELI / NASDAQ (acción ordinaria clase única, US GAAP)
+- Pares directos: Sea Limited (NYSE: SE, US GAAP), Amazon.com, Inc. (NASDAQ: AMZN, US GAAP)
+- Fecha y hora de corte: 2026-12-20 09:36 America/Mexico_City
+- Horizonte: 3-5 AÑOS | Moneda base: USD | Perfil de riesgo: NO PROPORCIONADO
+- Pregunta central: ¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?
+- Lenguaje / Formato: HÍBRIDO / HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia conciliado
+- Precio de referencia: $1,456.64 USD (último cierre oficial NASDAQ: viernes 2026-12-18 16:00 ET / 15:00 CST)
+- Fuente: NASDAQ / Google Finance [E1], corroborado en Financhill [E24] y StockAnalysis [E12]
+- Acciones diluidas (Vía b SBC): 50,697,106 (Q3 2026 10-Q [E2]) | Market Cap: $73,847.43M ($73.85B)
+
+## 3. Registro de Evidencia [E#] (resumen trazable)
+- [E1] NASDAQ/Google Finance (cierre 2026-12-18) | [E2] 10-Q Q3 2026 (2026-11-04) | [E3] Ex 99.1 Q3 2026 (2026-11-04) | [E4] IR Q3 2026 (2026-11-04) | [E5] 10-Q Q2 2026 | [E6] 10-Q Q1 2026 | [E7] 10-K FY2025 (2026-02-25) | [E8] Ex 99.1 Q4 2025 (2026-02-24) | [E9] DEF 14A 2026 (2026-04-23) | [E10] IR Transición CEO (2025-05-21) | [E11] Business Wire Senior Notes 2036 & Ratings (2026-09-10) | [E12] StockAnalysis MELI (2026-12-16/19) | [E13] StockAnalysis + 20-F SE (2026-12-14/20) | [E14] StockAnalysis AMZN (2026-12-14/20) | [E15] TIKR MELI (2026-12-11) | [E16] FullRatio/GuruFocus MELI (2026-12-18) | [E17] Damodaran CRP/ERP (2026-01-05) | [E18] TradingView/Cbonds Bono 2031 YTM 6.25% | [E19] ETFdb/FRED US 10Y 4.98%/4.99% (2026-12-17/18) | [E20] FOMC/BLS (2026-12-09/10) | [E21] BCB/IBGE/Banxico/BCRA/INDEC (2026-12-09/18) | [E22] Unusual Whales EPS Surprises (2026-12-16) | [E23] MLQ.ai Form 4 Insiders (2026-12-08) | [E24] Financhill/Barchart/MarketBeat Técnico (2026-12-14/18) | [E25] El Fondo/TaxUp/BCB Brasil (2026-12) | [E26] El Economista/Marketing4eCommerce (2026) | [E27] Walnut Invest/10kvi (2026-11/12).
+
+## 4. Puente EV, WACC, Rango Justo, Valor Central, MoS y Precio Techo
+- Puente EV (Vía b diluidas, ASC 842 Vía ii): Market Cap $73,847.4M + Deuda depurada $13,074.0M + Arrend. fin. $116.0M - Efectivo/Inv. CP $7,375.0M = EV Vía (ii) $79,662.4M (EV Vía i con arrend. op. $2,964M = $82,626.4M). Deuda Neta Vía (ii) = $5,815.0M. EBITDA TTM post-arrend. op. = $3,941.0M => EV/EBITDA Vía (ii) = 20.21x.
+- WACC: 13.45% (Rf 4.98% + Beta 1.39 * ERP 4.23% + CRP pond. 4.17% = Ke 15.03% [84.85%]; Kd pretax 6.25% * (1 - 26.46%) = 4.60% [15.15%]).
+- M1 DCF 10A (FCFF operativo): $1,191.29 – $1,563.01 (Base $1,353.32)
+- M2 Forward P/E FY27E (25x–32x sobre $52.63): $1,315.75 – $1,684.16
+- M3 EV/EBITDA Vía (ii) FY27E (13.5x–17.5x sobre $6,071.5M): $1,502.06 – $1,981.10
+- Intersección de los 3 métodos: $1,502.06 – $1,563.01 | Valor justo central: $1,532.53
+- MoS = ($1,532.53 - $1,456.64) / $1,532.53 = +4.95%
+- MoS exigido: 15% (A Buena, cobertura 85.0% >= 80%, sin bandera roja confirmada alta)
+- Precio techo = $1,532.53 * 0.85 = $1,302.65
+
+## 5. Dictámenes A / B / C
+- Dictamen A (Calidad Bull's Eye): BUENA — 74.12 / 100 (63/85 pts evaluables; cobertura oficial = min(9/10, 85/100) = 85.0%; confianza Alta)
+- Dictamen B (Valoración): NEUTRAL — MoS +4.95% (cobertura 3/3 = 100%; confianza Media)
+- Dictamen C (Técnico): DETERIORADO — Precio $1,456.64 < SMA 50 $1,585.01 < SMA 200 $1,725.30; RS 1A vs SPY -33.96 pp (cobertura 7/8 = 87.5%; confianza Media-Alta)
+
+## 6. Señal Operativa (Catálogo Único v3.5)
+- SEÑAL: SOBRE TECHO (Precio $1,456.64 > Precio techo $1,302.65; sin BLOQUEO ni DESCARTAR; prevalece sobre ESPERAR)
+
+## 7. Supuestos Frágiles y Conteo de Checklist Final
+- Supuestos frágiles: (1) WACC 13.45% (sensible a US 10Y y CRP Brasil/Argentina); (2) recuperación de margen EBIT de 6.29% a 12.5%; (3) salto EPS consenso FY27E +43.5% a $52.63; (4) desenlace legislativo CIDE Digital 5% Brasil; (5) estabilidad crediticia en cartera $17.9B (NPL >90d 19.3%).
+- Checklist Final Sesión A: 141/141 (100%) bloques materiales etiquetados ([HECHO]: 88, [CÁLCULO]: 35, [ESTIMACIÓN]: 6, [HIPÓTESIS]: 12); 228 citas [E#] cubriendo 25/27 fuentes abiertas; 8 marcas [NO DISPONIBLE] consolidadas aparte.</pre>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada.
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sea Limited (NYSE: SE) — Deep Equity &amp; Macro Intelligence (Sesión A, v3.5)</title>
+<style>
+  :root {
+    --navy: #102542;
+    --navy-light: #1e3a5f;
+    --ink: #1a202c;
+    --steel: #4a5568;
+    --muted: #64748b;
+    --gold: #a67c2e;
+    --gold-bg: #fbf7ee;
+    --paper: #fdfcf9;
+    --card: #ffffff;
+    --border: #e2dfd7;
+    --green: #1f5f46;
+    --green-bg: #eef7f2;
+    --amber: #975a16;
+    --amber-bg: #fef9ec;
+    --red: #9b2c2c;
+    --red-bg: #fdf2f2;
+    --slate-bg: #f4f6f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+  /* Cover Header */
+  .cover {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--navy);
+    padding: 28px 30px 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 2px 8px rgba(16,37,66,0.04);
+  }
+  .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 0 0 8px 0;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: var(--steel);
+    margin: 0 0 18px 0;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    font-size: 12.5px;
+    color: var(--steel);
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .meta-bar strong { color: var(--navy); }
+
+  /* Verdict Strip */
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 780px) {
+    .verdict-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .vcard {
+    border: 1px solid var(--border);
+    background: var(--slate-bg);
+    padding: 12px 14px;
+    border-radius: 4px;
+  }
+  .vcard-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .vcard-val {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .vcard-sub { font-size: 11.5px; color: var(--steel); }
+
+  /* Badges (always text + color) */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .b-green { background: var(--green-bg); color: var(--green); border: 1px solid #b7dfcc; }
+  .b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #eed29a; }
+  .b-red   { background: var(--red-bg);   color: var(--red);   border: 1px solid #f0b8b8; }
+  .b-navy  { background: #e8eef5; color: var(--navy); border: 1px solid #c5d3e3; }
+
+  /* Epistemic inline tags */
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .t-h { background: #edf2f7; color: #1e3a5f; }
+  .t-c { background: #eef7f2; color: #1f5f46; }
+  .t-e { background: #fbf7ee; color: #8c621c; }
+  .t-p { background: #f5f0fa; color: #5b3a7d; }
+  .t-na { background: #fdf2f2; color: #9b2c2c; }
+  .cite {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* Sections */
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    color: var(--navy);
+    margin: 0 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .phase-num {
+    color: var(--gold);
+    font-family: -apple-system, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+  h3 {
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    color: var(--navy-light);
+    margin: 18px 0 8px 0;
+  }
+  p { margin: 0 0 10px 0; }
+  ul, ol { margin: 6px 0 12px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  /* Callouts */
+  .callout {
+    background: var(--gold-bg);
+    border-left: 4px solid var(--gold);
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+  .callout-navy {
+    background: var(--slate-bg);
+    border-left: 4px solid var(--navy);
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13.8px;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #faf9f6; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tot td { font-weight: 700; background: #edf2f7 !important; border-top: 2px solid var(--navy); }
+
+  /* Audit Markdown Block */
+  pre.audit-md {
+    background: #f8f9fa;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--navy);
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #1e293b;
+  }
+  .disclaimer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--steel);
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 24px;
+    font-style: italic;
+  }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .container { max-width: 100%; padding: 0; }
+    section, .cover { box-shadow: none; break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== PORTADA ==================== -->
+<header class="cover">
+  <div class="kicker">Comité Institucional Independiente de Equity Research · Prompt Maestro v3.5 (Sesión A)</div>
+  <h1>Sea Limited (NYSE: SE)</h1>
+  <p class="subtitle">¿Es Sea Limited una oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</p>
+  <div class="meta-bar">
+    <span><strong>Corte:</strong> 2026-12-20 09:35 America/Mexico_City</span>
+    <span><strong>Cierre Oficial NYSE:</strong> $74.94 USD (2026-12-18 16:00 ET)</span>
+    <span><strong>Horizonte:</strong> 3–5 AÑOS</span>
+    <span><strong>Moneda:</strong> USD</span>
+    <span><strong>Perfil:</strong> NO PROPORCIONADO</span>
+    <span><strong>Lenguaje:</strong> HÍBRIDO</span>
+  </div>
+  <div class="verdict-grid">
+    <div class="vcard">
+      <div class="vcard-label">Dictamen A · Calidad</div>
+      <div class="vcard-val">Buena (77.0/100)</div>
+      <span class="badge b-green">VERDE · BUENA</span>
+      <div class="vcard-sub" style="margin-top:5px;">Cobertura oficial: 100% · Confianza: Alta</div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-label">Dictamen B · Valoración</div>
+      <div class="vcard-val">Razonab. Atractiva</div>
+      <span class="badge b-green">VERDE · MoS +18.82%</span>
+      <div class="vcard-sub" style="margin-top:5px;">Central $92.32 · Techo $78.47 · Conf.: Media</div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-label">Dictamen C · Técnico</div>
+      <div class="vcard-val">Deteriorado</div>
+      <span class="badge b-red">ROJO · DETERIORADO</span>
+      <div class="vcard-sub" style="margin-top:5px;">&lt; SMA 50 &lt; SMA 200 · Cob.: 88% · Conf.: Media</div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-label">Señal Operativa Única</div>
+      <div class="vcard-val">ESPERAR</div>
+      <span class="badge b-amber">ÁMBAR · ESPERAR</span>
+      <div class="vcard-sub" style="margin-top:5px;">Precio ≤ Techo, falta confirmación técnica</div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== SECCIÓN 0 ==================== -->
+<section id="sec0">
+  <h2><span class="phase-num">Sección 0</span>Parámetros Efectivos, Corte Temporal y Criterios de Comparabilidad</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor Efectivo Declarado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Empresa / Ticker / Bolsa</strong></td><td>Sea Limited / <code>SE</code> / NYSE — American Depositary Share (ADS, certificado depositario que representa 1 acción ordinaria Clase A) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E7]</span>.</td></tr>
+        <tr><td><strong>Competidores directos</strong></td><td><strong>MercadoLibre, Inc. (NASDAQ: MELI)</strong> — par directo en comercio electrónico y fintech en Brasil y mercados emergentes (U.S. GAAP) <span class="tag t-h">[HECHO]</span> <span class="cite">[E17][E20]</span>; y <strong>Grab Holdings Limited (NASDAQ: GRAB)</strong> — par regional directo en el Sudeste Asiático en superapp y servicios financieros digitales (reporta bajo <strong>IFRS</strong>; limitación contable declarada en Fase 4) <span class="tag t-h">[HECHO]</span> <span class="cite">[E16]</span>.</td></tr>
+        <tr><td><strong>Fecha y hora de corte</strong></td><td>2026-12-20 09:35 America/Mexico_City (domingo). Precio de referencia = último cierre oficial previo de NYSE: <strong>$74.94 USD</strong> el viernes <strong>2026-12-18 16:00 ET</strong> (15:00 CST) <span class="tag t-h">[HECHO]</span> <span class="cite">[E7]</span>.</td></tr>
+        <tr><td><strong>Horizonte / Moneda / Perfil</strong></td><td>3–5 AÑOS / USD / Perfil de riesgo: <code>NO PROPORCIONADO</code> (sin datos personales, de portafolio ni tamaño de posición).</td></tr>
+        <tr><td><strong>Norma contable y divisas</strong></td><td>Sea Limited reporta bajo <strong>U.S. GAAP</strong> (incluyendo arrendamientos bajo ASC 842) en dólares estadounidenses (USD) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E4]</span>. Tipos de cambio operativos relevantes al 2026-12-18: USD/SGD 1.3026, USD/BRL 5.6776, USD/IDR 18,413.15 (referencia de mercado, ver nota en Fase 2).</td></tr>
+        <tr><td><strong>Límite de búsqueda web</strong></td><td>La búsqueda web no garantiza filtrado temporal perfecto; toda fuente sin fecha verificable fue excluida o marcada como <span class="tag t-na">[NO VERIFICABLE]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 1 ==================== -->
+<section id="fase1">
+  <h2><span class="phase-num">Fase 1</span>Anatomía del Negocio</h2>
+  <p>Sea Limited opera un ecosistema digital integrado en mercados emergentes compuesto por comercio electrónico (<strong>Shopee</strong>), servicios financieros digitales (<strong>Monee</strong>, antes SeaMoney) y entretenimiento digital/videojuegos (<strong>Garena</strong>) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E11]</span>. La compañía monetiza mediante comisiones de mercado y publicidad en Shopee, intereses y comisiones de crédito/pagos en Monee, y compras dentro de videojuegos (principalmente <em>Free Fire</em>) en Garena <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E15]</span>.</p>
+
+  <h3>Desglose de Segmentos y Tendencia (3Q 2026 vs. 3Q 2025)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Segmento</th>
+          <th class="num">Ingresos 3Q26 ($M)</th>
+          <th class="num">% Mix</th>
+          <th class="num">Crec. YoY</th>
+          <th class="num">Adj. EBITDA 3Q26 ($M)</th>
+          <th>Motor de Monetización y KPIs Clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>E-commerce (Shopee)</strong></td>
+          <td class="num">$6,070.2</td>
+          <td class="num">70.7%</td>
+          <td class="num">+41.3%</td>
+          <td class="num">$269.2</td>
+          <td>Marketplace (<em>take rate</em> = comisión + publicidad sobre ventas brutas) y logística propia. GMV (valor bruto de mercancía) de $39.7B (+23.3% YoY) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Digital Financial Services (Monee)</strong></td>
+          <td class="num">$1,621.9</td>
+          <td class="num">18.9%</td>
+          <td class="num">+63.9%</td>
+          <td class="num">$298.3</td>
+          <td>Crédito al consumo y PYME (<em>SPayLater</em>, préstamos en efectivo) y banca digital. Cartera total $12.6B ($11.2B en balance, $1.3B fuera de balance); morosidad NPL90+ de 1.3% <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Digital Entertainment (Garena)</strong></td>
+          <td class="num">$840.1</td>
+          <td class="num">9.8%</td>
+          <td class="num">+28.6%</td>
+          <td class="num">$458.2</td>
+          <td>Microtransacciones en videojuegos móviles (<em>Free Fire</em>). <em>Bookings</em> (reservas/cobros brutos antes de diferimiento contable) $890.0M (+5.9% YoY); 671.7M usuarios activos (QAUs) y 68.6M de pago (QPUs) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Otros Servicios</strong></td>
+          <td class="num">$50.1</td>
+          <td class="num">0.6%</td>
+          <td class="num">N/A</td>
+          <td class="num">($94.4)*</td>
+          <td>Servicios complementarios y gastos corporativos no asignados (*incluye gastos corporativos/otros para conciliar $931.3M de Adj. EBITDA consolidado) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr class="tot">
+          <td>Total Consolidado 3Q26</td>
+          <td class="num">$8,582.3</td>
+          <td class="num">100.0%</td>
+          <td class="num">+43.4%</td>
+          <td class="num">$931.3</td>
+          <td>A partir de 3Q26, Sea excluyó el efecto neto de ingresos diferidos de Garena del Adj. EBITDA consolidado <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li><strong>Geografía y ciclo de ventas:</strong> Con sede en Singapur, Shopee es la mayor plataforma pan-regional del Sudeste Asiático (Indonesia, Malasia, Filipinas, Singapur, Tailandia y Vietnam) y Taiwán, además de una operación de alto crecimiento en Brasil <span class="tag t-h">[HECHO]</span> <span class="cite">[E11]</span>. El ciclo de ventas es altamente recurrente y de ticket bajo en e-commerce, con estacionalidad marcada en el cuarto trimestre (campañas 11.11 y 12.12) <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Sensibilidad al precio (poder de fijación de precios):</strong> Moderada en Shopee —los aumentos de <em>take rate</em> y publicidad impulsan ingresos por encima del GMV (+41.3% vs +23.3% YoY en 3Q26) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>, pero limitados por la competencia de TikTok Shop/Tokopedia, Lazada y MercadoLibre <span class="tag t-p">[HIPÓTESIS]</span>. En Monee, el rendimiento financiero compensa el riesgo de crédito al consumo, sensible a la tasa de morosidad <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</li>
+  </ul>
+</section>
+
+<!-- ==================== FASE 2 ==================== -->
+<section id="fase2">
+  <h2><span class="phase-num">Fase 2</span>Macro, Sector e Intermercado</h2>
+  <p>Al corte de diciembre de 2026, el entorno monetario estadounidense se endureció: la Reserva Federal elevó su tasa de fondos federales en +25 puntos base (pb) el 9 de diciembre (efectivo el 10 de diciembre de 2026) a un rango objetivo de <strong>4.00%–4.25%</strong> (EFFR 4.14%, SOFR 4.13%–4.15%) <span class="tag t-h">[HECHO]</span> <span class="cite">[E13]</span>. El rendimiento del bono del Tesoro estadounidense a 10 años (UST 10Y) cerró en <strong>4.98%</strong> el 18 de diciembre de 2026 <span class="tag t-h">[HECHO]</span> <span class="cite">[E14]</span> (frente a 4.88% el 11 de diciembre, con el bono a 2 años en 4.74%, dejando una pendiente positiva 2Y–10Y de +14 a +24 pb) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E13][E14]</span>.</p>
+  <p><strong>Impacto directo en Sea Limited:</strong> Un UST 10Y cercano al 5% eleva la tasa libre de riesgo (<em>Rf</em>) y el costo del capital accionario (<em>Ke</em>), comprimiendo los múltiplos de compañías tecnológicas de mercados emergentes de larga duración <span class="tag t-p">[HIPÓTESIS]</span>. Sin embargo, a nivel operativo de balance, las tasas altas benefician temporalmente los ingresos por intereses de Sea ($197.9M en 9M26 frente a solo $4.2M de gasto financiero) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>, aunque un dólar fuerte presiona al convertir ingresos en rupias indonesias (IDR), reales brasileños (BRL) y dólares de Singapur (SGD) a USD <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+
+  <h3>Métricas Sectoriales Adaptativas (E-commerce + Fintech de Consumo)</h3>
+  <ul>
+    <li><strong>E-commerce (Shopee):</strong> GMV 3Q26 de $39.7B (+23.3% YoY), ingresos de marketplace $6,070.2M (+41.3% YoY), lo que implica un <em>take rate</em> implícito (ingresos / GMV) de <strong>15.29%</strong> en 3Q26 <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</li>
+    <li><strong>Fintech / Banca Digital (Monee):</strong> Cartera total de crédito $12.6B ($11.2B en balance), reservas para pérdidas crediticias en balance de $1,382.2M (cobertura de 11.5% sobre cartera bruta en balance de $11,985.9M) y morosidad mayor a 90 días (NPL90+) de <strong>1.3%</strong> (subiendo desde 1.1% un año atrás) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>. Depósitos de clientes en bancos digitales: $5,358.5M <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</li>
+    <li><strong>Gaming (Garena):</strong> Ratio de conversión de usuarios de pago (QPUs / QAUs) de <strong>10.21%</strong> (68.6M / 671.7M en 3Q26) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</li>
+  </ul>
+
+  <h3>Sensibilidad Cualitativa a 4 Escenarios Macro (12 Meses, Sin Probabilidades)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario Macro (12M)</th><th>Variable Transmisora Principal</th><th>Impacto Operativo y en Valoración sobre SE</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Tasas arriba</strong> (UST 10Y &gt;5.25%)</td>
+          <td>Costo de capital (WACC), dólar fuerte (FX) y morosidad en Monee.</td>
+          <td>Negativo en múltiplo y conversión FX (IDR/BRL); mayor estrés en NPL90+ de consumidores emergentes, parcialmente amortiguado por rendimiento de la caja neta ($8.02B) <span class="tag t-p">[HIPÓTESIS]</span> <span class="cite">[E1][E14]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Tasas abajo</strong> (recortes Fed / UST 10Y &lt;4.25%)</td>
+          <td>Compresión de WACC, expansión de múltiplos y menor costo de fondeo.</td>
+          <td>Altamente positivo en valuación (beta 1.34) <span class="tag t-h">[HECHO]</span> <span class="cite">[E10]</span> y alivio cambiario en SEA/Brasil; ligera reducción en ingresos por intereses sobre tesorería <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Recesión global / regional</strong></td>
+          <td>Consumo discrecional (GMV de Shopee) y cartera vencida en Monee.</td>
+          <td>Negativo severo: desaceleración de GMV + salto en provisiones por incobrabilidad sobre $11.2B de cartera en balance; Garena actúa como amortiguador contracíclico moderado <span class="tag t-p">[HIPÓTESIS]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Reaceleración con inflación</strong></td>
+          <td>Ticket nominal en Shopee vs. tasas reales altas y costos logísticos.</td>
+          <td>Mixto: impulsa GMV nominal y volumen de pagos en Monee, pero eleva costos de cumplimiento/logística y mantiene el WACC elevado, limitando re-rating de múltiplos <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FASE 3 ==================== -->
+<section id="fase3">
+  <h2><span class="phase-num">Fase 3</span>Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+  <p>Se evalúan los 10 subcriterios fijos de calidad empresarial (excluyendo momentum de precio). En todos los rubros, mayor puntaje indica mejor calidad. El momentum fundamental (sorpresas y cumplimiento de guías) se separa explícitamente del foso competitivo (<em>moat</em>).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># / Bloque</th>
+          <th>Subcriterio (Dirección dato bruto)</th>
+          <th class="num">Máx.</th>
+          <th class="num">Pts</th>
+          <th>Evidencia Verificada y Justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1 · Moat</strong></td>
+          <td>Ventaja demostrable (↑ ventaja)</td>
+          <td class="num">15</td>
+          <td class="num">11.5</td>
+          <td>Líder pan-regional en SEA y Taiwán + escala en Brasil (GMV 3Q26 $39.7B, +23.3% YoY) y sinergia Shopee–Monee <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E11]</span>. Competencia intensa (TikTok Shop, Lazada, MELI) impide monopolio <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>2 · Moat</strong></td>
+          <td>Márgenes y tendencia 4T (↑ margen)</td>
+          <td class="num">10</td>
+          <td class="num">7.5</td>
+          <td>Margen bruto expandió 4T seguidos: 43.76% (4Q25) → 44.32% (1Q26) → 45.58% (2Q26) → 45.86% (3Q26) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E2][E3][E4]</span>. Margen EBIT estable en ~8.3% pero cedió a 7.74% en 3Q26 (-61 pb QoQ) por reinversión <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E2]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>3 · Moat</strong></td>
+          <td>Concentración &gt;25% y depend. (↓ conc.)</td>
+          <td class="num">10</td>
+          <td class="num">7.5</td>
+          <td>Base minorista atomizada sin cliente &gt;25% <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>; penalizado por dependencia de <em>Free Fire</em> en Garena (49% del Adj. EBITDA consolidado en 3Q26) y exposición regulatoria en SEA/Brasil <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>4 · Crec.</strong></td>
+          <td>Ingresos YoY / QoQ (↑ crecimiento)</td>
+          <td class="num">15</td>
+          <td class="num">14.0</td>
+          <td>Crecimiento excepcional: FY25 +36.4% ($22.94B), 9M26 +45.9% ($23.47B), 3Q26 +43.4% YoY y +10.2% QoQ ($8.58B vs $7.79B en 2Q26) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E2][E4]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>5 · Crec.</strong></td>
+          <td>Sorpresas EPS / ingresos 4T (↑ positivas)</td>
+          <td class="num">10</td>
+          <td class="num">4.5</td>
+          <td>Asimetría marcada: batió ingresos 4/4 trimestres (4Q25–3Q26), pero falló consenso de EPS GAAP 4/4 trimestres ($0.63 vs $0.91; $0.67 vs $0.75; $0.70 vs $0.86; $0.78 vs $0.99) <span class="tag t-h">[HECHO]</span> <span class="cite">[E8]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>6 · Crec.</strong></td>
+          <td>Guidance e historial cumplimiento (↑ cumpl.)</td>
+          <td class="num">15</td>
+          <td class="num">11.5</td>
+          <td>Shopee en trayectoria de cumplir guía 2026 de GMV ~25% y Adj. EBITDA revisado al alza (~$1.0B; 9M26 suma $747.8M) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E2][E3]</span>; no emite guía formal de EPS consolidado <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>7 · Salud</strong></td>
+          <td>Deuda/caja, vencimientos y cob. (↓ deuda, ↑ cob.)</td>
+          <td class="num">10</td>
+          <td class="num">9.5</td>
+          <td>Caja neta de $6,801.6M (Vía ii: $8,018.1M efectivo+inv. CP vs $1,216.5M préstamos); notas convertibles redimidas a $0 en 3Q26; ingresos por intereses superan 47x el gasto financiero en 9M26 <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>8 · Salud</strong></td>
+          <td>Conversión a FCF (↑ conversión)</td>
+          <td class="num">5</td>
+          <td class="num">4.0</td>
+          <td>FCF TTM GAAP $4,336.1M (239.6% de utilidad neta) y FCF ajustado (-SBC) $3,797.6M (209.9%) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>; penalizado 1 pt porque OCF incluye add-back de provisión crediticia de Monee <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>9 · Salud</strong></td>
+          <td>ROCE/ROIC y CAGR ventas 3A (↑ ambos)</td>
+          <td class="num">5</td>
+          <td class="num">4.0</td>
+          <td>CAGR de ventas 35.82% anualizado (FY23→TTM, 2.75A) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E5]</span>; ROCE 16.85% (sobre capital empleado financiero 3Q26) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span> y ROIC TTM 8.01% <span class="tag t-h">[HECHO]</span> <span class="cite">[E18]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>10 · Salud</strong></td>
+          <td>Gobierno corporativo (↑ calidad)</td>
+          <td class="num">5</td>
+          <td class="num">3.0</td>
+          <td>Auditor estable Ernst &amp; Young LLP <span class="tag t-h">[HECHO]</span> <span class="cite">[E6]</span>, recompras disciplinadas ($997.2M + nuevo plan $1.0B) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span> y ventas del CEO bajo Rule 10b5-1 <span class="tag t-h">[HECHO]</span> <span class="cite">[E15]</span>. Penalizado por estructura dual-class (super-voto Clase B) <span class="tag t-p">[HIPÓTESIS]</span>.</td>
+        </tr>
+        <tr class="tot">
+          <td colspan="2">TOTAL BULL'S EYE · DICTAMEN A: BUENA (65 a &lt;80)</td>
+          <td class="num">100</td>
+          <td class="num">77.0</td>
+          <td>Moat: 26.5/35 · Crecimiento: 30.0/40 · Salud Financiera: 20.5/25 · Cobertura oficial: min(10/10, 100%) = 100% · Confianza: Alta.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+<svg viewBox="0 0 720 315" width="100%" role="img" aria-label="Desglose Bull's Eye 0-100 de Sea Limited" style="max-width:720px;display:block;margin:14px auto;">
+  <rect x="0" y="0" width="720" height="315" rx="6" fill="#faf9f6" stroke="#e2ddd3"/>
+  <text x="18" y="26" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#102542">Desglose Bull's Eye (77.0 / 100) — 10 Subcriterios Fijos</text>
+  <text x="702" y="26" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#52606d">Cobertura oficial: 100% (10/10)</text>
+  <!-- Grid -->
+  <line x1="255" y1="40" x2="255" y2="295" stroke="#cbd2d9" stroke-width="1"/>
+  <line x1="455" y1="40" x2="455" y2="295" stroke="#e4e7eb" stroke-dasharray="3,3"/>
+  <line x1="655" y1="40" x2="655" y2="295" stroke="#cbd2d9" stroke-width="1"/>
+  <!-- Rows: y starts at 48, step 24 -->
+  <!-- 1. Ventaja demostrable 11.5/15 = 76.7% -->
+  <text x="247" y="60" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">1. Ventaja demostrable (15)</text>
+  <rect x="255" y="49" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="49" width="306.7" height="14" rx="2" fill="#102542"/>
+  <text x="663" y="60" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#102542">11.5</text>
+
+  <!-- 2. Márgenes 4T 7.5/10 = 75% -->
+  <text x="247" y="84" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">2. Márgenes y tendencia 4T (10)</text>
+  <rect x="255" y="73" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="73" width="300" height="14" rx="2" fill="#102542"/>
+  <text x="663" y="84" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#102542">7.5</text>
+
+  <!-- 3. Concentración 7.5/10 = 75% -->
+  <text x="247" y="108" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">3. Concentración / depend. (10)</text>
+  <rect x="255" y="97" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="97" width="300" height="14" rx="2" fill="#102542"/>
+  <text x="663" y="108" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#102542">7.5</text>
+
+  <!-- 4. Ingresos YoY/QoQ 14.0/15 = 93.3% -->
+  <text x="247" y="132" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">4. Ingresos YoY/QoQ (15)</text>
+  <rect x="255" y="121" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="121" width="373.3" height="14" rx="2" fill="#1f5f46"/>
+  <text x="663" y="132" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#1f5f46">14.0</text>
+
+  <!-- 5. Sorpresas 4T 4.5/10 = 45% -->
+  <text x="247" y="156" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">5. Sorpresas EPS/Ing. 4T (10)</text>
+  <rect x="255" y="145" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="145" width="180" height="14" rx="2" fill="#a67c2e"/>
+  <text x="663" y="156" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#a67c2e">4.5</text>
+
+  <!-- 6. Guidance 11.5/15 = 76.7% -->
+  <text x="247" y="180" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">6. Guidance y cumplimiento (15)</text>
+  <rect x="255" y="169" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="169" width="306.7" height="14" rx="2" fill="#1f5f46"/>
+  <text x="663" y="180" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#1f5f46">11.5</text>
+
+  <!-- 7. Deuda/Caja/Cobertura 9.5/10 = 95% -->
+  <text x="247" y="204" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">7. Deuda/caja/cobertura (10)</text>
+  <rect x="255" y="193" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="193" width="380" height="14" rx="2" fill="#2c5282"/>
+  <text x="663" y="204" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#2c5282">9.5</text>
+
+  <!-- 8. Conversión FCF 4.0/5 = 80% -->
+  <text x="247" y="228" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">8. Conversión a FCF (5)</text>
+  <rect x="255" y="217" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="217" width="320" height="14" rx="2" fill="#2c5282"/>
+  <text x="663" y="228" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#2c5282">4.0</text>
+
+  <!-- 9. ROCE/ROIC & CAGR 4.0/5 = 80% -->
+  <text x="247" y="252" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">9. ROCE/ROIC y CAGR 3A (5)</text>
+  <rect x="255" y="241" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="241" width="320" height="14" rx="2" fill="#2c5282"/>
+  <text x="663" y="252" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#2c5282">4.0</text>
+
+  <!-- 10. Gobierno corporativo 3.0/5 = 60% -->
+  <text x="247" y="276" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">10. Gobierno corporativo (5)</text>
+  <rect x="255" y="265" width="400" height="14" rx="2" fill="#edf0f3"/>
+  <rect x="255" y="265" width="240" height="14" rx="2" fill="#a67c2e"/>
+  <text x="663" y="276" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="600" fill="#a67c2e">3.0</text>
+
+  <text x="255" y="307" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#616e7c">0%</text>
+  <text x="455" y="307" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#616e7c">50%</text>
+  <text x="655" y="307" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#616e7c">100% del máximo del subcriterio</text>
+</svg>
+
+
+  <div class="callout-navy">
+    <strong>3 factores que más pesan en Dictamen A:</strong> (1) <em>Hipercrecimiento rentable a escala</em> (+43.4% YoY en 3Q26 sobre base de $30.3B TTM con expansión de margen bruto) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>; (2) <em>Fortaleza de balance sobresaliente</em> ($6.80B de caja neta y cero convertibles tras redención total en 3Q26) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>; (3) <em>Fricción en calidad de sorpresas EPS</em> (4/4 fallos frente a consenso de utilidades por reinversión logística/crediticia y tasa fiscal efectiva de 34.5% en 9M26) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E8]</span>.
+  </div>
+</section>
+
+<!-- ==================== FASE 4 ==================== -->
+<section id="fase4">
+  <h2><span class="phase-num">Fase 4</span>Valoración Multimétodo y Comparativa de Pares → Dictamen B</h2>
+
+  <h3>1. Reconciliación TTM (4Q25–3Q26), Base SBC y Puente EV (ASC 842)</h3>
+  <p>Para garantizar consistencia contable absoluta sin doble conteo de compensación en acciones (<strong>SBC</strong>, <em>Stock-Based Compensation</em>), este informe adopta de forma uniforme la <strong>Vía (a)</strong>: <strong>FCF ajustado = FCF TTM − SBC</strong> con <strong>acciones básicas promedio ponderadas (610.532M en 9M26)</strong> <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>. Esta misma base accionaria fija el Market Cap del puente EV ($45,753.3M, conciliado dentro de 0.32% con los $45.90B reportados por Sea IR <span class="cite">[E7]</span>) y el valor por acción de todos los métodos EV <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7]</span>.</p>
+  <p>Bajo <strong>U.S. GAAP (ASC 842)</strong>, el gasto por arrendamiento operativo ya se deduce dentro del EBIT y del EBITDA GAAP ($2,924.2M TTM = EBIT $2,472.7M + D&amp;A $451.4M) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>. Por ello, se selecciona la <strong>Vía (ii) sin mezcla</strong>: <strong>EV excluyendo pasivos por arrendamientos operativos ($2,139.4M)</strong>, emparejado exclusivamente con EBITDA GAAP después del costo de arrendamiento operativo. Se concilia además que la deuda total reportada por agregadores como Tickzen ($3.36B <span class="cite">[E10]</span>) equivale a préstamos financieros ($1,216.5M) + pasivos por arrendamientos operativos ($2,139.4M) = $3,355.9M, evitando cualquier doble conteo <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E10]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente EV (Cierre 2026-12-18 / Balance 2026-09-30)</th><th class="num">Monto ($M)</th><th>Nota Contable y Fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Market Cap — Vía (a) acciones básicas (610.532M × $74.94)</td><td class="num">$45,753.3</td><td>Base consistente Vía (a) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7]</span></td></tr>
+        <tr><td>(+) Deuda financiera depurada (préstamos CP $454.2M + LP $762.3M)</td><td class="num">$1,216.5</td><td>Convertibles = $0 tras redención total en 3Q26 <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr><td>(+) Acciones preferentes</td><td class="num">$0.0</td><td>Sin acciones preferentes <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr><td>(+) Interés no controlante (NCI)</td><td class="num">$150.2</td><td>Balance consolidado 3Q26 <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr><td>(+) Otros pasivos tipo deuda declarados</td><td class="num">$0.0</td><td>Depósitos bancarios ($5,358.5M) son pasivos operativos de Monee <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr><td>(−) Efectivo y equivalentes no restringidos</td><td class="num">($2,905.3)</td><td>Excluye $2,327.2M de efectivo restringido <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr><td>(−) Inversiones de corto plazo</td><td class="num">($5,112.8)</td><td>Efectivo + inv. CP libres = $8,018.1M <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr class="tot"><td>Enterprise Value (EV) — Vía (ii) ASC 842 (sin arrend. operativos)</td><td class="num">$39,101.8</td><td>Múltiplo consistente: EV / EBITDA GAAP = 13.37x <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4][E7]</span></td></tr>
+        <tr><td>(+) Pasivos por arrendamiento operativo capitalizados (CP $509.2M + LP $1,630.2M)</td><td class="num">$2,139.4</td><td>Informativo para Vía (i); EBITDAR es <span class="tag t-na">[NO DISPONIBLE]</span> sin 20-F <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span></td></tr>
+        <tr><td><strong>Enterprise Value (EV) — Vía (i) ASC 842 (con arrend. operativos)</strong></td><td class="num"><strong>$41,241.2</strong></td><td>No se divide entre EBITDA sin sumar renta operativa <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2. Tabla Comparativa Obligatoria vs. 2 Pares Directos</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (al 2026-12-18)</th>
+          <th class="num">Sea Limited (SE)</th>
+          <th class="num">MercadoLibre (MELI)</th>
+          <th class="num">Grab Holdings (GRAB)*</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Norma contable</td><td class="num">U.S. GAAP</td><td class="num">U.S. GAAP</td><td class="num">IFRS*</td></tr>
+        <tr><td>Market Cap ($B)</td><td class="num">$45.75B <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7]</span></td><td class="num">$73.85B <span class="tag t-h">[HECHO]</span> <span class="cite">[E20]</span></td><td class="num">$10.98B <span class="tag t-h">[HECHO]</span> <span class="cite">[E16]</span></td></tr>
+        <tr><td>CAGR Ventas 3A</td><td class="num">35.82% (2.75A) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E5]</span></td><td class="num">40.28% <span class="tag t-h">[HECHO]</span> <span class="cite">[E19]</span></td><td class="num">25.5% <span class="tag t-h">[HECHO]</span> <span class="cite">[E16]</span></td></tr>
+        <tr><td>PEG (P/E Fwd ÷ Crec. EPS%)</td><td class="num">0.47x <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E7][E8]</span></td><td class="num">1.41x <span class="tag t-h">[HECHO]</span> <span class="cite">[E20]</span></td><td class="num"><span class="tag t-na">[NO DISPONIBLE]</span></td></tr>
+        <tr><td>Margen Operativo (TTM)</td><td class="num">8.16% <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span></td><td class="num">7.42% <span class="tag t-h">[HECHO]</span> <span class="cite">[E20]</span></td><td class="num">1.10% <span class="tag t-h">[HECHO]</span> <span class="cite">[E16]</span></td></tr>
+        <tr><td>ROCE / ROIC (TTM)</td><td class="num">16.85% / 8.01% <span class="cite">[E1][E18]</span></td><td class="num">16.03% / 15.69% <span class="cite">[E20]</span></td><td class="num">ROIC 1.24% <span class="cite">[E16]</span></td></tr>
+        <tr><td>Distancia a máximo 52s</td><td class="num">−49.45% <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E7][E11]</span></td><td class="num">−37.80% <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E19][E20]</span></td><td class="num">−49.25% <span class="tag t-h">[HECHO]</span> <span class="cite">[E16]</span></td></tr>
+        <tr><td>FCF Yield</td><td class="num">8.30% (Vía a) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7]</span></td><td class="num">16.59% (sin aj. SBC) <span class="cite">[E20]</span></td><td class="num">5.34% <span class="tag t-h">[HECHO]</span> <span class="cite">[E16]</span></td></tr>
+        <tr><td>EV/EBITDA (TTM) / P/E Fwd</td><td class="num">13.37x / 18.92x <span class="cite">[E1][E8]</span></td><td class="num">20.97x / 32.80x <span class="cite">[E20]</span></td><td class="num">Excluido* (IFRS)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12.5px;color:var(--steel);">*<strong>Nota de comparabilidad IFRS:</strong> Grab Holdings (GRAB) reporta bajo IFRS (IFRS 16 excluye rentas del EBITDA); por regla de no mezcla contable, su EV/EBITDA se excluye de comparación directa con SE y MELI (U.S. GAAP). Asimismo, el FCF Yield de MELI (16.59%) y SE (8.30% Vía a) incluye flujos operativos inflados por provisiones/depósitos de sus brazos fintech <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E20]</span>. <strong>Ranking relativo (riesgo/retorno fundamental):</strong> 1.º <strong>SE</strong> (mejor combinación de crecimiento +43%, margen operativo 8.16%, caja neta $6.8B y múltiplo EV/EBITDA 13.37x / PEG 0.47x); 2.º <strong>MELI</strong> (mayor escala y ROIC en LatAm, pero con prima de múltiplo significativa: EV/EBITDA 20.97x y P/E Fwd 32.80x); 3.º <strong>GRAB</strong> (rentabilidad operativa incipiente 1.10% y ROIC 1.24%) <span class="tag t-p">[HIPÓTESIS]</span>.</p>
+
+  <h3>3. WACC, 3 Métodos de Valoración e Intersección</h3>
+  <p><strong>WACC (Costo Promedio Ponderado de Capital):</strong> Tasa libre de riesgo <em>Rf</em> = <strong>4.98%</strong> (UST 10Y al 2026-12-18 <span class="cite">[E14]</span>), Beta = <strong>1.34</strong> <span class="cite">[E10]</span>, Prima de Riesgo Accionario (ERP) = <strong>5.00%</strong> <span class="tag t-e">[ESTIMACIÓN]</span> (incluye prima por exposición a mercados emergentes) ⇒ <strong>Ke = 11.68%</strong>. Costo de deuda marginal <em>Kd</em>: al haberse redimido totalmente las notas convertibles ($0 vigentes <span class="cite">[E1]</span>) y sin CDS ni bonos públicos observables, se estima por nivel (3)/(4) de jerarquía en <strong>Kd pre-impuestos = 7.00%</strong> <span class="tag t-e">[ESTIMACIÓN]</span> (UST 10Y 4.98% + ~202 pb de spread crediticio corporativo emergente). Con tasa impositiva normalizada <em>t</em> = 25% <span class="tag t-e">[ESTIMACIÓN]</span> (aplicando el escudo fiscal una sola vez: <em>Kd·(1−t)</em> = 5.25%) y pesos de mercado <em>E/(D+E)</em> = 97.41% y <em>D/(D+E)</em> = 2.59%, resulta <strong>WACC = 11.51%</strong> <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7][E10][E14]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Método de Valoración (Base Vía a: 610.532M acc.)</th>
+          <th class="num">Rango Justo ($/ADS)</th>
+          <th class="num">Punto Medio</th>
+          <th>Supuestos y Fundamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Método 1 · DCF FCFF Económico (5A + VT)</strong></td>
+          <td class="num">$69.19 – $103.99</td>
+          <td class="num">$86.59<br><small>(Base $85.90)</small></td>
+          <td>Modela FCFF económico desde NOPAT (EBIT ya deduce SBC y provisión crediticia) + D&amp;A − CapEx (3.6%→2.8% de ventas; mantenimiento estimado ≈ D&amp;A ~2.0% <span class="tag t-e">[ESTIMACIÓN]</span>) − ΔNWC. Base: crecimiento ventas 20%→10%, EBIT 8.8%→11.5%, WACC 11.51%, <em>g</em> = 3.5%. Rango: sensibilidad WACC ±50 pb y crecimiento ±2 pp <span class="tag t-e">[ESTIMACIÓN]</span> <span class="cite">[E1][E10][E14]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Método 2 · EV/EBITDA GAAP TTM (ASC 842 Vía ii)</strong></td>
+          <td class="num">$82.74 – $101.90</td>
+          <td class="num">$92.32</td>
+          <td>Múltiplo objetivo <strong>15.0x – 19.0x</strong> sobre EBITDA GAAP TTM de $2,924.2M (descuento de 10%–28% frente a MELI 20.97x por madurez de Garena y competencia SEA), sumando caja neta Vía ii ($6,801.6M) menos NCI ($150.2M) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4][E20]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Método 3 · P/E Forward FY27E</strong></td>
+          <td class="num">$79.20 – $102.96</td>
+          <td class="num">$91.08</td>
+          <td>Múltiplo objetivo <strong>20.0x – 26.0x</strong> sobre EPS consenso FY27E de $3.96 (descuento frente a MELI 32.80x Forward P/E, consistente con crecimiento esperado de EPS +39.9% YoY) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E8][E20]</span>.</td>
+        </tr>
+        <tr class="tot">
+          <td>Intersección Completa de los 3 Métodos</td>
+          <td class="num">$82.74 – $101.90</td>
+          <td class="num">$92.32</td>
+          <td>Intersección no vacía. <strong>MoS = ($92.32 − $74.94) ÷ $92.32 = +18.82%</strong> → <strong>Dictamen B: Razonablemente atractiva</strong> (10% ≤ MoS &lt; 25%) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7][E8]</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+<svg viewBox="0 0 720 225" width="100%" role="img" aria-label="Triangulación de valoración multimétodo de Sea Limited" style="max-width:720px;display:block;margin:14px auto;">
+  <rect x="0" y="0" width="720" height="225" rx="6" fill="#faf9f6" stroke="#e2ddd3"/>
+  <text x="18" y="26" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#102542">Triangulación de Valoración (USD por ADS, Base Vía a)</text>
+  <text x="702" y="26" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#52606d">Intersección: $82.74 – $101.90 | Central: $92.32</text>
+
+  <!-- Vertical reference lines: Price $74.94, Ceiling $78.47, Central $92.32 -->
+  <line x1="326.7" y1="42" x2="326.7" y2="188" stroke="#9b2c2c" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="347.5" y1="42" x2="347.5" y2="188" stroke="#a67c2e" stroke-width="1.6" stroke-dasharray="2,2"/>
+  <line x1="428.9" y1="42" x2="428.9" y2="188" stroke="#1f5f46" stroke-width="1.8"/>
+
+  <!-- Method 1: DCF $69.19 - $103.99 -->
+  <text x="170" y="66" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">1. DCF FCFF Económico</text>
+  <rect x="292.9" y="54" width="204.7" height="16" rx="3" fill="#cbd5e1" stroke="#475569"/>
+  <circle cx="391.2" cy="62" r="4" fill="#102542"/>
+  <text x="503.6" y="66" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#334e68">$69.19 – $103.99</text>
+
+  <!-- Method 2: EV/EBITDA $82.74 - $101.90 -->
+  <text x="170" y="100" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">2. EV/EBITDA GAAP (15–19x)</text>
+  <rect x="372.6" y="88" width="112.7" height="16" rx="3" fill="#cbd5e1" stroke="#475569"/>
+  <text x="491.3" y="100" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#334e68">$82.74 – $101.90</text>
+
+  <!-- Method 3: Forward P/E $79.20 - $102.96 -->
+  <text x="170" y="134" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#1f2933">3. P/E Fwd FY27E (20–26x)</text>
+  <rect x="351.8" y="122" width="139.8" height="16" rx="3" fill="#cbd5e1" stroke="#475569"/>
+  <text x="497.5" y="134" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#334e68">$79.20 – $102.96</text>
+
+  <!-- Intersection Bar -->
+  <text x="170" y="170" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#102542">Intersección 3 Métodos</text>
+  <rect x="372.6" y="157" width="112.7" height="18" rx="3" fill="#102542"/>
+  <circle cx="428.9" cy="166" r="4.5" fill="#d4af37"/>
+  <text x="491.3" y="170" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#102542">$82.74 – $101.90</text>
+
+  <!-- Axis ticks -->
+  <line x1="180" y1="190" x2="680" y2="190" stroke="#9fb3c8"/>
+  <text x="238.8" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#616e7c">$60</text>
+  <text x="326.7" y="216" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#9b2c2c">Precio $74.94</text>
+  <text x="347.5" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#a67c2e">Techo $78.47</text>
+  <text x="428.9" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#1f5f46">Central $92.32</text>
+  <text x="562.4" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#616e7c">$115</text>
+  <text x="650.6" y="203" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="10" fill="#616e7c">$130</text>
+</svg>
+
+
+  <div class="callout">
+    <strong>Reverse DCF (expectativas implícitas, no forma rango):</strong> Al precio de $74.94 (con WACC 11.51% y <em>g</em> = 3.5%), el mercado descuenta implícitamente una desaceleración brusca a una tasa compuesta de ingresos de apenas <strong>~14.9% anual</strong> en los próximos 5 años con margen EBIT convergiendo a 10.0% <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7][E14]</span> —un listón conservador frente al +43.4% YoY actual, aunque reflejando el miedo a una guerra de subsidios en Shopee o deterioro crediticio en Monee <span class="tag t-p">[HIPÓTESIS]</span>. <strong>Escenarios DCF (sin probabilidades):</strong> Bear <strong>$57.82</strong> (ventas 14%→7%, EBIT 10.0%, WACC 12.01%, g 3.0%); Base <strong>$85.90</strong>; Bull <strong>$130.27</strong> (ventas 25%→12%, EBIT 13.2%, WACC 11.01%, g 4.0%) <span class="tag t-e">[ESTIMACIÓN]</span>.
+  </div>
+</section>
+
+<!-- ==================== FASE 5 ==================== -->
+<section id="fase5">
+  <h2><span class="phase-num">Fase 5</span>Riesgos, Alertas Contables y Earnings Quality (Modo Escéptico)</h2>
+
+  <h3>1. Riesgos Estructurales, Regulatorios e Internos</h3>
+  <ul>
+    <li><strong>Riesgo estructural — Guerra competitiva en e-commerce (SEA y Brasil):</strong> TikTok Shop/Tokopedia en Indonesia y MercadoLibre/Temu en Brasil pueden forzar a Shopee a reinvertir subsidios de envío y logística, comprimiendo márgenes. <em>Por qué el consenso puede subestimarlo:</em> el mercado asume expansión lineal del margen EBIT hacia 11%+, ignorando la caída de −61 pb QoQ en 3Q26 (de 8.35% a 7.74%) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E2]</span>. <em>Confirmación:</em> Adj. EBITDA de Shopee cayendo por debajo de 0.5% del GMV por dos trimestres consecutivos <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Riesgo de crédito en Monee:</strong> La cartera total alcanzó $12.6B ($11.2B en balance) y el aumento de préstamos por cobrar consumió $4,446M de flujo de inversión en 9M26, mientras la morosidad NPL90+ subió de 1.1% a 1.3% YoY <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>. <em>Por qué el consenso puede subestimarlo:</em> el crecimiento acelerado de la cartera (+60%+ en ingresos) diluye temporalmente el denominador de la morosidad (efecto cosecha). <em>Confirmación:</em> NPL90+ superando 2.0% o provisiones creciendo más rápido que los ingresos financieros <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Riesgo regulatorio y geopolítico (SEA / Brasil / EE.UU.):</strong> Regulación antimonopolio, aranceles a importaciones transfronterizas (<em>cross-border</em>) en Indonesia/Brasil y exigencias de capital bancario en Singapur/Indonesia/Filipinas. <em>Confirmación:</em> multas materiales, topes a tasas de interés en crédito al consumo o restricciones a licencias de banca digital <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Riesgo interno — Dependencia de <em>Free Fire</em> y estructura de control dual-class:</strong> Garena aporta 49.2% del Adj. EBITDA consolidado en 3Q26 ($458.2M / $931.3M) con solo 9.8% de los ingresos <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>; una caída estructural en <em>bookings</em> (+5.9% YoY en 3Q26, mucho menor que Shopee/Monee) erosionaría la caja que financia el ecosistema. Adicionalmente, la estructura de acciones Clase B concentra el poder de voto en el fundador <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+  </ul>
+
+  <h3>2. Semáforo de Banderas Rojas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera Roja Evaluada</th><th>Clasificación</th><th>Evidencia Verificada</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen operativo</td><td><span class="badge b-amber">INDICIO</span></td><td>Margen bruto sube (+210 pb en 4T), pero margen EBIT cedió de 8.35% (2Q26) a 7.74% (3Q26) por reinversión <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E2]</span>.</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-amber">INDICIO</span></td><td>CapEx saltó a $1,042M en 9M26 (vs $514M en todo FY25), aunque las ventas siguen aceleradas (+45.9% YoY) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E4]</span>.</td></tr>
+        <tr><td>Ventas de insiders no programadas</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Venta del CEO Xiaodong Li en ago 2026 (5,164 acc., $621.9k, 0.42% de tenencia indirecta) fue bajo plan Rule 10b5-1 adoptado en sep 2025 <span class="tag t-h">[HECHO]</span> <span class="cite">[E15]</span>.</td></tr>
+        <tr><td>CxC / cartera creciendo sobre ventas</td><td><span class="badge b-amber">INDICIO</span></td><td>Aumento de préstamos por cobrar en 9M26 ($4,446M) y cartera $12.6B crecen aceleradamente; requiere vigilar NPL90+ (1.3%) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td></tr>
+        <tr><td>Brecha utilidad vs. FCF por SBC</td><td><span class="badge b-amber">INDICIO</span></td><td>SBC TTM es $538.5M (29.8% de utilidad neta TTM), mitigado por recompras de $997.2M en 2026 <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>.</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencim. &lt;24m</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Caja neta de $6.80B y convertibles redimidas a $0 en 3Q26; deuda CP ($454.2M) cubierta 17.7x por caja libre <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</td></tr>
+        <tr><td>Cambio de auditor / CFO sin explicar</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Ernst &amp; Young LLP confirmó auditoría del Form 20-F FY2025 (17 abr 2026); CFO Tony Tianyu Hou sin cambios <span class="tag t-h">[HECHO]</span> <span class="cite">[E6][E11]</span>.</td></tr>
+        <tr><td>Capitalización agresiva / Restatement</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Sin evidencia de reexpresión ni capitalización agresiva en reportes 6-K 2025–2026 <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E4]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Efecto en dictámenes:</strong> Ninguna bandera roja confirmada de severidad alta ⇒ no se activa el tope en Dictamen A ni la penalización a 25% de MoS exigido (permanece en <strong>15%</strong>) <span class="tag t-h">[HECHO]</span>.</p>
+
+  <h3>3. Checklist Obligatorio de Notas (6-K 3Q26 y Referencias al 20-F FY25)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rubro de Nota</th><th>Hallazgo Verificado / Estado</th></tr></thead>
+      <tbody>
+        <tr><td>(i) Obligaciones de compra y compromisos CapEx</td><td><span class="tag t-na">[NO DISPONIBLE]</span> — Los comunicados 6-K trimestrales no incluyen el desglose de compromisos de compra incondicionales del Form 20-F FY2025 (documento 20-F íntegro no abierto en esta sesión).</td></tr>
+        <tr><td>(ii) Compromisos fuera de balance y arrend. no iniciados</td><td>Cartera de préstamos fuera de balance de Monee por <strong>$1.3B</strong> al 3Q26 <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>; arrendamientos operativos no iniciados: <span class="tag t-na">[NO DISPONIBLE]</span> en 6-K.</td></tr>
+        <tr><td>(iii) Litigios y contingencias materiales</td><td>Sin hallazgo material reportado en el comunicado 6-K 3Q26 <span class="cite">[E1]</span>; detalle completo de contingencias legales en notas del Form 20-F: <span class="tag t-na">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(iv) Dilución potencial y SBC</td><td>Acciones básicas promedio 9M26: 610.532M; diluidas: 633.066M (brecha de dilución potencial de <strong>3.69%</strong> por RSU/opciones); SBC TTM $538.5M; notas convertibles $0; recompras acumuladas a nov 2026: 11.1M acciones ($997.2M) + nueva autorización de $1.0B <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1]</span>.</td></tr>
+        <tr><td>(v) CapEx total/mantenimiento y vida útil</td><td>CapEx total 9M26 $1,042M y TTM $1,205M <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>. CapEx de mantenimiento no declarado (se estima ≈ D&amp;A $451.4M TTM <span class="tag t-e">[ESTIMACIÓN]</span>). Cambios de vida útil de activos clave en 20-F: <span class="tag t-na">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(vi) Deuda &lt;24 meses y covenants</td><td>Préstamos de corto plazo (&lt;12m): $454.2M; largo plazo: $762.3M; convertibles: $0 <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>. Cláusulas de <em>covenants</em> específicos del 20-F: <span class="tag t-na">[NO DISPONIBLE]</span>.</td></tr>
+        <tr><td>(vii) Concentración de clientes y contratos</td><td>Sin hallazgo de cliente &gt;25% en 6-K 3Q26 (modelo minorista B2C/C2C) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>; desglose formal de contratos de licenciamiento de Garena en 20-F: <span class="tag t-na">[NO DISPONIBLE]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. Earnings Quality (Calidad del Beneficio) y Prueba de Estrés</h3>
+  <p><strong>Calidad del beneficio: Media</strong> (juicio cualitativo, no métrica). <em>Evidencia:</em> (a) <strong>Devengos vs. flujo operativo:</strong> El OCF TTM ($5,541.1M) supera 3.06x la utilidad neta ($1,809.7M), pero está estructuralmente inflado por el ajuste no monetario de provisiones para pérdidas crediticias de Monee, mientras el desembolso neto de préstamos ($4,446M en 9M26) se clasifica en flujo de inversión <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>; (b) <strong>No recurrentes y cambio de definición ajustada:</strong> En 3Q26 Sea modificó la definición de Adj. EBITDA para excluir el efecto neto de ingresos diferidos de Garena (un paso positivo hacia mayor claridad, aunque impide sumar linealmente el Adj. EBITDA reportado de 4Q25–2Q26 con el de 3Q26 sin conciliar) <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>; (c) <strong>Efecto en A y B:</strong> Se descontó 1 punto en el subcriterio 8 de A y en el DCF de Fase 4 se utilizó FCFF económico derivado del EBIT (no el OCF inflado) para no sobrevalorar a Sea.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> Recesión en Indonesia/Brasil → desaceleración de GMV de Shopee a &lt;10% + salto de NPL90+ de Monee de 1.3% a &gt;3.0% → duplicación de provisiones crediticias y contracción de margen EBIT consolidado hacia ~5% → caída del FCFF económico y compresión del múltiplo EV/EBITDA hacia ~11x, consistente con el escenario Bear de <strong>$57.82</strong> (−22.8% desde $74.94) <span class="tag t-e">[ESTIMACIÓN]</span> <span class="cite">[E1][E7]</span>.</p>
+</section>
+
+<!-- ==================== FASE 6 ==================== -->
+<section id="fase6">
+  <h2><span class="phase-num">Fase 6</span>Análisis Técnico y Ejecución → Dictamen C</h2>
+  <p>Los indicadores técnicos se fundamentan en series OHLCV fechadas de Gotrade (cierre 2026-12-16 $71.19 <span class="cite">[E11]</span>), Tickzen (cierre 2026-12-14 $73.34 <span class="cite">[E9]</span>), PortfoliosLab (al 2026-12-16 <span class="cite">[E12]</span>) y el cierre oficial NYSE del 2026-12-18 de <strong>$74.94</strong> <span class="cite">[E7]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador Técnico</th><th>Lectura Fechada</th><th>Interpretación Operativa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tendencia SMA 50 / SMA 200</strong></td><td>Precio $74.94 &lt; SMA 50 ($76.54 / $77.52) &lt; SMA 200 ($91.88 / $92.12) <span class="tag t-h">[HECHO]</span> <span class="cite">[E7][E9][E11]</span></td><td>Tendencia bajista de mediano y largo plazo; cruce de la muerte (<em>death cross</em>) confirmado el 2 nov 2026 <span class="tag t-h">[HECHO]</span> <span class="cite">[E9]</span>.</td></tr>
+        <tr><td><strong>RSI (14)</strong></td><td>46.55 (dic 16) / 51.3 (dic 14) <span class="tag t-h">[HECHO]</span> <span class="cite">[E9][E11]</span></td><td>Zona neutral tras salir de sobreventa en noviembre; sin divergencia alcista confirmada aún.</td></tr>
+        <tr><td><strong>MACD (12/26/9)</strong></td><td>−0.98 vs señal −1.95 (histograma +0.96, dic 16) <span class="tag t-h">[HECHO]</span> <span class="cite">[E11]</span></td><td>Línea MACD sigue en territorio negativo, pero el histograma positivo sugiere estabilización temprana.</td></tr>
+        <tr><td><strong>Soportes y Resistencias</strong></td><td>Soportes: $69.35 (SMA 20), $68.00 (mín. dic 11), $62.39 (mín. 52s nov 20). Resistencias: $76.54–$77.52 (SMA 50), $85.16, $91.88–$92.12 (SMA 200) <span class="tag t-h">[HECHO]</span> <span class="cite">[E9][E11]</span>.</td><td>El precio rebota desde soporte de $68–$69 pero enfrenta techo técnico inmediato en SMA 50 ($76.54–$77.52).</td></tr>
+        <tr><td><strong>Volumen</strong></td><td>4.69M acciones el dic 18 (vs prom. 20 días 5.5M / 12M 5.1M) <span class="tag t-h">[HECHO]</span> <span class="cite">[E9]</span></td><td>Rebote reciente (+4.24% el dic 18) con volumen ligeramente inferior al promedio de 20 días: falta convicción institucional.</td></tr>
+        <tr><td><strong>Fuerza Relativa vs. S&amp;P 500 (VOO)</strong></td><td>YTD: −42.60% SE vs +1.81% VOO; 1A: −39.76% vs +2.29% (dic 16) <span class="tag t-h">[HECHO]</span> <span class="cite">[E12]</span></td><td><strong>Claramente negativa</strong> (−44.4 pp YTD frente al S&amp;P 500) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E12]</span>.</td></tr>
+        <tr><td><strong>Short Interest / Opciones</strong></td><td>Short interest: 8.55M acciones (2.61% del float) <span class="tag t-h">[HECHO]</span> <span class="cite">[E10]</span>. Opciones/skew y fuerza relativa vs. ETF sectorial: <span class="tag t-na">[NO DISPONIBLE]</span>.</td><td>Posicionamiento bajista moderado (sin presión extrema de <em>short squeeze</em>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-navy">
+    <strong>Dictamen C: DETERIORADO</strong> (criterio cerrado cumplido: <code>precio $74.94 &lt; SMA 50 $76.54 &lt; SMA 200 $91.88</code> y fuerza relativa negativa vs. S&amp;P 500). <strong>Cobertura de C:</strong> 88% (7/8 bloques con fuente fechada). <strong>Confianza:</strong> Media (rezago de 2 sesiones en indicadores derivados de terceros al 14–16 dic respecto al cierre del 18 dic).<br>
+    <strong>Disciplina de ejecución (subordinada al precio techo de $78.47):</strong> Zona de interés técnica: <strong>$68.00 – $76.50</strong> (estrictamente ≤ $78.47). <em>Condición de activación:</em> cierre semanal confirmado por encima de la SMA 50 ($76.54–$77.52) con volumen &gt;5.5M y manteniéndose ≤ $78.47, o retesteo con rechazo alcista en $68.00–$70.00. <em>Invalidación técnica:</em> cierre diario/semanal por debajo de <strong>$62.39</strong> (mínimo 52s <span class="cite">[E9]</span>). <em>Objetivo:</em> $92.32 (valor central / zona SMA 200). Desde la zona de soporte ($69.00, stop $61.50), el riesgo/beneficio es <strong>3.1:1</strong> (≥2:1); entrando hoy sin confirmación a $74.94 con stop en $62.39, el ratio es apenas 1.38:1 <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E7][E9]</span>.
+  </div>
+</section>
+
+<!-- ==================== FASE 7 ==================== -->
+<section id="fase7">
+  <h2><span class="phase-num">Fase 7</span>Tesis Bull vs. Bear y Autocrítica</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Lado</th><th>Argumento con Dato Verificable</th><th>Condición de Invalidación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-green">BULL 1</span></td>
+          <td><strong>Aceleración rentable a escala:</strong> Ventas +45.9% en 9M26 ($23.47B) y margen bruto +210 pb en 4T hasta 45.86% <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E4]</span>.</td>
+          <td>Crecimiento de ingresos cayendo bajo 20% YoY acompañado de contracción del margen bruto &lt;43%.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-green">BULL 2</span></td>
+          <td><strong>Valuación deprimida con caja neta masiva:</strong> Cotiza a 13.37x EV/EBITDA GAAP y 0.47x PEG, con $6.80B de caja neta y nuevo plan de recompras de $1.0B <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7][E8]</span>.</td>
+          <td>Destrucción de caja neta por pérdidas operativas o quema de capital en crédito que suspenda recompras.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-green">BULL 3</span></td>
+          <td><strong>Opcionalidad de Monee:</strong> Crece +63.9% YoY ($1.62B en 3Q26) generando $298.3M de Adj. EBITDA trimestral con NPL90+ controlada en 1.3% <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</td>
+          <td>NPL90+ superando 2.5% o intervención regulatoria que limite tasas/crecimiento crediticio.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-red">BEAR 1</span></td>
+          <td><strong>Compresión de rentabilidad GAAP y fallos de EPS:</strong> Falló consenso de EPS en 4/4 trimestres y el margen EBIT retrocedió a 7.74% en 3Q26 con tasa fiscal de 34.5% <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E8]</span>.</td>
+          <td>Dos trimestres consecutivos superando consenso de EPS GAAP con margen EBIT &gt;9.0%.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-red">BEAR 2</span></td>
+          <td><strong>Riesgo de ciclo crediticio y salto de CapEx:</strong> Cartera crediticia $12.6B (subida de NPL90+ de 1.1% a 1.3%) y CapEx más que duplicado a $1,042M en 9M26 <span class="tag t-h">[HECHO]</span> <span class="cite">[E1][E4]</span>.</td>
+          <td>Estabilización de NPL90+ ≤1.3% con normalización de CapEx/ventas por debajo de 3.2%.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-red">BEAR 3</span></td>
+          <td><strong>Desplome técnico y macro hostil:</strong> Caída de −49.45% desde máximos con UST 10Y en 4.98% y fuerza relativa −44.4 pp vs S&amp;P 500 <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E7][E12][E14]</span>.</td>
+          <td>Recuperación sostenida sobre SMA 50 y SMA 200 con reversión de rendimientos UST 10Y &lt;4.5%.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Asimetría que el mercado puede estar pasando por alto:</strong> El mercado castiga la acción casi 50% desde su máximo por los fallos trimestrales de EPS y el salto de CapEx logístico, descontando implícitamente un crecimiento de solo ~15% anual en el Reverse DCF <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E1][E7]</span>, mientras ignora que Sea eliminó por completo su deuda convertible ($1.05B) y aceleró recompras por ~$1.0B en un año de ventas creciendo +43% <span class="tag t-h">[HECHO]</span> <span class="cite">[E1]</span>.</p>
+
+  <h3>Los 4 Supuestos Más Frágiles del Modelo</h3>
+  <ol>
+    <li><strong>Expansión del margen EBIT de 8.16% a 11.5% (DCF Base):</strong> Si la competencia de TikTok Shop/MELI fija el margen EBIT en 8.5%, el valor DCF cae a ~$68/ADS (eliminando el MoS) <span class="tag t-e">[ESTIMACIÓN]</span>.</li>
+    <li><strong>Estabilidad crediticia de Monee (NPL90+ ≤1.5%):</strong> Un repunte a 3% elevaría las provisiones y restaría $300M–$500M de EBIT anual <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+    <li><strong>Normalización de la tasa impositiva a 25% (vs. 34.5% en 9M26):</strong> Si la tasa efectiva permanece en 33%–35% por gastos no deducibles, el valor justo DCF se reduce en ~10% <span class="tag t-e">[ESTIMACIÓN]</span> <span class="cite">[E1]</span>.</li>
+    <li><strong>Estabilidad de Garena:</strong> Si los <em>bookings</em> de <em>Free Fire</em> pasan a contracción de doble dígito, el múltiplo EV/EBITDA justo podría comprimirse de 15–19x a 12–14x <span class="tag t-p">[HIPÓTESIS]</span>.</li>
+  </ol>
+</section>
+
+<!-- ==================== FASE 8 ==================== -->
+<section id="fase8">
+  <h2><span class="phase-num">Fase 8</span>Decisión, Precedencia de Veto y Monitoreo</h2>
+  <p>Evaluación estricta del catálogo único por orden de precedencia (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>): (1) <strong>BLOQUEO:</strong> No aplica (precio único $74.94 conciliado; cero contradicciones &gt;1% en cifras comparables); (2) <strong>DESCARTAR:</strong> No aplica (Dictamen A = Buena, Dictamen B = Razonablemente atractiva, sin vetos); (3) <strong>SOBRE TECHO:</strong> No aplica (precio $74.94 ≤ precio techo $78.47); (4) <strong>ESPERAR:</strong> <strong>SE ACTIVA</strong> — sin veto y precio ≤ techo, pero <strong>Dictamen C = Deteriorado</strong> (falta confirmación técnica) <span class="tag t-c">[CÁLCULO]</span> <span class="cite">[E7][E9][E11]</span>.</p>
+
+  <h3>Tabla de Cierre</h3>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td style="width:28%;"><strong>Respuesta a la pregunta central</strong></td><td>El precio ($74.94) ya no descuenta el mejor escenario sino una desaceleración brusca (~15% CAGR), ofreciendo valor fundamental (+18.8% MoS), pero el deterioro técnico exige <strong>ESPERAR</strong> confirmación antes de actuar <span class="tag t-p">[HIPÓTESIS]</span> <span class="cite">[E7][E11]</span>.</td></tr>
+        <tr><td><strong>Dictamen A · Calidad Empresarial</strong></td><td><span class="badge b-green">BUENA</span> — <strong>77.0 / 100</strong> · Cobertura oficial: <strong>100%</strong> (10/10) · Confianza: <strong>Alta</strong> <span class="tag t-c">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>Dictamen B · Valoración</strong></td><td><span class="badge b-green">RAZONABLEMENTE ATRACTIVA</span> — Rango justo: <strong>$82.74 – $101.90</strong> · Valor central: <strong>$92.32</strong> · MoS: <strong>+18.82%</strong> · Cobertura: <strong>100%</strong> (3/3) · Confianza: <strong>Media</strong> <span class="tag t-c">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>Dictamen C · Momento Técnico</strong></td><td><span class="badge b-red">DETERIORADO</span> — Precio $74.94 &lt; SMA 50 ($76.54) &lt; SMA 200 ($91.88) y FR negativa vs S&amp;P 500 · Cobertura: <strong>88%</strong> (7/8) · Confianza: <strong>Media</strong> <span class="tag t-h">[HECHO]</span> <span class="cite">[E7][E11][E12]</span>.</td></tr>
+        <tr><td><strong>Precio de referencia / Precio techo</strong></td><td><strong>$74.94 USD</strong> (cierre NYSE 2026-12-18 16:00 ET <span class="cite">[E7]</span>) / Precio techo: <strong>$78.47 USD</strong> ($92.32 × [1 − 15% MoS exigido]) <span class="tag t-c">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>Señal Operativa Única</strong></td><td><span class="badge b-amber">ESPERAR</span> (Sin tamaño de posición; horizonte 3–5 años y perfil no proporcionado no alteran MoS, techo ni señal).</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>1. Sea combina liderazgo de e-commerce en SEA/Brasil (+43% ventas), un brazo fintech de alto crecimiento y una caja neta de $6.8B sin deuda convertible <span class="cite">[E1]</span>.<br>2. La corrección de −49% deja a la acción con un margen de seguridad de +18.8% frente al valor central de $92.32 y por debajo del techo de $78.47 <span class="cite">[E7]</span>.<br>3. La tendencia técnica bajista y los 4 fallos seguidos de EPS GAAP justifican esperar estabilización sobre la SMA 50 o un apoyo confirmado en $68–$70 <span class="cite">[E8][E9]</span>.</td></tr>
+        <tr><td><strong>Línea de ruptura de la tesis</strong></td><td>La tesis se rompe si la morosidad NPL90+ de Monee supera 2.5%, el margen EBIT cae por debajo de 6.0% por guerra de subsidios en Shopee, o Garena entra en caída estructural de <em>bookings</em> &gt;15% YoY.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Panel de Monitoreo (10 Indicadores Adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador</th><th>Último Dato</th><th>Frecuencia / Fuente</th><th>Umbral de Alerta</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>1. Crecimiento GMV Shopee YoY</td><td>+23.3% (3Q26) <span class="cite">[E1]</span></td><td>Trimestral / 6-K</td><td>&lt;15% YoY</td><td>Pérdida de cuota frente a TikTok/MELI.</td></tr>
+        <tr><td>2. Adj. EBITDA Shopee anualizado</td><td>$747.8M (9M26) <span class="cite">[E1]</span></td><td>Trimestral / 6-K</td><td>&lt;$900M en FY26</td><td>Incumplimiento de guía ~$1.0B.</td></tr>
+        <tr><td>3. Morosidad Monee NPL90+</td><td>1.3% (3Q26) <span class="cite">[E1]</span></td><td>Trimestral / 6-K</td><td>&gt;2.0%</td><td>Deterioro crediticio; recorte en A y B.</td></tr>
+        <tr><td>4. Margen EBIT GAAP consolidado</td><td>7.74% (3Q26) <span class="cite">[E1]</span></td><td>Trimestral / 6-K</td><td>&lt;6.5% por 2T</td><td>Confirma compresión estructural.</td></tr>
+        <tr><td>5. Sorpresa EPS GAAP vs. Consenso</td><td>−$0.21 (3Q26) <span class="cite">[E8]</span></td><td>Trimestral / MarketBeat</td><td>5.º fallo consecutivo</td><td>Persiste desalineación con Wall Street.</td></tr>
+        <tr><td>6. Bookings Garena YoY</td><td>+5.9% (3Q26) <span class="cite">[E1]</span></td><td>Trimestral / 6-K</td><td>&lt;−10% YoY</td><td>Erosión de la vaca lechera del grupo.</td></tr>
+        <tr><td>7. CapEx / Ventas TTM</td><td>3.97% ($1.21B) <span class="cite">[E1][E4]</span></td><td>Trimestral / 6-K</td><td>&gt;5.0% sin retorno</td><td>Menor conversión a FCFF económico.</td></tr>
+        <tr><td>8. Tasa impositiva efectiva</td><td>34.5% (9M26) <span class="cite">[E1]</span></td><td>Trimestral / 6-K</td><td>&gt;35% sostenida</td><td>Presiona NOPAT y valor justo DCF.</td></tr>
+        <tr><td>9. Rendimiento UST 10Y</td><td>4.98% (dic 18) <span class="cite">[E14]</span></td><td>Diaria / Tesoro EE.UU.</td><td>&gt;5.25%</td><td>Sube WACC &gt;11.8% y comprime techo.</td></tr>
+        <tr><td>10. Precio vs. SMA 50 y soporte 52s</td><td>$74.94 vs $76.54 / $62.39 <span class="cite">[E7][E11]</span></td><td>Diaria / NYSE</td><td>Cierre &lt;$62.39 o &gt;$77.52</td><td>&lt;$62.39 invalida; &gt;$77.52 (≤$78.47) activa revisión a EN ZONA.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== TABLA CONSOLIDADA [NO DISPONIBLE] ==================== -->
+<section id="no-disponible">
+  <h2><span class="phase-num">Transparencia Epistémica</span>Tabla Consolidada de Huecos [NO DISPONIBLE / NO VERIFICABLE]</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato Faltante</th><th>Por Qué Falta en Esta Sesión</th><th>Impacto en Cobertura y Confianza</th></tr></thead>
+      <tbody>
+        <tr><td>Notas del Form 20-F FY2025: compromisos de compra incondicionales, arrendamientos no iniciados, litigios detallados, vida útil de activos y covenants</td><td>El archivo completo del Form 20-F FY2025 no pudo abrirse en su totalidad; los reportes 6-K trimestrales abiertos no detallan estas notas anuales.</td><td>Baja la confianza de Fase 5 y mantiene cautela sobre compromisos fuera de balance; no bloquea Dictamen A ni B.</td></tr>
+        <tr><td>Costo anual de arrendamiento operativo (ASC 842) y EBITDAR</td><td>No desglosado en los 6-K trimestrales abiertos.</td><td>Nulo en Dictamen B al elegirse limpiamente la Vía (ii) ASC 842 (EV sin arrend. operativos / EBITDA GAAP).</td></tr>
+        <tr><td>Ingresos exactos FY 2022 (para CAGR 3A exacto FY22–FY25)</td><td>Los 6-K abiertos cubren FY23–3Q26; el 20-F FY24/25 no fue abierto.</td><td>Mínimo: se calculó CAGR anualizado 2.75A (FY23→TTM = 35.82%) y 2A (FY23–FY25 = 32.51%) con insumos Nivel 1.</td></tr>
+        <tr><td>YTM de bonos propios y CDS de Sea Limited</td><td>Sea redimió la totalidad de sus notas convertibles en 3Q26 ($0 deuda negociable pública).</td><td>Se aplicó jerarquía Kd nivel (3)/(4) como [ESTIMACIÓN] (7.00% pre-tax); impacto marginal porque peso deuda es solo 2.59%.</td></tr>
+        <tr><td>PEG de Grab Holdings (GRAB)</td><td>No reportado en la ficha abierta de GuruFocus [E16].</td><td>Limitación menor en tabla comparativa de pares; no afecta el ranking ni los métodos de valoración de SE.</td></tr>
+        <tr><td>Opciones (skew/gamma) y fuerza relativa vs. ETF sectorial de SE</td><td>No disponible con fuente fechada en las plataformas OHLCV abiertas [E9][E11][E12].</td><td>Cobertura de Dictamen C queda en 88% (7/8) y confianza en Media; no altera Dictamen C (Deteriorado).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FUENTES ==================== -->
+<section id="fuentes">
+  <h2><span class="phase-num">Registro de Evidencia</span>Fuentes (Solo URLs Abiertas en Esta Sesión)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Código</th><th>Nivel</th><th>Fuente y Documento</th><th>Fecha Pub. / Dato</th><th>Periodo</th><th>URL Abierta</th></tr></thead>
+      <tbody>
+        <tr><td><span class="cite">[E1]</span></td><td>N1</td><td>SEC EDGAR — Sea Limited Form 6-K Ex. 99.1 (Resultados 3Q 2026)</td><td>2026-11-10</td><td>3Q26 / 9M26</td><td>https://www.sec.gov/Archives/edgar/data/1703399/000119312526455420/d17880dex991.htm</td></tr>
+        <tr><td><span class="cite">[E2]</span></td><td>N1</td><td>SEC EDGAR — Sea Limited Form 6-K Ex. 99.1 (Resultados 2Q 2026)</td><td>2026-08-11</td><td>2Q26</td><td>https://www.sec.gov/Archives/edgar/data/1703399/000119312526344596/d120948dex991.htm</td></tr>
+        <tr><td><span class="cite">[E3]</span></td><td>N1</td><td>SEC EDGAR — Sea Limited Form 6-K Ex. 99.1 (Resultados 1Q 2026)</td><td>2026-05-12</td><td>1Q26</td><td>https://www.sec.gov/Archives/edgar/data/1703399/000119312526219378/d78490dex991.htm</td></tr>
+        <tr><td><span class="cite">[E4]</span></td><td>N1</td><td>SEC EDGAR — Sea Limited Form 6-K Ex. 99.1 (Resultados 4Q &amp; FY 2025)</td><td>2026-03-03</td><td>4Q25 / FY25</td><td>https://www.sec.gov/Archives/edgar/data/1703399/000119312526088151/d106475dex991.htm</td></tr>
+        <tr><td><span class="cite">[E5]</span></td><td>N1</td><td>SEC EDGAR — Sea Limited Form 6-K Ex. 99.1 (Resultados 4Q &amp; FY 2024/23)</td><td>2025-03-04</td><td>FY24 / FY23</td><td>https://www.sec.gov/Archives/edgar/data/1703399/000119312525045576/d930776dex991.htm</td></tr>
+        <tr><td><span class="cite">[E6]</span></td><td>N1</td><td>SEC EDGAR — Form 20-F FY2025 Ex. 15.1 (Consentimiento Ernst &amp; Young LLP)</td><td>2026-04-17</td><td>FY25</td><td>https://www.sec.gov/Archives/edgar/data/1703399/000114036126015366/ef20067274_ex15-1.htm</td></tr>
+        <tr><td><span class="cite">[E7]</span></td><td>N1</td><td>Sea Limited Investor Relations (Cierre NYSE:SE $74.94)</td><td>2026-12-18 16:00 ET</td><td>Cierre oficial</td><td>https://www.sea.com/investor/home</td></tr>
+        <tr><td><span class="cite">[E8]</span></td><td>N3</td><td>MarketBeat — SE Earnings Surprises &amp; Consensus EPS FY26/FY27</td><td>2026-12-18</td><td>4Q25–FY27E</td><td>https://www.marketbeat.com/stocks/NYSE/SE/earnings/</td></tr>
+        <tr><td><span class="cite">[E9]</span></td><td>N3</td><td>Tickzen — SE Technical Analysis (OHLCV, SMA 20/50/200, soportes)</td><td>2026-12-14</td><td>OHLCV diario</td><td>https://tickzen.app/stocks/se/technicals</td></tr>
+        <tr><td><span class="cite">[E10]</span></td><td>N3</td><td>Tickzen — SE Overview (Beta 1.34, Short Interest 8.55M / 2.61%)</td><td>2026-12-14</td><td>TTM / 2026</td><td>https://tickzen.app/stocks/se/overview</td></tr>
+        <tr><td><span class="cite">[E11]</span></td><td>N3</td><td>Gotrade — SE Stock Technicals &amp; Analyst Targets (SMA 50/200, RSI, MACD)</td><td>2026-12-16</td><td>OHLCV diario</td><td>https://www.heygotrade.com/en/us-stock/se/</td></tr>
+        <tr><td><span class="cite">[E12]</span></td><td>N3</td><td>PortfoliosLab — VOO vs SE Performance &amp; Relative Strength</td><td>2026-12-16</td><td>YTD / 1A / 5A</td><td>https://portfolioslab.com/tools/stock-comparison/VOO/SE</td></tr>
+        <tr><td><span class="cite">[E13]</span></td><td>N2/N3</td><td>FactIQ — US Rates Dec 2026 (Fed Funds 4.00–4.25%, 2Y/10Y H.15)</td><td>2026-12-11</td><td>Dic 2026</td><td>https://www.factiq.com/updates/us-rates-december-2026-fed-hike-lifts-policy-range-to-4-00-4-25-as-long-yields-1967</td></tr>
+        <tr><td><span class="cite">[E14]</span></td><td>N2/N3</td><td>Trading Economics — US 10Y Treasury Bond Yield (4.98%)</td><td>2026-12-18</td><td>Dic 2026</td><td>https://tradingeconomics.com/united-states/government-bond-yield/news/607110</td></tr>
+        <tr><td><span class="cite">[E15]</span></td><td>N3</td><td>Nasdaq / Motley Fool — SEC Form 4 CEO Xiaodong Li (Plan Rule 10b5-1)</td><td>2026-09-01</td><td>Ago 2026</td><td>https://www.nasdaq.com/articles/sea-limited-ceo-xiaodong-li-sells-5164-shares-621901</td></tr>
+        <tr><td><span class="cite">[E16]</span></td><td>N3</td><td>GuruFocus — Grab Holdings (GRAB) Financial Summary (IFRS)</td><td>2026-12-18</td><td>TTM 2026</td><td>https://www.gurufocus.com/stock/GRAB/summary</td></tr>
+        <tr><td><span class="cite">[E17]</span></td><td>N3</td><td>Admiral Markets — MercadoLibre (MELI) Q3 2026 Analysis</td><td>2026-11/12</td><td>3Q26 / 2027E</td><td>https://admiralmarkets.com/education/articles/shares/mercadolibre-stock-analysis-meli</td></tr>
+        <tr><td><span class="cite">[E18]</span></td><td>N3</td><td>FinanceCharts — MELI &amp; SE TTM ROIC</td><td>2026-12-16</td><td>TTM 2026</td><td>https://www.financecharts.com/stocks/MELI/value/roic</td></tr>
+        <tr><td><span class="cite">[E19]</span></td><td>N3</td><td>FinanceCharts — MELI 3Y Revenue CAGR (40.28%) &amp; Price History</td><td>2026-12-16</td><td>3A / TTM</td><td>https://www.financecharts.com/stocks/MELI/performance/total-return-cagr</td></tr>
+        <tr><td><span class="cite">[E20]</span></td><td>N3</td><td>Stock Analysis — MercadoLibre (MELI) Statistics &amp; Valuation</td><td>2026-12-18</td><td>TTM 2026</td><td>https://stockanalysis.com/stocks/meli/statistics/</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== BLOQUE DE AUDITORÍA (MARKDOWN PLANO) ==================== -->
+<section id="auditoria">
+  <h2><span class="phase-num">Sesión B Ready</span>Bloque de Auditoría (Markdown Plano)</h2>
+  <p style="font-size:13px;color:var(--steel);">Copia el siguiente bloque en Markdown plano junto con el informe y la sección de Fuentes para ejecutar el Protocolo Red Team v1.0 o v2.0 en una sesión independiente.</p>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — SESIÓN A (Prompt Maestro v3.5)
+
+## 1. Parámetros efectivos de la Sección 0
+- Empresa: Sea Limited
+- Ticker y bolsa: SE / NYSE (ADS = 1 acción ordinaria Clase A)
+- Competidores directos: MercadoLibre, Inc. (NASDAQ: MELI, U.S. GAAP); Grab Holdings Limited (NASDAQ: GRAB, IFRS — nota de no mezcla declarada)
+- Fecha y hora de corte: 2026-12-20 09:35 America/Mexico_City
+- Horizonte: 3-5 AÑOS
+- Moneda base: USD
+- Perfil de riesgo: NO PROPORCIONADO (sin datos personales, portafolio ni tamaño de posición)
+- Pregunta central: ¿Es Sea Limited (SE) una oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?
+- NIVEL_DE_LENGUAJE: HÍBRIDO | FORMATO_DE_SALIDA: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia
+- Precio oficial: $74.94 USD (NYSE: SE)
+- Fecha y hora del cierre oficial: 2026-12-18 16:00 ET (15:00 CST America/Mexico_City) — último cierre hábil previo al corte dominical
+- Fuente primaria abierta: Sea Limited Investor Relations [E7] (https://www.sea.com/investor/home)
+
+## 3. Registro de Evidencia [E#] (20 URLs abiertas en esta sesión)
+- [E1] SEC 6-K 3Q26 (2026-11-10): https://www.sec.gov/Archives/edgar/data/1703399/000119312526455420/d17880dex991.htm
+- [E2] SEC 6-K 2Q26 (2026-08-11): https://www.sec.gov/Archives/edgar/data/1703399/000119312526344596/d120948dex991.htm
+- [E3] SEC 6-K 1Q26 (2026-05-12): https://www.sec.gov/Archives/edgar/data/1703399/000119312526219378/d78490dex991.htm
+- [E4] SEC 6-K 4Q/FY25 (2026-03-03): https://www.sec.gov/Archives/edgar/data/1703399/000119312526088151/d106475dex991.htm
+- [E5] SEC 6-K 4Q/FY24-23 (2025-03-04): https://www.sec.gov/Archives/edgar/data/1703399/000119312525045576/d930776dex991.htm
+- [E6] SEC 20-F FY25 Ex. 15.1 EY Consent (2026-04-17): https://www.sec.gov/Archives/edgar/data/1703399/000114036126015366/ef20067274_ex15-1.htm
+- [E7] Sea Limited IR Home (2026-12-18 16:00 ET): https://www.sea.com/investor/home
+- [E8] MarketBeat SE Earnings &amp; Consensus (2026-12-18): https://www.marketbeat.com/stocks/NYSE/SE/earnings/
+- [E9] Tickzen SE Technicals (2026-12-14): https://tickzen.app/stocks/se/technicals
+- [E10] Tickzen SE Overview (2026-12-14): https://tickzen.app/stocks/se/overview
+- [E11] Gotrade SE Technicals &amp; Targets (2026-12-16): https://www.heygotrade.com/en/us-stock/se/
+- [E12] PortfoliosLab VOO vs SE (2026-12-16): https://portfolioslab.com/tools/stock-comparison/VOO/SE
+- [E13] FactIQ US Rates Dec 2026 (2026-12-11): https://www.factiq.com/updates/us-rates-december-2026-fed-hike-lifts-policy-range-to-4-00-4-25-as-long-yields-1967
+- [E14] Trading Economics UST 10Y 4.98% (2026-12-18): https://tradingeconomics.com/united-states/government-bond-yield/news/607110
+- [E15] Nasdaq Form 4 CEO Rule 10b5-1 (2026-09-01): https://www.nasdaq.com/articles/sea-limited-ceo-xiaodong-li-sells-5164-shares-621901
+- [E16] GuruFocus GRAB Summary (2026-12-18): https://www.gurufocus.com/stock/GRAB/summary
+- [E17] Admiral Markets MELI Analysis (2026-11/12): https://admiralmarkets.com/education/articles/shares/mercadolibre-stock-analysis-meli
+- [E18] FinanceCharts MELI &amp; SE ROIC (2026-12-16): https://www.financecharts.com/stocks/MELI/value/roic
+- [E19] FinanceCharts MELI CAGR &amp; History (2026-12-16): https://www.financecharts.com/stocks/MELI/performance/total-return-cagr
+- [E20] Stock Analysis MELI Statistics (2026-12-18): https://stockanalysis.com/stocks/meli/statistics/
+
+## 4. Valoración multimétodo, valor central, MoS y precio techo (Vía a SBC: 610.532M acc. básicas; ASC 842 Vía ii)
+- Puente EV (Vía ii): MCap $45,753.3M + Deuda fin. $1,216.5M + NCI $150.2M − Efectivo/Inv.CP $8,018.1M = EV $39,101.8M (excluye $2,139.4M arrend. operativos; emparejado con EBITDA GAAP TTM $2,924.2M → 13.37x).
+- WACC: Rf 4.98% [E14] + Beta 1.34 [E10] × ERP 5.00% = Ke 11.68%; Kd pre-tax 7.00% × (1 − 25%) = 5.25%; pesos E 97.41% / D 2.59% ⇒ WACC = 11.51%.
+- Método 1 (DCF FCFF Económico 5A + VT): $69.19 – $103.99 (Base $85.90 | Bear $57.82 | Bull $130.27)
+- Método 2 (EV/EBITDA GAAP TTM 15.0x–19.0x): $82.74 – $101.90
+- Método 3 (P/E Forward FY27E 20.0x–26.0x sobre $3.96): $79.20 – $102.96
+- Intersección completa (3 métodos): $82.74 – $101.90
+- Valor justo central: $92.32 USD
+- Margen de seguridad (MoS): ($92.32 − $74.94) ÷ $92.32 = +18.82%
+- MoS exigido: 15% (Dictamen A Buena, cobertura oficial 100% ≥ 80%, sin bandera roja confirmada alta)
+- Precio techo: $92.32 × (1 − 0.15) = $78.47 USD
+- Reverse DCF (expectativas implícitas): ~14.9% CAGR de ingresos 5A con margen EBIT 10.0% (WACC 11.51%, g 3.5%)
+
+## 5. Dictámenes A / B / C con cobertura y confianza
+- Dictamen A (Calidad Empresarial): Buena (77.0 / 100) | Cobertura oficial: 100% (min[10/10, 100%]) | Confianza: Alta
+- Dictamen B (Valoración): Razonablemente atractiva (MoS +18.82%) | Cobertura: 100% (3/3 métodos + pares con nota IFRS) | Confianza: Media
+- Dictamen C (Momento Técnico): Deteriorado (Precio $74.94 &lt; SMA 50 $76.54 &lt; SMA 200 $91.88; FR negativa vs S&amp;P 500) | Cobertura: 88% (7/8) | Confianza: Media
+
+## 6. Señal operativa única
+- Señal: ESPERAR (Precedencia: sin BLOQUEO, sin DESCARTAR, precio $74.94 ≤ techo $78.47, pero Dictamen C = Deteriorado)
+
+## 7. Supuestos más frágiles
+1. Expansión del margen EBIT GAAP de 8.16% TTM a 11.5% en año 5 pese a competencia de TikTok Shop/MELI.
+2. Control de morosidad de Monee (NPL90+ ≤1.5%) tras el rápido crecimiento de la cartera a $12.6B.
+3. Normalización de la tasa impositiva efectiva de 34.5% (9M26) hacia 25.0%.
+4. Estabilidad de bookings de Garena (49% del Adj. EBITDA 3Q26) frente a la madurez de Free Fire.
+
+## 8. Checklist Final Obligatorio de Sesión A (Conteo Verificado)
+- Afirmaciones materiales etiquetadas en el cuerpo (Fases 0–8): 153/153 (100% — [HECHO]: 70, [CÁLCULO]: 53, [ESTIMACIÓN]: 11, [HIPÓTESIS]: 19).
+- Trazabilidad [E#]: 20/20 fuentes abiertas citadas activamente (260 referencias [E#] en el cuerpo; 100% de cifras externas y derivadas trazables a URLs abiertas o listadas aparte como [NO DISPONIBLE]).
+- Rubros [NO DISPONIBLE / NO VERIFICABLE] declarados aparte en tabla consolidada: 11 menciones consolidadas en 6 rubros.
+- Consistencia de dictámenes y señal: Verificada sin contradicciones (A Buena + B Razonablemente atractiva + C Deteriorado + Precio ≤ Techo ⇒ ESPERAR).
+- Integridad técnica del HTML: 0 scripts externos, 0 CDN, 0 fuentes externas, 0 imágenes externas; 1 solo bloque &lt;style&gt;.
+- Aviso obligatorio incluido: «Análisis informativo, no asesoría financiera personalizada.»</pre>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada.
+</footer>
+
+</div>
+</body>
+</html>

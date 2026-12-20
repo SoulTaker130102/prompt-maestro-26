@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micron Technology (MU) — Auditoría Institucional v3.5 (Sesión A)</title>
+<style>
+/* Utilitarian Editorial Claro · Finance/Equity Research · Answer-first cover with cutoff & verdicts · System editorial serif/sans/mono (zero external fonts/CDN) · Crisp light paper + navy/charcoal/steel/subtle gold · 0px radius · Single verdict emphasis · Inline SVG charts */
+:root {
+  --paper: #FAFBFD;
+  --surface: #FFFFFF;
+  --ink: #0D1B2A;
+  --ink2: #1F2937;
+  --mute: #4B5563;
+  --hair: #D5DCE6;
+  --accent: #0F294A;
+  --accent-text: #0B1F3A;
+  --gold: #856013;
+  --gold-line: #B8860B;
+  --green-text: #0B5334;
+  --green-bg: #E8F5EE;
+  --amber-text: #7C4106;
+  --amber-bg: #FEF3E2;
+  --red-text: #8C1A1A;
+  --red-bg: #FCEAEA;
+  --pad-x: clamp(20px, 6vw, 92px);
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; background: var(--paper); color: var(--ink2); -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 84px;
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  color: var(--ink2);
+  background: var(--paper);
+}
+main { max-width: 1120px; margin: 0 auto; }
+
+/* Cover & Header */
+.cover {
+  border-top: 4px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 32px;
+  margin-bottom: 44px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 26px;
+}
+
+/* Verdict Strip (Open multi-column strip separated by hairlines, 0 cards) */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 0;
+  margin-top: 18px;
+}
+.v-item { border-left: 1px solid var(--hair); padding-left: 14px; }
+.v-item:first-child { border-left: none; padding-left: 0; }
+.v-label { font-size: 12px; color: var(--mute); font-weight: 600; margin-bottom: 4px; }
+.v-val { font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.v-sub { font-size: 12.5px; color: var(--mute); margin-top: 4px; line-height: 1.35; }
+
+/* Traffic light badges (ALWAYS text + color, AAA >= 7:1) */
+.sema {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-left: 3px solid currentColor;
+  vertical-align: middle;
+}
+.sema-green { color: var(--green-text); background: var(--green-bg); }
+.sema-amber { color: var(--amber-text); background: var(--amber-bg); }
+.sema-red   { color: var(--red-text); background: var(--red-bg); }
+
+/* Typography & Sections */
+section { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--hair); }
+section:first-of-type { margin-top: 32px; }
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6vw, 31px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin: 26px 0 10px;
+}
+p { margin: 0 0 14px; max-width: 74ch; }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 74ch; }
+li { margin-bottom: 7px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.ev {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Open Tables */
+.table-wrap { width: 100%; overflow-x: auto; margin: 18px 0 22px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  border-top: 2px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding: 9px 10px;
+  vertical-align: bottom;
+}
+tbody td {
+  border-bottom: 1px solid var(--hair);
+  padding: 8px 10px;
+  vertical-align: top;
+}
+tbody tr.total-row td {
+  border-top: 1.5px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  font-weight: 700;
+  color: var(--ink);
+}
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+td.url-cell { word-break: break-all; font-size: 12px; max-width: 310px; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Two-column open split */
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 18px 0 22px;
+}
+.col-rule { border-top: 2px solid var(--accent); padding-top: 12px; }
+.col-rule.gold { border-top-color: var(--gold-line); }
+
+/* Figures & Inline SVG */
+figure { margin: 26px 0 28px; padding: 0; }
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+figcaption { font-size: 12.5px; color: var(--mute); margin-top: 8px; }
+svg { display: block; width: 100%; height: auto; }
+.bar-group:hover rect { opacity: 0.85; transition: opacity 0.15s; }
+
+/* Callout / Pull quote */
+.callout {
+  border-left: 3px solid var(--gold-line);
+  padding: 6px 0 6px 18px;
+  margin: 20px 0 22px;
+  max-width: 74ch;
+}
+.callout p { margin-bottom: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Formula block */
+.formula {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 10px 0;
+  margin: 14px 0 18px;
+  overflow-x: auto;
+}
+
+/* Audit Block (plain Markdown inside pre) */
+pre.audit-block {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 18px 14px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.disclaimer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font-size: 13px;
+  color: var(--mute);
+  font-style: italic;
+}
+
+@media screen and (max-width: 860px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-2 { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- PORTADA -->
+<header class="cover">
+  <div class="cover-meta">
+    <span>Micron Technology, Inc. (NASDAQ: MU)</span>
+    <span>Corte: 2026-12-20 09:28 America/Mexico_City</span>
+    <span>Último cierre oficial: 2026-12-18 16:00 EST · $806.37 USD</span>
+    <span>Horizonte: 3–5 años · Lenguaje: Híbrido</span>
+  </div>
+  <h1>Micron Technology (MU): calidad excepcional en pico cíclico, pero el precio ya exige permanencia del superciclo</h1>
+  <p class="deck">
+    Pese al retroceso de <strong>-35.75%</strong> desde su máximo de 52 semanas ($1,255.00), Micron cotiza a <strong>$806.37</strong>: un <strong>+42.80%</strong> por encima del precio techo de <strong>$564.67</strong> derivado del método conservador (DCF normalizado a WACC 16.00%). La empresa obtiene calidad <strong>Excelente (89/100)</strong>, pero la valoración resulta <strong>Poco atractiva (MoS -21.38%)</strong>, activando la señal operativa <strong>SOBRE TECHO</strong>.
+  </p>
+
+  <div class="verdict-strip">
+    <div class="v-item">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-val"><span class="sema sema-green">Excelente · 89/100</span></div>
+      <div class="v-sub">Cobertura oficial: 100% (10/10) · Confianza: Alta</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val"><span class="sema sema-amber">Poco atractiva</span></div>
+      <div class="v-sub">MoS: -21.38% · Valor central: $664.31 · Confianza: Media</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-val"><span class="sema sema-amber">Constructivo s/conf.</span></div>
+      <div class="v-sub">Cobertura: 88.9% (8/9) · Confianza: Media</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Precio Techo (MoS 15%)</div>
+      <div class="v-val">$564.67</div>
+      <div class="v-sub">Cierre: $806.37 (+42.80% sobre techo)</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Señal Operativa</div>
+      <div class="v-val"><span class="sema sema-red">SOBRE TECHO</span></div>
+      <div class="v-sub">Sin bloqueo ni veto; precio &gt; techo</div>
+    </div>
+  </div>
+</header>
+
+<!-- SECCIÓN 0: PARÁMETROS EFECTIVOS -->
+<section id="sec-0">
+  <h2>Parámetros efectivos de la auditoría</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Parámetro</th><th>Valor efectivo</th><th>Nota metodológica</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Empresa / Ticker y bolsa</td><td>Micron Technology, Inc. · <strong>MU / NASDAQ</strong> (Global Select Market)</td><td>Acción ordinaria clase única, valor nominal $0.10 <span class="ev">[E1]</span></td></tr>
+        <tr><td>Competidores directos elegidos</td><td><strong>SK hynix Inc.</strong> (KRX: 000660, K-IFRS/KRW) y <strong>SanDisk Corp.</strong> (NASDAQ: SNDK, US GAAP/USD)</td><td>SK hynix es el par puro más cercano en DRAM/HBM/NAND; SanDisk es par puro NAND en US GAAP tras escindirse de WDC en feb 2025 <span class="ev">[E23][E24]</span>. No se mezclan normas contables.</td></tr>
+        <tr><td>Fecha y hora de corte</td><td><strong>2026-12-20 09:28 America/Mexico_City</strong> (domingo)</td><td>Último cierre oficial previo: <strong>viernes 2026-12-18 16:00 EST</strong> en <strong>$806.37 USD</strong> <span class="ev">[E9][E10]</span>. Ningún dato posterior al corte.</td></tr>
+        <tr><td>Horizonte / Moneda / Perfil</td><td><strong>3–5 años</strong> · <strong>USD</strong> · Perfil: <strong>NO PROPORCIONADO</strong> (sin datos personales)</td><td>Horizonte y perfil solo ajustan el tono/timing; nunca el MoS exigido, precio techo, dictámenes ni señal.</td></tr>
+        <tr><td>Pregunta central</td><td colspan="2">¿Es Micron Technology (MU) una oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</td></tr>
+        <tr><td>Lenguaje / Formato</td><td><strong>HÍBRIDO</strong> (rigor institucional + traducción breve de cada término clave) · <strong>HTML_EDITORIAL_CLARO</strong></td><td>HTML autocontenido en un solo <code>&lt;style&gt;</code>, sin CDN, scripts, fuentes ni imágenes externas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section id="fase-1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p>
+    <span class="tag">[HECHO]</span> Micron Technology diseña, fabrica y comercializa memoria volátil (<strong>DRAM</strong>, memoria de acceso aleatorio dinámico, incluida <strong>HBM</strong> o memoria de alto ancho de banda para aceleradores de IA) y almacenamiento no volátil (<strong>NAND</strong>, memoria flash para centros de datos, PC y móviles) a través de sus propias plantas de fabricación (<em>fabs</em>) integradas verticalmente <span class="ev">[E1][E3]</span>. Gana dinero monetizando capacidad de oblea (<em>wafer capacity</em>) y liderazgo de nodo tecnológico en un oligopolio global de tres jugadores en DRAM/HBM, donde el margen depende del diferencial entre el precio medio de venta (<strong>ASP</strong>, precio por bit vendido) y la reducción anual de costo por bit <span class="ev">[E1][E22]</span>.
+  </p>
+
+  <h3>Segmentos operativos, mix tecnológico y geografía</h3>
+  <p>
+    <span class="tag">[HECHO]</span> En el primer trimestre fiscal 2027 (Q1 FY27, terminado el 3 de diciembre de 2026), los ingresos alcanzaron <strong>$63,613M</strong> (<span class="tag">[CÁLCULO]</span> <strong>+366.3% YoY</strong> frente a $13,643M en Q1 FY26 y <strong>+17.3% QoQ</strong> frente a $54,229M en Q4 FY26), tras haber cerrado FY2026 (53 semanas) en <strong>$133,188M</strong> <span class="ev">[E1][E2][E3]</span>. Por tecnología, <strong>DRAM</strong> aportó <strong>$46,497M (73.1%)</strong> en Q1 FY27 (vs. $100,679M o 75.6% en FY26), <strong>NAND</strong> generó <strong>$16,595M (26.1%)</strong> (vs. $31,785M o 23.9% en FY26) y Otros/NOR <strong>$521M (0.8%)</strong> <span class="ev">[E1][E4]</span>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Unidad de negocio (Segmento)</th>
+          <th class="num">Ingresos Q1 FY27 ($M)</th>
+          <th class="num">% Total Q1</th>
+          <th class="num">Margen Op. Q1</th>
+          <th class="num">Crec. YoY Q1</th>
+          <th class="num">Ingresos FY26 ($M)</th>
+          <th class="num">Margen Op. FY26</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>CMBU</strong> — Cloud Memory (HBM / nube)</td><td class="num">$20,909</td><td class="num">32.9%</td><td class="num">78%</td><td class="num">+295.7%</td><td class="num">$43,085</td><td class="num">72%</td></tr>
+        <tr><td><strong>CDBU</strong> — Core Data Center</td><td class="num">$20,892</td><td class="num">32.8%</td><td class="num">86%</td><td class="num">+778.2%</td><td class="num">$37,592</td><td class="num">79%</td></tr>
+        <tr><td><strong>MCBU</strong> — Mobile &amp; Client</td><td class="num">$13,485</td><td class="num">21.2%</td><td class="num">89%</td><td class="num">+216.9%</td><td class="num">$36,601</td><td class="num">80%</td></tr>
+        <tr><td><strong>AEBU</strong> — Automotive &amp; Embedded</td><td class="num">$8,323</td><td class="num">13.1%</td><td class="num">83%</td><td class="num">+383.9%</td><td class="num">$15,886</td><td class="num">71%</td></tr>
+        <tr class="total-row"><td>Total consolidado (incl. All Other/Unalloc.)</td><td class="num">$63,613</td><td class="num">100.0%</td><td class="num">82.9%</td><td class="num">+366.3%</td><td class="num">$133,188</td><td class="num">74.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="fig-title">Los ingresos de Micron crecieron 4.7× en cuatro trimestres, pero el margen bruto tocó meseta en 87%</div>
+    <svg viewBox="0 0 700 340" width="100%" role="img" aria-label="Evolución trimestral de ingresos y margen operativo GAAP de Micron">
+      <!-- Gridlines -->
+      <line x1="64" y1="45" x2="640" y2="45" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="64" y1="100" x2="640" y2="100" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="64" y1="155" x2="640" y2="155" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="64" y1="210" x2="640" y2="210" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="64" y1="265" x2="640" y2="265" stroke="#0F294A" stroke-width="1.5"/>
+      <!-- Left Y axis (Revenue $B: 0 to 80B, 220px = 80B -> 2.75 px/$B) -->
+      <text x="56" y="269" text-anchor="end" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$0B</text>
+      <text x="56" y="214" text-anchor="end" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$20B</text>
+      <text x="56" y="159" text-anchor="end" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$40B</text>
+      <text x="56" y="104" text-anchor="end" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$60B</text>
+      <text x="56" y="49" text-anchor="end" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$80B</text>
+      <!-- Right Y axis (Gross Margin %: 40% to 100%) -->
+      <text x="648" y="269" text-anchor="start" font-size="13" fill="#856013" font-family="ui-monospace, monospace">40%</text>
+      <text x="648" y="196" text-anchor="start" font-size="13" fill="#856013" font-family="ui-monospace, monospace">60%</text>
+      <text x="648" y="122" text-anchor="start" font-size="13" fill="#856013" font-family="ui-monospace, monospace">80%</text>
+      <text x="648" y="49" text-anchor="start" font-size="13" fill="#856013" font-family="ui-monospace, monospace">100%</text>
+      <!-- Bars (Revenue $B) -->
+      <g class="bar-group"><title>Q1 FY26: $13.64B ingresos, 56.0% margen bruto GAAP</title>
+        <rect x="86" y="227.5" width="54" height="37.5" fill="#0F294A"/>
+        <text x="113" y="221" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">$13.6B</text>
+        <text x="113" y="286" text-anchor="middle" font-size="13" fill="#1F2937">Q1 FY26</text>
+      </g>
+      <g class="bar-group"><title>Q2 FY26: $23.86B ingresos, 74.4% margen bruto GAAP</title>
+        <rect x="180" y="199.4" width="54" height="65.6" fill="#0F294A"/>
+        <text x="207" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">$23.9B</text>
+        <text x="207" y="286" text-anchor="middle" font-size="13" fill="#1F2937">Q2 FY26</text>
+      </g>
+      <g class="bar-group"><title>Q3 FY26: $41.46B ingresos, 84.6% margen bruto GAAP</title>
+        <rect x="274" y="151.0" width="54" height="114.0" fill="#0F294A"/>
+        <text x="301" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">$41.5B</text>
+        <text x="301" y="286" text-anchor="middle" font-size="13" fill="#1F2937">Q3 FY26</text>
+      </g>
+      <g class="bar-group"><title>Q4 FY26 (14 sem.): $54.23B ingresos, 86.8% margen bruto GAAP</title>
+        <rect x="368" y="115.9" width="54" height="149.1" fill="#0F294A"/>
+        <text x="395" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">$54.2B</text>
+        <text x="395" y="286" text-anchor="middle" font-size="13" fill="#1F2937">Q4 FY26</text>
+      </g>
+      <g class="bar-group"><title>Q1 FY27: $63.61B ingresos, 86.7% margen bruto GAAP</title>
+        <rect x="462" y="90.1" width="54" height="174.9" fill="#0F294A"/>
+        <text x="489" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">$63.6B</text>
+        <text x="489" y="286" text-anchor="middle" font-size="13" fill="#1F2937">Q1 FY27</text>
+      </g>
+      <g class="bar-group"><title>Guía Q2 FY27 (punto medio): $68.0B ingresos, ~87.0% margen bruto</title>
+        <rect x="556" y="78.0" width="54" height="187.0" fill="#4B6B94" stroke="#0F294A" stroke-dasharray="4,3"/>
+        <text x="583" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">$68.0B*</text>
+        <text x="583" y="286" text-anchor="middle" font-size="13" fill="#1F2937">Q2 FY27G</text>
+      </g>
+      <!-- Gross Margin Line (y = 265 - (gm - 40)/60 * 220) -->
+      <!-- 56.0% -> 206.3 | 74.4% -> 138.9 | 84.6% -> 101.5 | 86.8% -> 93.4 | 86.7% -> 93.8 | 87.0% -> 92.7 -->
+      <polyline fill="none" stroke="#B8860B" stroke-width="2.5" points="113,206.3 207,138.9 301,101.5 395,93.4 489,93.8 583,92.7"/>
+      <circle cx="113" cy="206.3" r="4.5" fill="#B8860B"/>
+      <circle cx="207" cy="138.9" r="4.5" fill="#B8860B"/>
+      <circle cx="301" cy="101.5" r="4.5" fill="#B8860B"/>
+      <circle cx="395" cy="93.4" r="4.5" fill="#B8860B"/>
+      <circle cx="489" cy="93.8" r="4.5" fill="#B8860B"/>
+      <circle cx="583" cy="92.7" r="4.5" fill="#B8860B"/>
+      <text x="113" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#856013">56.0%</text>
+      <text x="207" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#856013">74.4%</text>
+      <text x="301" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#856013">84.6%</text>
+      <text x="395" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#856013">86.8%</text>
+      <text x="489" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#856013">86.7%</text>
+      <text x="583" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#856013">~87.0%</text>
+      <!-- Legend -->
+      <rect x="64" y="310" width="14" height="12" fill="#0F294A"/>
+      <text x="84" y="321" font-size="13" fill="#1F2937">Ingresos trimestrales ($B)</text>
+      <line x1="270" y1="316" x2="294" y2="316" stroke="#B8860B" stroke-width="2.5"/>
+      <text x="302" y="321" font-size="13" fill="#856013">Margen bruto GAAP (%) · *Guía Q2 FY27</text>
+    </svg>
+    <figcaption>Fuente: SEC EDGAR Formularios 10-Q Q2/Q3 FY26, 10-K FY26, 10-Q y EX-99.1 Q1 FY27 [E1][E2][E3][E5][E6].</figcaption>
+  </figure>
+
+  <p>
+    <span class="tag">[HECHO]</span> Geográficamente (FY2026 10-K), Estados Unidos concentró el <strong>68.6%</strong> de los ingresos ($91,323M), seguido por Taiwán con <strong>12.7%</strong> ($16,950M), China continental con <strong>6.3%</strong> ($8,338M), Hong Kong con <strong>4.7%</strong> ($6,289M), Resto de Asia-Pacífico <strong>4.3%</strong> ($5,777M), Japón <strong>1.6%</strong> ($2,066M) y Europa <strong>1.3%</strong> ($1,716M) <span class="ev">[E3]</span>. El desglose geográfico trimestral de Q1 FY27 es <code>[NO DISPONIBLE]</code> (se reporta solo anualmente en el 10-K) <span class="ev">[E1]</span>.
+  </p>
+  <p>
+    <span class="tag">[HECHO]</span> El ciclo de ventas combina contratos estratégicos multianuales <em>take-or-pay</em> (obligación de compra o pago mínimo) —con <strong>29 acuerdos</strong> que suman <strong>$172B</strong> en obligaciones de desempeño pendientes (<strong>RPO</strong>, ingresos contratados aún no reconocidos) y <strong>$26,690M</strong> en depósitos de clientes al cierre de Q1 FY27— junto con ventas spot/trimestrales en PC y móviles <span class="ev">[E1][E22]</span>. <span class="tag">[HIPÓTESIS]</span> Aunque los contratos HBM y los depósitos anticipados mitigan temporalmente la volatilidad histórica, el negocio sigue altamente sensible al precio por bit: en Q1 FY27 los ingresos de NAND subieron +18% QoQ pese a que el volumen en bits cayó en un dígito bajo, impulsados casi por completo por un alza de precios de más de 20% QoQ <span class="ev">[E37]</span>.
+  </p>
+</section>
+
+<!-- FASE 2 -->
+<section id="fase-2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p>
+    <span class="tag">[HECHO]</span> Al corte del 20 de diciembre de 2026, el entorno macroeconómico estadounidense es restrictivo: la Reserva Federal elevó la tasa de fondos federales en <strong>+25 pbs</strong> por unanimidad (12–0) el 9 de diciembre de 2026 a un rango de <strong>4.00%–4.25%</strong> <span class="ev">[E19]</span>, ante una inflación persistente —CPI-U de noviembre en <strong>+3.7% YoY</strong> (subyacente <strong>+2.9% YoY</strong>) y Core PCE de octubre en <strong>+3.3% YoY</strong> <span class="ev">[E20][E27]</span>—. El rendimiento del Tesoro a 10 años (<strong>UST 10Y</strong>, tasa libre de riesgo de referencia) cerró en <strong>4.99%</strong> el 17 de diciembre (FRED <code>DGS10</code>) y el bono a 2 años en <strong>4.81%</strong> (pendiente 2Y–10Y positiva de <strong>+18 pbs</strong>) <span class="ev">[E18][E26]</span>. El índice dólar (<strong>DXY</strong>) cerró en <strong>106.29</strong> el 18 de diciembre <span class="ev">[E29]</span>, mientras los diferenciales crediticios (<em>spreads</em>) corporativos permanecen contenidos: Grado de Inversión (<strong>IG OAS</strong>) en <strong>101 pbs</strong> (14 dic) y Alto Rendimiento (<strong>HY OAS</strong>) en <strong>371 pbs</strong> (17 dic) <span class="ev">[E21][E28]</span>.
+  </p>
+  <p>
+    <span class="tag">[HIPÓTESIS]</span> Para Micron, tasas largas cercanas al 5% elevan directamente la tasa de descuento (<strong>WACC</strong>, costo promedio ponderado de capital) que castiga múltiplos de acciones de alta beta (2.46), y encarecen el financiamiento de centros de datos para clientes no hiperescaladores —riesgo explícitamente señalado por la gerencia en Q1 FY27 <span class="ev">[E10][E37]</span>—. En contrapartida, su posición masiva de caja neta ($66.66B estricta; $114.39B con inversiones en deuda LP) convierte las tasas altas en ingresos financieros netos positivos <span class="ev">[E1]</span>.
+  </p>
+
+  <h3>Métricas sectoriales adaptativas de semiconductores y memoria</h3>
+  <ul>
+    <li><span class="tag">[HECHO]</span> <strong>Restricción estructural de obleas (HBM3E / HBM4):</strong> Micron vendió el 100% de su capacidad HBM para el año calendario 2027 (precios y volúmenes cerrados a dic 2026) y proyecta que el mercado global de HBM se triplique hasta casi <strong>$200B en 2027</strong> <span class="ev">[E22]</span>. Cada bit de HBM3E consume ~3× el área de oblea del DRAM convencional (y ~4:1 en HBM4E), absorbiendo capacidad de toda la industria <span class="ev">[E22]</span>.</li>
+    <li><span class="tag">[HECHO]</span> <strong>Cuotas HBM (Q3 CY2026) y oferta nueva:</strong> SK hynix lidera con <strong>44%</strong> de ingresos HBM, Samsung <strong>35%</strong> y Micron <strong>21%</strong> <span class="ev">[E22]</span>. Micron instaló la primera herramienta en su nueva planta ID1 (Idaho) el 1 de diciembre de 2026 (primeras obleas esperadas a mediados de 2027; ID2 finales de 2028; Nueva York 2030), mientras SK hynix rampa M15X al cierre de 2026 y Yongin Fase 1 en 2027 <span class="ev">[E22][E37]</span>. El crecimiento de oferta de bits DRAM de la industria se proyecta en la franja baja del 20% en 2027 y 2028 <span class="ev">[E22]</span>.</li>
+    <li><span class="tag">[HECHO]</span> <strong>Inventarios y utilización:</strong> El inventario en balance de Micron fue de <strong>$10,993M</strong> al 3 de diciembre de 2026 (<span class="tag">[CÁLCULO]</span> <strong>DIO de 118.4 días</strong> en Q1 FY27 vs. 141.5 días en Q4 FY26 y 124.5 días en Q1 FY26, con solo $1,033M en producto terminado y $8,609M en obra en proceso) <span class="ev">[E1]</span>. El porcentaje exacto de utilización de <em>fabs</em> de la industria y semanas de inventario de clientes en dic 2026 es <code>[NO DISPONIBLE]</code>.</li>
+    <li><span class="tag">[HECHO]</span> <strong>Demanda tradicional bajo presión y subsidios:</strong> La gerencia prevé caídas en unidades de PC de doble dígito bajo en 2026 y 2027, y caídas de teléfonos inteligentes en la franja alta de dos dígitos en 2026 <span class="ev">[E37]</span>. Micron cuenta con hasta <strong>$6.4B</strong> en subvenciones directas bajo el <em>CHIPS Act</em> (incluyendo $3,884M en incentivos gubernamentales cobrados TTM) y crédito fiscal ITC del 35% <span class="ev">[E1][E37]</span>.</li>
+  </ul>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (horizonte 12 meses, sin probabilidades inventadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Escenario macro (12m)</th><th>Variable transmisora clave</th><th>Impacto esperado en Micron Technology (MU)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td><td>Costo de capital (WACC) y financiamiento de centros de datos</td><td><span class="tag">[HIPÓTESIS]</span> Compresión adicional de múltiplos en el valor terminal (beta 2.46) y riesgo de pausa en CapEx de centros de datos financiados con deuda; parcialmente amortiguado por rendimientos de intereses sobre sus $119.1B en caja e inversiones <span class="ev">[E1][E10][E37]</span>.</td></tr>
+        <tr><td><strong>Tasas abajo</strong> (Fed recorta, 10Y &lt; 4.25%)</td><td>Expansión de múltiplos y reactivación de PC/móviles</td><td><span class="tag">[HIPÓTESIS]</span> Alivio directo en la tasa de descuento del DCF y estímulo al ciclo de reemplazo de PC y <em>smartphones</em> (segmento MCBU, 21.2% de ventas), aunque menor ingreso por intereses sobre caja.</td></tr>
+        <tr><td><strong>Recesión</strong> (contracción PIB y CapEx IA)</td><td>CapEx de hiperescaladores, precios ASP de DRAM/NAND y riesgo de renegociación de RPO</td><td><span class="tag">[HIPÓTESIS]</span> Impacto negativo severo: la memoria históricamente amplifica recesiones por alto apalancamiento operativo (costos fijos de <em>fabs</em>); los depósitos de $26.7B y contratos <em>take-or-pay</em> dan colchón, pero un freno de CapEx IA derrumbaría márgenes desde el 83% actual <span class="ev">[E1][E22]</span>.</td></tr>
+        <tr><td><strong>Reaceleración con inflación</strong></td><td>CapEx nominal de IA vs. costos de construcción de <em>fabs</em> y tasas largas</td><td><span class="tag">[HIPÓTESIS]</span> Impacto mixto: sostiene la demanda de HBM y poder de fijación de precios a corto plazo, pero encarece el CapEx de nuevas plantas (Idaho/NY, &gt;$35B/año) y mantiene el UST 10Y presionado por encima del 5% <span class="ev">[E1][E18]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section id="fase-3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p>
+    <span class="tag">[CÁLCULO]</span> Aplicando los 10 subcriterios fijos en el orden normativo de v3.5 (donde más puntos siempre equivale a mejor calidad; el momentum de precio queda excluido y el momentum fundamental se evalúa separado del <em>moat</em>), Micron obtiene <strong>89 / 100</strong> puntos con <strong>cobertura oficial de 100%</strong> (mínimo entre 10/10 subcriterios evaluables = 100% y 100/100 puntos evaluables = 100%), logrando <strong>Dictamen A: Excelente</strong> con confianza <strong>Alta</strong> <span class="ev">[E1][E2][E3][E8][E12][E22]</span>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># · Subcriterio fijo (Dirección)</th>
+          <th class="num">Máx</th>
+          <th class="num">Puntaje</th>
+          <th>Evidencia verificada y justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Ventaja demostrable — Moat</strong> (↑ ventaja)</td><td class="num">15</td><td class="num">12</td><td><span class="tag">[HECHO]</span> Oligopolio global de 3 actores en DRAM/HBM (21% cuota HBM Q3 26), HBM 2027 agotada al 100%, 29 contratos <em>take-or-pay</em> ($172B RPO) y barreras de CapEx (&gt;$30B/año) + CHIPS Act ($6.4B) <span class="ev">[E1][E22]</span>. No es 15/15 por ser #3 en HBM y naturaleza cíclica de memoria.</td></tr>
+        <tr><td><strong>2. Márgenes y tendencia 4T</strong> (↑ margen)</td><td class="num">10</td><td class="num">9</td><td><span class="tag">[HECHO]</span> Margen bruto GAAP subió de 56.0% (Q1 FY26) → 74.4% → 84.6% → 86.8% → 86.7% (Q1 FY27); margen operativo GAAP de 45.0% a 82.9% <span class="ev">[E1][E2][E5][E6]</span>. Se descuenta 1 pt por estabilización secuencial (~87% guía Q2) indicativa de techo cíclico.</td></tr>
+        <tr><td><strong>3. Concentración &gt;25% y dependencias</strong> (↓ conc.)</td><td class="num">10</td><td class="num">7</td><td><span class="tag">[HECHO]</span> Ningún cliente ≥10% en Q1 FY27 (vs. 17% en Q1 FY26) <span class="ev">[E1]</span>. Descuento de 3 pts por dependencia estructural de CapEx de IA/nube (CMBU+CDBU = 65.7% de ingresos) y exposición a Taiwán (12.7% ventas + manufactura) y China/HK (11.0% FY26) <span class="ev">[E1][E3]</span>.</td></tr>
+        <tr><td><strong>4. Ingresos YoY / QoQ</strong> (↑ crecimiento)</td><td class="num">15</td><td class="num">14</td><td><span class="tag">[CÁLCULO]</span> Q1 FY27 $63,613M (+366.3% YoY, +17.3% QoQ); FY26 $133,188M (+256.3% YoY) <span class="ev">[E1][E3]</span>. Descuento de 1 pt por desaceleración secuencial en guía Q2 FY27 ($68.0B = +6.9% QoQ) <span class="ev">[E2]</span>.</td></tr>
+        <tr><td><strong>5. Sorpresas EPS/ingresos 4T</strong> (↑ sorpresas)</td><td class="num">10</td><td class="num">10</td><td><span class="tag">[HECHO]</span> 4/4 trimestres consecutivos superando consenso en EPS y ventas: Q2 FY26 (+32.8%/+19.5%), Q3 FY26 (+17.4%/+15.5%), Q4 FY26 (+5.2%/+5.7%) y Q1 FY27 (+3.7%/+2.1%) <span class="ev">[E2][E12]</span>.</td></tr>
+        <tr><td><strong>6. Guidance y cumplimiento</strong> (↑ cumplimiento)</td><td class="num">15</td><td class="num">14</td><td><span class="tag">[HECHO]</span> Superó el extremo superior de su propia guía en Q3 FY26, Q4 FY26 y Q1 FY27 (3/3 trimestres con guía verificada; guía Q2 FY26 <code>[NO DISPONIBLE]</code>) <span class="ev">[E2][E12]</span>.</td></tr>
+        <tr><td><strong>7. Deuda/caja neta, vencimientos y cobertura</strong> (↓ deuda)</td><td class="num">10</td><td class="num">10</td><td><span class="tag">[CÁLCULO]</span> Caja neta estricta de +$66,660M ($71,404M caja+inv. CP − $4,744M deuda total; +$114,389M con inv. deuda LP); $0 en vencimientos de bonos &lt;24 meses (todos vencen 2032–2051); calificación BBB+ / Baa2 <span class="ev">[E1][E16][E17]</span>.</td></tr>
+        <tr><td><strong>8. Conversión a FCF</strong> (↑ conversión)</td><td class="num">5</td><td class="num">4</td><td><span class="tag">[CÁLCULO]</span> OCF/Utilidad Neta TTM = 1.02× ($129,512M / $126,940M) y FCF ajustado/NI = 74.8% ($94,917M) pese a $34,649M de CapEx neto <span class="ev">[E1][E2][E3]</span>. Se descuenta 1 pt porque $13,655M del OCF de Q1 FY27 provinieron de depósitos anticipados de clientes <span class="ev">[E1]</span>.</td></tr>
+        <tr><td><strong>9. ROCE/ROIC y CAGR ventas 3A</strong> (↑ ambos)</td><td class="num">5</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> ROCE TTM de 87.80% ($145,967M EBIT ÷ $166,249M capital empleado promedio FY26–Q1 FY27), ROIC TTM 103.5% y CAGR ventas 3A (FY23→FY26) de +104.65% <span class="ev">[E1][E3][E7][E25]</span>.</td></tr>
+        <tr><td><strong>10. Gobierno corporativo</strong> (↑ calidad)</td><td class="num">5</td><td class="num">4</td><td><span class="tag">[HECHO]</span> Acción clase única, 7/8 directores independientes, Directora Independiente Principal (Lynn Dugle), PwC ratificado sin cambios, política anti-hedging/pledging y continuidad CEO/CFO <span class="ev">[E3][E8]</span>. Descuento de 1 pt por presidencia combinada (Chair/CEO) y falta de verificación XML 10b5-1 en ventas de ejecutivos secundarios <span class="ev">[E31]</span>.</td></tr>
+        <tr class="total-row"><td>TOTAL BULL'S EYE · DICTAMEN A: EXCELENTE</td><td class="num">100</td><td class="num">89</td><td>Moat: 28/35 · Crecimiento (Momentum fundamental): 38/40 · Salud financiera: 23/25 · Cobertura oficial: 100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="fig-title">Micron alcanza 89/100 en calidad Bull's Eye: el crecimiento (38/40) y la salud financiera (23/25) lideran</div>
+    <svg viewBox="0 0 700 220" width="100%" role="img" aria-label="Desglose de puntuación Bull's Eye por pilar">
+      <!-- Pilar 1: Moat 28/35 = 80.0% -->
+      <g class="bar-group"><title>Moat: 28 de 35 puntos (80.0%)</title>
+        <text x="12" y="42" font-size="14" font-weight="700" fill="#0D1B2A">Moat y posición competitiva</text>
+        <rect x="230" y="24" width="350" height="24" fill="#E6ECF3"/>
+        <rect x="230" y="24" width="280" height="24" fill="#0F294A"/>
+        <text x="592" y="41" font-size="13.5" font-weight="700" fill="#0D1B2A" font-family="ui-monospace, monospace">28 / 35 (80%)</text>
+      </g>
+      <!-- Pilar 2: Crecimiento 38/40 = 95.0% -->
+      <g class="bar-group"><title>Crecimiento y momentum fundamental: 38 de 40 puntos (95.0%)</title>
+        <text x="12" y="96" font-size="14" font-weight="700" fill="#0D1B2A">Crecimiento y ejecución</text>
+        <rect x="230" y="78" width="350" height="24" fill="#E6ECF3"/>
+        <rect x="230" y="78" width="332.5" height="24" fill="#0B5334"/>
+        <text x="592" y="95" font-size="13.5" font-weight="700" fill="#0B5334" font-family="ui-monospace, monospace">38 / 40 (95%)</text>
+      </g>
+      <!-- Pilar 3: Salud 23/25 = 92.0% -->
+      <g class="bar-group"><title>Salud financiera y gobierno: 23 de 25 puntos (92.0%)</title>
+        <text x="12" y="150" font-size="14" font-weight="700" fill="#0D1B2A">Salud financiera y gobierno</text>
+        <rect x="230" y="132" width="350" height="24" fill="#E6ECF3"/>
+        <rect x="230" y="132" width="322" height="24" fill="#856013"/>
+        <text x="592" y="149" font-size="13.5" font-weight="700" fill="#856013" font-family="ui-monospace, monospace">23 / 25 (92%)</text>
+      </g>
+      <!-- Total threshold line at 80% (x = 230 + 280 = 510) -->
+      <line x1="510" y1="14" x2="510" y2="176" stroke="#8C1A1A" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="510" y="196" text-anchor="middle" font-size="12.5" fill="#8C1A1A">Umbral Excelente (80%)</text>
+    </svg>
+    <figcaption>Cobertura oficial de A = min(10/10 subcriterios, 100/100 puntos) = 100%. Momentum fundamental reportado separado del Moat [E1][E2][E3][E8][E12].</figcaption>
+  </figure>
+
+  <p>
+    <strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) Balance blindado con $66.66B de caja neta estricta ($114.39B con inversiones en deuda LP) y cero vencimientos de bonos antes de 2032 <span class="ev">[E1]</span>; (2) visibilidad comercial atípica en memoria gracias a HBM 2027 vendida al 100% y $172B de RPO respaldados por depósitos <span class="ev">[E1][E22]</span>; y (3) riesgo latente de normalización cíclica, evidenciado por la estabilización del margen bruto en ~87% y la desaceleración secuencial guiada para Q2 FY27 <span class="ev">[E2]</span>.
+  </p>
+</section>
+
+<!-- FASE 4 -->
+<section id="fase-4">
+  <h2>Fase 4 — Valoración → Dictamen B</h2>
+  <p>
+    <strong>Advertencia cíclica obligatoria:</strong> <span class="tag">[HIPÓTESIS]</span> En fabricantes de memoria (semiconductores cíclicos), los múltiplos aparentes como <strong>P/E</strong> (precio/utilidad), <strong>PEG</strong> (P/E dividido entre crecimiento esperado de EPS) y <strong>EV/EBITDA</strong> engañan sistemáticamente en picos de ciclo: se comprimen a dígitos bajos (3×–7×) justo cuando los márgenes alcanzan máximos históricos (80%–87%) y se disparan a &gt;100× en los valles <span class="ev">[E25][E36]</span>. Por ello, toda valoración defendible debe <strong>normalizar márgenes y CapEx a mitad de ciclo</strong>.
+  </p>
+
+  <h3>Comparativo obligatorio vs. 2 pares directos (al cierre 2026-12-18)</h3>
+  <p>
+    <span class="tag">[HECHO]</span> <strong>Nota de comparabilidad contable y cambiaria:</strong> Micron (<strong>MU</strong>) y SanDisk (<strong>SNDK</strong>, escindida de Western Digital el 21 feb 2025 y tras un <em>split</em> 8:1 el 20 nov 2026) reportan en USD bajo <strong>US GAAP (ASC 842)</strong>; <strong>SK hynix</strong> (KRX: 000660) reporta en KRW bajo <strong>K-IFRS (IFRS 16</strong>, donde todos los arrendamientos se capitalizan y elevan el EBITDA reportado frente a US GAAP), convertido al tipo de cambio verificado del 18 dic 2026: <strong>1 KRW = 0.0007432 USD</strong> (1 USD = 1,345.54 KRW) <span class="ev">[E23][E24][E32]</span>. Donde una métrica de SK hynix no pudo verificarse por bloqueo de agregadores, se declara <code>[NO DISPONIBLE]</code> sin forzar el ranking.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (cierre 2026-12-18)</th>
+          <th class="num">Micron (MU · US GAAP)</th>
+          <th class="num">SK hynix (000660 · K-IFRS)</th>
+          <th class="num">SanDisk (SNDK · US GAAP)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio de cierre (USD / Local)</td><td class="num">$806.37</td><td class="num">$910.42 (KRW 1,225,000)</td><td class="num">$92.32</td></tr>
+        <tr><td>Market Cap (USD, base declarada)</td><td class="num">$915.23B (Vía a, 1,135M)</td><td class="num">[NO DISPONIBLE]</td><td class="num">$108.14B</td></tr>
+        <tr><td>CAGR Ventas 3A</td><td class="num">+104.65% (FY23→FY26)</td><td class="num">+29.58% (FY22→FY25)</td><td class="num">+49.26% (FY23→FY26)</td></tr>
+        <tr><td>P/E Forward (consenso FY27E)</td><td class="num">4.47× ($180.45 SA)</td><td class="num">2.35× (GuruFocus)</td><td class="num">3.27× ($28.27 GNG)</td></tr>
+        <tr><td>PEG (P/E Fwd ÷ Crec. EPS %)</td><td class="num">0.32× (FY27→28E +14.18%)</td><td class="num">[NO DISPONIBLE]</td><td class="num">0.13× (FY27→28E +24.94%)</td></tr>
+        <tr><td>Margen Operativo (periodo)</td><td class="num">79.69% (TTM Q1 FY27)</td><td class="num">79.66% (3Q26) / 48.59% (FY25)</td><td class="num">72.68% (TTM sep 26)</td></tr>
+        <tr><td>ROCE / ROIC</td><td class="num">87.80% / 103.5% (TTM)</td><td class="num">[NO DISP.] / 90.42% (TTM)</td><td class="num">133.09% / 119.31% (TTM)</td></tr>
+        <tr><td>Distancia a máximo 52 semanas</td><td class="num">-35.75% ($1,255.00)</td><td class="num">-58.99% (KRW 2,987,000)</td><td class="num">-68.63% ($294.30)</td></tr>
+        <tr><td>FCF Yield (base consistente)</td><td class="num">10.21% (Vía a post-SBC)</td><td class="num">[NO DISPONIBLE]</td><td class="num">16.06% (TTM $17.37B/$108.1B)</td></tr>
+        <tr><td>EV/EBITDA TTM</td><td class="num">5.44× (Vía ii ASC 842)</td><td class="num">[NO DISPONIBLE]</td><td class="num">4.87× (ASC 842, $0 deuda)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span class="tag">[HIPÓTESIS]</span> <strong>Ranking comparativo de las 3:</strong> (1) <strong>Micron (MU)</strong> lidera en escala de crecimiento 3A (+104.65%), diversificación DRAM/HBM+NAND bajo US GAAP y resiliencia relativa frente a su máximo 52s (-35.8%), pero cotiza con prima de múltiplo frente a ambos pares (4.47× P/E Fwd vs. 2.35× SK hynix y 3.27× SNDK) <span class="ev">[E11][E23][E24][E34][E38]</span>; (2) <strong>SK hynix</strong> ofrece liderazgo en cuota HBM (44%) y el P/E Forward más bajo (2.35×), aunque con mayor descuento por jurisdicción coreana y norma K-IFRS; (3) <strong>SanDisk (SNDK)</strong> exhibe el mayor FCF Yield (16.06%) y menor EV/EBITDA TTM (4.87×), pero carece de exposición a DRAM/HBM y sufre la mayor corrección (-68.6%) <span class="ev">[E24][E33]</span>.
+  </p>
+
+  <h3>Política SBC (Vía a), Puente EV completo (ASC 842 Vía ii) y WACC</h3>
+  <p>
+    <span class="tag">[HECHO]</span> <strong>Vía SBC elegida — Vía (a) sin doble conteo:</strong> Se utiliza <strong>FCF ajustado restando SBC</strong> (compensación basada en acciones) con <strong>acciones básicas actuales (1,135M</strong> al cierre de Q1 FY27, 3 dic 2026) <span class="ev">[E1]</span>. Esta misma base fija el Market Cap del puente EV, el denominador del FCF Yield y el valor por acción de todos los métodos EV. <span class="tag">[CÁLCULO]</span> FCF ajustado TTM ($94,917M) − SBC TTM ($1,504M) = <strong>$93,413M</strong>; Market Cap (Vía a) = $806.37 × 1,135M = <strong>$915,230M</strong>; FCF Yield = $93,413M ÷ $915,230M = <strong>10.21%</strong> <span class="ev">[E1][E2][E3][E9]</span>. <em>(Nota de conciliación de recompras post-cierre: entre el 9 y 17 dic 2026 Micron recompró 25M de acciones por $19.12B; para mantener consistencia estricta entre balance y acciones al 3 dic 2026, no se mezclan flujos posteriores con caja previa; el efecto neto sobre el EV es prácticamente neutro <span class="ev">[E1][E37]</span>.)</em>
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Componente del Puente EV — ASC 842 Vía (ii)</th><th class="num">Monto ($M)</th><th>Fuente y criterio contable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Market Cap (Vía a: 1,135M acciones básicas × $806.37)</td><td class="num">$915,230</td><td><span class="tag">[CÁLCULO]</span> Acciones básicas al 3 dic 2026 <span class="ev">[E1]</span> × cierre 18 dic 2026 <span class="ev">[E9]</span></td></tr>
+        <tr><td>(+) Deuda financiera depurada de arrendamientos (Senior Notes)</td><td class="num">$2,792</td><td><span class="tag">[HECHO]</span> Valor en libros bonos senior (Nota 8 Q1 FY27 10-Q; sin doble conteo) <span class="ev">[E1]</span></td></tr>
+        <tr><td>(+) Arrendamientos financieros capitalizados (ASC 842)</td><td class="num">$1,952</td><td><span class="tag">[HECHO]</span> $356M corrientes + $1,596M LP (tasa efectiva 4.80%); deuda total = $4,744M <span class="ev">[E1]</span></td></tr>
+        <tr><td>(+) Arrendamientos operativos (ASC 842)</td><td class="num">$0 (excluido)</td><td><span class="tag">[HECHO]</span> Excluidos por Vía (ii) ⇒ denominador EBITDA después de gasto operativo; pasivo operativo exacto Q1 FY27 <code>[NO DISPONIBLE]</code> <span class="ev">[E1]</span></td></tr>
+        <tr><td>(+) Acciones preferentes / NCI / Otros pasivos tipo deuda</td><td class="num">$0</td><td><span class="tag">[HECHO]</span> $0 preferentes, $0 NCI; depósitos de clientes ($26,551M) son pasivos contractuales comerciales, no deuda financiera <span class="ev">[E1]</span></td></tr>
+        <tr><td>(−) Efectivo y equivalentes</td><td class="num">-$62,493</td><td><span class="tag">[HECHO]</span> Balance Q1 FY27 al 3 dic 2026 <span class="ev">[E1]</span></td></tr>
+        <tr><td>(−) Inversiones negociables de corto plazo</td><td class="num">-$8,911</td><td><span class="tag">[HECHO]</span> Balance Q1 FY27 al 3 dic 2026 (Caja Neta estricta = $66,660M) <span class="ev">[E1]</span></td></tr>
+        <tr class="total-row"><td>Enterprise Value (EV) — Vía (ii) estricto</td><td class="num">$848,570</td><td><span class="tag">[CÁLCULO]</span> EV/EBITDA TTM = $848,570M ÷ $155,853M = <strong>5.44×</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span class="tag">[HECHO]</span> <em>Nota sobre inversiones a largo plazo:</em> Micron mantiene adicionalmente <strong>$47,729M</strong> ($42.05/acción) en inversiones negociables en títulos de deuda a largo plazo (liquidez total reportada de $119.15B) <span class="ev">[E1][E2]</span>. Siguiendo estrictamente la fórmula del puente EV, no se restan del EV operativo; se documentan aquí como colchón patrimonial no operativo adicional.
+  </p>
+
+  <div class="formula">
+    <strong>Costo de Deuda Marginal (Kd, jerarquía Nivel 1 — YTM bonos propios):</strong> Promedio de bonos senior Micron 5.800% 2035 (YTM 5.87%, precio 99.20) y 5.875% 2033 (YTM 5.89%, precio 99.91) = <strong>5.88% antes de impuestos</strong> [E15][E30] (consistente con BBB+ IG OAS 101 pbs + UST 10Y 4.99% = 6.00% [E16][E18][E28]).<br>
+    <strong>WACC [CÁLCULO]:</strong> E/(D+E) = 99.48% ($915,230M) · D/(D+E) = 0.52% ($4,744M) · Rf = 4.99% (UST 10Y FRED 2026-12-17 [E18]) · ERP = 4.50% [ESTIMACIÓN] · Beta 5A = 2.46 [E10] ⇒ Ke = 4.99% + 2.46 × 4.50% = <strong>16.06%</strong> · t = 15.0% (anclado a tasa efectiva Q1 FY27 de 14.55% [E1]) ⇒ Kd·(1−t) = 5.88% × 0.85 = <strong>5.00%</strong> (escudo aplicado una sola vez) ⇒ <strong>WACC = 0.9948 × 16.06% + 0.0052 × 5.00% = 16.00%</strong>.
+  </div>
+
+  <h3>Valoración multimétodo normalizada, intersección y Reverse DCF</h3>
+  <ul>
+    <li><strong>Método 1 — DCF a 5 años normalizado al ciclo (FCFF post-SBC, Vía a):</strong> <span class="tag">[ESTIMACIÓN]</span> Proyecta pico en FY27E ($277.6B ingresos consenso <span class="ev">[E11]</span>, margen EBIT 78%, CapEx neto $42B) y FY28E ($295B, EBIT 68%, CapEx $45B), seguido por digestión cíclica en FY29E ($225B, EBIT 40%, CapEx $32B) y normalización de ciclo medio en FY30E–FY31E ($245B–$265B, EBIT 44%–45%, D&amp;A subiendo a $22.5B, CapEx $30B–$32B, tasa impositiva unificada 15.0%, SBC $1.8B–$2.3B). <span class="tag">[CÁLCULO]</span> Los FCFF anuales resultan en [$143.75B, $135.01B, $64.90B, $77.43B, $87.56B]. Al WACC base de 16.00% y crecimiento perpetuo <em>g</em> = 3.0%, PV(FCFF) = $350.27B, PV(Valor Terminal) = $330.19B, EV = $680.46B, Equity (+$66.66B caja neta estricta) = $747.12B ⇒ <strong>$658.26/acción</strong>. Sensibilizando WACC (±100 pbs: 15.0%–17.0%) y <em>g</em> (2.5%–3.5%): rango <strong>$609.81 – $718.82</strong> (punto medio: <strong>$664.31</strong>).</li>
+    <li><strong>Método 2 — EV/EBITDA normalizado al ciclo (Vía ii ASC 842):</strong> <span class="tag">[ESTIMACIÓN]</span> Ingresos normalizados de ciclo medio de $220B–$250B con margen EBITDA normalizado de 48%–52% (EBITDA normalizado de <strong>$105.6B–$130.0B</strong>, superior al pre-IA por mezcla HBM pero muy inferior al 85.1% TTM pico) × múltiplo histórico de 5 años de MU <strong>8.0×–9.5×</strong> (mediana FY21–FY25: 8.7×; promedio: 9.8× <span class="ev">[E36]</span>). <span class="tag">[CÁLCULO]</span> EV = $844.8B–$1,235.0B; sumando $66.66B de caja neta estricta y dividiendo entre 1,135M acciones ⇒ rango <strong>$803.05 – $1,146.84</strong> (punto medio: <strong>$974.94</strong>).</li>
+    <li><strong>Método 3 — EV/FCF normalizado post-SBC y post-CapEx de mantenimiento:</strong> <span class="tag">[ESTIMACIÓN]</span> El CapEx de mantenimiento no es reportado por Micron (<code>[NO DISPONIBLE]</code>); se estima equivalente a la depreciación normalizada (~$20B/año <span class="tag">[ESTIMACIÓN]</span> dentro de un CapEx total normalizado de ~$30B–$32B). Con un FCF normalizado post-SBC de <strong>$70.0B–$90.0B</strong> y un múltiplo conservador de <strong>8.5×–10.5×</strong> (coherente con alta ciclicidad y WACC de ~15%–16%), <span class="tag">[CÁLCULO]</span> EV = $595.0B–$945.0B ⇒ rango por acción <strong>$582.96 – $891.33</strong> (punto medio: <strong>$737.15</strong>).</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Regla de combinación (intersección completa vacía):</strong> <span class="tag">[CÁLCULO]</span> Aunque M1 y M3 se solapan parcialmente, el extremo superior de M1 ($718.82) es inferior al extremo inferior de M2 ($803.05), por lo que <strong>la intersección de los tres métodos es vacía</strong>. La divergencia refleja que el DCF castiga severamente la volatilidad histórica de Micron mediante una beta de 2.46 (WACC 16.00%), mientras los múltiplos de EBITDA ignoran la intensidad de CapEx y la alta tasa de descuento actual. Por regla cerrada v3.5, el <strong>Valor Justo Central</strong> es el punto medio del <strong>método más conservador (M1 DCF, menor punto medio) = $664.31</strong>.</p>
+    <p><strong>Margen de Seguridad (MoS) y Dictamen B:</strong> <span class="tag">[CÁLCULO]</span> MoS = ($664.31 − $806.37) ÷ $664.31 = <strong>-21.38%</strong>. Al ubicarse en el tramo <code>-25% &lt; MoS ≤ -10%</code>, corresponde <strong>Dictamen B: Poco atractiva</strong> (cobertura: 3/3 métodos = 100%; confianza: <strong>Media</strong> por la divergencia entre DCF y múltiplos y huecos de pares K-IFRS).</p>
+    <p><strong>Reverse DCF (expectativas implícitas, no da rango):</strong> <span class="tag">[CÁLCULO]</span> A $806.37 (EV $848.57B), WACC 16.00% y <em>g</em> = 3.0%, aun descontando $143.75B (FY27E) y $135.01B (FY28E) de flujo pico (PV = $224.25B), el precio de mercado exige un <strong>FCF normalizado perpetuo de $109.24B/año a partir de FY29E</strong> creciendo 3% anual para siempre —un <strong>+16.9% por encima del FCF post-SBC TTM actual ($93.41B)</strong>.</p>
+  </div>
+
+  <figure>
+    <div class="fig-title">El cierre de $806.37 supera el DCF conservador ($609.81–$718.82) y rebasa el precio techo en +42.8%</div>
+    <svg viewBox="0 0 700 280" width="100%" role="img" aria-label="Rangos de valoración por método frente al precio de cierre y precio techo">
+      <!-- Scale: $350 to $1,250 -> 900 range mapped to x=170..650 (width=480, 0.5333 px/$) -->
+      <!-- Gridlines: 400(196.7), 600(303.3), 800(410.0), 1000(516.7), 1200(623.3) -->
+      <line x1="196.7" y1="30" x2="196.7" y2="225" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="303.3" y1="30" x2="303.3" y2="225" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="410.0" y1="30" x2="410.0" y2="225" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="516.7" y1="30" x2="516.7" y2="225" stroke="#D5DCE6" stroke-width="1"/>
+      <line x1="623.3" y1="30" x2="623.3" y2="225" stroke="#D5DCE6" stroke-width="1"/>
+      <text x="196.7" y="244" text-anchor="middle" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$400</text>
+      <text x="303.3" y="244" text-anchor="middle" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$600</text>
+      <text x="410.0" y="244" text-anchor="middle" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$800</text>
+      <text x="516.7" y="244" text-anchor="middle" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$1,000</text>
+      <text x="623.3" y="244" text-anchor="middle" font-size="13" fill="#4B5563" font-family="ui-monospace, monospace">$1,200</text>
+
+      <!-- M1 DCF: 609.81 (308.6) to 718.82 (366.7), mid 664.31 (337.6) -->
+      <g class="bar-group"><title>M1 DCF (WACC 15%-17%): $609.81 - $718.82 (Centro $664.31)</title>
+        <text x="160" y="72" text-anchor="end" font-size="13.5" font-weight="700" fill="#0D1B2A">M1 · DCF (Conserv.)</text>
+        <rect x="308.6" y="55" width="58.1" height="24" fill="#0F294A"/>
+        <circle cx="337.6" cy="67" r="4.5" fill="#FFFFFF" stroke="#0F294A" stroke-width="2"/>
+        <text x="374" y="72" font-size="12.5" font-weight="700" fill="#0D1B2A" font-family="ui-monospace, monospace">$610–$719</text>
+      </g>
+      <!-- M3 EV/FCF: 582.96 (294.2) to 891.33 (458.7), mid 737.15 (376.5) -->
+      <g class="bar-group"><title>M3 EV/FCF Normalizado post-SBC: $582.96 - $891.33 (Centro $737.15)</title>
+        <text x="160" y="130" text-anchor="end" font-size="13.5" font-weight="700" fill="#0D1B2A">M3 · EV/FCF Norm.</text>
+        <rect x="294.2" y="113" width="164.5" height="24" fill="#4B6B94"/>
+        <circle cx="376.5" cy="125" r="4.5" fill="#FFFFFF" stroke="#0F294A" stroke-width="2"/>
+        <text x="466" y="130" font-size="12.5" font-weight="700" fill="#0D1B2A" font-family="ui-monospace, monospace">$583–$891</text>
+      </g>
+      <!-- M2 EV/EBITDA: 803.05 (411.6) to 1146.84 (595.0), mid 974.94 (503.3) -->
+      <g class="bar-group"><title>M2 EV/EBITDA Normalizado Vía ii: $803.05 - $1,146.84 (Centro $974.94)</title>
+        <text x="160" y="188" text-anchor="end" font-size="13.5" font-weight="700" fill="#0D1B2A">M2 · EV/EBITDA Norm.</text>
+        <rect x="411.6" y="171" width="183.4" height="24" fill="#8A9DB5"/>
+        <circle cx="503.3" cy="183" r="4.5" fill="#FFFFFF" stroke="#0F294A" stroke-width="2"/>
+        <text x="602" y="188" font-size="12.5" font-weight="700" fill="#0D1B2A" font-family="ui-monospace, monospace">$803–$1,147</text>
+      </g>
+
+      <!-- Vertical line: Ceiling Price $564.67 -> x = 170 + (564.67-350)*0.5333 = 284.5 -->
+      <line x1="284.5" y1="24" x2="284.5" y2="225" stroke="#0B5334" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="278" y="20" text-anchor="end" font-size="12.5" font-weight="700" fill="#0B5334">Techo $564.67</text>
+
+      <!-- Vertical line: Current Price $806.37 -> x = 170 + (806.37-350)*0.5333 = 413.4 -->
+      <line x1="413.4" y1="24" x2="413.4" y2="225" stroke="#8C1A1A" stroke-width="2.2"/>
+      <text x="419" y="20" text-anchor="start" font-size="12.5" font-weight="700" fill="#8C1A1A">Cierre $806.37</text>
+    </svg>
+    <figcaption>Cálculo propio [CÁLCULO] en USD por acción básica (1,135M, Vía a) sobre insumos de [E1][E9][E10][E11][E15][E18][E36].</figcaption>
+  </figure>
+
+  <h3>Escenarios Bear / Base / Bull (WACC 16.00%, g = 3.0%, sin probabilidades inventadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Escenario</th><th>Supuestos clave (FY27E–FY31E)</th><th class="num">Valor justo / acc.</th><th class="num">vs. $806.37</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Bear</strong></td><td><span class="tag">[ESTIMACIÓN]</span> Digestión dura FY28–FY29 ($165B ingresos mínimos, margen EBIT cae a 22% y normaliza en 32%; CapEx $25B–$40B).</td><td class="num">$398.18</td><td class="num">-50.6%</td></tr>
+        <tr><td><strong>Base</strong></td><td><span class="tag">[ESTIMACIÓN]</span> Pico FY27–FY28 ($277.6B–$295B), digestión FY29 ($225B, EBIT 40%) y ciclo medio FY31 ($265B, EBIT 45%).</td><td class="num">$658.26</td><td class="num">-18.4%</td></tr>
+        <tr><td><strong>Bull</strong></td><td><span class="tag">[ESTIMACIÓN]</span> Oligopolio HBM sostenido sin caída fuerte ($290B–$340B ingresos, margen EBIT normalizado en 55%; CapEx $40B–$50B).</td><td class="num">$896.17</td><td class="num">+11.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section id="fase-5">
+  <h2>Fase 5 — Riesgos y alertas contables (modo escéptico)</h2>
+  <h3>Riesgos estructurales, regulatorios/geopolíticos e internos</h3>
+  <ul>
+    <li><strong>Riesgo estructural — Techo cíclico y nueva oferta 2027–2028:</strong> <span class="tag">[HIPÓTESIS]</span> El margen bruto de 86.7% y EBIT de 82.9% están en niveles sin precedentes en la historia de la memoria; el consenso puede extrapolar la escasez de 2026 olvidando que SK hynix M15X (fin 2026), Yongin (2027), Micron ID1 (med. 2027) y el avance de Samsung en HBM4 (ya 35% de cuota) ampliarán la oferta <span class="ev">[E1][E22]</span>. <em>Dato confirmatorio:</em> caída del margen bruto bajo 80% o contracción de ASP en DRAM/NAND en dos trimestres consecutivos.</li>
+    <li><strong>Riesgo regulatorio/geopolítico — Exportaciones a China/HK y litigios antimonopolio/patentes:</strong> <span class="tag">[HECHO]</span> China continental y Hong Kong representaron 11.0% de los ingresos de FY26 ($14.63B), Taiwán concentra manufactura crítica y 12.7% de ventas, y Micron enfrenta demandas colectivas antimonopolio de DRAM en California (moción de desestimación denegada el 14 nov 2026) y Hawái, además de múltiples juicios de patentes con YMTC (incluyendo orden de seguridad en Múnich el 12 nov 2026) <span class="ev">[E1][E3]</span>. <em>Dato confirmatorio:</em> restricciones adicionales de licencias de exportación o fallo condenatorio/acuerdo material en DRAM antitrust.</li>
+    <li><strong>Riesgo interno — Depósitos de clientes y escalada de CapEx:</strong> <span class="tag">[HECHO]</span> El CapEx bruto TTM subió a $38,533M ($13,210M solo en Q1 FY27, anualizado &gt;$52B) y la empresa anunció una planta de empaquetado avanzado de $25B en Marcy, NY en dic 2026, mientras $26.69B del flujo operativo acumulado proviene de depósitos de clientes reembolsables entre 2028 y 2033 <span class="ev">[E1]</span>. El consenso puede confundir depósitos anticipados con flujo operativo recurrente. <em>Dato confirmatorio:</em> desaceleración de nuevos depósitos combinada con CapEx anual &gt;$50B.</li>
+  </ul>
+
+  <h3>Evaluación de banderas rojas (sin bandera confirmada de severidad alta)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Bandera roja auditada</th><th>Clasificación</th><th>Evidencia verificada</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Compresión de margen</td><td><span class="sema sema-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> Margen bruto GAAP pasó de 56.0% a 86.7% en 4T; estabilizado en ~87% en guía Q2 FY27 <span class="ev">[E1][E2]</span>.</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="sema sema-amber">Indicio</span></td><td><span class="tag">[HECHO]</span> CapEx bruto Q1 FY27 subió a $13.21B (+145% YoY) justo cuando el crecimiento QoQ guiado desacelera de +17.3% a +6.9% <span class="ev">[E1][E2]</span>.</td></tr>
+        <tr><td>Ventas de insiders no programadas (excl. 10b5-1)</td><td><span class="sema sema-amber">No evaluable</span></td><td><span class="tag">[HECHO]</span> Ventas de Mehrotra ($182.3M), Arnzen ($57.3M) y Ray ($15.0M) fueron bajo planes 10b5-1; estatus 10b5-1 de otros ejecutivos (DeBoer, Sadana, Bhatia) <code>[NO DISPONIBLE]</code> sin XML individual; director T. Liu compró $7.82M en ene 2026 <span class="ev">[E5][E31]</span>.</td></tr>
+        <tr><td>Cuentas por cobrar / inventarios sobre ventas</td><td><span class="sema sema-green">Sin evidencia</span></td><td><span class="tag">[CÁLCULO]</span> DSO comercial bajó a 55.8 días (vs. 57.5d Q4 FY26) y DIO bajó a 118.4 días (vs. 141.5d Q4 FY26) <span class="ev">[E1]</span>.</td></tr>
+        <tr><td>Brecha utilidad vs. FCF por SBC</td><td><span class="sema sema-green">Sin evidencia</span></td><td><span class="tag">[CÁLCULO]</span> SBC TTM ($1,504M) representa solo 1.18% de utilidad neta ($126,940M) y 1.58% del FCF ajustado ($94,917M) <span class="ev">[E1][E3]</span>.</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24m</td><td><span class="sema sema-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> Caja neta masiva (+$66.66B estricta) y $0 en bonos senior con vencimiento &lt;24 meses <span class="ev">[E1]</span>.</td></tr>
+        <tr><td>Cambios de auditor / CFO / Restatement / Going concern</td><td><span class="sema sema-green">Sin evidencia</span></td><td><span class="tag">[HECHO]</span> PwC ratificado para FY27; CFO Mark Murphy en funciones desde abr 2022; sin restatement ni going concern <span class="ev">[E3][E8]</span>.</td></tr>
+        <tr><td>Capitalización agresiva / cambio vida útil</td><td><span class="sema sema-amber">No evaluable</span></td><td><span class="tag">[HECHO]</span> Nota 1 completa de vidas útiles de PP&amp;E en 10-K FY26 quedó truncada (<code>[NO DISPONIBLE]</code>); equipos aún no puestos en servicio subieron a $8.38B vs. $6.12B en FY26 <span class="ev">[E1][E3]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q Q1 FY27 y 10-K FY26 (7 rubros)</h3>
+  <ol>
+    <li><strong>(i) Obligaciones de compra incondicionales y CapEx:</strong> <span class="tag">[HECHO]</span> Compromisos de compra de PP&amp;E por ~$5.06B al 3 dic 2026 (casi todo pagadero en &lt;1 año); CapEx neto estimado de ~$24B en 1H FY27 y mayor en 2H FY27; anuncio en dic 2026 de $25B para planta en Marcy, NY; RPO de $172B (~25% en 12m) (10-Q Q1 FY27 MD&amp;A y Nota 13) <span class="ev">[E1]</span>.</li>
+    <li><strong>(ii) Fuera de balance y arrendamientos no iniciados:</strong> <span class="tag">[HECHO]</span> SPEs de arrendamiento no consolidadas (VIEs) con $1.42B de pasivos financieros/activos ROU reconocidos (10-Q Q2 FY26 Nota 3) <span class="ev">[E5]</span>; monto exacto de arrendamientos aún no iniciados: <code>[NO DISPONIBLE]</code> en extractos abiertos de Q1 FY27 y 10-K FY26.</li>
+    <li><strong>(iii) Litigios y contingencias materiales:</strong> <span class="tag">[HECHO]</span> Demandas colectivas antimonopolio DRAM en N.D. Cal. (MTD denegada 14 nov 2026) y Hawái; litigios de patentes YMTC en EE.UU., China, Reino Unido y Alemania (Múnich 12 nov 2026, sin efecto vigente); BeSang resuelto a favor (30 oct 2026); acuerdo de desestimación con Netlist (5 oct 2026); pérdida razonablemente posible no estimable (10-Q Q1 FY27 Nota 9) <span class="ev">[E1][E3]</span>.</li>
+    <li><strong>(iv) Dilución potencial y SBC:</strong> <span class="tag">[HECHO]</span> 3,000M acciones autorizadas, 1,135M básicas al 3 dic 2026 (1,130.7M al 10 dic antes de completar recompra de 25M); 12M acciones dilutivas por RSUs/ESPP en Q1 FY27 (2M antidilutivas); 45M disponibles en pool; cero opciones otorgadas desde 2018; cero bonos convertibles; SBC no reconocida de $3.67B a 1.5 años; autorización de recompra remanente de $52.04B (10-Q Q1 FY27 Notas 10 y 12; DEF 14A) <span class="ev">[E1][E8]</span>.</li>
+    <li><strong>(v) CapEx total, mantenimiento y vida útil de activos:</strong> <span class="tag">[HECHO]</span> CapEx bruto $30,712M (FY26), $13,210M (Q1 FY27), $38,533M (TTM); CapEx neto de incentivos $27,396M (FY26), $11,764M (Q1 FY27), $34,649M (TTM) <span class="ev">[E1][E3]</span>. CapEx de mantenimiento y política/cambios de vida útil de activos clave en FY26/Q1 FY27: <code>[NO DISPONIBLE]</code>.</li>
+    <li><strong>(vi) Deuda por vencimiento &lt;24 meses y covenants:</strong> <span class="tag">[HECHO]</span> $0 en bonos senior venciendo en &lt;24 meses (todos vencen 2032–2051); $356M en arrendamientos financieros corrientes; línea revolvente de $2.00B vencimiento mar 2030 sin usar; covenant de apalancamiento neto ≤ 3.25× (10-Q Q1 FY27 Nota 8) <span class="ev">[E1]</span>.</li>
+    <li><strong>(vii) Concentración de clientes y contratos materiales:</strong> <span class="tag">[HECHO]</span> Sin clientes ≥10% en Q1 FY27 (1 cliente de 17% en Q1 FY26); acuerdos estratégicos multianuales con $26.69B en pasivos contractuales y $6.65B en cartas de crédito de clientes (10-Q Q1 FY27 Notas 13 y 16) <span class="ev">[E1]</span>.</li>
+  </ol>
+
+  <h3>Earnings Quality (breve) y prueba de estrés</h3>
+  <p>
+    <strong>Calidad del beneficio (juicio): Media-Alta.</strong> <span class="tag">[CÁLCULO]</span> Los devengos son conservadores en apariencia (OCF/Utilidad Neta = 1.02× TTM y 1.06× en FY26), el reconocimiento de ingresos es puntual al transferir control y la brecha GAAP vs. Non-GAAP es moderada <span class="ev">[E1][E3][E5]</span>. Sin embargo, dos cautelas impiden clasificarla como Alta: (a) $13,655M del OCF de Q1 FY27 (28.3% del OCF trimestral) provinieron de depósitos anticipados de clientes, no de cobranza ordinaria de ventas <span class="ev">[E1]</span>; y (b) en Q1 FY27 la empresa modificó su política Non-GAAP para excluir ganancias/pérdidas no realizadas en inversiones de capital (excluyendo $1,537M de ganancia en Q1 FY27), lo que reduce la comparabilidad histórica <span class="ev">[E2]</span>. <em>Efecto en A/B:</em> ya descontado en el subcriterio 8 de A (4/5) y en la normalización conservadora de flujos de B.
+  </p>
+  <p>
+    <strong>Prueba de estrés (severidad Alta):</strong> <span class="tag">[HIPÓTESIS]</span> Si el CapEx de hiperescaladores de IA se desacelera en 2027 mientras entran en línea M15X, Yongin e ID1 (variable transmisora: caída de ASP de DRAM/HBM de -30% a -40%), el margen EBIT de Micron puede comprimirse desde 82.9% hacia el rango histórico de recesión (20%–30%) justo cuando compromisos de CapEx (&gt;$35B/año) y reembolsos de depósitos (2028–2033) drenan caja libre, acercando el valor intrínseco al escenario Bear ($398/acción) <span class="ev">[E1][E22]</span>. <strong>Efecto de banderas rojas en dictámenes:</strong> al no existir ninguna bandera roja Confirmada de severidad alta, Dictamen A mantiene su calificación Excelente y la rama de MoS exigido permanece en <strong>15%</strong>.
+  </p>
+</section>
+
+<!-- FASE 6 -->
+<section id="fase-6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p>
+    <span class="tag">[HECHO]</span> Con base en la serie histórica diaria OHLCV fechada al cierre oficial del <strong>18 de diciembre de 2026</strong> <span class="ev">[E9][E10][E13]</span>, Micron cerró en <strong>$806.37</strong> (-6.22% en la sesión post-resultados), con apertura en $797.88, máximo $812.74, mínimo intradía <strong>$764.38</strong> y volumen de <strong>70.19M</strong> acciones (<span class="tag">[CÁLCULO]</span> <strong>1.63×</strong> el promedio de 20 sesiones de 42.97M) <span class="ev">[E9][E10]</span>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Indicador técnico (al 2026-12-18)</th><th class="num">Lectura verificada</th><th>Interpretación operativa</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SMA 50 / SMA 200 (medias móviles simples)</td><td class="num">$791.85 / $802.42</td><td><span class="tag">[HECHO]</span> Precio ($806.37) &gt; SMA 50 (+1.83%) y &gt; SMA 200 (+0.49%), pero <strong>SMA 50 &lt; SMA 200</strong> (cruce bajista activo) <span class="ev">[E10][E13]</span>.</td></tr>
+        <tr><td>RSI (14 sesiones) / MACD (12,26)</td><td class="num">54.70 / +6.85</td><td><span class="tag">[HECHO]</span> Momentum neutral-positivo; línea de señal e histograma MACD <code>[NO DISPONIBLE]</code> <span class="ev">[E10][E13]</span>.</td></tr>
+        <tr><td>Soportes clave (con fecha)</td><td class="num">$802.42 · $791.85 · $764.38 · $653.88 · $548.13</td><td><span class="tag">[HECHO]</span> SMA 200, SMA 50, mínimo intradía 18 dic, mínimo 7 dic y mínimo 25 nov <span class="ev">[E9][E10]</span>. <strong>Sin ruptura al cierre el 18 dic</strong> (recuperó ambas medias).</td></tr>
+        <tr><td>Resistencias clave (con fecha)</td><td class="num">$877.00 · $1,082.28 · $1,255.00</td><td><span class="tag">[HECHO]</span> Máximo intradía 17 dic, cierre semanal 25 sep y máximo 52 semanas (25 jun 2026) <span class="ev">[E9][E37]</span>.</td></tr>
+        <tr><td>Fuerza relativa vs. S&amp;P 500 (^GSPC) y SMH</td><td class="num">1M: +30.0 pp / 3M: -16.1 pp / 6M: -26.2 pp</td><td><span class="tag">[CÁLCULO]</span> Fuerte rebote 1M (+35.6% MU vs +5.7% ^GSPC y +17.6% SMH) y 1A (+203.2%), pero rezago en 3M y 6M tras el pico de jun 2026 <span class="ev">[E9]</span>.</td></tr>
+        <tr><td>Short Interest (liquidación 30 nov 2026)</td><td class="num">24.41M (2.16% float · 0.65 días)</td><td><span class="tag">[HECHO]</span> Interés corto bajo y estable (+2.0% quincenal); sin presión estructural de <em>short squeeze</em> <span class="ev">[E10][E14]</span>.</td></tr>
+        <tr><td>Opciones (skew / gamma / put-call)</td><td class="num">[NO DISPONIBLE]</td><td>Sin fuente fechada verificada; no se estiman flujos de derivados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>Dictamen C: <span class="sema sema-amber">Constructivo sin confirmación</span></strong> (cobertura: <strong>8/9 = 88.9%</strong>; confianza: <strong>Media</strong>). <span class="tag">[HECHO]</span> Cumple literalmente el criterio cerrado de v3.5: el precio ($806.37) cotiza por encima de la SMA 50 ($791.85) y no registró ruptura confirmada de soporte al cierre el 18 de diciembre, pero la SMA 50 ($791.85) permanece por debajo de la SMA 200 ($802.42) y la fuerza relativa de 3M/6M es negativa <span class="ev">[E9][E10]</span>.
+  </p>
+  <p>
+    <strong>Disciplina de ejecución (subordinada al precio techo de $564.67, sin tamaño de posición):</strong> <span class="tag">[HIPÓTESIS]</span> Dado que el soporte técnico inmediato ($764–$802) se ubica muy por encima del precio techo fundamental ($564.67), <strong>manda el techo</strong>. Zona de interés disciplinada: <strong>$520–$564.67</strong> (confluencia del techo fundamental con el mínimo de noviembre de $548.13 <span class="ev">[E9]</span>); condición de activación: estabilización con cierre semanal sobre mínimo decreciente y volumen comprador; invalidación técnica: cierre semanal bajo <strong>$490</strong> (-13.2% desde el techo); objetivo de retorno a 3–5 años hacia el extremo superior normalizado ($800–$890), ofreciendo relación riesgo/beneficio superior a <strong>3:1</strong> (cumple ≥ 2:1).
+  </p>
+</section>
+
+<!-- FASE 7 -->
+<section id="fase-7">
+  <h2>Fase 7 — Bull vs. Bear y autocrítica</h2>
+  <div class="split-2">
+    <div class="col-rule">
+      <h3>3 argumentos Bull (con dato e invalidación)</h3>
+      <ol>
+        <li><strong>Visibilidad contractual inédita:</strong> <span class="tag">[HECHO]</span> HBM vendida al 100% para 2027, $172B en RPO y $26.69B en depósitos de clientes reducen el riesgo de desplome inmediato <span class="ev">[E1][E22]</span>. <em>Invalidación:</em> cancelaciones o diferimientos de RPO &gt;15%.</li>
+        <li><strong>Generación masiva de caja y recompras:</strong> <span class="tag">[HECHO]</span> $94.92B de FCF ajustado TTM, $119.15B de liquidez total y $52.04B disponibles en recompras tras recomprar $19.12B en 7 días de diciembre <span class="ev">[E1][E37]</span>. <em>Invalidación:</em> FCF anual cayendo bajo $40B.</li>
+        <li><strong>Múltiplos forward comprimidos:</strong> <span class="tag">[CÁLCULO]</span> 4.47× P/E FY27E y 5.44× EV/EBITDA TTM ofrecen fuerte asimetría alcista si el ciclo IA extiende márgenes &gt;55% hasta 2029 <span class="ev">[E1][E11]</span>. <em>Invalidación:</em> revisiones a la baja de EPS FY27E &gt;20%.</li>
+      </ol>
+    </div>
+    <div class="col-rule gold">
+      <h3>3 argumentos Bear (con dato e invalidación)</h3>
+      <ol>
+        <li><strong>Trampa de P/E invertido en pico de ciclo:</strong> <span class="tag">[HECHO]</span> Margen bruto estancado en ~87% y crecimiento QoQ guiado desacelerando de +17.3% a +6.9% replican señales clásicas de pico en memoria (como nov 2018 a 2.96× P/E) <span class="ev">[E2][E25]</span>. <em>Invalidación:</em> reaceleración QoQ &gt;15% con margen &gt;87%.</li>
+        <li><strong>Ola de CapEx y nueva capacidad 2027–2028:</strong> <span class="tag">[HECHO]</span> CapEx bruto TTM de $38.53B (anualizado &gt;$52B en Q1 FY27) más rampas de SK hynix (M15X/Yongin) y Samsung HBM4 (35% cuota) amenazan el equilibrio oferta-demanda <span class="ev">[E1][E22]</span>. <em>Invalidación:</em> oferta DRAM industrial &lt;15% anual en 2027–2028.</li>
+        <li><strong>Reverse DCF exigente bajo tasas al 5%:</strong> <span class="tag">[CÁLCULO]</span> A WACC 16.00% (UST 10Y 4.99%, beta 2.46), el precio exige $109.24B/año de FCF perpetuo desde FY29E (+16.9% sobre el pico TTM actual) <span class="ev">[E1][E10][E18]</span>. <em>Invalidación:</em> caída sostenida de UST 10Y bajo 3.75% y compresión de beta &lt;1.5.</li>
+      </ol>
+    </div>
+  </div>
+  <p>
+    <strong>Asimetrías que el mercado puede estar pasando por alto:</strong> <span class="tag">[HIPÓTESIS]</span> (1) Por el lado positivo, los $47.73B ($42.05/acción) en inversiones en títulos de deuda LP y la velocidad de recompra ($19.1B en 7 sesiones) crean un piso patrimonial subestimado en pantallas tradicionales; (2) por el lado negativo, la dependencia de $13.66B trimestrales en depósitos de clientes enmascara la intensidad real del CapEx neto y creará un viento en contra de caja cuando se entreguen esas obleas entre 2028 y 2033 <span class="ev">[E1][E37]</span>.
+  </p>
+  <p>
+    <strong>Los 5 supuestos más frágiles del modelo y su impacto si fallan:</strong> (1) <em>Beta 2.46 / WACC 16.00%</em>: si se usara beta ajustada de Blume (1.98, WACC 13.85%), el DCF base subiría de $658 a ~$760 (aún bajo $806.37); (2) <em>Margen EBIT normalizado (45% en FY31E)</em>: cada -500 pbs recorta ~$65/acción; (3) <em>Intensidad de CapEx normalizado ($30B–$32B/año)</em>: si el CapEx estructural permanece en $45B/año, el valor DCF cae ~18%; (4) <em>Cumplimiento íntegro de $172B de RPO sin renegociación</em> en una recesión IA; y (5) <em>Estabilidad geopolítica en Taiwán y licencias de exportación a China</em> (23.7% combinado de ventas FY26) <span class="ev">[E1][E3][E10][E22]</span>.
+  </p>
+</section>
+
+<!-- FASE 8 -->
+<section id="fase-8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+  <p>
+    <strong>Evaluación secuencial del catálogo único de señales (precedencia estricta):</strong>
+    (1) <strong>BLOQUEO</strong> → No aplica (cierre oficial $806.37 conciliado al 0.00% en 5 fuentes; diferencia de Market Cap en agregadores reconciliada con acciones básicas SEC de 1,135M <span class="ev">[E1][E9][E10]</span>);
+    (2) <strong>DESCARTAR (veto)</strong> → No aplica (Dictamen A = Excelente y Dictamen B = Poco atractiva; ninguno es Débil, Evitar o No evaluable);
+    (3) <strong>SOBRE TECHO</strong> → <strong>SE CUMPLE</strong>: el precio de referencia (<strong>$806.37</strong>) supera al precio techo (<strong>$564.67</strong>) en <strong>+42.80%</strong>. Se detiene la evaluación aquí.
+  </p>
+  <div class="formula">
+    <strong>Cálculo de Precio Techo [CÁLCULO]:</strong> Valor Justo Central ($664.31, método conservador M1 DCF) × (1 − MoS exigido 15%) = <strong>$564.67</strong>.<br>
+    <em>Rama de MoS exigido = 15%</em> porque Dictamen A = Excelente (89/100), cobertura oficial de A = 100% (≥ 80%) y sin bandera roja confirmada de severidad alta.
+  </div>
+
+  <h3>Tabla de cierre ejecutivo</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dimensión</th><th>Resultado verificado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Respuesta a la pregunta central</strong></td><td>No es una oportunidad atractiva hoy a $806.37: pese a su calidad operativa excepcional, el precio ya descuenta que el flujo libre de caja del pico cíclico sea permanente.</td></tr>
+        <tr><td><strong>Dictamen A · Calidad Empresarial</strong></td><td><span class="sema sema-green">Excelente (89/100)</span> · Cobertura oficial: 100% (10/10) · Confianza: Alta</td></tr>
+        <tr><td><strong>Dictamen B · Atractivo de Valoración</strong></td><td><span class="sema sema-amber">Poco atractiva</span> · Cobertura: 100% (3/3 métodos) · Confianza: Media</td></tr>
+        <tr><td><strong>Dictamen C · Momento Técnico</strong></td><td><span class="sema sema-amber">Constructivo sin confirmación</span> · Cobertura: 88.9% (8/9) · Confianza: Media</td></tr>
+        <tr><td><strong>Precio de referencia (cierre oficial)</strong></td><td><strong>$806.37 USD</strong> · NASDAQ · Viernes 2026-12-18 16:00 EST <span class="ev">[E9][E10]</span></td></tr>
+        <tr><td><strong>Rango justo y Valor Justo Central</strong></td><td>Intersección completa vacía (M1 DCF $609.81–$718.82; M2 EV/EBITDA $803.05–$1,146.84; M3 EV/FCF $582.96–$891.33) ⇒ Central (M1 conservador): <strong>$664.31</strong></td></tr>
+        <tr><td><strong>Margen de Seguridad (MoS) / Precio Techo</strong></td><td>MoS: <strong>-21.38%</strong> · MoS exigido: <strong>15%</strong> · Precio Techo: <strong>$564.67</strong></td></tr>
+        <tr><td><strong>Señal operativa (catálogo único)</strong></td><td><span class="sema sema-red">SOBRE TECHO</span> (sin tamaño de posición; horizonte 3–5 años exige paciencia hasta precio ≤ $564.67)</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>Micron vive el mejor ciclo operativo de su historia gracias al oligopolio HBM/DRAM de IA, blindado con $172B en RPO y $66.66B en caja neta estricta. Sin embargo, el margen bruto ya muestra signos de meseta en 87% mientras el CapEx anual escala sobre $40B–$50B y la oferta competitiva crece hacia 2027–2028. A $806.37 (+42.8% sobre el techo de $564.67), la disciplina exige no perseguir el pico y esperar una corrección o una caída estructural del costo de capital.</td></tr>
+        <tr><td><strong>Línea de ruptura de la tesis</strong></td><td>La tesis bajista de valoración se rompería al alza si Micron mantiene márgenes operativos &gt;60% y FCF post-SBC &gt;$110B/año más allá de FY28E con UST 10Y &lt;4.0%; la tesis de calidad se rompería a la baja si el margen bruto cae bajo 55%, se renegocian contratos RPO &gt;15% o surgen sanciones que bloqueen manufactura en Taiwán.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Panel de monitoreo (10 indicadores adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Indicador adelantado</th><th class="num">Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación operativa</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Margen bruto GAAP trimestral</td><td class="num">86.7% (Q1 FY27)</td><td>Trimestral / SEC 10-Q <span class="ev">[E1]</span></td><td>&lt; 82.0% en Q2–Q3 FY27</td><td>Confirma inicio de compresión cíclica de precios.</td></tr>
+        <tr><td>Crecimiento de ingresos QoQ</td><td class="num">+17.3% (guía +6.9%)</td><td>Trimestral / SEC EX-99.1 <span class="ev">[E2]</span></td><td>&lt; 0% (contracción QoQ)</td><td>Activa escenario de digestión FY29 antes de lo previsto.</td></tr>
+        <tr><td>RPO (contratos <em>take-or-pay</em>)</td><td class="num">$172B (Q1 FY27)</td><td>Trimestral / SEC 10-Q <span class="ev">[E1]</span></td><td>Caída &gt; 15% sin entregas equiv.</td><td>Señal de cancelación o renegociación de hiperescaladores.</td></tr>
+        <tr><td>Depósitos de clientes (pasivo LP)</td><td class="num">$26.55B (+$13.66B Q1)</td><td>Trimestral / SEC 10-Q <span class="ev">[E1]</span></td><td>Flujo trimestral &lt; $2B</td><td>Menor financiamiento gratuito del CapEx de <em>fabs</em>.</td></tr>
+        <tr><td>CapEx bruto trimestral</td><td class="num">$13.21B (Q1 FY27)</td><td>Trimestral / SEC 10-Q <span class="ev">[E1]</span></td><td>&gt; $15B/trim con ventas planas</td><td>Confirma bandera roja de sobreinversión en pico.</td></tr>
+        <tr><td>Días de inventario (DIO)</td><td class="num">118.4 días (Q1 FY27)</td><td>Trimestral / SEC 10-Q <span class="ev">[E1]</span></td><td>&gt; 145 días por 2 trimestres</td><td>Acumulación de oferta no absorbida por la demanda.</td></tr>
+        <tr><td>Cuota de ingresos HBM global</td><td class="num">21% (Q3 CY26)</td><td>Trimestral / Counterpoint <span class="ev">[E22]</span></td><td>&lt; 18% por avance Samsung</td><td>Erosión del poder de precios en HBM4.</td></tr>
+        <tr><td>Rendimiento UST 10Y (<code>DGS10</code>)</td><td class="num">4.99% (17 dic 2026)</td><td>Diaria / FRED <span class="ev">[E18]</span></td><td>&gt; 5.50% o &lt; 4.00%</td><td>Desplaza WACC y valor justo DCF ±$75–$100/acción.</td></tr>
+        <tr><td>Cruce SMA 50 vs. SMA 200</td><td class="num">$791.85 vs $802.42</td><td>Diaria / Investing.com <span class="ev">[E9][E10]</span></td><td>Cierre &lt; $764.38 con vol &gt; 60M</td><td>Degrada Dictamen C a Deteriorado.</td></tr>
+        <tr><td>Litigio DRAM Antitrust (N.D. Cal.)</td><td class="num">MTD denegada nov 26</td><td>Eventual / SEC 10-Q Nota 9 <span class="ev">[E1]</span></td><td>Certificación de clase / provisión</td><td>Riesgo de pasivo contingente multimillonario.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dato [NO DISPONIBLE]</th><th>Por qué falta</th><th>Impacto en cobertura / confianza</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pasivo operativo ASC 842 y costo anual de arrendamiento operativo Q1 FY27/FY26</td><td>No desglosado en extractos Q1 FY27; texto de notas del 10-K FY26 truncado en descarga.</td><td>Mitigado al 100% eligiendo Vía (ii) consistente en el puente EV; sin pérdida de cobertura en B.</td></tr>
+        <tr><td>CapEx de mantenimiento y política/cambios de vida útil de activos (Nota 1)</td><td>Micron no desglosa CapEx de mantenimiento; Nota 1 del 10-K truncada.</td><td>Estimado explícitamente como D&amp;A en M3; bandera de capitalización agresiva marcada No evaluable.</td></tr>
+        <tr><td>Estatus 10b5-1 individual de ventas de ejecutivos secundarios (Form 4 XML)</td><td>Resumen SECForm4 no muestra casilla 10b5-1 por transacción individual.</td><td>Bandera de ventas de insiders marcada No evaluable; -1 pt en Gobierno Corporativo (A).</td></tr>
+        <tr><td>Market Cap, FCF TTM, EV/EBITDA y crecimiento EPS consenso de SK hynix</td><td><code>stockanalysis.com</code> y <code>valueinvesting.io</code> bloqueados por política de navegación.</td><td>Celdas declaradas <code>[NO DISPONIBLE]</code> sin forzar ranking; baja confianza de B a Media.</td></tr>
+        <tr><td>Línea de señal MACD, volumen promedio 50d y flujos de opciones (skew/gamma)</td><td>No disponibles en fuentes abiertas fechadas al 18 dic 2026.</td><td>Cobertura de C = 8/9 (88.9%); confianza de C = Media.</td></tr>
+        <tr><td>Utilización % de <em>fabs</em> de industria y guía gerencial Q2 FY26</td><td>Reportes TrendForce detrás de muro de pago; guía Q2 FY26 ausente en tabla MarketBeat.</td><td>Sin impacto en dictámenes; cobertura de A permanece en 100% (3/3 guías verificadas).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (solo URLs abiertas en esta sesión)</h2>
+  <p>
+    <em>Límite declarado de corte temporal:</em> La búsqueda web no garantiza filtrado perfecto por fecha; cada URL listada fue abierta en esta sesión, verificando fecha de publicación y periodo de reporte en o antes del corte <code>2026-12-20 09:28 America/Mexico_City</code>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="num">ID</th><th>Fuente</th><th class="num">Publicación</th><th>Periodo</th><th>URL abierta</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num"><strong>[E1]</strong></td><td>SEC EDGAR — Micron Technology Form 10-Q (Q1 FY2027, terminado 3 dic 2026)</td><td class="num">2026-12-17</td><td>Q1 FY2027 (13 sem.)</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm</a></td></tr>
+<tr><td class="num"><strong>[E2]</strong></td><td>SEC EDGAR — Micron Technology EX-99.1 Comunicado de Resultados Q1 FY2027 y Guía Q2 FY2027</td><td class="num">2026-12-17</td><td>Q1 FY2027 / Guía Q2 FY2027</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm</a></td></tr>
+<tr><td class="num"><strong>[E3]</strong></td><td>SEC EDGAR — Micron Technology Form 10-K (FY2026, terminado 3 sep 2026)</td><td class="num">2026-10-09</td><td>FY2026 (53 sem.) / FY24-FY25</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm</a></td></tr>
+<tr><td class="num"><strong>[E4]</strong></td><td>SEC EDGAR — Micron Technology FY2026 10-K XBRL R69 (Desglose Tecnología DRAM/NAND)</td><td class="num">2026-10-09</td><td>FY2024–FY2026</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/R69.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/R69.htm</a></td></tr>
+<tr><td class="num"><strong>[E5]</strong></td><td>SEC EDGAR — Micron Technology Form 10-Q (Q2 FY2026) y EX-99.1 (Q2 FY2026)</td><td class="num">2026-03-18</td><td>Q2 FY2026 (ter. 26 feb 2026)</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000006/mu-20260226.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000006/mu-20260226.htm</a></td></tr>
+<tr><td class="num"><strong>[E6]</strong></td><td>SEC EDGAR — Micron Technology Form 10-Q (Q3 FY2026) y EX-99.1 (Q3 FY2026)</td><td class="num">2026-06-24</td><td>Q3 FY2026 (ter. 28 may 2026)</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000015/mu-20260528.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000015/mu-20260528.htm</a></td></tr>
+<tr><td class="num"><strong>[E7]</strong></td><td>SEC EDGAR — Micron Technology EX-99.1 Resultados Q4 y FY2023 (Base CAGR 3A)</td><td class="num">2023-09-27</td><td>FY2023 (ter. 31 ago 2023)</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm</a></td></tr>
+<tr><td class="num"><strong>[E8]</strong></td><td>SEC EDGAR — Micron Technology Proxy Statement DEF 14A (Gobierno Corporativo y PwC)</td><td class="num">2026-11-24</td><td>FY2026 / Asamblea ene 2027</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000034/mu-20261124.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/723125/000072312526000034/mu-20261124.htm</a></td></tr>
+<tr><td class="num"><strong>[E9]</strong></td><td>Investing.com — Serie Histórica OHLCV Diaria de Micron (MU) al cierre 18 dic 2026</td><td class="num">2026-12-18</td><td>19 nov – 18 dic 2026 (21 sesiones)</td><td class="url-cell"><a href="https://www.investing.com/equities/micron-tech-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/micron-tech-historical-data</a></td></tr>
+<tr><td class="num"><strong>[E10]</strong></td><td>StockAnalysis — Estadísticas, Beta (2.46), SMA 50/200, RSI y Short Interest de MU</td><td class="num">2026-12-20</td><td>Cierre 2026-12-18 / SI 2026-11-30</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/mu/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/mu/statistics/</a></td></tr>
+<tr><td class="num"><strong>[E11]</strong></td><td>StockAnalysis — Consenso de Analistas, Ingresos/EPS FY27E-FY28E y Precios Objetivo MU</td><td class="num">2026-12-18</td><td>FY2026–FY2028E (48 analistas)</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/mu/forecast/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/mu/forecast/</a></td></tr>
+<tr><td class="num"><strong>[E12]</strong></td><td>MarketBeat — Historial de Sorpresas EPS/Ingresos (4T) y Guía de MU</td><td class="num">2026-12-18</td><td>Q2 FY26 – Q1 FY27</td><td class="url-cell"><a href="https://www.marketbeat.com/stocks/NASDAQ/MU/earnings/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NASDAQ/MU/earnings/</a></td></tr>
+<tr><td class="num"><strong>[E13]</strong></td><td>Financhill — Indicadores Técnicos MU (EMA 50/200, MACD +6.85, Bandas Bollinger)</td><td class="num">2026-12-18</td><td>Al cierre 2026-12-18</td><td class="url-cell"><a href="https://financhill.com/stock-price-chart/mu-technical-analysis" target="_blank" rel="noopener noreferrer">https://financhill.com/stock-price-chart/mu-technical-analysis</a></td></tr>
+<tr><td class="num"><strong>[E14]</strong></td><td>Stocknear — Short Interest Detallado de MU (24.4M acciones, 2.16% float)</td><td class="num">2026-12-09</td><td>Liquidación 2026-11-30</td><td class="url-cell"><a href="https://stocknear.com/stocks/MU/statistics/short-interest" target="_blank" rel="noopener noreferrer">https://stocknear.com/stocks/MU/statistics/short-interest</a></td></tr>
+<tr><td class="num"><strong>[E15]</strong></td><td>TradingView Bonds — Micron 5.800% Senior Notes 2035 (YTM 5.87%) y 5.875% 2033 (YTM 5.89%)</td><td class="num">2026-12-18</td><td>Cotización vigente dic 2026</td><td class="url-cell"><a href="https://www.tradingview.com/symbols/BONDSCOM-US595112CE14/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/symbols/BONDSCOM-US595112CE14/</a></td></tr>
+<tr><td class="num"><strong>[E16]</strong></td><td>Fitch Ratings — Calificación Micron BBB+ (Estable) y Estado de Bonos Repagados</td><td class="num">2026-05-05</td><td>Revisión may 2026 / Bonos jul 2026</td><td class="url-cell"><a href="https://www.fitchratings.com/entity/micron-technology-inc-96150940" target="_blank" rel="noopener noreferrer">https://www.fitchratings.com/entity/micron-technology-inc-96150940</a></td></tr>
+<tr><td class="num"><strong>[E17]</strong></td><td>Investing.com / Reuters — Moody's mejora calificación de Micron a Baa2 (Estable)</td><td class="num">2026-01-08</td><td>Enero 2026</td><td class="url-cell"><a href="https://www.investing.com/news/stock-market-news/moodys-upgrades-microns-senior-unsecured-ratings-to-baa2-93CH-4438229" target="_blank" rel="noopener noreferrer">https://www.investing.com/news/stock-market-news/moodys-upgrades-microns-senior-unsecured-ratings-to-baa2-93CH-4438229</a></td></tr>
+<tr><td class="num"><strong>[E18]</strong></td><td>FRED (St. Louis Fed) — Rendimiento Tesoro EE.UU. 10A (DGS10: 4.99%) y 2A (DGS2: 4.81%)</td><td class="num">2026-12-18</td><td>Observación 2026-12-17</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/dgs10</a></td></tr>
+<tr><td class="num"><strong>[E19]</strong></td><td>Federal Reserve FOMC — Comunicado de Política Monetaria (Tasa 4.00%–4.25%, +25 pbs)</td><td class="num">2026-12-09</td><td>Decisión dic 2026</td><td class="url-cell"><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</a></td></tr>
+<tr><td class="num"><strong>[E20]</strong></td><td>BLS / BEA — Inflación CPI-U nov 2026 (+3.7% YoY, Core +2.9%) y Core PCE oct 2026 (+3.3%)</td><td class="num">2026-12-10</td><td>Nov 2026 (CPI) / Oct 2026 (PCE)</td><td class="url-cell"><a href="https://www.bls.gov/news.release/cpi.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/news.release/cpi.htm</a></td></tr>
+<tr><td class="num"><strong>[E21]</strong></td><td>FRED — Spreads Corporativos US IG OAS (1.01%) y HY OAS (3.71%); Investing.com DXY (106.29)</td><td class="num">2026-12-18</td><td>14–18 dic 2026</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/bamlh0a0hym2</a></td></tr>
+<tr><td class="num"><strong>[E22]</strong></td><td>American Compute / Business Model Analyst — Ciclo HBM3E/HBM4, Cuotas Q3 26, Depósitos y Recompra $19.1B</td><td class="num">2026-12-19</td><td>Q3 CY2026 / Q1 FY2027</td><td class="url-cell"><a href="https://www.amcompute.com/blog/hbm-shortage-2026" target="_blank" rel="noopener noreferrer">https://www.amcompute.com/blog/hbm-shortage-2026</a></td></tr>
+<tr><td class="num"><strong>[E23]</strong></td><td>SK hynix IR y Comunicados 3Q26 / FY25 / FY22 + GuruFocus (Forward P/E 2.35x, ROIC 90.42%) + TradersUnion</td><td class="num">2026-12-18</td><td>3Q26 / FY22-FY25 / Cierre 18 dic 2026</td><td class="url-cell"><a href="https://news.skhynix.com/en/q3-2026-business-results/" target="_blank" rel="noopener noreferrer">https://news.skhynix.com/en/q3-2026-business-results/</a></td></tr>
+<tr><td class="num"><strong>[E24]</strong></td><td>SEC EDGAR — SanDisk Corp. (SNDK) EX-99.1 Q1 FY27 + ROIC.ai + GNG Research + TheFinancial.ai</td><td class="num">2026-12-18</td><td>Q1 FY27 / TTM sep 2026 / Consenso 18 dic 2026</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm</a></td></tr>
+<tr><td class="num"><strong>[E25]</strong></td><td>FullRatio / Macrotrends / Investing.com NG — Múltiplos Históricos 5–10A de MU (P/E, EV/EBITDA, P/B) y SECForm4</td><td class="num">2026-12-19</td><td>2016–2026 (10A) / Form 4 2026</td><td class="url-cell"><a href="https://fullratio.com/stocks/nasdaq-mu/pe-ratio" target="_blank" rel="noopener noreferrer">https://fullratio.com/stocks/nasdaq-mu/pe-ratio</a></td></tr>
+<tr><td class="num"><strong>[E26]</strong></td><td>FRED — Rendimiento Tesoro EE.UU. 2A (DGS2: 4.81%)</td><td class="num">2026-12-18</td><td>Observación 2026-12-17</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/dgs2" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/dgs2</a></td></tr>
+<tr><td class="num"><strong>[E27]</strong></td><td>BEA — Índice Core PCE (+3.3% YoY oct 2026)</td><td class="num">2026-11-25</td><td>Octubre 2026</td><td class="url-cell"><a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy" target="_blank" rel="noopener noreferrer">https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy</a></td></tr>
+<tr><td class="num"><strong>[E28]</strong></td><td>FRED — US Corporate IG OAS (BAMLC0A0CM: 1.01%)</td><td class="num">2026-12-15</td><td>Observación 2026-12-14</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A0CM</a></td></tr>
+<tr><td class="num"><strong>[E29]</strong></td><td>Investing.com — Índice Dólar DXY (106.29 al 18 dic 2026)</td><td class="num">2026-12-18</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/indices/usdollar-historical-data</a></td></tr>
+<tr><td class="num"><strong>[E30]</strong></td><td>TradingView Bonds — Micron 5.875% Senior Notes 2033 (YTM 5.89%)</td><td class="num">2026-12-18</td><td>Cotización vigente dic 2026</td><td class="url-cell"><a href="https://www.tradingview.com/symbols/BONDSCOM-US595112CB74/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/symbols/BONDSCOM-US595112CB74/</a></td></tr>
+<tr><td class="num"><strong>[E31]</strong></td><td>SECForm4 — Transacciones de Insiders de Micron Technology (CIK 723125) en 2026</td><td class="num">2026-12-18</td><td>Ene–Oct 2026</td><td class="url-cell"><a href="https://www.secform4.com/insider-trading/723125.htm" target="_blank" rel="noopener noreferrer">https://www.secform4.com/insider-trading/723125.htm</a></td></tr>
+<tr><td class="num"><strong>[E32]</strong></td><td>SK hynix IR — Cotización Oficial KRX 000660 (KRW 1,225,000 al 18 dic 2026)</td><td class="num">2026-12-18</td><td>Cierre 2026-12-18 15:30 KST</td><td class="url-cell"><a href="https://www.skhynix.com/ir/UI-FR-IR02/" target="_blank" rel="noopener noreferrer">https://www.skhynix.com/ir/UI-FR-IR02/</a></td></tr>
+<tr><td class="num"><strong>[E33]</strong></td><td>ROIC.ai — Estadísticas Financieras SanDisk (SNDK) TTM al 30 sep 2026</td><td class="num">2026-12-18</td><td>TTM sep 2026</td><td class="url-cell"><a href="https://www.roic.ai/quote/SNDK/statistics" target="_blank" rel="noopener noreferrer">https://www.roic.ai/quote/SNDK/statistics</a></td></tr>
+<tr><td class="num"><strong>[E34]</strong></td><td>GNG Research — Consenso de Analistas SanDisk (SNDK) FY27E–FY28E</td><td class="num">2026-12-18</td><td>Actualizado 2026-12-18 16:44 ET</td><td class="url-cell"><a href="https://www.gngresearch.com/stock/SNDK/forecast/" target="_blank" rel="noopener noreferrer">https://www.gngresearch.com/stock/SNDK/forecast/</a></td></tr>
+<tr><td class="num"><strong>[E35]</strong></td><td>Macrotrends — Historial P/B 10A de Micron Technology (MU)</td><td class="num">2026-12-19</td><td>2016–2026</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/MU/micron-technology/price-book" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/MU/micron-technology/price-book</a></td></tr>
+<tr><td class="num"><strong>[E36]</strong></td><td>Investing.com NG — Historial EV/EBITDA LTM 5A de Micron Technology (FY21–FY25)</td><td class="num">2026-08-16</td><td>FY2021–FY2025</td><td class="url-cell"><a href="https://ng.investing.com/pro/BMV:MU*/explorer/ev_to_ebitda_ltm" target="_blank" rel="noopener noreferrer">https://ng.investing.com/pro/BMV:MU*/explorer/ev_to_ebitda_ltm</a></td></tr>
+<tr><td class="num"><strong>[E37]</strong></td><td>Business Model Analyst — Análisis Q1 FY27 Micron, Recompra $19.1B y Depósitos de Clientes</td><td class="num">2026-12-18</td><td>Q1 FY2027</td><td class="url-cell"><a href="https://businessmodelanalyst.com/micron-19-billion-buyback-customers-fund-fabs/" target="_blank" rel="noopener noreferrer">https://businessmodelanalyst.com/micron-19-billion-buyback-customers-fund-fabs/</a></td></tr>
+<tr><td class="num"><strong>[E38]</strong></td><td>GuruFocus — SK hynix Forward P/E (2.35x) y ROIC (90.42%)</td><td class="num">2026-12-20</td><td>Dic 2026 / 3Q26</td><td class="url-cell"><a href="https://www.gurufocus.com/term/forward-pe-ratio/XKRX:000660" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/forward-pe-ratio/XKRX:000660</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+<section id="auditoria">
+  <h2>Bloque de Auditoría final (Markdown plano listo para Sesión B — Red Team)</h2>
+  <pre class="audit-block">```markdown
+# BLOQUE DE AUDITORÍA — SESIÓN A (MICRON TECHNOLOGY, NASDAQ: MU)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: Micron Technology, Inc. (MU / NASDAQ Global Select Market)
+- Pares directos: SK hynix Inc. (KRX: 000660, K-IFRS/KRW, FX 2026-12-18: 1 KRW = 0.0007432 USD) y SanDisk Corp. (NASDAQ: SNDK, US GAAP/USD, post-split 8:1 nov 2026)
+- Fecha y hora de corte: 2026-12-20 09:28 America/Mexico_City (domingo)
+- Horizonte: 3-5 AÑOS | Moneda: USD | Perfil de riesgo: NO PROPORCIONADO (sin datos personales)
+- Pregunta central: ¿Es Micron Technology (MU) una oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?
+- Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia (cierre oficial)
+- Precio: $806.37 USD (-$53.44 / -6.22% vs. $859.81)
+- Bolsa y hora: NASDAQ, viernes 2026-12-18 16:00 EST (último cierre oficial previo al corte dominical)
+- Fuentes conciliadas (0.00% divergencia): Investing.com [E9], StockAnalysis [E10], MarketBeat [E12], Google Finance API.
+- Base accionaria y SBC: Vía (a) — FCF ajustado restando SBC ($93,413M TTM = $94,917M - $1,504M) con 1,135M acciones básicas al 3 dic 2026 [E1]. Market Cap = $915,230M; EV (ASC 842 Vía ii, excl. arr. operativos, incl. arr. financieros $1,952M + bonos $2,792M - caja $62,493M - inv. CP $8,911M) = $848,570M. (Memo: $47,729M en inv. deuda LP no restadas del EV; recompra post-cierre 9-17 dic de 25M acciones por $19.12B declarada aparte para consistencia de balance.)
+
+## 3. Registro de Evidencia [E#] (URLs abiertas en esta sesión)
+- [E1] SEC EDGAR — Micron Technology Form 10-Q (Q1 FY2027, terminado 3 dic 2026) | Pub: 2026-12-17 | Periodo: Q1 FY2027 (13 sem.) | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm
+- [E2] SEC EDGAR — Micron Technology EX-99.1 Comunicado de Resultados Q1 FY2027 y Guía Q2 FY2027 | Pub: 2026-12-17 | Periodo: Q1 FY2027 / Guía Q2 FY2027 | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm
+- [E3] SEC EDGAR — Micron Technology Form 10-K (FY2026, terminado 3 sep 2026) | Pub: 2026-10-09 | Periodo: FY2026 (53 sem.) / FY24-FY25 | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm
+- [E4] SEC EDGAR — Micron Technology FY2026 10-K XBRL R69 (Desglose Tecnología DRAM/NAND) | Pub: 2026-10-09 | Periodo: FY2024–FY2026 | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/R69.htm
+- [E5] SEC EDGAR — Micron Technology Form 10-Q (Q2 FY2026) y EX-99.1 (Q2 FY2026) | Pub: 2026-03-18 | Periodo: Q2 FY2026 (ter. 26 feb 2026) | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000006/mu-20260226.htm
+- [E6] SEC EDGAR — Micron Technology Form 10-Q (Q3 FY2026) y EX-99.1 (Q3 FY2026) | Pub: 2026-06-24 | Periodo: Q3 FY2026 (ter. 28 may 2026) | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000015/mu-20260528.htm
+- [E7] SEC EDGAR — Micron Technology EX-99.1 Resultados Q4 y FY2023 (Base CAGR 3A) | Pub: 2023-09-27 | Periodo: FY2023 (ter. 31 ago 2023) | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm
+- [E8] SEC EDGAR — Micron Technology Proxy Statement DEF 14A (Gobierno Corporativo y PwC) | Pub: 2026-11-24 | Periodo: FY2026 / Asamblea ene 2027 | URL: https://www.sec.gov/Archives/edgar/data/723125/000072312526000034/mu-20261124.htm
+- [E9] Investing.com — Serie Histórica OHLCV Diaria de Micron (MU) al cierre 18 dic 2026 | Pub: 2026-12-18 | Periodo: 19 nov – 18 dic 2026 (21 sesiones) | URL: https://www.investing.com/equities/micron-tech-historical-data
+- [E10] StockAnalysis — Estadísticas, Beta (2.46), SMA 50/200, RSI y Short Interest de MU | Pub: 2026-12-20 | Periodo: Cierre 2026-12-18 / SI 2026-11-30 | URL: https://stockanalysis.com/stocks/mu/statistics/
+- [E11] StockAnalysis — Consenso de Analistas, Ingresos/EPS FY27E-FY28E y Precios Objetivo MU | Pub: 2026-12-18 | Periodo: FY2026–FY2028E (48 analistas) | URL: https://stockanalysis.com/stocks/mu/forecast/
+- [E12] MarketBeat — Historial de Sorpresas EPS/Ingresos (4T) y Guía de MU | Pub: 2026-12-18 | Periodo: Q2 FY26 – Q1 FY27 | URL: https://www.marketbeat.com/stocks/NASDAQ/MU/earnings/
+- [E13] Financhill — Indicadores Técnicos MU (EMA 50/200, MACD +6.85, Bandas Bollinger) | Pub: 2026-12-18 | Periodo: Al cierre 2026-12-18 | URL: https://financhill.com/stock-price-chart/mu-technical-analysis
+- [E14] Stocknear — Short Interest Detallado de MU (24.4M acciones, 2.16% float) | Pub: 2026-12-09 | Periodo: Liquidación 2026-11-30 | URL: https://stocknear.com/stocks/MU/statistics/short-interest
+- [E15] TradingView Bonds — Micron 5.800% Senior Notes 2035 (YTM 5.87%) y 5.875% 2033 (YTM 5.89%) | Pub: 2026-12-18 | Periodo: Cotización vigente dic 2026 | URL: https://www.tradingview.com/symbols/BONDSCOM-US595112CE14/
+- [E16] Fitch Ratings — Calificación Micron BBB+ (Estable) y Estado de Bonos Repagados | Pub: 2026-05-05 | Periodo: Revisión may 2026 / Bonos jul 2026 | URL: https://www.fitchratings.com/entity/micron-technology-inc-96150940
+- [E17] Investing.com / Reuters — Moody's mejora calificación de Micron a Baa2 (Estable) | Pub: 2026-01-08 | Periodo: Enero 2026 | URL: https://www.investing.com/news/stock-market-news/moodys-upgrades-microns-senior-unsecured-ratings-to-baa2-93CH-4438229
+- [E18] FRED (St. Louis Fed) — Rendimiento Tesoro EE.UU. 10A (DGS10: 4.99%) y 2A (DGS2: 4.81%) | Pub: 2026-12-18 | Periodo: Observación 2026-12-17 | URL: https://fred.stlouisfed.org/series/dgs10
+- [E19] Federal Reserve FOMC — Comunicado de Política Monetaria (Tasa 4.00%–4.25%, +25 pbs) | Pub: 2026-12-09 | Periodo: Decisión dic 2026 | URL: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+- [E20] BLS / BEA — Inflación CPI-U nov 2026 (+3.7% YoY, Core +2.9%) y Core PCE oct 2026 (+3.3%) | Pub: 2026-12-10 | Periodo: Nov 2026 (CPI) / Oct 2026 (PCE) | URL: https://www.bls.gov/news.release/cpi.htm
+- [E21] FRED — Spreads Corporativos US IG OAS (1.01%) y HY OAS (3.71%); Investing.com DXY (106.29) | Pub: 2026-12-18 | Periodo: 14–18 dic 2026 | URL: https://fred.stlouisfed.org/series/bamlh0a0hym2
+- [E22] American Compute / Business Model Analyst — Ciclo HBM3E/HBM4, Cuotas Q3 26, Depósitos y Recompra $19.1B | Pub: 2026-12-19 | Periodo: Q3 CY2026 / Q1 FY2027 | URL: https://www.amcompute.com/blog/hbm-shortage-2026
+- [E23] SK hynix IR y Comunicados 3Q26 / FY25 / FY22 + GuruFocus (Forward P/E 2.35x, ROIC 90.42%) + TradersUnion | Pub: 2026-12-18 | Periodo: 3Q26 / FY22-FY25 / Cierre 18 dic 2026 | URL: https://news.skhynix.com/en/q3-2026-business-results/
+- [E24] SEC EDGAR — SanDisk Corp. (SNDK) EX-99.1 Q1 FY27 + ROIC.ai + GNG Research + TheFinancial.ai | Pub: 2026-12-18 | Periodo: Q1 FY27 / TTM sep 2026 / Consenso 18 dic 2026 | URL: https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm
+- [E25] FullRatio / Macrotrends / Investing.com NG — Múltiplos Históricos 5–10A de MU (P/E, EV/EBITDA, P/B) y SECForm4 | Pub: 2026-12-19 | Periodo: 2016–2026 (10A) / Form 4 2026 | URL: https://fullratio.com/stocks/nasdaq-mu/pe-ratio
+- [E26] FRED — Rendimiento Tesoro EE.UU. 2A (DGS2: 4.81%) | Pub: 2026-12-18 | Periodo: Observación 2026-12-17 | URL: https://fred.stlouisfed.org/series/dgs2
+- [E27] BEA — Índice Core PCE (+3.3% YoY oct 2026) | Pub: 2026-11-25 | Periodo: Octubre 2026 | URL: https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy
+- [E28] FRED — US Corporate IG OAS (BAMLC0A0CM: 1.01%) | Pub: 2026-12-15 | Periodo: Observación 2026-12-14 | URL: https://fred.stlouisfed.org/series/BAMLC0A0CM
+- [E29] Investing.com — Índice Dólar DXY (106.29 al 18 dic 2026) | Pub: 2026-12-18 | Periodo: Cierre 2026-12-18 | URL: https://www.investing.com/indices/usdollar-historical-data
+- [E30] TradingView Bonds — Micron 5.875% Senior Notes 2033 (YTM 5.89%) | Pub: 2026-12-18 | Periodo: Cotización vigente dic 2026 | URL: https://www.tradingview.com/symbols/BONDSCOM-US595112CB74/
+- [E31] SECForm4 — Transacciones de Insiders de Micron Technology (CIK 723125) en 2026 | Pub: 2026-12-18 | Periodo: Ene–Oct 2026 | URL: https://www.secform4.com/insider-trading/723125.htm
+- [E32] SK hynix IR — Cotización Oficial KRX 000660 (KRW 1,225,000 al 18 dic 2026) | Pub: 2026-12-18 | Periodo: Cierre 2026-12-18 15:30 KST | URL: https://www.skhynix.com/ir/UI-FR-IR02/
+- [E33] ROIC.ai — Estadísticas Financieras SanDisk (SNDK) TTM al 30 sep 2026 | Pub: 2026-12-18 | Periodo: TTM sep 2026 | URL: https://www.roic.ai/quote/SNDK/statistics
+- [E34] GNG Research — Consenso de Analistas SanDisk (SNDK) FY27E–FY28E | Pub: 2026-12-18 | Periodo: Actualizado 2026-12-18 16:44 ET | URL: https://www.gngresearch.com/stock/SNDK/forecast/
+- [E35] Macrotrends — Historial P/B 10A de Micron Technology (MU) | Pub: 2026-12-19 | Periodo: 2016–2026 | URL: https://www.macrotrends.net/stocks/charts/MU/micron-technology/price-book
+- [E36] Investing.com NG — Historial EV/EBITDA LTM 5A de Micron Technology (FY21–FY25) | Pub: 2026-08-16 | Periodo: FY2021–FY2025 | URL: https://ng.investing.com/pro/BMV:MU*/explorer/ev_to_ebitda_ltm
+- [E37] Business Model Analyst — Análisis Q1 FY27 Micron, Recompra $19.1B y Depósitos de Clientes | Pub: 2026-12-18 | Periodo: Q1 FY2027 | URL: https://businessmodelanalyst.com/micron-19-billion-buyback-customers-fund-fabs/
+- [E38] GuruFocus — SK hynix Forward P/E (2.35x) y ROIC (90.42%) | Pub: 2026-12-20 | Periodo: Dic 2026 / 3Q26 | URL: https://www.gurufocus.com/term/forward-pe-ratio/XKRX:000660
+
+## 4. Valoración multimétodo, valor central, MoS y precio techo
+- WACC: 16.00% [Rf 4.99% FRED DGS10 2026-12-17 [E18] + Beta 2.46 [E10] × ERP 4.50% [ESTIMACIÓN] = Ke 16.06%; Kd 5.88% pre-tax (YTM bonos 2033/2035 [E15][E30]) × (1 - 0.15) = 5.00%; pesos E 99.48% / D 0.52%].
+- M1 DCF (5A normalizado, FCFF post-SBC, WACC 15%-17%, g 2.5%-3.5%): $609.81 - $718.82 (Base $658.26; punto medio $664.31)
+- M2 EV/EBITDA Normalizado (Vía ii, EBITDA $105.6B-$130.0B × 8.0x-9.5x + caja neta $66.66B): $803.05 - $1,146.84 (punto medio $974.94)
+- M3 EV/FCF Normalizado post-SBC (FCF $70B-$90B × 8.5x-10.5x + caja neta $66.66B): $582.96 - $891.33 (punto medio $737.15)
+- Intersección completa de los 3 métodos: VACÍA (M1 máx $718.82 &lt; M2 mín $803.05).
+- Valor Justo Central (punto medio del método más conservador, M1 DCF): $664.31
+- Reverse DCF (expectativas implícitas, WACC 16.00%, g 3.0%): exige $109.24B/año de FCF perpetuo desde FY29E (+16.9% sobre TTM pico actual).
+- Margen de Seguridad (MoS): ($664.31 - $806.37) / $664.31 = -21.38%
+- MoS exigido: 15% (A Excelente, cobertura oficial A = 100% &gt;= 80%, sin bandera roja confirmada de severidad alta)
+- Precio Techo: $664.31 × (1 - 0.15) = $564.67 (+42.80% por debajo del cierre actual)
+
+## 5. Dictámenes A / B / C con cobertura y confianza
+- Dictamen A (Calidad Bull's Eye): Excelente (89/100: Moat 28/35, Crecimiento 38/40, Salud 23/25) | Cobertura oficial: 100% (min 10/10 subcriterios y 100/100 puntos) | Confianza: Alta
+- Dictamen B (Atractivo de Valoración): Poco atractiva (MoS -21.38%) | Cobertura: 100% (3/3 métodos) | Confianza: Media
+- Dictamen C (Momento Técnico): Constructivo sin confirmación (Precio $806.37 &gt; SMA 50 $791.85 y &gt; SMA 200 $802.42, sin ruptura al cierre el 18 dic, pero SMA 50 &lt;= SMA 200 y RS 3M/6M negativa) | Cobertura: 88.9% (8/9; opciones [NO DISPONIBLE]) | Confianza: Media
+
+## 6. Señal operativa (Catálogo único v3.5)
+- Señal: SOBRE TECHO (Precedencia: BLOQUEO No &gt; DESCARTAR No &gt; SOBRE TECHO Sí: $806.37 &gt; $564.67)
+
+## 7. Supuestos más frágiles
+1. Beta histórica 2.46 / WACC 16.00% (Blume 1.98 / WACC 13.85% elevaría DCF base a ~$760, aún bajo $806.37).
+2. Margen EBIT normalizado de ciclo medio en 45% (cada -500 pbs resta ~$65/acción).
+3. CapEx neto normalizado de $30B-$32B/año (si permanece en $45B/año, valor DCF cae ~18%).
+4. Cumplimiento íntegro de $172B de RPO y depósitos de clientes ($26.69B) en una desaceleración de CapEx IA.
+5. Riesgo geopolítico Taiwán/China (23.7% ventas FY26) y litigio antimonopolio DRAM (N.D. Cal.).
+
+## 8. Checklist final obligatorio de Sesión A (conteo verificado por script)
+- Afirmaciones materiales etiquetadas en Fases 1–8: 96/96 (100%): [HECHO]=50, [CÁLCULO]=26, [ESTIMACIÓN]=8, [HIPÓTESIS]=12. Citas trazables [E#] a URLs realmente abiertas (38 fuentes [E1]–[E38]): 228 menciones. Campos [NO DISPONIBLE] declarados explícitamente: 19 (consolidados en tabla única, sin URL ni [E#]).
+- Dictámenes y señal sin contradicción: SÍ (A Excelente / B Poco atractiva / C Constructivo sin confirmación -&gt; SOBRE TECHO).
+- Ningún dato inventado: SÍ (todo faltante declarado [NO DISPONIBLE] en tabla consolidada).
+- Placeholders sustituidos o declarados: SÍ.
+```</pre>
+  <p class="disclaimer">Análisis informativo, no asesoría financiera personalizada.</p>
+</section>
+
+</main>
+</body>
+</html>

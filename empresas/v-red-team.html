@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Team v2.0 — Auditoría Institucional Independiente: Visa Inc. (NYSE: V)</title>
+<style>
+/* Utilitarian · Finance & Equity Audit · Answer-first institutional cover · RT-0 to RT-5 + Superset v1.0 · System editorial serif/sans/mono (100% self-contained, zero CDN) · Light editorial navy/steel/discreet gold · 0px image radius · Emphasis verdict strip · Signature valuation intersection SVG · Horizontal range + Bull's Eye bar charts */
+
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F9;
+  --ink: #0B192C;
+  --ink2: #243447;
+  --mute: #4A5568;
+  --hair: #D5DCE4;
+  --accent: #133B5C;
+  --accent-text: #0F2E4D;
+  --accent-2: #8A6D1C;
+  --accent-2-text: #634D10;
+  --danger: #9B1C1C;
+  --warn: #7C4D00;
+  --ok: #14532D;
+  --pad-x: clamp(24px, 8vw, 96px);
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+main { max-width: 1120px; margin: 0 auto; }
+
+/* Cover & Header */
+.cover {
+  border-top: 4px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 32px;
+}
+
+.meta-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+  margin: 0 0 14px;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+.deck {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 28px;
+}
+
+/* Open Multi-Column Verdict Strip (0 cards) */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+
+.v-item { padding-right: 12px; border-right: 1px solid var(--hair); }
+.v-item:last-child { border-right: none; padding-right: 0; }
+
+.v-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+
+.v-value {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.v-sub {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+
+/* Traffic-light text badges (never color alone) */
+.sig-danger { color: var(--danger); font-weight: 700; }
+.sig-warn { color: var(--warn); font-weight: 700; }
+.sig-ok { color: var(--ok); font-weight: 700; }
+.sig-navy { color: var(--accent-text); font-weight: 700; }
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-bottom: 2px solid currentColor;
+  white-space: nowrap;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Sections */
+.sec {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.6vw, 30px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent-text);
+  margin: 26px 0 10px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink2);
+  max-width: 72ch;
+  margin: 0 0 14px;
+}
+
+ul, ol {
+  max-width: 72ch;
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: var(--ink2);
+}
+
+li { margin-bottom: 8px; font-size: 15.5px; line-height: 1.58; }
+
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--accent-2-text); }
+
+/* Asymmetric Split Layout */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.split-aside {
+  border-top: 2px solid var(--accent-2);
+  padding-top: 12px;
+}
+
+.big-num {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--danger);
+  margin: 4px 0 8px;
+}
+
+/* Full-bleed editorial band (max 1) */
+.band {
+  background: var(--band);
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 36px var(--pad-x);
+  margin-top: 56px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band-inner { max-width: 1120px; margin: 0 auto; }
+
+/* Open Columns */
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.col-rule {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+/* Pull Quote / Callout */
+.callout {
+  border-left: 3px solid var(--accent-2);
+  padding: 4px 0 4px 20px;
+  margin: 22px 0;
+  max-width: 68ch;
+}
+
+.callout p {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.48;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 9px 10px;
+  vertical-align: bottom;
+}
+
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--ink);
+}
+
+th.num { text-align: right; }
+
+tr.total-row td {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Figures & Inline SVG Charts */
+figure {
+  margin: 26px 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg.chart .bar-group { transition: opacity 0.15s ease; }
+svg.chart:hover .bar-group { opacity: 0.55; }
+svg.chart .bar-group:hover { opacity: 1; }
+
+/* Formula display */
+.formula-block {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding: 8px 0 8px 16px;
+  margin: 14px 0 18px;
+  overflow-x: auto;
+}
+
+/* Audit Markdown Block */
+pre.audit-md {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--band);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 20px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sources-list {
+  padding-left: 24px;
+  max-width: 100%;
+}
+
+.sources-list li {
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 7px;
+  color: var(--ink2);
+}
+
+.disclaimer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+@media screen and (max-width: 820px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-item { border-right: none; padding-right: 0; border-bottom: 1px solid var(--hair); padding-bottom: 12px; }
+  .split, .cols-2, .cols-3 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- PORTADA EDITORIAL -->
+<header class="cover">
+  <p class="meta-line">RED TEAM v2.0 (PROMPT MAESTRO v3.5) · VISA INC. (NYSE: V) · CORTE 2026-12-20 AMERICA/MEXICO_CITY · CIERRE OFICIAL NYSE 2026-12-18 16:00 EST · HORIZONTE 3–5 AÑOS · USD</p>
+  <h1>Visa sigue en veto operativo (DESCARTAR): el Red Team recorta su valor justo a $305.33 y degrada su calidad a Buena (79/100)</h1>
+  <p class="deck">Auditoría adversarial independiente contra la Sesión A. Aunque el precio oficial ($428.21) concilia exactamente sin activar BLOQUEO, la tasa del bono estadounidense a 10 años en 4.98%, el estancamiento del flujo libre de caja (+2.2% interanual), las ventas discrecionales de ejecutivos ($60.7M sin plan 10b5-1) y el litigio antimonopolio del DOJ sobre débito amplían la sobrevaloración de −30.84% a −40.25%.</p>
+
+  <div class="verdict-strip">
+    <div class="v-item">
+      <div class="v-label">Señal Operativa v2.0</div>
+      <div class="v-value"><span class="sig-danger">DESCARTAR</span></div>
+      <div class="v-sub">Veto mantenido (B = Evitar). Sin cambio de categoría; brecha ampliada.</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen A (Calidad)</div>
+      <div class="v-value"><span class="sig-warn">Buena (79/100)</span></div>
+      <div class="v-sub">Degradada desde Excelente 86/100. Cob. oficial 100% · Conf. Alta.</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen B (Valoración)</div>
+      <div class="v-value"><span class="sig-danger">Evitar (−40.25%)</span></div>
+      <div class="v-sub">Central $305.33 · Techo $259.53 (MoS 15%). Cob. 100% · Conf. Alta.</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen C (Técnico)</div>
+      <div class="v-value"><span class="sig-ok">Favorable</span></div>
+      <div class="v-sub">Sin cambio. $428.21 &gt; SMA50 &gt; SMA200; RS +15.8 pp. Cob. 88.9%.</div>
+    </div>
+  </div>
+</header>
+
+<!-- RT-0: INTEGRIDAD Y CONCILIACIÓN -->
+<section class="sec" id="rt0">
+  <h2>RT-0: Integridad, conciliación de precio y límite temporal</h2>
+  <div class="split">
+    <div class="split-aside">
+      <div class="v-label">Estado RT-0</div>
+      <div class="v-value"><span class="sig-ok">CONCILIADO (0.00%)</span></div>
+      <p style="font-size:14px; margin-top:8px;">No procede <strong>BLOQUEO</strong>. El cierre oficial coincide exactamente con Sesión A y las diferencias de capitalización obedecen a definición accionaria, no a contradicción de fuente.</p>
+    </div>
+    <div>
+      <p><span class="tag">[HECHO]</span> El corte operativo es domingo <code>2026-12-20 America/Mexico_City</code>; al ser fin de semana, rige el último cierre oficial de la bolsa principal (NYSE): viernes <code>2026-12-18 16:00 EST</code> (15:00 CST) a <strong>$428.21 USD</strong> (apertura $425.48, máximo $431.66, mínimo $424.45, volumen 13,858,770; fuera de horario $429.75) [E2]. La divergencia frente al precio de Sesión A ($428.21) es <strong>0.00%</strong> <span class="tag">[CÁLCULO]</span>, muy por debajo del umbral de 1% que dispara <code>BLOQUEO</code>.</p>
+      <p><span class="tag">[HECHO]</span> Se detectaron tres cifras distintas de capitalización bursátil en plataformas de mercado: $807.09B en StockAnalysis usando 1,880M acciones [E3], $793.42B en Google Finance (cierre 2026-12-18) y $799.47B <span class="tag">[CÁLCULO]</span> al multiplicar $428.21 por las <strong>1,867M acciones convertidas a Clase A</strong> al 30 de septiembre de 2026 reportadas en la Nota 15 del Form 10-K FY2026 [E12]. Conforme al Anexo de Reglas v3.5, estas diferencias responden a la base accionaria (básica convertida vs. diluida trimestral de 1,882M vs. diluida anual de 1,907M [E1]), por lo que se reconcilian metodológicamente sin constituir <code>BLOQUEO</code>.</p>
+      <p><span class="tag">[HECHO]</span> <strong>Límite temporal declarado:</strong> la búsqueda web no garantiza filtrado perfecto por fecha; todas las fuentes citadas <code>[E1]</code>–<code>[E18]</code> exhiben fecha explícita igual o anterior al <code>2026-12-20</code>. Cualquier cifra sin fuente abierta en esta sesión se declara <code>[NO VERIFICABLE]</code> / <code>[NO DISPONIBLE]</code> en la tabla de huecos al cierre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RT-1: TAXONOMÍA EPISTÉMICA Y MATRIZ DE HALLAZGOS -->
+<section class="sec" id="rt1">
+  <h2>RT-1: Taxonomía epistémica y matriz de hallazgos contra Sesión A</h2>
+  <p><span class="tag">[HECHO]</span> El mandato recibido incluye los dictámenes y métricas resumen de Sesión A (A Excelente 86/100; B Evitar; C Favorable; DESCARTAR; precio $428.21; valor $327.29; MoS −30.84%; techo $278.20), pero <strong>no adjunta el cuerpo íntegro, el Bloque de Auditoría ni el Registro de Evidencia [E#] de Sesión A</strong>. Conforme a la regla v3.5 de integridad, la ausencia de URL o desglose de Sesión A se clasifica como <code>[NO VERIFICABLE]</code> (no implica fabricación ni dispara <code>BLOQUEO</code>), obligando a reconstruir el 100% de la evidencia desde fuentes primarias abiertas.</p>
+  <p><span class="tag">[CÁLCULO]</span> La aritmética interna de Sesión A es consistente: <code>(327.29 − 428.21) ÷ 327.29 = −30.835%</code> (−30.84%) y <code>327.29 × (1 − 0.15) = $278.20</code>. Sin embargo, el ataque forense revela 8 debilidades materiales que degradan la calidad empresarial (A) y comprimen el valor justo (B):</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">Afirmación original (Sesión A)</th>
+          <th style="width:36%;">Problema detectado (auditoría independiente)</th>
+          <th style="width:12%;">Severidad</th>
+          <th style="width:32%;">Corrección propuesta (Red Team v2.0)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dictamen A: Excelente (86/100)</strong></td>
+          <td><span class="tag">[HECHO]</span> Subestima cinco fricciones simultáneas: (1) FCF creció solo +2.2% YoY vs +17.2% utilidad GAAP [E1]; (2) ventas discrecionales de insiders sin plan 10b5-1 por $60.7M [E7]; (3) litigio DOJ sobre débito (&gt;$7B ingresos) avanzando tras rechazo de desestimación [E14]; (4) razón circulante en 0.97x tras caer la caja en −$4.9B [E1][E3]; (5) incentivos a clientes acelerando +21% en Q4 FY26 [E1].</td>
+          <td><span class="pill sig-danger">ALTA</span></td>
+          <td>Recalificar Dictamen A a <strong>Buena (79.0/100)</strong> con cobertura oficial 100% (10/10 subcriterios) y confianza Alta.</td>
+        </tr>
+        <tr>
+          <td><strong>Valor justo central: $327.29</strong></td>
+          <td><span class="tag">[CÁLCULO]</span> Excede en +$21.96 (+7.2%) la intersección independiente de 3 métodos bajo tasas de descuento reales vigentes (UST 10Y en 4.98% [E5], WACC 8.52% y FCF ajustado por SBC de $21,129M [E1]). Sugiere uso de WACC rezagado o FCF sin depurar SBC.</td>
+          <td><span class="pill sig-danger">ALTA</span></td>
+          <td>Recalcular intersección de 3 métodos: <strong>$298.33 – $312.33</strong>; nuevo valor central <strong>$305.33</strong> (−6.71% vs Sesión A).</td>
+        </tr>
+        <tr>
+          <td><strong>MoS: −30.84% · Techo: $278.20</strong></td>
+          <td><span class="tag">[CÁLCULO]</span> Al bajar el valor central a $305.33 (manteniendo MoS exigido en 15% por A Buena ≥80% cobertura y sin bandera roja de severidad alta), la sobrevaloración se amplía en −9.41 pp y el techo cae −$18.67.</td>
+          <td><span class="pill sig-warn">MEDIA</span></td>
+          <td>Actualizar MoS a <strong>−40.25%</strong> y precio techo a <strong>$259.53</strong> (<code>$305.33 × 0.85</code>). Dictamen B permanece en <strong>Evitar</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Cobertura y fuentes [E#] de Sesión A</strong></td>
+          <td><span class="tag">[HECHO]</span> Sin Bloque de Auditoría ni URLs abiertas de Sesión A adjuntas, sus insumos base (base SBC, vía ASC 842, Kd, subpuntajes A) resultan <code>[NO VERIFICABLE]</code>.</td>
+          <td><span class="pill sig-warn">MEDIA</span></td>
+          <td>Reconstruir el 100% desde 18 fuentes abiertas <code>[E1]</code>–<code>[E18]</code> con trazabilidad íntegra y declarar huecos aparte.</td>
+        </tr>
+        <tr>
+          <td><strong>Utilidad Non-GAAP ($13.27) vs GAAP ($12.32)</strong></td>
+          <td><span class="tag">[HECHO]</span> La utilidad ajustada excluye $1,724M de provisión por litigios en FY26 ($2,533M en FY25) y $563M de indemnizaciones ($213M en FY25) [E1]. Al repetirse sistemáticamente cada año, tratarlos como «no recurrentes» infla la capacidad de ganancia.</td>
+          <td><span class="pill sig-danger">ALTA</span></td>
+          <td>Anclar valoración en <strong>FCF ajustado por SBC ($21,129M)</strong> y <strong>EBITDA GAAP ($29,513M)</strong>, clasificando <em>Earnings Quality</em> en <strong>Media</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Salidas de caja no reflejadas en deuda neta</strong></td>
+          <td><span class="tag">[HECHO]</span> Visa comprometió <strong>$2.4B en efectivo</strong> para adquirir BioCatch (cierre previsto Q2 FY27) y enfrenta $2,716M de bonos con vencimiento abril–septiembre 2027 [E1][E12], tras devolver 115.9% del FCF en FY26.</td>
+          <td><span class="pill sig-warn">MEDIA</span></td>
+          <td>Documentar compromiso de BioCatch y vencimientos 2027 en el análisis de liquidez y en los 5 supuestos vulnerables.</td>
+        </tr>
+        <tr>
+          <td><strong>Dictamen C: Favorable</strong></td>
+          <td><span class="tag">[HECHO]</span> Cumple estrictamente los criterios cerrados ($428.21 &gt; SMA 50 $417.15 &gt; SMA 200 $359.35 [E3]; RS 1A +15.78 pp vs S&amp;P 500; sin soporte roto con volumen creciente [E2]). Sin embargo, el retroceso desde el máximo de $441.49 (9 dic) y el contango de volatilidad implícita (Jun 2027 en 24.5% vs IV30 20.7% [E8]) sugieren cautela táctica.</td>
+          <td><span class="pill sig-ok">BAJA</span></td>
+          <td>Mantener <strong>Dictamen C = Favorable</strong> (cobertura 88.9%, MACD <code>[NO DISPONIBLE]</code>), recordando que el techo ($259.53) subordina cualquier zona técnica.</td>
+        </tr>
+        <tr>
+          <td><strong>Señal operativa: DESCARTAR</strong></td>
+          <td><span class="tag">[HECHO]</span> La señal es correcta bajo la precedencia del catálogo único (veto por B = Evitar) y el Red Team v2.0 refuerza la convicción del veto sin existir causal de <code>BLOQUEO</code>.</td>
+          <td><span class="pill sig-ok">BAJA</span></td>
+          <td>Confirmar señal final <strong>DESCARTAR</strong> (cumpliendo la regla de jerarquía: nunca mejorar; aquí se ratifica el veto con mayor margen negativo).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- RT-2: AUDITORÍA CONTABLE, PUENTE EV Y EARNINGS QUALITY -->
+<section class="sec" id="rt2">
+  <h2>RT-2: Auditoría contable, puente EV (ASC 842), SBC y calidad del beneficio</h2>
+  <p><span class="tag">[HECHO]</span> El ejercicio fiscal FY2026 de Visa cerró el <code>2026-09-30</code>, por lo que los resultados anuales del Form 8-K (27 oct 2026) [E1] y del Form 10-K (5 nov 2026) [E12] coinciden con el periodo TTM (últimos doce meses) vigente al corte del <code>2026-12-20</code>. No existe desfase TTM vs FY; el próximo reporte (Q1 FY27) está programado para el <code>2027-01-28</code> [E16].</p>
+
+  <h3>Vía SBC declarada (anti doble conteo) y puente de Valor Empresa (EV)</h3>
+  <p><span class="tag">[HECHO]</span> Para evitar el doble conteo de la compensación basada en acciones (<strong>SBC</strong>, por <em>Stock-Based Compensation</em>: pago a empleados en acciones que diluye al accionista), este Red Team adopta explícitamente la <strong>Vía (a)</strong>: resta el gasto real de SBC ($928M en FY26 [E1]) del Flujo Libre de Caja (FCF = $23,728M − $1,671M = $22,057M), obteniendo un <strong>FCF ajustado de $21,129M</strong> <span class="tag">[CÁLCULO]</span>, y usa las <strong>1,867M acciones actuales convertidas a Clase A</strong> al cierre de FY26 [E12] para capitalización bursátil, FCF Yield y valor por acción. <em>(Sensibilidad informativa Vía (b): FCF sin ajustar $22,057M sobre 1,882M acciones diluidas Q4 FY26 [E1] produce FCF Yield de 2.74% frente a 2.64% en Vía (a) <span class="tag">[CÁLCULO]</span>.)</em></p>
+  <p><span class="tag">[HECHO]</span> Bajo la norma estadounidense de arrendamientos <strong>ASC 842</strong>, se adopta la <strong>Vía (ii) consistente</strong>: se excluyen los pasivos por arrendamiento operativo del EV (usando únicamente la deuda financiera en notas sénior por $22,071M [E1], depurada de ~$889M de pasivos de arrendamiento incluidos en los $22.96B que agrega StockAnalysis [E3]) y se emplea como denominador el <strong>EBITDA GAAP de $29,513M</strong> (EBIT $28,110M + D&amp;A $1,403M [E1]), el cual ya descuenta el gasto operativo de alquileres. Así se elimina cualquier mezcla con EBITDAR.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente del Puente EV (Vía (a) SBC · Vía (ii) ASC 842)</th>
+          <th class="num">Monto ($M USD)</th>
+          <th>Fuente y nota contable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Capitalización bursátil (1,867M acc. convertidas × $428.21)</td>
+          <td class="num">$799,468</td>
+          <td><span class="tag">[CÁLCULO]</span> Precio oficial [E2] × base Clase A convertida Nota 15 10-K [E12]</td>
+        </tr>
+        <tr>
+          <td>(+) Deuda financiera total (corto $2,716M + largo plazo $19,355M)</td>
+          <td class="num">$22,071</td>
+          <td><span class="tag">[HECHO]</span> Balance al 2026-09-30 [E1]; depurada de arrendamientos operativos</td>
+        </tr>
+        <tr>
+          <td>(+) Arrendamientos financieros capitalizados (Vía ii)</td>
+          <td class="num">$0</td>
+          <td><span class="tag">[NO DISPONIBLE]</span> Desglose operativo/financiero del 10-K no abierto; operativo excluido en Vía (ii)</td>
+        </tr>
+        <tr>
+          <td>(+) Acciones preferentes convertibles (Series B/C)</td>
+          <td class="num">$507</td>
+          <td><span class="tag">[HECHO]</span> Balance al 2026-09-30 [E1]</td>
+        </tr>
+        <tr>
+          <td>(+) Interés no controlante (NCI) y otros pasivos tipo deuda</td>
+          <td class="num">$0</td>
+          <td><span class="tag">[HECHO]</span> Sin interés minoritario reportado en balance [E1]</td>
+        </tr>
+        <tr>
+          <td>(−) Efectivo y equivalentes no restringidos</td>
+          <td class="num">−$12,938</td>
+          <td><span class="tag">[HECHO]</span> Balance [E1]; se excluyen $628M de efectivo restringido en fideicomiso de litigios</td>
+        </tr>
+        <tr>
+          <td>(−) Inversiones de corto plazo negociables</td>
+          <td class="num">−$1,145</td>
+          <td><span class="tag">[HECHO]</span> Balance al 2026-09-30 [E1]</td>
+        </tr>
+        <tr class="total-row">
+          <td>Valor Empresa (EV) Vía (ii) · Deuda Neta + Pref. = $8,495M</td>
+          <td class="num">$807,963</td>
+          <td><span class="tag">[CÁLCULO]</span> EV/EBITDA GAAP = 27.38x · EV/FCF ajustado = 38.24x · FCF Yield = 2.64%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Calidad del beneficio (Earnings Quality: Media) y checklist de notas al pie</h3>
+  <div class="cols-2">
+    <div class="col-rule">
+      <p><strong>Divergencia utilidad vs. flujo de caja:</strong> <span class="tag">[CÁLCULO]</span> Mientras la utilidad neta GAAP saltó +17.2% ($23,504M vs $20,058M), el flujo operativo (CFO) creció apenas <strong>+2.9%</strong> ($23,728M vs $23,059M) y el FCF solo <strong>+2.2%</strong> ($22,057M vs $21,577M) [E1]. Dos causas explican la brecha: (1) pagos en efectivo por litigios de $2,040M (flujo de salida operativo; $3,642M pagados desde fideicomiso) y (2) cuentas por cobrar subiendo <strong>+19.9%</strong> ($3,749M vs $3,126M), por encima del +14.8% de ingresos netos, elevando los días de cobro (<strong>DSO</strong>) de 28.5 a 29.8 días <span class="tag">[CÁLCULO]</span>.</p>
+      <p><strong>Retorno de capital por encima del FCF:</strong> <span class="tag">[CÁLCULO]</span> Visa destinó $20,451M a recompras (61M acciones a $335.49 promedio) y $5,112M a dividendos, totalizando <strong>$25,563M (115.9% del FCF)</strong> [E1]. Esto drenó la liquidez no restringida en −$4.9B (de $18,997M a $14,083M) y llevó la razón circulante a <strong>0.97x</strong> [E3].</p>
+    </div>
+    <div class="col-rule">
+      <p><strong>Checklist obligatorio de notas (FY2026 8-K / 10-K):</strong></p>
+      <ul>
+        <li><strong>(i) Obligaciones de compra y CapEx:</strong> Compromiso de $2.4B en efectivo por BioCatch (cierre Q2 FY27) [E1]; compromisos de compra incondicionales <code>[NO DISPONIBLE]</code>.</li>
+        <li><strong>(ii) Fuera de balance / arrendamientos no iniciados:</strong> Pasivos de arrendamiento implícitos ~$889M en deuda agregada [E3]; arrendamientos no iniciados <code>[NO DISPONIBLE]</code>.</li>
+        <li><strong>(iii) Litigios y contingencias:</strong> $15.9B en reclamos de tasas de intercambio sin resolver (al 1 oct 2026), fideicomiso de litigios reducido a $628M, demanda antimonopolio DOJ sobre débito (sin cobertura de fideicomiso) [E12][E14] y reclamo colectivo en Reino Unido por hasta £5,000M [E15].</li>
+        <li><strong>(iv) Dilución potencial y SBC:</strong> SBC FY26 de $928M [E1]; concesión especial al CEO de 378,940 opciones (~$50M) el 18 nov 2026 [E12].</li>
+        <li><strong>(v) CapEx y vida útil:</strong> CapEx FY26 de $1,671M (+12.8% YoY) vs D&amp;A $1,403M [E1]; cambios de vida útil <code>[NO DISPONIBLE]</code>.</li>
+        <li><strong>(vi) Deuda &lt;24 meses y covenants:</strong> $2,716M en bonos vencen abril–septiembre 2027 [E1][E12] (cubiertos por $14.08B de caja y calificación <code>AA-</code> [E13]); covenants <code>[NO DISPONIBLE]</code>.</li>
+        <li><strong>(vii) Concentración y contratos:</strong> ~25% del volumen de pagos renueva en FY27 vs 20% en FY26 [E11]; ningún cliente individual &gt;25% reportado.</li>
+      </ul>
+    </div>
+  </div>
+  <p><span class="tag">[HIPÓTESIS]</span> <strong>Efecto en dictámenes:</strong> Ninguna bandera roja alcanza severidad alta automática (no hay reexpresión contable, duda de negocio en marcha, salida inexplicable de CFO/auditor ni vencimientos sin capacidad de refinanciamiento). Sin embargo, la calificación de <em>Earnings Quality</em> en <strong>Media</strong> penaliza directamente los subcriterios 7, 8 y 10 del Bull's Eye y justifica anclar la valoración en FCF ajustado por SBC.</p>
+</section>
+
+<!-- RT-3: VALORACIÓN MULTIMÉTODO (FULL-BLEED BAND) -->
+<section class="band" id="rt3">
+  <div class="band-inner">
+    <h2>RT-3: Valoración multimétodo, sensibilidad al bono US 10Y y comparables</h2>
+    <p><span class="tag">[CÁLCULO]</span> <strong>Costo de capital (WACC = 8.52%):</strong> Con tasa libre de riesgo (<strong>Rf</strong>, bono del Tesoro estadounidense a 10 años al 18 dic 2026) de <strong>4.98%</strong> [E5] (FRED 17 dic: 4.99% [E4]), prima de riesgo accionaria (ERP) de 4.75% <span class="tag">[ESTIMACIÓN]</span> y Beta 5 años de 0.77 [E3], el costo de capital propio es <code>Ke = 4.98% + 0.77 × 4.75% = 8.64%</code>. Para el costo de deuda marginal (<strong>Kd</strong>) aplicamos la Jerarquía #1: rendimiento al vencimiento (YTM) del bono sénior vigente de Visa 4.70% feb 2036 (<code>US92826CBB72</code>) en <strong>5.46%</strong> antes de impuestos [E6]. Aplicando el escudo fiscal una sola vez con la tasa impositiva normalizada guiada por la gerencia para FY27 (19.0% [E11]), resulta <code>Kd·(1−t) = 5.46% × 0.81 = 4.42%</code>. Con pesos de mercado (97.25% equity / 2.75% deuda+preferentes), <code>WACC = 8.52%</code>.</p>
+
+    <div class="formula-block">
+      WACC = 0.9725 × 8.64% + 0.0275 × 5.46% × (1 − 0.19) = 8.52% &nbsp;|&nbsp; MoS = ($305.33 − $428.21) ÷ $305.33 = −40.25% &nbsp;|&nbsp; Techo = $305.33 × (1 − 0.15) = $259.53
+    </div>
+
+    <!-- SVG CHART 1: MULTIMETHOD VALUATION & INTERSECTION -->
+    <figure>
+      <div class="fig-title">La intersección de los 3 métodos ($298.33–$312.33) queda 28.7% por debajo del precio de mercado ($428.21)</div>
+      <svg class="chart" viewBox="0 0 700 390" role="img" aria-label="Gráfico de rangos de valoración multimétodo de Visa frente al precio actual de 428.21 dólares">
+        <!-- Gridlines: X maps $200..$460 across x=180..650 (scale = 470 / 260 = 1.8077 px/$) -->
+        <g stroke="#D5DCE4" stroke-width="1">
+          <line x1="180" y1="36" x2="180" y2="322"/>
+          <line x1="270" y1="36" x2="270" y2="322"/>
+          <line x1="361" y1="36" x2="361" y2="322"/>
+          <line x1="451" y1="36" x2="451" y2="322"/>
+          <line x1="542" y1="36" x2="542" y2="322"/>
+          <line x1="632" y1="36" x2="632" y2="322"/>
+        </g>
+
+        <!-- Intersection shaded vertical zone ($298.33 to $312.33 -> x=357.8 to 383.1) -->
+        <rect x="357.8" y="36" width="25.3" height="286" fill="#8A6D1C" fill-opacity="0.16"/>
+        <line x1="370.4" y1="36" x2="370.4" y2="322" stroke="#634D10" stroke-width="2" stroke-dasharray="4,3"/>
+
+        <!-- Sesion A Central ($327.29 -> x=410.1) -->
+        <line x1="410.1" y1="36" x2="410.1" y2="322" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="2,3"/>
+
+        <!-- Current Price ($428.21 -> x=592.5) -->
+        <line x1="592.5" y1="36" x2="592.5" y2="322" stroke="#9B1C1C" stroke-width="2.5"/>
+
+        <!-- Top Reference Labels -->
+        <text x="370" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#634D10">Central v2.0: $305.33</text>
+        <text x="414" y="50" text-anchor="start" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">Sesión A: $327.29</text>
+        <text x="592" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9B1C1C">Precio: $428.21</text>
+
+        <!-- Row 1: DCF 5Y + Terminal ($230.15 - $361.26 -> x=234.5 to 471.5, Base $285.41 -> 334.4) -->
+        <g class="bar-group">
+          <title>DCF 5 años + Terminal (Vía a, WACC 8.52%): Bear $230.15 | Base $285.41 | Bull $361.26</title>
+          <text x="168" y="96" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0B192C">1. DCF (5A + Term.)</text>
+          <text x="168" y="113" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">WACC 8.52% · Vía (a)</text>
+          <rect x="234.5" y="84" width="237.0" height="24" fill="#133B5C" rx="2"/>
+          <circle cx="334.4" cy="96" r="5" fill="#FFFFFF" stroke="#0B192C" stroke-width="2"/>
+          <text x="226" y="101" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#0B192C">$230</text>
+          <text x="478" y="101" text-anchor="start" font-family="ui-monospace, monospace" font-size="12" fill="#0B192C">$361</text>
+        </g>
+
+        <!-- Row 2: EV/EBITDA 10A ($298.33 - $378.63 -> x=357.8 to 502.9) -->
+        <g class="bar-group">
+          <title>EV/EBITDA Normalizado (19.16x mínimo 10A a 24.24x mediana 10A): $298.33 – $378.63</title>
+          <text x="168" y="162" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0B192C">2. EV/EBITDA 10A</text>
+          <text x="168" y="179" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">19.16x – 24.24x</text>
+          <rect x="357.8" y="150" width="145.1" height="24" fill="#133B5C" fill-opacity="0.82" rx="2"/>
+          <text x="350" y="167" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#0B192C">$298</text>
+          <text x="510" y="167" text-anchor="start" font-family="ui-monospace, monospace" font-size="12" fill="#0B192C">$379</text>
+        </g>
+
+        <!-- Row 3: EV/FCF Ajustado ($267.06 - $312.33 -> x=301.2 to 383.1) -->
+        <g class="bar-group">
+          <title>EV/FCF Ajustado post-SBC (24x – 28x sobre $21,129M): $267.06 – $312.33</title>
+          <text x="168" y="228" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0B192C">3. EV/FCF Ajustado</text>
+          <text x="168" y="245" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">24.0x – 28.0x</text>
+          <rect x="301.2" y="216" width="81.9" height="24" fill="#133B5C" fill-opacity="0.68" rx="2"/>
+          <text x="293" y="233" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#0B192C">$267</text>
+          <text x="390" y="233" text-anchor="start" font-family="ui-monospace, monospace" font-size="12" fill="#0B192C">$312</text>
+        </g>
+
+        <!-- Row 4: Interseccion & Techo ($259.53 -> x=287.6; Inter $298.33-$312.33 -> 357.8-383.1) -->
+        <g class="bar-group">
+          <title>Intersección de los 3 métodos: $298.33 – $312.33 (Central $305.33) | Precio techo con MoS 15%: $259.53</title>
+          <text x="168" y="290" text-anchor="end" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#634D10">Intersección y Techo</text>
+          <text x="168" y="307" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">MoS exigido 15%</text>
+          <rect x="357.8" y="278" width="25.3" height="24" fill="#8A6D1C" rx="2"/>
+          <line x1="287.6" y1="274" x2="287.6" y2="306" stroke="#14532D" stroke-width="3"/>
+          <text x="280" y="295" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#14532D">Techo $259.53</text>
+          <text x="390" y="295" text-anchor="start" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#634D10">$298–$312</text>
+        </g>
+
+        <!-- X Axis Labels -->
+        <line x1="180" y1="322" x2="650" y2="322" stroke="#0B192C" stroke-width="1.2"/>
+        <text x="180" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">$200</text>
+        <text x="270" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">$250</text>
+        <text x="361" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">$300</text>
+        <text x="451" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">$350</text>
+        <text x="542" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">$400</text>
+        <text x="632" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#4A5568">$450</text>
+        <text x="415" y="368" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12.5" fill="#4A5568">Valor por acción en USD (punto blanco = DCF Base $285.41)</text>
+      </svg>
+      <figcaption>Unidades: USD por acción sobre base Vía (a) de 1,867M acciones convertidas [E12]. Fuentes de insumos: SEC 8-K FY26 [E1], cierre NYSE 2026-12-18 [E2], UST 10Y 4.98% [E5], bono Visa 2036 YTM 5.46% [E6], historia EV/EBITDA 10A [E10].</figcaption>
+    </figure>
+
+    <div class="cols-2">
+      <div class="col-rule">
+        <h3>Sensibilidad del DCF Base al bono US 10Y y Reverse DCF</h3>
+        <p><span class="tag">[CÁLCULO]</span> Manteniendo constante el crecimiento Base del FCF ajustado (9.5% anual a 5 años, 3.25% terminal) y el spread crediticio de Visa (+48 bps [E5][E6]), el valor intrínseco varía sensiblemente con el Tesoro a 10 años:</p>
+        <ul>
+          <li><strong>US 10Y = 4.00%</strong> (WACC 7.55%) → <strong>$352.74</strong> (sigue −17.6% bajo $428.21)</li>
+          <li><strong>US 10Y = 4.50%</strong> (WACC 8.04%) → <strong>$314.96</strong></li>
+          <li><strong>US 10Y = 4.98% actual</strong> [E5] (WACC 8.52%) → <strong>$285.41</strong></li>
+          <li><strong>US 10Y = 5.50%</strong> (WACC 9.04%) → <strong>$258.91</strong></li>
+        </ul>
+        <p><span class="tag">[CÁLCULO]</span> <strong>Expectativas implícitas (Reverse DCF):</strong> Al precio de $428.21 y WACC 8.52%, el mercado descuenta un crecimiento compuesto del FCF ajustado de <strong>19.36% anual durante 5 años</strong> (con g terminal 3.25%; o <strong>18.29%</strong> con g terminal 3.50%), casi el doble de la guía FY27 de ingresos «bajo doble dígito» [E11] y casi 9 veces el crecimiento real del FCF en FY26 (+2.2% [E1]).</p>
+      </div>
+      <div class="col-rule">
+        <h3>Rango histórico de múltiplos (5–10 años)</h3>
+        <p><span class="tag">[HECHO]</span> El P/E GAAP actual de Visa es <strong>34.76x</strong> ($428.21 ÷ $12.32 [E1][E2]), superando su promedio de 5 años (30.61x), su mediana de 10 años (32.36x) y su promedio de 10 años (33.40x; rango 25.34x–47.14x) [E9].</p>
+        <p><span class="tag">[HECHO]</span> En EV/EBITDA, GuruFocus reporta 26.45x (y nuestro puente Vía (ii) GAAP arroja 27.38x <span class="tag">[CÁLCULO]</span>), con prima sobre la mediana de 10 años de <strong>24.24x</strong> (rango 19.16x–35.73x) [E10]. Pagar prima histórica con tasas libres de riesgo cerca de 5.0% [E5] ofrece asimetría negativa.</p>
+      </div>
+    </div>
+
+    <h3>Comparativa obligatoria frente a pares directos (MA y AXP)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Empresa (Ticker)</th>
+            <th class="num">Mkt Cap</th>
+            <th class="num">CAGR Ventas 3A (Est.)</th>
+            <th class="num">PEG</th>
+            <th class="num">Margen Oper.</th>
+            <th class="num">ROIC / ROCE</th>
+            <th class="num">Dist. Máx 52s</th>
+            <th class="num">FCF Yield</th>
+            <th class="num">EV/EBITDA</th>
+            <th class="num">P/E Fwd</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Visa Inc. (V)</strong> [E1][E3]</td>
+            <td class="num">$799.5B*</td>
+            <td class="num">11.22%</td>
+            <td class="num">2.00</td>
+            <td class="num">61.24%</td>
+            <td class="num">56.6% / 48.5%</td>
+            <td class="num">−3.01%</td>
+            <td class="num">2.64%*</td>
+            <td class="num">27.38x*</td>
+            <td class="num">28.49x</td>
+          </tr>
+          <tr>
+            <td><strong>Mastercard (MA)</strong> [E17]</td>
+            <td class="num">$570.5B</td>
+            <td class="num">12.92%</td>
+            <td class="num">1.75</td>
+            <td class="num">60.07%</td>
+            <td class="num">96.9% / 64.2%</td>
+            <td class="num">−4.01%</td>
+            <td class="num">2.82%</td>
+            <td class="num">25.35x</td>
+            <td class="num">29.44x</td>
+          </tr>
+          <tr>
+            <td><strong>AmEx (AXP)</strong> [E18]†</td>
+            <td class="num">$202.7B</td>
+            <td class="num">12.02%</td>
+            <td class="num">1.07</td>
+            <td class="num">19.36%</td>
+            <td class="num">11.9% / N/A†</td>
+            <td class="num">−21.76%</td>
+            <td class="num">6.86%</td>
+            <td class="num">N/A†</td>
+            <td class="num">15.58x</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13.5px; color:var(--mute);">*Visa calculada bajo Vía (a) SBC y Vía (ii) ASC 842 (StockAnalysis reporta $807.1B MCap y 25.63x EV/EBITDA [E3]). †Limitación de comparabilidad declarada: American Express es banco/emisor de red cerrada con riesgo crediticio en balance; por ello EV/EBITDA y ROCE se excluyen para AXP [E18]. <strong>Ranking relativo (riesgo/retorno a precios actuales): 1.° MA</strong> (mayor crecimiento EPS 3A de 16.60% vs 13.76% de V, menor PEG 1.75 vs 2.00 y menor EV/EBITDA 25.35x [E3][E17]); <strong>2.° AXP</strong> (descuento profundo a 15.58x Fwd P/E, pero con riesgo de ciclo crediticio); <strong>3.° V</strong> (el PEG más caro del trío y exposición regulatoria más aguda en débito EE.UU.).</p>
+  </div>
+</section>
+
+<!-- 5 SUPUESTOS VULNERABLES Y EVIDENCIA CONTRARIA -->
+<section class="sec" id="contrarian">
+  <h2>Los 5 supuestos más vulnerables y evidencia contraria de mercado</h2>
+  <ol>
+    <li><strong><span class="tag">[ESTIMACIÓN]</span> Crecimiento de FCF ajustado al 9.5%–11.5% anual cuando en FY26 creció +2.2%:</strong> Si el FCF sigue atrapado en ~5%–6% por pagos de litigios e incentivos, el DCF Base cae de $285.41 a ~$235 (−$50/acción) <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong><span class="tag">[ESTIMACIÓN]</span> Múltiplo de salida EV/EBITDA en 19.2x–24.2x con UST 10Y en 4.98%:</strong> La mediana histórica (24.24x [E10]) se formó en una década de tasas promedio ~2.5%. Si la compresión por tasas lleva a Visa al extremo inferior de 18x–19x, el valor cae bajo $295 <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong><span class="tag">[HIPÓTESIS]</span> Contención de incentivos a clientes tras renovar ~25% del volumen en FY27 [E11]:</strong> Cada +100 bps de erosión adicional en incentivos sobre ingresos brutos ($64.2B [E1]) recorta ~$520M de utilidad neta anual (−$7 a −$8/acción en valor justo) <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong><span class="tag">[HIPÓTESIS]</span> Resolución benigna del caso antimonopolio DOJ sobre débito EE.UU.:</strong> El débito genera &gt;$7B en tarifas anuales de procesamiento [E14] y no está cubierto por el fideicomiso de litigios [E12]. Un remedio de enrutamiento adverso golpea tanto márgenes como múltiplo estructural.</li>
+    <li><strong><span class="tag">[ESTIMACIÓN]</span> Tasa impositiva efectiva estabilizada en 19%:</strong> Subir de 16.3% GAAP en FY26 [E1] a 19.0% en FY27 [E11] resta ~$758M de utilidad neta anual; el vencimiento de créditos fiscales de energía limpia ($1.9B en FY26 [E1]) elimina un viento de cola relevante de caja.</li>
+  </ol>
+
+  <h3>Evidencia contraria fechada: bonos, opciones, insiders y pares</h3>
+  <div class="cols-3">
+    <div class="col-rule">
+      <p><strong>Bonos y crédito (calma vs. euforia accionaria):</strong> <span class="tag">[HECHO]</span> S&amp;P Global Ratings calificó la deuda sénior de Visa en <strong>AA− (perspectiva estable)</strong> el 3 feb 2026 [E13]. Su bono 4.70% feb 2036 cotiza a 94.52% con YTM de <strong>5.46%</strong> (+48 bps sobre UST 10Y) [E6]. El mercado de renta fija confirma solvencia impecable, pero ofrece 5.46% garantizado frente a un <em>FCF Yield</em> accionario de apenas 2.64% <span class="tag">[CÁLCULO]</span>: la acción exige prima negativa de rendimiento frente a su propia deuda.</p>
+    </div>
+    <div class="col-rule">
+      <p><strong>Opciones (contango y sesgo de cobertura):</strong> <span class="tag">[HECHO]</span> Al cierre del 18 dic 2026, la volatilidad implícita a 30 días (IV30) es baja (<strong>20.7%</strong>, percentil 21%), pero la curva temporal muestra <strong>contango hacia 24.5% en jun 2027</strong> [E8], reflejando prima de riesgo a mediano plazo (litigios/renovaciones). En el vencimiento 15 ene 2027 strike $430, el volumen de puts (534) superó al de calls (311) y el put ($9.60/$9.85) cotiza sobre el call ($8.95/$9.20) [E8].</p>
+    </div>
+    <div class="col-rule">
+      <p><strong>Insiders (ventas discrecionales en máximos):</strong> <span class="tag">[HECHO]</span> En los últimos 12 meses al 18 dic 2026, 7 ejecutivos vendieron <strong>$116.1M con $0 compras</strong> en 27 formularios Form 4 [E7]. Crucialmente, <strong>~$60.7M (52%) fueron ventas discrecionales fuera de planes 10b5-1</strong>, destacando Rajat Taneja (Presidente de Tecnología) vendiendo $29.3M los días 2 y 4 nov 2026 a $425.43–$426.79 —prácticamente al precio actual— y Kelly Mahon Tullier $20.9M [E7].</p>
+    </div>
+  </div>
+</section>
+
+<!-- RT-4: STEEL-MAN BEAR CASE -->
+<section class="sec" id="rt4">
+  <h2>RT-4: Steel-Man Bear Case (tesis bajista más sólida)</h2>
+  <div class="callout">
+    <p>Visa no necesita quebrar ni perder relevancia para destruir capital desde $428.21: basta con que la convergencia de presión regulatoria en débito, mayores incentivos bancarios y normalización fiscal frene su FCF en un entorno de tasas al 5%, comprimiendo su múltiplo hacia niveles coherentes con su crecimiento real.</p>
+  </div>
+  <p><span class="tag">[CÁLCULO]</span> <strong>Impacto cuantificado en EPS y FCF (base FY26, sin probabilidades inventadas):</strong> Combinando tres choques trazables a datos abiertos —(1) remedio antimonopolio del DOJ que recorte −15% <span class="tag">[ESTIMACIÓN]</span> los &gt;$7,000M de ingresos de procesamiento de débito EE.UU. [E14] con margen incremental de 70% y tasa fiscal 19% = <strong>−$595M</strong> (−$0.32/acc); (2) aceleración de incentivos a clientes en +100 bps de ingresos brutos ($64,220M [E1]) al renovar 25% del volumen en FY27 [E11] = <strong>−$520M</strong> (−$0.28/acc); y (3) normalización de la tasa impositiva GAAP de 16.3% [E1] a 19.0% [E11] sobre $28,081M de utilidad antes de impuestos = <strong>−$758M</strong> (−$0.41/acc)— el impacto conjunto asciende a <strong>−$1,873M (−8.9% del FCF ajustado; −$1.00/acción)</strong>. Llevando el FCF ajustado a $19,256M y aplicando 24x EV/FCF, el precio implícito cae a <strong>$242.98 (−43.3% desde $428.21)</strong> <span class="tag">[CÁLCULO]</span>.</p>
+  <p><strong>Tres gatillos cuantitativos de invalidación del caso bajista:</strong></p>
+  <ol>
+    <li><span class="tag">[HECHO]</span> <strong>Acuerdo o fallo favorable en el caso DOJ de débito</strong> sin prohibición de contratos de enrutamiento ni tope a tarifas de procesamiento, preservando &gt;60% de cuota [E14].</li>
+    <li><span class="tag">[ESTIMACIÓN]</span> <strong>Reaceleración verificada del FCF ajustado por encima de +12% interanual</strong> durante dos trimestres consecutivos en FY27, con incentivos a clientes creciendo ≤14% YoY (revirtiendo el +21% de Q4 FY26 [E1]).</li>
+    <li><span class="tag">[ESTIMACIÓN]</span> <strong>Compresión del bono US 10Y por debajo de 4.00%</strong> sostenida junto con crecimiento de ingresos netos constante ≥13% en FY27, validando un múltiplo estructural ≥28x EV/FCF.</li>
+  </ol>
+</section>
+
+<!-- RECALIFICACIÓN SEPARADA DE DICTÁMENES A, B Y C -->
+<section class="sec" id="recalificacion">
+  <h2>Recalificación separada de dictámenes A, B y C (post-auditoría)</h2>
+  <p><span class="tag">[HECHO]</span> Separando estrictamente la auditoría de la recalificación, se reevalúan los 10 subcriterios fijos de Calidad Bull's Eye sobre evidencia verificada. El puntaje baja de 86/100 (Sesión A) a <strong>79.0/100</strong>, degradando <strong>Dictamen A de Excelente a Buena</strong> (frontera excluyente: 65 a &lt;80 = Buena; cobertura oficial = min(10/10, 100%) = 100%; confianza Alta).</p>
+
+  <!-- SVG CHART 2: BULL'S EYE 10 SUBCRITERIA -->
+  <figure>
+    <div class="fig-title">Calidad Bull's Eye baja a 79.0/100 (Buena): la conversión de FCF y el gobierno corporativo restan 5 puntos clave</div>
+    <svg class="chart" viewBox="0 0 700 410" role="img" aria-label="Gráfico de barras horizontales con los 10 subcriterios del puntaje Bull's Eye de Visa sumando 79 de 100 puntos">
+      <!-- Bar area x=255 to 615 (width 360 represents 100% of each subcriterion's max weight) -->
+      <g font-family="-apple-system, sans-serif" font-size="13" fill="#0B192C">
+        <!-- 1. Moat: 12.5 / 15 (83.3%) -->
+        <g class="bar-group"><title>Ventaja demostrable (Moat): 12.5 / 15 (83%)</title>
+          <text x="245" y="42" text-anchor="end">1. Ventaja demostrable (Moat)</text>
+          <rect x="255" y="28" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="28" width="300" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="42" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">12.5 / 15</text>
+        </g>
+        <!-- 2. Margenes: 8.5 / 10 (85%) -->
+        <g class="bar-group"><title>Márgenes y tendencia 4T: 8.5 / 10 (85%)</title>
+          <text x="245" y="78" text-anchor="end">2. Márgenes y tendencia 4T</text>
+          <rect x="255" y="64" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="64" width="306" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="78" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">8.5 / 10</text>
+        </g>
+        <!-- 3. Concentracion: 7.5 / 10 (75%) -->
+        <g class="bar-group"><title>Concentración y dependencias: 7.5 / 10 (75%)</title>
+          <text x="245" y="114" text-anchor="end">3. Concentración / dependencias</text>
+          <rect x="255" y="100" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="100" width="270" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="114" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">7.5 / 10</text>
+        </g>
+        <!-- 4. Ingresos: 13.0 / 15 (86.7%) -->
+        <g class="bar-group"><title>Ingresos YoY/QoQ: 13.0 / 15 (87%)</title>
+          <text x="245" y="150" text-anchor="end">4. Ingresos YoY / QoQ</text>
+          <rect x="255" y="136" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="136" width="312" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="150" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">13.0 / 15</text>
+        </g>
+        <!-- 5. Sorpresas: 8.5 / 10 (85%) -->
+        <g class="bar-group"><title>Sorpresas EPS/ingresos 4T: 8.5 / 10 (85%)</title>
+          <text x="245" y="186" text-anchor="end">5. Sorpresas EPS 4 trimestres</text>
+          <rect x="255" y="172" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="172" width="306" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="186" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">8.5 / 10</text>
+        </g>
+        <!-- 6. Guidance: 12.0 / 15 (80%) -->
+        <g class="bar-group"><title>Guidance y cumplimiento: 12.0 / 15 (80%)</title>
+          <text x="245" y="222" text-anchor="end">6. Guidance y cumplimiento</text>
+          <rect x="255" y="208" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="208" width="288" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="222" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">12.0 / 15</text>
+        </g>
+        <!-- 7. Deuda/liquidez: 7.5 / 10 (75%) -->
+        <g class="bar-group"><title>Deuda neta, vencimientos y cobertura: 7.5 / 10 (75%)</title>
+          <text x="245" y="258" text-anchor="end">7. Deuda, vencim. y cobertura</text>
+          <rect x="255" y="244" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="244" width="270" height="18" fill="#8A6D1C" rx="2"/>
+          <text x="625" y="258" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">7.5 / 10</text>
+        </g>
+        <!-- 8. FCF Conversion: 2.5 / 5 (50%) -->
+        <g class="bar-group"><title>Conversión a FCF: 2.5 / 5 (50% — penalizada por FCF +2.2% vs NI +17.2%)</title>
+          <text x="245" y="294" text-anchor="end" font-weight="700" fill="#9B1C1C">8. Conversión a FCF</text>
+          <rect x="255" y="280" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="280" width="180" height="18" fill="#9B1C1C" rx="2"/>
+          <text x="625" y="294" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9B1C1C">2.5 / 5</text>
+        </g>
+        <!-- 9. ROCE/ROIC: 4.5 / 5 (90%) -->
+        <g class="bar-group"><title>ROCE/ROIC y CAGR ventas 3A: 4.5 / 5 (90%)</title>
+          <text x="245" y="330" text-anchor="end">9. ROCE/ROIC y CAGR 3A</text>
+          <rect x="255" y="316" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="316" width="324" height="18" fill="#133B5C" rx="2"/>
+          <text x="625" y="330" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">4.5 / 5</text>
+        </g>
+        <!-- 10. Gobierno: 2.5 / 5 (50%) -->
+        <g class="bar-group"><title>Gobierno corporativo: 2.5 / 5 (50% — $60.7M ventas no-10b5-1 y bono $50M CEO)</title>
+          <text x="245" y="366" text-anchor="end" font-weight="700" fill="#9B1C1C">10. Gobierno corporativo</text>
+          <rect x="255" y="352" width="360" height="18" fill="#E8EDF2" rx="2"/>
+          <rect x="255" y="352" width="180" height="18" fill="#9B1C1C" rx="2"/>
+          <text x="625" y="366" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9B1C1C">2.5 / 5</text>
+        </g>
+      </g>
+      <!-- 80% threshold guide line -->
+      <line x1="543" y1="20" x2="543" y2="382" stroke="#634D10" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <text x="543" y="398" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#634D10">Umbral 80% (Excelente)</text>
+    </svg>
+    <figcaption>Barras escaladas al % de cumplimiento de cada subcriterio (Moat 28.5/35 · Crecimiento 33.5/40 · Salud Financiera 17.0/25 = 79.0/100). Cobertura oficial: 100% (10/10 subcriterios con evidencia [E1][E3][E7][E11]–[E16]).</figcaption>
+  </figure>
+
+  <p><strong>Dictamen B (Valoración): Evitar</strong> — MoS de <strong>−40.25%</strong> (≤ −25% umbral de veto), cobertura 100% (3/3 métodos con datos verificables), confianza Alta. <strong>Dictamen C (Técnico): Favorable</strong> — precio $428.21 &gt; SMA 50 ($417.15) &gt; SMA 200 ($359.35) [E3], fuerza relativa 1A positiva (+15.78 pp vs S&amp;P 500: +22.61% vs +6.83% en serie Google Finance cierre 18 dic), RSI(14) 54.33 [E3], sin ruptura de soporte con volumen creciente [E2]; cobertura 88.9% (8/9 indicadores; MACD diario <code>[NO DISPONIBLE]</code>), confianza Media-Alta. <em>La zona técnica queda subordinada al precio techo de $259.53 y al veto de Dictamen B.</em></p>
+</section>
+
+<!-- RT-5: DECISIÓN FINAL Y TABLA OBLIGATORIA -->
+<section class="sec" id="rt5">
+  <h2>RT-5: Decisión final, veto y tabla obligatoria de cierre</h2>
+  <p><span class="tag">[HECHO]</span> Aplicando la precedencia estricta del catálogo único (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>): (1) <code>BLOQUEO</code> no aplica (precio conciliado al 0.00%, sin evidencia de manipulación); (2) <strong><code>DESCARTAR</code> se activa en segundo nivel por veto de Dictamen B = Evitar (−40.25% ≤ −25%)</strong>. El precio techo de $259.53 no habilita compra mientras persista el veto. El horizonte de 3–5 años no modifica el MoS exigido, el precio techo ni la señal.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Estado RT-0</th>
+          <th>Rango justo v2.0 y valor central</th>
+          <th class="num">MoS %</th>
+          <th class="num">Precio techo v2.0</th>
+          <th>Señal operativa</th>
+          <th>Dictámenes A, B y C reemitidos (cobertura y confianza)</th>
+          <th>Desacuerdos con Sesión A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="sig-ok">CONCILIADO</span><br>Cierre NYSE 2026-12-18 16:00 EST: $428.21 (0.00% div.; sin BLOQUEO) [E2]</td>
+          <td><strong>$298.33 – $312.33</strong><br>Central: <strong>$305.33</strong><br>(Intersección de DCF, EV/EBITDA 10A y EV/FCF adj.)</td>
+          <td class="num"><span class="sig-danger">−40.25%</span></td>
+          <td class="num"><strong>$259.53</strong><br><span style="font-size:11px; color:var(--mute);">(MoS 15%; no habilita por veto)</span></td>
+          <td><span class="pill sig-danger">DESCARTAR</span></td>
+          <td><strong>A: Buena (79/100)</strong> · Cob 100% · Conf Alta<br><strong>B: Evitar</strong> · Cob 100% · Conf Alta<br><strong>C: Favorable</strong> · Cob 88.9% · Conf Media-Alta</td>
+          <td>1) A degradada de Excelente 86 a Buena 79 (−7 pts).<br>2) Valor central −$21.96 (−6.71%).<br>3) MoS −9.41 pp más negativo y techo −$18.67.<br>4) Fuentes de Sesión A no provistas (<code>[NO VERIFICABLE]</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE / NO VERIFICABLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dato faltante o no verificable</th>
+          <th>Por qué falta / no se pudo abrir</th>
+          <th>Impacto en cobertura y confianza</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cuerpo completo, Bloque de Auditoría y URLs de Sesión A</td>
+          <td>No incluidos en el prompt de entrada (solo resumen de métricas).</td>
+          <td>Impide auditoría línea por línea de fuentes de Sesión A; neutralizado al reconstruir desde 18 fuentes abiertas.</td>
+        </tr>
+        <tr>
+          <td>Desglose exacto de arrendamientos operativos vs. financieros (Nota ASC 842 del 10-K)</td>
+          <td>Archivo 10-K completo (3 MB) no procesado por nota; solo deuda agregada en [E3] y notas sénior en [E1].</td>
+          <td>Neutralizado adoptando Vía (ii) consistente (deuda sénior pura vs EBITDA GAAP); baja marginalmente la precisión del puente Vía (i).</td>
+        </tr>
+        <tr>
+          <td>Obligaciones de compra incondicionales, covenants de deuda y cambios de vida útil de activos</td>
+          <td>Notas específicas del Form 10-K no abiertas en esta sesión.</td>
+          <td>Declarado explícitamente en checklist RT-2 sin omitir rubros; impacto bajo en A/B dada la calificación AA− [E13].</td>
+        </tr>
+        <tr>
+          <td>Indicador técnico MACD (serie diaria exacta)</td>
+          <td>StockAnalysis [E3] publica SMA 50/200 y RSI(14), pero no MACD.</td>
+          <td>Reduce cobertura de Dictamen C a 88.9% (8/9 indicadores) y confianza a Media-Alta; sin impacto en criterios cerrados de C.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+<section class="sec" id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano)</h2>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — RED TEAM v2.0 (VISA INC. / NYSE: V)
+1. Parámetros efectivos:
+   - Empresa / Ticker: Visa Inc. (NYSE: V) | Pares: Mastercard (MA), American Express (AXP)
+   - Corte: 2026-12-20 America/Mexico_City | Horizonte: 3-5 años | Moneda: USD | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO | Sin datos personales
+2. Precio de referencia:
+   - $428.21 USD (último cierre oficial NYSE: 2026-12-18 16:00 EST; fuente [E2] StockAnalysis / S&amp;P Global Market Intelligence). Divergencia vs Sesión A ($428.21): 0.00% -> Estado RT-0: CONCILIADO (sin BLOQUEO).
+3. Registro de Evidencia:
+   - [E1] a [E18]: 18 URLs verificadas y abiertas en esta sesión (SEC 8-K FY26, StockAnalysis V/MA/AXP, FRED DGS10, ETFdb UST 10Y, TradingView Bono Visa 2036, Massive Form 4, Market Chameleon Opciones, FullRatio P/E, GuruFocus EV/EBITDA, Motley Fool Call Q4 FY26, CrowdfundedWealth 10-K, S&amp;P Global Ratings AA-, Payments Dive DOJ, The Guardian UK £5bn, Public.com Earnings).
+   - Complemento de mercado sin URL web: Google Finance (cierre 2026-12-18) para S&amp;P 500 1A (+6.83%) y máximos 52s (V $441.49, MA $682.16, AXP $386.26).
+4. Valoración v2.0 (Vía (a) SBC: FCF-SBC $21,129M sobre 1,867M acc. convertidas | Vía (ii) ASC 842: EV $807,963M | WACC 8.52%):
+   - Método 1 (DCF 5A + Terminal): $230.15 - $361.26 (Base $285.41, Mid $295.70)
+   - Método 2 (EV/EBITDA 10A 19.16x-24.24x sobre EBITDA GAAP $29,513M): $298.33 - $378.63 (Mid $338.48)
+   - Método 3 (EV/FCF Ajustado 24.0x-28.0x sobre $21,129M): $267.06 - $312.33 (Mid $289.69)
+   - Intersección de los 3 métodos: $298.33 - $312.33 | Valor justo central: $305.33 (vs Sesión A $327.29, -6.71%)
+   - MoS: -40.25% (vs Sesión A -30.84%, -9.41 pp) | Precio techo (MoS 15%): $259.53 (vs Sesión A $278.20, -$18.67)
+   - Reverse DCF (expectativas implícitas): 19.36% CAGR FCF 5A (g term 3.25%) / 18.29% (g term 3.50%).
+5. Dictámenes reemitidos:
+   - Dictamen A (Calidad): Buena (79.0/100; Moat 28.5/35, Crecimiento 33.5/40, Salud 17.0/25) | Cob. oficial: 100% | Confianza: Alta [Degradado desde Excelente 86/100]
+   - Dictamen B (Valoración): Evitar (MoS -40.25% &lt;= -25%) | Cobertura: 100% (3/3 métodos) | Confianza: Alta [Mantenido con mayor severidad]
+   - Dictamen C (Técnico): Favorable ($428.21 &gt; SMA50 $417.15 &gt; SMA200 $359.35; RS +15.78 pp vs S&amp;P 500) | Cobertura: 88.9% (8/9; MACD [NO DISPONIBLE]) | Confianza: Media-Alta [Mantenido]
+6. Señal operativa final: DESCARTAR (veto por B = Evitar; sin BLOQUEO; regla solo-degrada cumplida).
+7. Supuestos más frágiles: (1) FCF creciendo 9.5% tras +2.2% en FY26; (2) EV/EBITDA 19.2x-24.2x con UST 10Y en 4.98%; (3) incentivos al renovar 25% del volumen en FY27; (4) remedios antimonopolio DOJ débito (&gt;$7B tarifas); (5) tasa fiscal subiendo de 16.3% a 19.0%.
+8. Conteo epistémico y trazabilidad (auditoría propia): 68/68 afirmaciones materiales etiquetadas (100%); 64/64 cifras externas/derivadas trazables a [E1]-[E18] o fórmulas declaradas (100%); 4 rubros [NO DISPONIBLE]/[NO VERIFICABLE] listados aparte sin URL.</pre>
+</section>
+
+<!-- FUENTES [E1]-[E18] -->
+<section class="sec" id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (solo URLs abiertas en esta sesión)</h2>
+  <ol class="sources-list">
+    <li><strong>[E1]</strong> SEC EDGAR — Visa Inc. Form 8-K (Ex-99.1), Resultados Q4 y FY2026 · Publicado: 2026-10-27 · Periodo: Q4/FY2026 cerrado 2026-09-30 · <a href="https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../q42026earningsrelease.htm</a></li>
+    <li><strong>[E2]</strong> StockAnalysis (S&amp;P Global Market Intelligence) — Serie histórica OHLCV Visa (V) · Fecha dato: 2026-12-18 16:00 EST · Periodo: Histórico al cierre 2026-12-18 · <a href="https://stockanalysis.com/stocks/v/history/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/v/history/</a></li>
+    <li><strong>[E3]</strong> StockAnalysis (S&amp;P Global Market Intelligence) — Estadísticas y valoración Visa (V) · Actualizado: 2026-12-20 · Periodo: TTM/FY2026 · <a href="https://stockanalysis.com/stocks/v/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/v/statistics/</a></li>
+    <li><strong>[E4]</strong> FRED (Federal Reserve Bank of St. Louis) — Serie DGS10 (US 10Y Treasury) · Actualizado: 2026-12-18 · Periodo: Obs. 2026-12-17 (4.99%) · <a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/dgs10</a></li>
+    <li><strong>[E5]</strong> ETFdb — Treasury Yields Snapshot December 18, 2026 · Publicado: 2026-12-18 · Periodo: Cierre 2026-12-18 (10Y 4.98%, 2Y 4.81%) · <a href="https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/" target="_blank" rel="noopener noreferrer">etfdb.com/.../treasury-yields-snapshot-december-18-2026/</a></li>
+    <li><strong>[E6]</strong> TradingView / Bonds.com (ICE/FactSet) — Bono sénior Visa 4.70% venc. feb 2036 (US92826CBB72) · Fecha: 2026-12-18 · Periodo: YTM vigente 5.46% · <a href="https://www.tradingview.com/symbols/BONDSCOM-US92826CBB72/" target="_blank" rel="noopener noreferrer">tradingview.com/symbols/BONDSCOM-US92826CBB72/</a></li>
+    <li><strong>[E7]</strong> Massive (SEC EDGAR Form 4) — Transacciones de Insiders Visa (V) · Último Form 4: 2026-12-14 · Periodo: LTM al 2026-12-18 · <a href="https://massive.com/quote/v/insider-trading" target="_blank" rel="noopener noreferrer">massive.com/quote/v/insider-trading</a></li>
+    <li><strong>[E8]</strong> Market Chameleon — Cadena de opciones Visa (V) · Fecha: 2026-12-18 16:00 ET · Periodo: IV30 y vencimientos dic 2026–jun 2027 · <a href="https://marketchameleon.com/Overview/V/OptionChain/" target="_blank" rel="noopener noreferrer">marketchameleon.com/Overview/V/OptionChain/</a></li>
+    <li><strong>[E9]</strong> FullRatio — P/E histórico de Visa (V) · Fecha: 2026-12-17 · Periodo: Promedios y mediana 3A/5A/10A · <a href="https://fullratio.com/stocks/nyse-v/pe-ratio" target="_blank" rel="noopener noreferrer">fullratio.com/stocks/nyse-v/pe-ratio</a></li>
+    <li><strong>[E10]</strong> GuruFocus — EV/EBITDA histórico de Visa (V) · Fecha: 2026-12-19 · Periodo: Rango y mediana 10A · <a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/V" target="_blank" rel="noopener noreferrer">gurufocus.com/term/enterprise-value-to-ebitda/V</a></li>
+    <li><strong>[E11]</strong> The Motley Fool — Transcripción llamada de resultados Q4 FY2026 de Visa · Publicado: 2026-10-28 · Periodo: Conferencia 2026-10-27 / Guía FY2027 · <a href="https://www.fool.com/earnings/call-transcripts/2026/10/28/visa-v-q4-2026-earnings-call-transcript/" target="_blank" rel="noopener noreferrer">fool.com/.../visa-v-q4-2026-earnings-call-transcript/</a></li>
+    <li><strong>[E12]</strong> CrowdfundedWealth — Análisis del Form 10-K FY2026 de Visa (citando 10-K 2026-11-05 y 8-K 2026-11-23) · Publicado: 2026-11-27 · Periodo: FY2026 · <a href="https://www.crowdfundedwealth.com/articles/visa-v-10-k-fiscal-2026-what-the-annual-report-shows" target="_blank" rel="noopener noreferrer">crowdfundedwealth.com/.../visa-v-10-k-fiscal-2026-what-the-annual-report-shows</a></li>
+    <li><strong>[E13]</strong> S&amp;P Global Ratings — Visa Inc.'s Proposed Senior Unsecured Debt Rated 'AA-' · Publicado: 2026-02-03 · Periodo: Calificación vigente 2026 · <a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3511799" target="_blank" rel="noopener noreferrer">spglobal.com/ratings/.../id/3511799</a></li>
+    <li><strong>[E14]</strong> Payments Dive — Visa debit case turns on market definition, lawyers say · Publicado: 2026-08-10 · Periodo: Litigio DOJ 2024–2026 · <a href="https://www.paymentsdive.com/news/visa-debit-case-doj-justice-antitrust-turns-on-market-definition-lawyers-say/827259/" target="_blank" rel="noopener noreferrer">paymentsdive.com/.../827259/</a></li>
+    <li><strong>[E15]</strong> The Guardian — Visa and Mastercard threatened with potential £5bn UK lawsuit over fees · Publicado: 2026-10-26 (act. 2026-11-11) · Periodo: Reclamo 2020–2026 · <a href="https://www.theguardian.com/business/2026/oct/26/visa-mastercard-potential-uk-lawsuit-interchange-fees-compensation" target="_blank" rel="noopener noreferrer">theguardian.com/.../visa-mastercard-potential-uk-lawsuit-interchange-fees-compensation</a></li>
+    <li><strong>[E16]</strong> Public.com — Historial de sorpresas EPS de Visa (V) · Fecha: 2026-10-27 · Periodo: Q1–Q4 FY2026 · <a href="https://public.com/stocks/v/earnings" target="_blank" rel="noopener noreferrer">public.com/stocks/v/earnings</a></li>
+    <li><strong>[E17]</strong> StockAnalysis (S&amp;P Global Market Intelligence) — Estadísticas Mastercard (MA) · Actualizado: 2026-12-19 · Periodo: TTM al cierre 2026-12-18 · <a href="https://stockanalysis.com/stocks/ma/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/ma/statistics/</a></li>
+    <li><strong>[E18]</strong> StockAnalysis (S&amp;P Global Market Intelligence) — Estadísticas American Express (AXP) · Actualizado: 2026-12-19 · Periodo: TTM al cierre 2026-12-18 · <a href="https://stockanalysis.com/stocks/axp/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/axp/statistics/</a></li>
+  </ol>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada. Auditoría Red Team v2.0 independiente (Prompt Maestro v3.5) sin datos personales ni dimensionamiento de posición.
+</footer>
+
+</main>
+</body>
+</html>

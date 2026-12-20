@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Team v2.0 — Berkshire Hathaway Inc. (NYSE: BRK.B) | Corte 2026-12-20</title>
+<style>
+  :root {
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --surface-alt: #F0F4F8;
+    --navy: #0F2537;
+    --navy-mid: #1C3B57;
+    --ink: #111827;
+    --steel: #4A5D6E;
+    --muted: #64748B;
+    --gold: #9A7B2C;
+    --gold-bg: #FBF7EC;
+    --border: #D8E0E8;
+    --border-light: #E8EEF3;
+    --green: #166534;
+    --green-bg: #ECFDF3;
+    --green-bd: #A7F3D0;
+    --amber: #92400E;
+    --amber-bg: #FFFBEB;
+    --amber-bd: #FDE68A;
+    --red: #991B1B;
+    --red-bg: #FEF2F2;
+    --red-bd: #FECACA;
+    --serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 28px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 14px rgba(15, 37, 55, 0.06);
+  }
+
+  /* PORTADA EDITORIAL */
+  .cover {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 36px 44px 30px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .cover-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #D9C07C;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .cover-sub {
+    font-size: 14.5px;
+    color: #CBD5E1;
+    margin-bottom: 22px;
+    max-width: 780px;
+  }
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12px;
+    color: #E2E8F0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .cover-meta span strong { color: #FFFFFF; font-weight: 600; }
+
+  /* BARRA DE DICTÁMENES EN PORTADA */
+  .verdict-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 20px 44px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .v-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    padding: 12px 14px;
+  }
+  .v-card.signal { border-top-color: var(--red); background: #FFFDFD; }
+  .v-card.degraded { border-top-color: var(--amber); }
+  .v-card.ok { border-top-color: var(--green); }
+  .v-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--steel);
+    margin-bottom: 4px;
+  }
+  .v-val {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .v-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CONTENIDO PRINCIPAL */
+  .content { padding: 30px 44px 42px; }
+
+  section { margin-bottom: 34px; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--navy);
+    padding-bottom: 7px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h2 .phase-tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 2px 8px;
+    letter-spacing: 0.05em;
+  }
+
+  h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy-mid);
+    margin: 18px 0 8px;
+    letter-spacing: 0.01em;
+  }
+
+  p { margin-bottom: 11px; color: var(--ink); }
+
+  ul, ol { margin: 6px 0 14px 20px; }
+  li { margin-bottom: 6px; }
+
+  /* KPI GRID */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--steel); font-weight: 600; }
+  .kpi .k-num { font-family: var(--mono); font-size: 16.5px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+  .kpi .k-delta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* SEMÁFOROS Y ETIQUETAS EPISTÉMICAS (SIEMPRE CON TEXTO) */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .b-red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+  .b-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+  .b-green { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+  .b-navy { background: #EBF1F6; color: var(--navy); border-color: #B8C9D9; }
+  .b-gold { background: var(--gold-bg); color: #755B18; border-color: #E2CFA0; }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--steel);
+    background: #EEF2F6;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  .cite {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--navy-mid);
+    font-weight: 600;
+  }
+
+  /* CALLOUTS */
+  .callout {
+    background: var(--gold-bg);
+    border-left: 4px solid var(--gold);
+    padding: 13px 16px;
+    margin: 14px 0 18px;
+    font-size: 13.8px;
+  }
+  .callout.alert {
+    background: var(--red-bg);
+    border-left-color: var(--red);
+  }
+  .callout.info {
+    background: var(--surface-alt);
+    border-left-color: var(--navy);
+  }
+  .callout strong.c-title {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .callout.alert strong.c-title { color: var(--red); }
+
+  /* TABLAS */
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #FAFBFD; }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-size: 12.5px; }
+  tr.total-row td { background: var(--surface-alt); font-weight: 700; border-top: 2px solid var(--navy); }
+
+  /* BARRAS BULL'S EYE */
+  .bar-track {
+    width: 110px;
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 2px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .bar-fill { height: 100%; background: var(--navy); }
+  .bar-fill.gold { background: var(--gold); }
+  .bar-fill.na { background: #94A3B8; }
+
+  /* GRÁFICOS SVG */
+  .chart-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px 18px 12px;
+    margin: 14px 0 20px;
+  }
+  .chart-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .chart-sub {
+    font-size: 11.8px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  /* BLOQUE DE AUDITORÍA MARKDOWN PLANO */
+  pre.audit-md {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    padding: 16px 18px;
+    font-family: var(--mono);
+    font-size: 11.8px;
+    line-height: 1.52;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--ink);
+    overflow-x: auto;
+  }
+
+  /* FUENTES */
+  .sources-list { list-style: none; margin: 0; padding: 0; }
+  .sources-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 12.5px;
+  }
+  .sources-list a { color: var(--navy-mid); text-decoration: underline; word-break: break-all; }
+
+  /* PIE / DISCLAIMER */
+  .footer-disclaimer {
+    margin-top: 26px;
+    padding: 14px 18px;
+    background: var(--navy);
+    color: #E2E8F0;
+    font-size: 12.5px;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 760px) {
+    .cover, .verdict-strip, .content { padding-left: 20px; padding-right: 20px; }
+    .verdict-strip { grid-template-columns: repeat(2, 1fr); }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PORTADA -->
+  <header class="cover">
+    <div class="cover-kicker">Auditoría Adversarial Independiente · Protocolo Red Team v2.0 (Prompt Maestro v3.5)</div>
+    <h1>Berkshire Hathaway Inc. (NYSE: BRK.B)</h1>
+    <div class="cover-sub">Ataque independiente contra la Sesión A bajo reglas de rigor institucional, trazabilidad por fuente abierta y principio estricto de solo-degradación.</div>
+    <div class="cover-meta">
+      <span><strong>Fecha de corte:</strong> 2026-12-20 (America/Mexico_City)</span>
+      <span><strong>Último cierre oficial NYSE:</strong> 2026-12-18 16:01 EST ($576.17)</span>
+      <span><strong>Horizonte:</strong> 3–5 años</span>
+      <span><strong>Moneda:</strong> USD</span>
+      <span><strong>Nivel:</strong> HÍBRIDO</span>
+      <span><strong>Alcance:</strong> Sin datos personales</span>
+    </div>
+  </header>
+
+  <!-- BANDA DE DICTÁMENES REEMITIDOS -->
+  <div class="verdict-strip">
+    <div class="v-card ok">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-val">Buena (76.00/100)</div>
+      <div class="v-sub">Cobertura oficial: 75% · Confianza: Media<br>Sesión A: Buena 78.24 (▼ −2.24 pts)</div>
+    </div>
+    <div class="v-card degraded">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val">Poco atractiva</div>
+      <div class="v-sub">MoS: −21.27% · Cobertura: 100% · Media<br><strong>DEGRADA</strong> desde Neutral (−9.85%)</div>
+    </div>
+    <div class="v-card ok">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-val">Favorable</div>
+      <div class="v-sub">Cobertura: 75% · Confianza: Media<br>Subordinado al techo ($576.17 &gt; $356.32)</div>
+    </div>
+    <div class="v-card signal">
+      <div class="v-label">Señal Operativa v2.0</div>
+      <div class="v-val"><span class="badge b-red">SOBRE TECHO</span></div>
+      <div class="v-sub">Techo v2.0: <strong>$356.32</strong> (MoS exig. 25%)<br>Sesión A: SOBRE TECHO ($445.81)</div>
+    </div>
+  </div>
+
+  <main class="content">
+
+    <!-- RESUMEN DE CAMBIOS -->
+    <div class="callout alert">
+      <strong class="c-title">Veredicto del Comité Red Team v2.0 — Degradación Interna Material</strong>
+      <span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E4][E7]</span> La señal operativa permanece en <strong>SOBRE TECHO</strong> (sin veto ni bloqueo), pero la auditoría degrada materialmente el diagnóstico de valoración y disciplina de entrada: <strong>Dictamen B cae de Neutral (−9.85%) a Poco atractiva (−21.27%)</strong> al bajar el valor justo central de $524.49 a <strong>$475.10</strong> (−9.42%), mientras que la cobertura oficial de Dictamen A (<strong>75% &lt; 80%</strong> por ausencia de <em>guidance</em> oficial y de serie verificada de sorpresas trimestrales) eleva el <em>Margen de Seguridad</em> (MoS, colchón exigido entre valor intrínseco y precio pagado) de 15% a <strong>25%</strong>, recortando el <strong>precio techo de $445.81 a $356.32</strong> (−20.07%).
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="k-lbl">Cierre Oficial</div>
+        <div class="k-num">$576.17</div>
+        <div class="k-delta">NYSE 2026-12-18 [E1]</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Valor Central v2.0</div>
+        <div class="k-num">$475.10</div>
+        <div class="k-delta">Sesión A: $524.49 (−9.4%)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">MoS Recalculado</div>
+        <div class="k-num">−21.27%</div>
+        <div class="k-delta">Sesión A: −9.85%</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Precio Techo v2.0</div>
+        <div class="k-num">$356.32</div>
+        <div class="k-delta">MoS exigido 25% (−20.1%)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Prima s/ Techo</div>
+        <div class="k-num">+61.7%</div>
+        <div class="k-delta">+$219.85 por acción</div>
+      </div>
+    </div>
+
+    <!-- RT-0 -->
+    <section id="rt0">
+      <h2><span class="phase-tag">RT-0</span> Integridad, Conciliación de Precio y Corte Temporal</h2>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E1][E2]</span> El corte solicitado es domingo <strong>2026-12-20 (America/Mexico_City)</strong>; al ser día inhábil bursátil, rige el último cierre oficial de la bolsa principal (NYSE): viernes <strong>2026-12-18 a las 16:01 EST</strong>, cuando <strong>BRK.B cerró en $576.17</strong> (apertura $569.49, máximo $578.69, mínimo $567.38, volumen 24,656,398 acciones en jornada de vencimiento cuádruple de derivados) <span class="cite">[E1]</span>. La cifra coincide exactamente con Barchart ($576.17 al 2026-12-18) <span class="cite">[E2]</span> y con el precio declarado en Sesión A ($576.17).</p>
+      <p><span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E2]</span> Divergencia de precio contra Sesión A: <code>($576.17 − $576.17) ÷ $576.17 = 0.00%</code> (umbral de bloqueo &gt;1%). Respecto a integridad documental, la Sesión A fue suministrada únicamente como resumen de cifras finales sin su texto íntegro, Bloque de Auditoría ni sección Fuentes. Conforme al Anexo de Reglas v3.5, la ausencia de URL o fecha clasifica los supuestos no adjuntos como <code>[NO VERIFICABLE]</code> y reduce confianza, pero <strong>no configura evidencia de fabricación ni dispara BLOQUEO</strong>.</p>
+      <p><span class="tag">[HECHO]</span> <strong>Estado RT-0:</strong> <span class="badge b-green">SIN BLOQUEO</span> (precio conciliado al 0.00%; reserva de trazabilidad documentada sobre supuestos no adjuntos de Sesión A). <strong>Límite temporal declarado:</strong> la búsqueda web no garantiza filtrado perfecto por fecha; toda fuente sin fecha visible fue excluida del Registro de Evidencia.</p>
+    </section>
+
+    <!-- RT-1 -->
+    <section id="rt1">
+      <h2><span class="phase-tag">RT-1</span> Taxonomía Epistémica y Huecos Consolidados</h2>
+      <p><span class="tag">[HECHO]</span> El resumen recibido de Sesión A carece de etiquetas epistémicas (<code>[HECHO]</code>/<code>[CÁLCULO]</code>/<code>[ESTIMACIÓN]</code>/<code>[HIPÓTESIS]</code>), de códigos <code>[E#]</code> y de memoria de cálculo para sus cuatro cifras clave (puntaje <code>78.24/100</code>, valor justo <code>$524.49</code>, MoS <code>−9.85%</code> y techo <code>$445.81</code>). Verificando únicamente la aritmética interna de Sesión A <span class="tag">[CÁLCULO]</span>: <code>($524.49 − $576.17) ÷ $524.49 = −9.8534%</code> y <code>$524.49 × (1 − 0.15) = $445.8165</code> — la matemática es coherente entre sí, pero el MoS quedaba a solo <strong>0.15 puntos porcentuales</strong> de degradar Dictamen B a <em>Poco atractiva</em> (umbral ≤ −10%), y aplicó un MoS exigido de 15% sin acreditar cobertura oficial de A ≥ 80%.</p>
+
+      <h3>Tabla Única de Huecos [NO DISPONIBLE] / [NO VERIFICABLE]</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dato / Insumo</th>
+              <th>Estado</th>
+              <th>Por qué falta</th>
+              <th>Impacto en cobertura y confianza</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Texto íntegro, Bloque de Auditoría y Fuentes de Sesión A</td>
+              <td><span class="badge b-amber">[NO VERIFICABLE]</span></td>
+              <td>El usuario entregó solo el resumen ejecutivo de Dictámenes A/B/C y cifras de salida.</td>
+              <td>Impide auditar supuestos originales de A/B; obliga a recalcular desde fuentes primarias.</td>
+            </tr>
+            <tr>
+              <td>Consenso trimestral de EPS/ingresos y sorpresas (últimos 4T)</td>
+              <td><span class="badge b-amber">[NO DISPONIBLE]</span></td>
+              <td>Ninguna fuente primaria abierta en esta sesión contiene la serie completa de 4T de consenso vs reportado para BRK.B.</td>
+              <td>Subcriterio 5 de Bull's Eye (10 pts) pasa a No evaluable; baja cobertura oficial de A a 75% (&lt;80%) ⇒ <strong>MoS exigido sube a 25%</strong>.</td>
+            </tr>
+            <tr>
+              <td><em>Guidance</em> (guía oficial de resultados) e historial de cumplimiento</td>
+              <td><span class="badge b-navy">[NO EVALUABLE]</span></td>
+              <td>Berkshire Hathaway no emite guía de ingresos ni utilidades por política histórica de gestión.</td>
+              <td>Subcriterio 6 de Bull's Eye (15 pts) es estructuralmente no evaluable; resta 15% a cobertura por puntos.</td>
+            </tr>
+            <tr>
+              <td>Desglose de pasivos por arrendamiento operativo vs financiero (ASC 842)</td>
+              <td><span class="badge b-amber">[NO DISPONIBLE]</span></td>
+              <td>Las fuentes abiertas del 10-Q Q3 2026 no publican la nota tabular íntegra de ASC 842.</td>
+              <td>En el puente EV se declara vía (ii) excluyendo arrendamientos operativos no desglosados; limita precisión EV/EBITDA (no usada en RT-3).</td>
+            </tr>
+            <tr>
+              <td>Calendario exacto de vencimientos de deuda &lt;24 meses y <em>covenants</em></td>
+              <td><span class="badge b-amber">[NO DISPONIBLE]</span></td>
+              <td>El detalle anual por vencimiento reside en el 10-K anual y anexos de notas no abiertos en texto completo.</td>
+              <td>Se mitiga con caja neta consolidada de +$226.1B y cobertura de intereses de 18.9x <span class="cite">[E4][E5]</span>; mantiene confianza Media.</td>
+            </tr>
+            <tr>
+              <td><em>Skew</em> de opciones, <em>short interest</em> y MACD exacto al cierre 2026-12-18</td>
+              <td><span class="badge b-amber">[NO DISPONIBLE]</span></td>
+              <td>Barchart abierto muestra SMAs, RSI, ADX y ATR, pero no MACD numérico ni cadena de opciones fechada al 18-dic.</td>
+              <td>Baja cobertura de Dictamen C a 6/8 (75%) y confianza a Media; no altera el criterio cerrado de Favorable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MATRIZ DE HALLAZGOS (SEPARADA DE LA RECALIFICACIÓN) -->
+    <section id="matriz">
+      <h2><span class="phase-tag">V1.0</span> Matriz de Hallazgos de Auditoría (Pre-Recalificación)</h2>
+      <p><span class="tag">[HECHO]</span> Conforme a la regla v3.5 de separar auditoría de recalificación, esta matriz documenta los fallos detectados contra las afirmaciones de Sesión A antes de reemitir los dictámenes con evidencia corregida.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%">Afirmación original (Sesión A)</th>
+              <th style="width:36%">Problema identificado</th>
+              <th style="width:12%">Severidad</th>
+              <th style="width:32%">Corrección propuesta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Valor justo central <strong>$524.49</strong> y Dictamen B <strong>Neutral (MoS −9.85%)</strong></td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E7]</span> El MoS de −9.85% queda a solo 0.15 pp de la frontera de <em>Poco atractiva</em> (−10%). Un valor de $524.49 implica pagar ~1.47x valor en libros (en un régimen de US 10Y = 4.99% y ROE operativo de 6.2%) o ~23.6x utilidad operativa, y sobreestima la Suma de Partes al no descontar completamente el impuesto diferido ($92.3B), el deterioro de GEICO (91.4% <em>combined ratio</em>) y las contingencias de PacifiCorp.</td>
+              <td><span class="badge b-red">ALTA</span></td>
+              <td>Recalcular mediante intersección de 3 métodos independientes (P/B ajustado, SOTP sin doble conteo de <em>float</em>/ingresos de inversión, y P/Utilidad Operativa): valor central <strong>$475.10</strong>, MoS <strong>−21.27%</strong> ⇒ degradar Dictamen B a <strong>Poco atractiva</strong>.</td>
+            </tr>
+            <tr>
+              <td>Precio techo <strong>$445.81</strong> (implica MoS exigido de 15%)</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4]</span> Sesión A aplicó 15% (<code>$524.49 × 0.85 = $445.82</code>), asumiendo cobertura oficial de A ≥ 80%. Sin embargo, Berkshire no emite <em>guidance</em> (subcriterio 6 = 15 pts no evaluable) y no existe serie abierta verificada de sorpresas EPS 4T (subcriterio 5 = 10 pts no evaluable): la cobertura oficial cae a <code>min(80%, 75%) = 75% &lt; 80%</code>.</td>
+              <td><span class="badge b-red">ALTA</span></td>
+              <td>Aplicar la regla cerrada v3.5: cobertura oficial de A &lt;80% exige <strong>MoS = 25%</strong>. Precio techo v2.0 = <code>$475.10 × 0.75 = $356.32</code> (−20.07% vs Sesión A).</td>
+            </tr>
+            <tr>
+              <td>Dictamen A <strong>Buena 78.24/100</strong></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4][E5][E9]</span> Puntaje ligeramente optimista frente a cuatro deterioros verificados en Q3–Q4 2026: (i) utilidad operativa Q3 −5.8% YoY; (ii) GEICO empeoró a 91.4% <em>combined ratio</em> (peor de 5 pares); (iii) fallecimiento de Warren Buffett el 2026-12-01 con <em>overhang</em> sucesorio de ~$159B; y (iv) ROE operativo de apenas 6.2% por lastre de caja.</td>
+              <td><span class="badge b-amber">MEDIA</span></td>
+              <td>Recalificar los 10 subcriterios fijos sobre 75 pts evaluables: <code>57.0/75 = 76.00/100</code> (permanece <strong>Buena</strong>, pero con cobertura oficial 75% y confianza Media).</td>
+            </tr>
+            <tr>
+              <td>Señal de recompras y precio de mercado ($576.17)</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E1][E4]</span> La propia administración de Greg Abel recompró $9.6B en Q3 2026 a un precio promedio de ~$503 por acción Clase B ($496–$507), un <strong>14.5% por debajo</strong> de los $576.17 actuales.</td>
+              <td><span class="badge b-amber">MEDIA</span></td>
+              <td>Incorporar el precio real de recompras (~$503) como ancla de disciplina de valoración y evidencia contraria de mercado.</td>
+            </tr>
+            <tr>
+              <td>Ausencia de trazabilidad de fuentes y etiquetas en Sesión A</td>
+              <td><span class="tag">[HECHO]</span> El resumen recibido omite Bloque de Auditoría, URLs abiertas y etiquetas epistémicas.</td>
+              <td><span class="badge b-navy">BAJA</span></td>
+              <td>Documentar como <code>[NO VERIFICABLE]</code> sin activar BLOQUEO; respaldar el 100% de la auditoría v2.0 con Registro de Evidencia <code>[E1]–[E11]</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RT-2 -->
+    <section id="rt2">
+      <h2><span class="phase-tag">RT-2</span> Auditoría Contable, Puente EV, Earnings Quality y Banderas Rojas</h2>
+
+      <h3>1. Reconciliación GAAP vs Operativa, Periodos (TTM vs FY) y Dilución/SBC</h3>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E3][E4][E5]</span> En el <strong>Form 10-Q Q3 2026</strong> (periodo terminado el 2026-09-30, presentado el 2026-11-09), los ingresos TTM alcanzan <strong>$395.36B</strong> (9M 2026: $301.13B, +8.6% YoY; Q3 2026: $105.65B, +11.2% YoY, impulsados parcialmente por las adquisiciones de OxyChem por $9.4B en ene-2026 y Taylor Morrison por $6.8B en jul-2026; FY2025 fue $371.4B). La <strong>utilidad neta GAAP TTM es $77.08B</strong> ($35.82/acción), pero incluye <strong>$34.3B de ganancias de inversión</strong> mayormente no realizadas (norma contable ASU 2016-01), por lo que usar el P/E GAAP de 16.08x <span class="cite">[E8]</span> distorsiona la capacidad generadora real.</p>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> La medida económica relevante —<strong>utilidad operativa después de impuestos</strong> (<em>operating earnings</em>, que excluye ganancias/pérdidas de inversión)— suma <strong>$47.23B TTM</strong> (vs $44.49B FY2025 y $47.44B FY2024), equivalente a <strong>$22.19/acción Clase B</strong> sobre 2,128.35M de acciones equivalentes al 2026-09-30 <span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E7]</span>. En Q3 2026 la utilidad operativa cayó <strong>−5.8% YoY</strong> a $12.71B debido al desplome de suscripción de seguros (−42.9% YoY a $1.35B) y menor ingreso por inversión de seguros (−14.1% YoY a $2.73B).</p>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> <strong>SBC y dilución (anti doble conteo):</strong> Berkshire registra <strong>$0 de compensación en acciones (SBC)</strong> y cero instrumentos dilutivos (acciones básicas = diluidas = 2,128.35M Clase B equiv. al 2026-09-30; 2,124.52M en portada al 2026-10-28). En consecuencia, la vía (a) y la vía (b) coinciden exactamente: <code>FCF TTM = $45.11B (OCF) − $22.34B (CapEx) = $22.77B</code> <span class="cite">[E4][E5]</span> y <strong>FCF Yield = 1.86%</strong> (<code>$22.77B ÷ $1,226.29B</code>) <span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E4][E5]</span>.</p>
+
+      <h3>2. Deuda Neta y Puente EV Obligatorio (Base Accionaria Declarada)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Componente del Puente EV (al 2026-09-30 / precio 2026-12-18)</th>
+              <th class="num">USD Miles de M</th>
+              <th>Etiqueta y Fuente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Capitalización bursátil (<code>$576.17 × 2,128.35M</code> acc. Clase B equiv., base sin SBC)</td>
+              <td class="num">$1,226.29B</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E4][E7]</span></td>
+            </tr>
+            <tr>
+              <td>(+) Deuda total consolidada (Insurance &amp; Other $45.77B + BNSF/BHE sin recurso $85.02B)</td>
+              <td class="num">+$130.78B</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td>(+) Pasivos por arrendamiento (ASC 842) — vía (ii) sin operativos separados</td>
+              <td class="num">[NO DISPONIBLE]</td>
+              <td><span class="badge b-amber">[NO DISPONIBLE]</span> (no mezclado con EBITDAR)</td>
+            </tr>
+            <tr>
+              <td>(+) Acciones preferentes ($0) + Interés no controlante (NCI)</td>
+              <td class="num">+$2.26B</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td>(−) Efectivo y T-bills consolidados netos ($377.4B brutos − $20.5B cuentas por pagar T-bills)</td>
+              <td class="num">−$356.90B</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span></td>
+            </tr>
+            <tr class="total-row">
+              <td>Enterprise Value (EV) consolidado (ex-arrendamientos no desglosados)</td>
+              <td class="num">$1,002.43B</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E4]</span> · Caja neta: <strong>+$226.12B</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E4][E11]</span> <strong>Costo de deuda marginal (Kd):</strong> Conforme a la jerarquía v3.5, al no tener YTM de un bono individual en USD abierto en esta sesión, se utiliza el índice comparable <strong>ICE BofA AA US Corporate Index Effective Yield (BAMLC0A2CAAEY) = 5.66%</strong> al 2026-11-30 <span class="cite">[E11]</span> (Berkshire mantiene calificación Aa2/AA). Aplicando el escudo fiscal una sola vez (tasa 21%): <code>Kd·(1−t) = 5.66% × 0.79 = 4.47%</code> <span class="tag">[CÁLCULO]</span> <span class="cite">[E11]</span>. Con <code>Ke = 4.99% + 0.80 × 5.00% = 8.99%</code> <span class="cite">[E6]</span> <span class="tag">[ESTIMACIÓN]</span> y pesos <code>E = 90.4% / D = 9.6%</code>, el <strong>WACC resultante es 8.55%</strong>.</p>
+
+      <h3>3. Earnings Quality (Calidad del Beneficio) y Métricas Sectoriales de Seguros</h3>
+      <p><span class="tag">[HIPÓTESIS]</span> <strong>Calidad del beneficio: MEDIA.</strong> Aunque la conversión de utilidad operativa a flujo operativo es alta (<code>$45.11B ÷ $47.23B = 95.5%</code> <span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E5]</span>) y no existe distorsión por SBC, cuatro factores degradan la calidad económica: (1) CapEx muy intensivo en capital ($22.34B TTM; $10.2B en 9M solo en BNSF/BHE), que reduce el FCF a apenas 48.2% de la utilidad operativa <span class="cite">[E4][E5]</span>; (2) <strong>Kraft Heinz</strong> se mantiene en libros a $8.83B frente a un valor razonable de $7.40B (<strong>$1.43B o 16.2% de pérdida no reconocida sin deterioro contable</strong>) <span class="cite">[E4]</span>; (3) BHE se beneficia de una tasa impositiva efectiva de <strong>−53.2%</strong> por créditos fiscales eólicos (PTC) que elevan artificialmente su utilidad neta <span class="cite">[E4]</span>; y (4) expansión de capital de trabajo: DSO (días de cobro) subió +2.8 días a 46.9d y DIO (días de inventario) saltó +12.0 días a 59.0d tras consolidar Taylor Morrison <span class="cite">[E5]</span>.</p>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> <strong>Métrica sectorial crítica (Seguros):</strong> El <em>combined ratio</em> de GEICO (porcentaje de primas consumido por siniestros y gastos; &lt;100% indica ganancia técnica) se deterioró de <strong>84.3% a 91.4%</strong> en Q3 2026 (9M 2026: 90.0%), ubicándose como el <strong>peor desempeño entre 5 aseguradoras pares</strong> (Chubb 84.1%, Allstate 86.6%, Travelers 86.8%, Progressive 88.7%). En ferrocarriles, BNSF mejoró su <em>operating ratio</em> a 63.9%, pero sigue rezagada frente a Union Pacific (59.1%) y CSX (60.9%) <span class="cite">[E4]</span>.</p>
+
+      <h3>4. Checklist de Notas 10-Q Q3 2026 y Banderas Rojas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rubro / Bandera Roja</th>
+              <th>Estado</th>
+              <th>Hallazgo verificado en Q3 2026 / Form 4 / 8-K</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(i) Obligaciones de compra / CapEx y (v) Vida útil</td>
+              <td><span class="badge b-amber">INDICIO</span></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4][E5]</span> CapEx TTM $22.34B ($10.2B en 9M para BNSF/BHE). Desglose contractual de compromisos incondicionales y cambios de vida útil: <code>[NO DISPONIBLE]</code> en fuentes abiertas.</td>
+            </tr>
+            <tr>
+              <td>(ii) Fuera de balance y arrendamientos no iniciados</td>
+              <td><span class="badge b-amber">NO EVALUABLE</span></td>
+              <td>Detalle de nota ASC 842 y garantías fuera de balance <code>[NO DISPONIBLE]</code> en resúmenes abiertos del 10-Q.</td>
+            </tr>
+            <tr>
+              <td>(iii) Litigios y contingencias materiales</td>
+              <td><span class="badge b-red">CONFIRMADA (Media)</span></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E5]</span> PacifiCorp (BHE) acumula $2.85B en reservas por incendios forestales ($2.3B pagados, $566M pendientes), enfrenta veredictos por $1.25B en el caso <em>James</em> (audiencia ante Corte Suprema de Oregón el 2026-11-03) y advierte pérdidas adicionales materiales razonablemente posibles. Además, 4 unidades con $9.2B de <em>goodwill</em> tienen colchón &lt;20%.</td>
+            </tr>
+            <tr>
+              <td>(iv) Dilución potencial y SBC</td>
+              <td><span class="badge b-green">SIN EVIDENCIA</span></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Cero SBC y cero acciones dilutivas; recompras de $14.4B en 9M 2026 redujeron el conteo accionario.</td>
+            </tr>
+            <tr>
+              <td>(vi) Deuda &lt;24 meses y covenants</td>
+              <td><span class="badge b-amber">NO EVALUABLE</span></td>
+              <td>Calendario exacto &lt;24m <code>[NO DISPONIBLE]</code>, pero mitigado por caja neta +$226.1B y cobertura de intereses 18.9x <span class="cite">[E4][E5]</span>.</td>
+            </tr>
+            <tr>
+              <td>(vii) Concentración de clientes / cartera</td>
+              <td><span class="badge b-amber">INDICIO</span></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Sin cliente operativo &gt;25%, pero el 65% de la cartera de renta variable ($335.5B) se concentra en 5 emisoras (Apple, AmEx, Alphabet, Coca-Cola, Bank of America).</td>
+            </tr>
+            <tr>
+              <td>Ventas de insiders no programadas (ex-10b5-1)</td>
+              <td><span class="badge b-red">CONFIRMADA (Media)</span></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> El vicepresidente Ajit Jain (vía Jain Foundation) vendió 39,700 BRK.B a $503.09 (~$19.97M) el 2026-09-28 (no-10b5-1). Mitigado por compras abiertas de Greg Abel (~$15.3M, 2026-03-04) y Charles Chang (~$1.53M).</td>
+            </tr>
+            <tr>
+              <td>Cambio de CFO / Gobierno corporativo</td>
+              <td><span class="badge b-green">SIN TOPE ALTO</span></td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4][E9]</span> Charles Chang asumió como CFO el 2026-06-01 por sucesión planificada anunciada el 2025-12-11 (no es cambio sin explicar; <strong>no dispara tope de A Mixta</strong>). Warren Buffett falleció el 2026-12-01 (<em>overhang</em> de 182,140 acciones Clase A ≈ $159B a distribuir antes de 2034-12-31); Howard Buffett es Presidente desde 2026-09-18.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RT-3 -->
+    <section id="rt3">
+      <h2><span class="phase-tag">RT-3</span> Valoración Multimétodo, Pares, Reverse DCF y Sensibilidad</h2>
+
+      <h3>1. Tabla Comparativa vs 2 Pares Principales (y Contexto Sectorial)</h3>
+      <p><span class="tag">[HECHO]</span> <span class="cite">[E4][E8][E10]</span> Se seleccionan como comparables directos <strong>Chubb Limited (CB)</strong> (líder global en seguros P&amp;C por calidad técnica) y <strong>Markel Group Inc. (MKL)</strong> (holding diversificado con núcleo de seguros y cartera de renta variable, modelo análogo a Berkshire). Se excluyen EV/EBITDA y PEG para aseguradoras porque la deuda operativa y el <em>float</em> distorsionan el EV; se emplean P/B, ROE y P/E en homogeneidad US GAAP <span class="cite">[E4]</span>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica (TTM Q3 2026 / Cierre 2026-12-18)</th>
+              <th class="num">BRK.B</th>
+              <th class="num">Chubb (CB)</th>
+              <th class="num">Markel (MKL)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Capitalización bursátil (USD)</td>
+              <td class="num">$1,226.3B <span class="cite">[E1][E4]</span></td>
+              <td class="num">$135.5B <span class="cite">[E4]</span></td>
+              <td class="num">$22.4B <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td>Crecimiento ingresos 9M 2026 YoY</td>
+              <td class="num">+8.6% <span class="cite">[E4]</span></td>
+              <td class="num">+5.5% <span class="cite">[E4]</span></td>
+              <td class="num">+1.9% <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td>Margen neto GAAP TTM</td>
+              <td class="num">19.5% <span class="cite">[E4]</span></td>
+              <td class="num">18.2% <span class="cite">[E4]</span></td>
+              <td class="num">11.4% <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td>ROE GAAP / (ROE Operativo BRK)</td>
+              <td class="num">10.1% (6.2% op.) <span class="cite">[E4]</span></td>
+              <td class="num">15.3% <span class="cite">[E4]</span></td>
+              <td class="num">9.7% <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td><em>Combined Ratio</em> Seguros Q3 2026</td>
+              <td class="num">91.4% (GEICO) <span class="cite">[E4]</span></td>
+              <td class="num">84.1% <span class="cite">[E4]</span></td>
+              <td class="num">[NO DISPONIBLE]</td>
+            </tr>
+            <tr>
+              <td>P/E GAAP TTM / (P/Utilidad Operativa BRK)</td>
+              <td class="num">16.1x (26.0x op.) <span class="cite">[E1][E4]</span></td>
+              <td class="num">12.4x <span class="cite">[E4]</span></td>
+              <td class="num">13.3x <span class="cite">[E4]</span></td>
+            </tr>
+            <tr>
+              <td>Precio / Valor en Libros (P/B)</td>
+              <td class="num">1.61x <span class="cite">[E7][E8]</span></td>
+              <td class="num">[NO DISPONIBLE]</td>
+              <td class="num">[NO DISPONIBLE]</td>
+            </tr>
+            <tr>
+              <td>FCF Yield (BRK) / Distancia a máx. 52 sem.</td>
+              <td class="num">1.86% / −3.5% <span class="cite">[E1][E4]</span></td>
+              <td class="num">N/A / −7.7%</td>
+              <td class="num">N/A / −16.9%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="tag">[HIPÓTESIS]</span> <strong>Ranking relativo de atractivo riesgo-retorno:</strong> 1.° <strong>Chubb (CB)</strong> (ROE 15.3%, <em>combined ratio</em> 84.1%, 12.4x P/E), 2.° <strong>Markel (MKL)</strong> (13.3x P/E, descuento de múltiplo frente a BRK), 3.° <strong>Berkshire Hathaway (BRK.B)</strong> (fortaleza de balance insuperable, pero valuada a 26.0x utilidad operativa con ROE operativo de 6.2% y prima de múltiplo histórica).</p>
+
+      <h3>2. Reconstrucción de Rango Justo Multimétodo (Regla de Intersección v3.5)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Método de Valoración (RT-3)</th>
+              <th>Supuestos Clave Verificados</th>
+              <th class="num">Rango Justo ($/acc)</th>
+              <th class="num">Punto Medio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>M1. P/B Histórico Ajustado</strong></td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E6][E7][E8]</span> BVPS derivado Q3 2026 = <strong>$357.73</strong>. Rango histórico 5–10A: 1.20x–1.61x (mediana 10A = 1.42x; 26A = 1.50x). Con US 10Y = 4.99%, ROE operativo 6.2% y transición post-Buffett, se aplica <strong>1.30x – 1.50x</strong>.</td>
+              <td class="num">$465.04 – $536.59</td>
+              <td class="num">$500.82</td>
+            </tr>
+            <tr>
+              <td><strong>M2. Suma de Partes (SOTP) sin Doble Conteo</strong></td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E5]</span> Inversiones brutas ($731.56B: caja neta $356.9B + acciones $335.5B + renta fija $17.1B + participaciones FV $22.06B) − Float ($178.5B) − Deuda Ins&amp;Other ($45.77B) − NCI ($2.26B) − Impuesto diferido (100% $92.3B bajo / 50% $46.15B alto) = $412.7B–$458.9B. (+) Valor económico del <em>float</em> gratuito (0.30x–0.50x = $53.6B–$89.3B). (+) Negocios operativos ex-ingreso por inversión (BNSF 14–16x, BHE 12–14x, MSR 13–15x, Underwriting normalizado $4.5B–$5.5B a 10–11x, Otros 9–11x = $412.3B–$486.4B). (−) Reserva adicional litigio PacifiCorp ($5B–$2B). Total: $873.5B–$1,032.6B ÷ 2,128.35M acc.</td>
+              <td class="num">$410.44 – $485.15</td>
+              <td class="num">$447.79</td>
+            </tr>
+            <tr>
+              <td><strong>M3. P/Utilidad Operativa Normalizada</strong></td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E6]</span> Utilidad operativa TTM = $47.23B (<strong>$22.19/acción</strong>). Dado que 24.4% ($11.54B) proviene de rendimientos de T-bills en descenso (−14.1% YoY en Q3) y el actual 26.0x excede el promedio histórico y pares, se aplica <strong>20.5x – 23.5x</strong>.</td>
+              <td class="num">$454.91 – $521.49</td>
+              <td class="num">$488.20</td>
+            </tr>
+            <tr class="total-row">
+              <td>Intersección Completa (M1 ∩ M2 ∩ M3)</td>
+              <td>Regla v3.5: intersección no vacía de los 3 métodos ⇒ valor justo central = punto medio del rango intersectado.</td>
+              <td class="num">$465.04 – $485.15</td>
+              <td class="num">$475.10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- GRÁFICO 1: SVG RANGOS DE VALORACIÓN -->
+      <div class="chart-box">
+        <div class="chart-title">Gráfico 1 — Comparativa de Rangos Justos RT-3 vs Precio Actual y Sesión A (USD / acción BRK.B)</div>
+        <div class="chart-sub">Escala lineal $320 a $620. El precio de cierre ($576.17) cotiza +21.3% por encima del valor central v2.0 ($475.10) y +61.7% sobre el techo ($356.32).</div>
+        <svg viewBox="0 0 860 245" role="img" aria-label="Comparativa de rangos de valoración BRK.B">
+          <!-- Grid vertical: 320 -> x=190, 620 -> x=820 (2.1 px per USD) -->
+          <!-- x(v) = 190 + (v - 320) * 2.1 -->
+          <line x1="190" y1="22" x2="190" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="253" y1="22" x2="253" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="358" y1="22" x2="358" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="463" y1="22" x2="463" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="568" y1="22" x2="568" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="673" y1="22" x2="673" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="778" y1="22" x2="778" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+
+          <!-- Axis labels -->
+          <text x="190" y="224" font-size="11" fill="#64748B" text-anchor="middle">$320</text>
+          <text x="253" y="224" font-size="11" fill="#64748B" text-anchor="middle">$350</text>
+          <text x="358" y="224" font-size="11" fill="#64748B" text-anchor="middle">$400</text>
+          <text x="463" y="224" font-size="11" fill="#64748B" text-anchor="middle">$450</text>
+          <text x="568" y="224" font-size="11" fill="#64748B" text-anchor="middle">$500</text>
+          <text x="673" y="224" font-size="11" fill="#64748B" text-anchor="middle">$550</text>
+          <text x="778" y="224" font-size="11" fill="#64748B" text-anchor="middle">$600</text>
+
+          <!-- Vertical reference: Techo v2.0 $356.32 -> x = 190 + 36.32*2.1 = 266.3 -->
+          <line x1="266.3" y1="18" x2="266.3" y2="205" stroke="#166534" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="266.3" y="13" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">Techo v2.0 $356.32</text>
+
+          <!-- Vertical reference: Sesión A Central $524.49 -> x = 190 + 204.49*2.1 = 619.4 -->
+          <line x1="619.4" y1="18" x2="619.4" y2="205" stroke="#9A7B2C" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="619.4" y="13" font-size="10.5" font-weight="700" fill="#9A7B2C" text-anchor="middle">Sesión A $524.49</text>
+
+          <!-- Vertical reference: Precio actual $576.17 -> x = 190 + 256.17*2.1 = 728.0 -->
+          <line x1="728.0" y1="18" x2="728.0" y2="205" stroke="#991B1B" stroke-width="2.2"/>
+          <text x="728.0" y="13" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Precio $576.17</text>
+
+          <!-- Row 1: M1 P/B ($465.04 - $536.59) -> x=494.6 to 644.8 -->
+          <text x="180" y="54" font-size="12" font-weight="600" fill="#0F2537" text-anchor="end">M1 · P/B (1.30–1.50x)</text>
+          <rect x="494.6" y="41" width="150.2" height="18" fill="#B8C9D9" stroke="#1C3B57" stroke-width="1"/>
+          <circle cx="569.7" cy="50" r="4" fill="#0F2537"/>
+          <text x="652" y="54" font-size="11" fill="#1C3B57">$465–$537 (mid $501)</text>
+
+          <!-- Row 2: M2 SOTP ($410.44 - $485.15) -> x=379.9 to 536.8 -->
+          <text x="180" y="92" font-size="12" font-weight="600" fill="#0F2537" text-anchor="end">M2 · SOTP sin 2x conteo</text>
+          <rect x="379.9" y="79" width="156.9" height="18" fill="#B8C9D9" stroke="#1C3B57" stroke-width="1"/>
+          <circle cx="458.4" cy="88" r="4" fill="#0F2537"/>
+          <text x="544" y="92" font-size="11" fill="#1C3B57">$410–$485 (mid $448)</text>
+
+          <!-- Row 3: M3 P/OpEarn ($454.91 - $521.49) -> x=473.3 to 613.1 -->
+          <text x="180" y="130" font-size="12" font-weight="600" fill="#0F2537" text-anchor="end">M3 · P/OpEarn (20.5–23.5x)</text>
+          <rect x="473.3" y="117" width="139.8" height="18" fill="#B8C9D9" stroke="#1C3B57" stroke-width="1"/>
+          <circle cx="543.2" cy="126" r="4" fill="#0F2537"/>
+          <text x="621" y="130" font-size="11" fill="#1C3B57">$455–$521 (mid $488)</text>
+
+          <!-- Row 4: Intersección v2.0 ($465.04 - $485.15, mid $475.10) -> x=494.6 to 536.8 -->
+          <text x="180" y="172" font-size="12.5" font-weight="700" fill="#0F2537" text-anchor="end">Intersección v2.0</text>
+          <rect x="494.6" y="157" width="42.2" height="22" fill="#0F2537"/>
+          <circle cx="515.7" cy="168" r="4.5" fill="#D9C07C"/>
+          <text x="545" y="172" font-size="11.5" font-weight="700" fill="#0F2537">$465.04–$485.15 (Central $475.10)</text>
+        </svg>
+      </div>
+
+      <h3>3. Reverse DCF (Expectativas Implícitas) y Sensibilidad al Bono US 10Y (4.99%)</h3>
+      <p><span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E4][E6]</span> El <em>Reverse DCF</em> (modelo inverso de flujos descontados que despeja qué crecimiento exige el precio actual, sin generar rango propio) revela que a <strong>$576.17</strong> —usando costo de capital propio <code>Ke = 8.99%</code> (US 10Y 4.99% + beta 0.80 × ERP 5.0%) y crecimiento terminal de 3.0%— el mercado descuenta un crecimiento compuesto de <strong>8.39% anual durante 10 años sobre la utilidad operativa ($47.23B)</strong>, o de <strong>17.98% anual sobre el FCF reportado ($22.77B)</strong>. Lograr 8.4% anual compuesto durante una década sobre una base de $47B con 24.4% proveniente de T-bills en descenso y un conglomerado de $1.23T es un listón elevado.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Escenario Bono US 10Y (DGS10)</th>
+              <th class="num">Cambio vs 4.99%</th>
+              <th class="num">Ke Implícito</th>
+              <th class="num">Valor Implícito (g=6.5%)</th>
+              <th class="num">MoS vs $576.17</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tasas abajo (−100 pbs)</td>
+              <td class="num">3.99%</td>
+              <td class="num">7.99%</td>
+              <td class="num">$604.38</td>
+              <td class="num">+4.7%</td>
+            </tr>
+            <tr>
+              <td>Tasas moderadas (−50 pbs)</td>
+              <td class="num">4.49%</td>
+              <td class="num">8.49%</td>
+              <td class="num">$546.68</td>
+              <td class="num">−5.4%</td>
+            </tr>
+            <tr class="total-row">
+              <td>Base actual (DGS10 al 2026-12-17 <span class="cite">[E6]</span>)</td>
+              <td class="num">4.99%</td>
+              <td class="num">8.99%</td>
+              <td class="num">$498.69</td>
+              <td class="num">−15.5%</td>
+            </tr>
+            <tr>
+              <td>Tasas arriba (+50 pbs)</td>
+              <td class="num">5.49%</td>
+              <td class="num">9.49%</td>
+              <td class="num">$458.17</td>
+              <td class="num">−25.8%</td>
+            </tr>
+            <tr>
+              <td>Estrés de tasas (+100 pbs)</td>
+              <td class="num">5.99%</td>
+              <td class="num">9.99%</td>
+              <td class="num">$423.51</td>
+              <td class="num">−36.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5 SUPUESTOS VULNERABLES + EVIDENCIA CONTRARIA -->
+    <section id="supuestos">
+      <h2><span class="phase-tag">V1.0</span> 5 Supuestos Más Vulnerables y Evidencia Contraria</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Supuesto Vulnerable</th>
+              <th style="width:42%">Por qué puede fallar</th>
+              <th style="width:30%">Efecto cuantificado en rango justo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Persistencia del múltiplo P/B ≥ 1.50x en era post-Buffett</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E7][E9]</span> Tras el fallecimiento de Warren Buffett (2026-12-01), el múltiplo actual (1.61x) cotiza en máximos de 10 años frente a una mediana de 1.42x.</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E7]</span> Cada −0.10x de P/B recorta <strong>−$35.77/acción</strong> (−7.5% del valor central).</td>
+            </tr>
+            <tr>
+              <td>2. Estabilidad del ingreso por inversión de seguros ($11.54B TTM)</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Ya cayó −14.1% YoY en Q3 2026 ($2.73B); $336.7B en T-bills sufren reprecio inmediato ante recortes de tasas cortas.</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4]</span> −150 pbs en T-bills restan −$3.99B post-impuestos (<strong>−$1.87/acc</strong> en utilidad operativa ⇒ −$38 a −$44/acc a 21–23x).</td>
+            </tr>
+            <tr>
+              <td>3. Recuperación rápida de márgenes en GEICO</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> El <em>combined ratio</em> saltó de 84.3% a 91.4% en Q3 2026 (siniestralidad 76.6%, gastos 14.8%) tras el relevo en la dirección.</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4]</span> Si el underwriting anual se normaliza a $3.2B (−50% vs TTM), el valor operativo cae <strong>−$15 a −$25/acc</strong>.</td>
+            </tr>
+            <tr>
+              <td>4. Diferimiento indefinido del impuesto sobre ganancias no realizadas ($92.3B)</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> La cartera de renta variable acumula $227.1B de ganancias no realizadas; ventas parciales (como recortes previos en Apple/BofA) cristalizan impuestos en efectivo.</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4]</span> Pasar de 50% a 100% de descuento del pasivo fiscal diferido reduce el SOTP en <strong>−$21.68/acción</strong>.</td>
+            </tr>
+            <tr>
+              <td>5. Contención de pasivos por incendios en PacifiCorp (BHE)</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E5]</span> Hay $2.85B provisionados y veredictos de $1.25B apelados ante la Corte Suprema de Oregón; la empresa advierte pérdidas adicionales materiales posibles.</td>
+              <td><span class="tag">[ESTIMACIÓN]</span> <span class="cite">[E5]</span> Un fallo adverso adicional de $5B–$10B restaría <strong>−$2.35 a −$4.70/acción</strong> más compresión de múltiplo en BHE.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Evidencia Contraria (Bonos, Opciones, Insiders y Pares — con Fuente Fechada)</h3>
+      <ul>
+        <li><strong>Bonos y tasas:</strong> <span class="tag">[HECHO]</span> <span class="cite">[E6][E11]</span> El bono del Tesoro a 10 años cerró en <strong>4.99%</strong> (2026-12-17) y el índice corporativo AA en <strong>5.66%</strong> (2026-11-30). Con un <em>FCF Yield</em> de apenas 1.86% y un <em>Operating Earnings Yield</em> de 3.85% (<code>1 ÷ 25.96</code>), BRK.B ofrece un rendimiento operativo inferior al del bono libre de riesgo estadounidense.</li>
+        <li><strong>Insiders y recompras:</strong> <span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Aunque Greg Abel compró ~$15.3M en marzo 2026 y Charles Chang ~$1.53M en agosto, el vicepresidente de seguros <strong>Ajit Jain vendió ~$19.97M a $503.09</strong> el 2026-09-28 (no-10b5-1). Además, las propias recompras de Berkshire en Q3 2026 ($9.6B) se ejecutaron a un promedio de ~$503/acción, muy lejos del precio actual de $576.17.</li>
+        <li><strong>Pares:</strong> <span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Chubb (12.4x P/E, ROE 15.3%, <em>combined ratio</em> 84.1%), Progressive (11.3x P/E, ROE 33.7%, 88.7%) y Travelers (9.7x P/E, ROE 28.7%, 86.8%) muestran mayor rentabilidad operativa y suscripción más disciplinada a múltiplos de utilidad muy inferiores a las 26.0x operativas de BRK.B.</li>
+        <li><strong>Opciones y <em>short interest</em>:</strong> <span class="badge b-amber">[NO DISPONIBLE]</span> Sin fuente abierta fechada de <em>put/call skew</em> o interés corto al 2026-12-18; no se estiman niveles.</li>
+      </ul>
+    </section>
+
+    <!-- RECALIFICACIÓN INDEPENDIENTE A / B / C -->
+    <section id="recalificacion">
+      <h2><span class="phase-tag">A · B · C</span> Recalificación Independiente con Evidencia Corregida</h2>
+
+      <h3>Dictamen A — Calidad Empresarial Bull's Eye (10 Subcriterios Fijos)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subcriterio Bull's Eye (Bloque y Peso)</th>
+              <th class="num">Puntaje</th>
+              <th>Progreso</th>
+              <th>Evidencia verificada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Ventaja demostrable / Moat (15)</td>
+              <td class="num">13.0 / 15</td>
+              <td><span class="bar-track"><span class="bar-fill" style="width:87%"></span></span>87%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Float de $178.5B, activos irreplicables (BNSF/BHE), escala única; resta deterioro en GEICO.</td>
+            </tr>
+            <tr>
+              <td>2. Márgenes y tendencia 4T (10)</td>
+              <td class="num">6.5 / 10</td>
+              <td><span class="bar-track"><span class="bar-fill gold" style="width:65%"></span></span>65%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> GEICO 91.4% vs 84.3% y OpEarn Q3 −5.8% YoY; compensado parcialmente por BNSF (+19.3%) y MSR (+11.8%).</td>
+            </tr>
+            <tr>
+              <td>3. Concentración y dependencias (10)</td>
+              <td class="num">8.0 / 10</td>
+              <td><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span>80%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> Negocios operativos muy diversificados; 65% de la cartera bursátil concentrada en 5 emisoras.</td>
+            </tr>
+            <tr>
+              <td>4. Crecimiento ingresos YoY/QoQ (15)</td>
+              <td class="num">10.5 / 15</td>
+              <td><span class="bar-track"><span class="bar-fill gold" style="width:70%"></span></span>70%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4][E5]</span> +11.2% Q3 / +8.6% 9M 2026; parte relevante es inorgánica (OxyChem y Taylor Morrison).</td>
+            </tr>
+            <tr>
+              <td>5. Sorpresas EPS/ingresos 4T (10)</td>
+              <td class="num">N/E</td>
+              <td><span class="bar-track"><span class="bar-fill na" style="width:100%"></span></span>[N/D]</td>
+              <td><span class="badge b-amber">[NO DISPONIBLE]</span> Sin serie abierta verificada de consenso trimestral 4T.</td>
+            </tr>
+            <tr>
+              <td>6. Guidance y cumplimiento (15)</td>
+              <td class="num">N/E</td>
+              <td><span class="bar-track"><span class="bar-fill na" style="width:100%"></span></span>[N/E]</td>
+              <td><span class="badge b-navy">[NO EVALUABLE]</span> Política histórica de Berkshire: no emite <em>guidance</em>.</td>
+            </tr>
+            <tr>
+              <td>7. Deuda/caja neta, vencimientos, cobertura (10)</td>
+              <td class="num">9.5 / 10</td>
+              <td><span class="bar-track"><span class="bar-fill" style="width:95%"></span></span>95%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4][E5]</span> Caja neta +$226.1B, cobertura de intereses 18.9x, deuda BNSF/BHE sin recurso.</td>
+            </tr>
+            <tr>
+              <td>8. Conversión a FCF (5)</td>
+              <td class="num">3.0 / 5</td>
+              <td><span class="bar-track"><span class="bar-fill gold" style="width:60%"></span></span>60%</td>
+              <td><span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E5]</span> FCF $22.77B = 48.2% de utilidad operativa por CapEx estructural elevado ($22.34B).</td>
+            </tr>
+            <tr>
+              <td>9. ROCE/ROIC y CAGR ventas 3A (5)</td>
+              <td class="num">3.0 / 5</td>
+              <td><span class="bar-track"><span class="bar-fill gold" style="width:60%"></span></span>60%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4]</span> ROE operativo 6.2% (lastrado por $356.9B de caja), GAAP 10.1%, CAGR ingresos FY21–25 7.7%.</td>
+            </tr>
+            <tr>
+              <td>10. Gobierno corporativo (5)</td>
+              <td class="num">3.5 / 5</td>
+              <td><span class="bar-track"><span class="bar-fill gold" style="width:70%"></span></span>70%</td>
+              <td><span class="tag">[HECHO]</span> <span class="cite">[E4][E9]</span> Cero SBC y compras de Abel ($15.3M), pero riesgo de transición post-Buffett, <em>overhang</em> $159B y venta Jain.</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total Renormalizado Dictamen A</td>
+              <td class="num">76.00 / 100</td>
+              <td><span class="badge b-green">BUENA</span></td>
+              <td>Bruto: 57.0 / 75 evaluables. Cobertura: <code>min(8/10, 75/100) = 75%</code> (&lt;80% ⇒ MoS exigido 25%). Confianza: Media.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Dictamen B (Valoración) y Dictamen C (Técnico)</h3>
+      <ul>
+        <li><strong>Dictamen B — <span class="badge b-amber">POCO ATRACTIVA</span> (DEGRADA desde Neutral):</strong> <span class="tag">[CÁLCULO]</span> <span class="cite">[E1][E4][E7]</span> Valor justo central <strong>$475.10</strong> (intersección $465.04–$485.15), MoS = <strong>−21.27%</strong> (frontera <code>−25% &lt; MoS ≤ −10%</code>). Cobertura: 3/3 métodos (100%). Confianza: Media (por divergencia SOTP vs P/B y ausencia de nota ASC 842).</li>
+        <li><strong>Dictamen C — <span class="badge b-green">FAVORABLE</span> (sin cambio, pero subordinado al techo):</strong> <span class="tag">[HECHO]</span> <span class="cite">[E1][E2][E10]</span> Sobre la serie OHLCV fechada al 2026-12-18: precio <strong>$576.17 &gt; SMA 50 ($561.43) &gt; SMA 200 ($509.64)</strong>, RSI-14 en 56.82 (sin sobrecompra extrema), ADX-14 en 22.47, y fuerza relativa positiva vs S&amp;P 500 (<strong>BRK.B +14.63% YTD vs S&amp;P 500 +6.7% YTD</strong>), sin ruptura de soporte con volumen creciente. Cobertura: 6/8 indicadores (75%; faltan MACD numérico al 18-dic y opciones/short interest). Confianza: Media. <em>Disciplina de ejecución:</em> la estructura técnica alcista por encima de $561 queda ampliamente arriba del precio techo ($356.32), por lo que <strong>manda el techo y no habilita entrada</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- RT-4 -->
+    <section id="rt4">
+      <h2><span class="phase-tag">RT-4</span> Steel-Man Bear Case (Escenario Bajista Cuantificado)</h2>
+      <p><span class="tag">[HIPÓTESIS]</span> La tesis bajista más sólida no cuestiona la solvencia de Berkshire, sino la <strong>triple compresión simultánea de utilidades de tasa corta, márgenes de seguros y múltiplo P/B post-Buffett</strong>:</p>
+      <ol>
+        <li><strong>Compresión por normalización de tasas cortas:</strong> <span class="tag">[CÁLCULO]</span> <span class="cite">[E4]</span> Un recorte de −150 pbs en rendimientos de T-bills sobre los $336.7B invertidos reduce el ingreso por intereses en $5.05B antes de impuestos (<strong>−$3.99B post-impuestos o −$1.87/acción</strong>, equivalente a −8.4% de la utilidad operativa TTM).</li>
+        <li><strong>Erosión estructural en suscripción P&amp;C:</strong> <span class="tag">[CÁLCULO]</span> <span class="cite">[E4]</span> Si el deterioro de GEICO (91.4% <em>combined ratio</em>) y mayores catástrofes reducen la ganancia de suscripción en 50% desde los $6.36B TTM, se pierden <strong>−$3.18B adicionales (−$1.49/acción</strong>, −6.7% operativo). Impacto operativo combinado: <strong>−$7.17B (−15.2%)</strong>, llevando la utilidad operativa TTM de $47.23B a <strong>$40.06B ($18.82/acción)</strong>.</li>
+        <li><strong>Reversión de múltiplo + <em>overhang</em> sucesorio:</strong> <span class="tag">[CÁLCULO]</span> <span class="cite">[E7][E9]</span> Con la distribución programada de 182,140 acciones Clase A (~$159B) del patrimonio de Warren Buffett hacia 4 fundaciones antes de 2034-12-31 y menor crecimiento operativo, una reversión del P/B desde 1.61x a la mediana de 10 años (1.42x) implica <strong>$507.97 (−11.8%)</strong>, y un múltiplo de estrés de 1.30x implica <strong>$465.04 (−19.3%)</strong>.</li>
+      </ol>
+      <div class="callout info">
+        <strong class="c-title">3 Gatillos Cuantitativos de Invalidación del Caso Bajista</strong>
+        <ol style="margin-bottom:0">
+          <li><strong>Recuperación técnica de GEICO:</strong> <em>Combined ratio</em> de GEICO vuelve a <strong>≤ 86.0%</strong> durante dos trimestres consecutivos en los Form 10-Q/10-K.</li>
+          <li><strong>Despliegue acretivo de caja:</strong> Despliegue de <strong>≥ $50B</strong> de efectivo excedente en adquisiciones o renta variable que eleven el ROE operativo consolidado a <strong>≥ 8.5%</strong>.</li>
+          <li><strong>Disciplina de recompras sostenida:</strong> Reactivación de recompras trimestrales <strong>≥ $8B</strong> por encima de $550/acción sin deteriorar el crecimiento del valor en libros por acción (BVPS &gt; +10% YoY).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RT-5 -->
+    <section id="rt5">
+      <h2><span class="phase-tag">RT-5</span> Decisión, Precedencia de Vetos y Tabla Final Obligatoria</h2>
+      <p><span class="tag">[HECHO]</span> Evaluando la jerarquía cerrada <code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>: (1) <strong>BLOQUEO</strong> no aplica (precio conciliado 0.00%, sin manipulación); (2) <strong>DESCARTAR</strong> no aplica (Dictamen A = Buena 76.00; Dictamen B = Poco atractiva −21.27%, por encima del veto Evitar ≤ −25%); (3) <strong>SOBRE TECHO</strong> <strong>SÍ APLICA</strong> porque <code>$576.17 &gt; $356.32</code> (+61.7% sobre el techo). Conforme a la regla de solo-degradación, la señal se mantiene en <strong>SOBRE TECHO</strong> con degradación explícita en Dictamen B, MoS y precio techo.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campo Obligatorio RT-5</th>
+              <th>Resultado Red Team v2.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Estado RT-0</strong></td>
+              <td><span class="badge b-green">SIN BLOQUEO</span> — Cierre oficial NYSE conciliado en $576.17 (2026-12-18 16:01 EST, 0.00% divergencia); reserva documental por insumos no adjuntos de Sesión A.</td>
+            </tr>
+            <tr>
+              <td><strong>Rango justo v2.0 y valor central</strong></td>
+              <td><strong>$465.04 – $485.15</strong> (intersección completa M1 ∩ M2 ∩ M3) · Valor central: <strong>$475.10</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>MoS %</strong></td>
+              <td><strong>−21.27%</strong> (<code>($475.10 − $576.17) ÷ $475.10</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Precio techo v2.0</strong></td>
+              <td><strong>$356.32</strong> (<code>$475.10 × (1 − 0.25)</code>; MoS exigido 25% por cobertura oficial de A = 75% &lt; 80%).</td>
+            </tr>
+            <tr>
+              <td><strong>Señal operativa</strong></td>
+              <td><span class="badge b-red">SOBRE TECHO</span> (sin veto ni bloqueo; precio $576.17 excede techo $356.32 en +61.7%).</td>
+            </tr>
+            <tr>
+              <td><strong>Dictámenes A, B y C reemitidos</strong></td>
+              <td><strong>A:</strong> Buena 76.00/100 (cobertura 75%, confianza Media) · <strong>B:</strong> Poco atractiva −21.27% (cobertura 100%, confianza Media) · <strong>C:</strong> Favorable (cobertura 75%, confianza Media; subordinado al techo).</td>
+            </tr>
+            <tr>
+              <td><strong>Desacuerdos con Sesión A</strong></td>
+              <td>(1) Valor central baja −9.42% ($524.49 → $475.10); (2) MoS empeora de −9.85% a −21.27%, degradando Dictamen B de Neutral a <strong>Poco atractiva</strong>; (3) Cobertura oficial A (75% &lt; 80%) eleva MoS exigido de 15% a 25%, recortando precio techo −20.07% ($445.81 → $356.32); (4) Puntaje A ajusta de 78.24 a 76.00.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FUENTES -->
+    <section id="fuentes">
+      <h2><span class="phase-tag">FUENTES</span> Registro de Evidencia [E1]–[E11] (Solo URLs Abiertas)</h2>
+      <ul class="sources-list">
+        <li><span class="cite">[E1]</span> <strong>Seeking Alpha</strong> (Nivel 3) — BRK.B Historical Price Quotes; periodo: 2026-09-21 a 2026-12-18 (cierre oficial NYSE $576.17, vol. 24,656,398); consultado 2026-12-20 — <a href="https://seekingalpha.com/symbol/BRK.B/historical-price-quotes">https://seekingalpha.com/symbol/BRK.B/historical-price-quotes</a></li>
+        <li><span class="cite">[E2]</span> <strong>Barchart</strong> (Nivel 3) — BRK.B Technical Analysis; fecha de datos: 2026-12-18 (SMA 50 $561.43, SMA 200 $509.64, RSI-14 56.82, ADX 22.47, YTD +14.63%) — <a href="https://www.barchart.com/stocks/quotes/BRK.B/technical-analysis">https://www.barchart.com/stocks/quotes/BRK.B/technical-analysis</a></li>
+        <li><span class="cite">[E3]</span> <strong>SEC EDGAR</strong> (Nivel 1) — Berkshire Hathaway Inc. Form 10-Q Q3 2026 Index; periodo terminado 2026-09-30, presentado 2026-11-09 (acc. 0001193125-26-452412) — <a href="https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/0001193125-26-452412-index.htm">https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/0001193125-26-452412-index.htm</a></li>
+        <li><span class="cite">[E4]</span> <strong>SEC-API.io</strong> (Nivel 3 basado en filings Nivel 1 10-Q/8-K/13F/Form 4) — Berkshire Hathaway Q3 2026 Earnings Analysis; periodo: TTM/9M/Q3 2026 (publicado nov-2026) — <a href="https://sec-api.io/insights/berkshire-hathaway-brk-b-q3-2026-earnings-analysis-geico-combined-ratio-91-4-vs-84-3-bnsf-19-3-9-6bn-q3-buybacks-in-greg-abel-s-first-year-as-ceo">https://sec-api.io/insights/berkshire-hathaway-brk-b-q3-2026-earnings-analysis-geico-combined-ratio-91-4-vs-84-3-bnsf-19-3-9-6bn-q3-buybacks-in-greg-abel-s-first-year-as-ceo</a></li>
+        <li><span class="cite">[E5]</span> <strong>Capital Insight BD</strong> (Nivel 3 basado en 10-Q Q3 2026) — Berkshire Hathaway Stock Analysis; periodo: 9M/Q3 2026 (DSO/DIO, PacifiCorp, goodwill) — <a href="https://www.capitalinsightbd.com/berkshire-hathaway-stock-analysis/">https://www.capitalinsightbd.com/berkshire-hathaway-stock-analysis/</a></li>
+        <li><span class="cite">[E6]</span> <strong>FRED · Federal Reserve Bank of St. Louis</strong> (Nivel 2) — Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity (DGS10 = 4.99% al 2026-12-17, actualizado 2026-12-18) — <a href="https://fred.stlouisfed.org/series/dgs10">https://fred.stlouisfed.org/series/dgs10</a></li>
+        <li><span class="cite">[E7]</span> <strong>Intrinsic Value Per Share</strong> (Nivel 3) — Berkshire Hathaway Book Value &amp; Historical P/B Series (1999–Q3 2026; BVPS derivado $357.73, mediana P/B 10A 1.42x / 26A 1.50x) — <a href="https://intrinsicvaluepershare.com/berkshire/book-value/">https://intrinsicvaluepershare.com/berkshire/book-value/</a></li>
+        <li><span class="cite">[E8]</span> <strong>YCharts</strong> (Nivel 3) — Berkshire Hathaway (BRK.A) Price to Book Value &amp; Multiples; fecha de datos: 2026-12-18 (P/B 1.609x, GAAP P/E 16.06x, P/FCF 54.40x) — <a href="https://ycharts.com/companies/BRK.A/price_to_book_value">https://ycharts.com/companies/BRK.A/price_to_book_value</a></li>
+        <li><span class="cite">[E9]</span> <strong>Winus AI</strong> (Nivel 3) — Berkshire Hathaway Stock Analysis &amp; Governance; dic-2026 (fallecimiento Warren Buffett 2026-12-01, Howard Buffett Presidente 2026-09-18, 182,140 acc. Clase A) — <a href="https://www.winus.ai/blog/berkshire-hathaway-stock">https://www.winus.ai/blog/berkshire-hathaway-stock</a></li>
+        <li><span class="cite">[E10]</span> <strong>SimianX AI</strong> (Nivel 3) — Best &amp; Worst Performing S&amp;P 500 Stocks 2026; fecha de datos: 2026-12-18 (S&amp;P 500 7,301.33 YTD +6.7%, BRK.B YTD +14.6%) — <a href="https://www.simianx.ai/stories/best-worst-performing-sp-500-stocks-2026">https://www.simianx.ai/stories/best-worst-performing-sp-500-stocks-2026</a></li>
+        <li><span class="cite">[E11]</span> <strong>ALFRED · Federal Reserve Bank of St. Louis</strong> (Nivel 2) — ICE BofA AA US Corporate Index Effective Yield (BAMLC0A2CAAEY = 5.66% al 2026-11-30, actualizado 2026-12-01) — <a href="https://alfred.stlouisfed.org/series?seid=BAMLC0A2CAAEY">https://alfred.stlouisfed.org/series?seid=BAMLC0A2CAAEY</a></li>
+      </ul>
+    </section>
+
+    <!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+    <section id="auditoria">
+      <h2><span class="phase-tag">AUDITORÍA</span> Bloque de Auditoría (Markdown Plano)</h2>
+      <pre class="audit-md"># BLOQUE DE AUDITORÍA — RED TEAM v2.0 (BERKSHIRE HATHAWAY INC. / NYSE: BRK.B)
+
+## 1. Parámetros efectivos
+- Empresa / Ticker: Berkshire Hathaway Inc. / NYSE: BRK.B
+- Fecha y hora de corte: 2026-12-20 America/Mexico_City (último cierre hábil NYSE: 2026-12-18 16:01 EST)
+- Horizonte: 3-5 años | Moneda base: USD | Perfil: NO PROPORCIONADO | Sin datos personales
+- Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO (autocontenido, sin recursos externos)
+- Protocolo ejecutado: Red Team v2.0 (superconjunto de v1.0, Prompt Maestro v3.5)
+
+## 2. Precio de referencia conciliado (RT-0)
+- Precio oficial cierre NYSE: $576.17 (2026-12-18 16:01 EST) [E1][E2]
+- Divergencia vs Sesión A ($576.17): 0.00% -> Estado RT-0: SIN BLOQUEO
+
+## 3. Registro de Evidencia [E#] (11 URLs realmente abiertas)
+- [E1] Seeking Alpha (BRK.B OHLCV 2026-12-18): https://seekingalpha.com/symbol/BRK.B/historical-price-quotes
+- [E2] Barchart (BRK.B Technicals 2026-12-18): https://www.barchart.com/stocks/quotes/BRK.B/technical-analysis
+- [E3] SEC EDGAR (10-Q Q3 2026 Index, 2026-11-09): https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/0001193125-26-452412-index.htm
+- [E4] SEC-API.io (Q3 2026 10-Q/8-K/Form 4/Pares): https://sec-api.io/insights/berkshire-hathaway-brk-b-q3-2026-earnings-analysis-geico-combined-ratio-91-4-vs-84-3-bnsf-19-3-9-6bn-q3-buybacks-in-greg-abel-s-first-year-as-ceo
+- [E5] Capital Insight BD (9M 2026 IS/BS/CF, PacifiCorp, goodwill): https://www.capitalinsightbd.com/berkshire-hathaway-stock-analysis/
+- [E6] FRED DGS10 (US 10Y 4.99%, 2026-12-17): https://fred.stlouisfed.org/series/dgs10
+- [E7] Intrinsic Value Per Share (BVPS $357.73, P/B histórico): https://intrinsicvaluepershare.com/berkshire/book-value/
+- [E8] YCharts (BRK.A P/B 1.609x, 2026-12-18): https://ycharts.com/companies/BRK.A/price_to_book_value
+- [E9] Winus AI (Sucesión, Buffett 2026-12-01, 182,140 Clase A): https://www.winus.ai/blog/berkshire-hathaway-stock
+- [E10] SimianX AI (S&amp;P 500 +6.7% YTD vs BRK.B +14.6%, 2026-12-18): https://www.simianx.ai/stories/best-worst-performing-sp-500-stocks-2026
+- [E11] ALFRED BAMLC0A2CAAEY (AA Corp Yield 5.66%, 2026-11-30): https://alfred.stlouisfed.org/series?seid=BAMLC0A2CAAEY
+
+## 4. Valoración multimétodo v2.0 (RT-3)
+- M1 (P/B 1.30x-1.50x s/ $357.73): $465.04 - $536.59 (mid $500.82)
+- M2 (SOTP sin doble conteo): $410.44 - $485.15 (mid $447.79)
+- M3 (P/OpEarn 20.5x-23.5x s/ $22.19): $454.91 - $521.49 (mid $488.20)
+- Intersección completa (M1 ∩ M2 ∩ M3): $465.04 - $485.15 | Valor central v2.0: $475.10
+- MoS v2.0: -21.27% | MoS exigido: 25% (cobertura oficial A = 75% &lt; 80%) | Precio techo v2.0: $356.32
+
+## 5. Dictámenes A/B/C y Señal Operativa (RT-5)
+- Dictamen A: Buena 76.00/100 (cobertura oficial 75%, confianza Media) [Sesión A: Buena 78.24]
+- Dictamen B: Poco atractiva -21.27% (cobertura 100%, confianza Media) [DEGRADA desde Sesión A: Neutral -9.85%]
+- Dictamen C: Favorable (cobertura 75%, confianza Media; subordinado al techo) [Sesión A: Favorable]
+- Señal Operativa v2.0: SOBRE TECHO (techo $356.32 vs Sesión A $445.81)
+
+## 6. Supuestos más frágiles
+1. Múltiplo P/B post-Buffett (1.61x actual vs mediana 10A 1.42x).
+2. Sensibilidad de $336.7B en T-bills a recortes de tasas cortas (-150 pbs = -$3.99B post-tax).
+3. Persistencia del deterioro en GEICO (combined ratio 91.4% Q3 2026).
+4. Valor presente del pasivo fiscal diferido ($92.3B sobre ganancias no realizadas).
+5. Resolución legal de incendios en PacifiCorp ($2.85B provisionados, $1.25B apelados).
+
+## 7. Checklist de conteo epistémico y trazabilidad (v3.5)
+- Afirmaciones materiales auditadas: 48/48 etiquetadas (100%: [HECHO]/[CÁLCULO]/[ESTIMACIÓN]/[HIPÓTESIS]).
+- Cifras verificables/derivadas trazables: 42/42 con [E#] abierto o fórmula + insumos [E#] (100%).
+- Huecos declarados aparte como [NO DISPONIBLE]/[NO VERIFICABLE]: 6 rubros consolidados en tabla RT-1.
+- Coherencia dictámenes/señal: VERIFICADA sin contradicciones; cero datos inventados.</pre>
+    </section>
+
+    <div class="footer-disclaimer">
+      Cierre: cifras trazadas a fuentes abiertas, estimaciones etiquetadas, objeciones respondidas e incertidumbres documentadas.<br>
+      <strong>Análisis informativo, no asesoría financiera personalizada.</strong>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

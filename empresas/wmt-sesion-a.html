@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walmart Inc. (NASDAQ: WMT) — Análisis Institucional v3.5 | Sesión A</title>
+<style>
+/* Utilitarian Deep Equity Research · Answer-First Cover Hero · 8-Phase Institutional Order · Georgia + System Sans + System Mono · Editorial Light Navy/Charcoal/Steel/Discreet Gold · 0px radius · Verdict + Football Field SVG · Bull's Eye Bar SVG */
+:root {
+  --paper: #FFFFFF;
+  --surface: #F6F8FA;
+  --navy: #0F2537;
+  --ink: #111827;
+  --ink2: #2B3440;
+  --mute: #4B5563;
+  --hair: #D6DCE4;
+  --accent: #0F2537;
+  --accent-text: #0B1D2C;
+  --gold: #8A6B1E;
+  --gold-soft: #FBF7EC;
+  --green: #14532D;
+  --green-bg: #ECFDF5;
+  --amber: #78350F;
+  --amber-bg: #FFFBEB;
+  --red: #7F1D1D;
+  --red-bg: #FEF2F2;
+  --pad-x: clamp(20px, 7.5vw, 96px);
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 52px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  font-size: 15.5px;
+}
+
+/* Header & Cover */
+.cover {
+  border-top: 4px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 32px;
+  margin-bottom: 44px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+.cover-meta strong { color: var(--navy); font-weight: 700; }
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 26px;
+}
+
+/* Verdict Strip — Open canvas with hairlines, no card boxes */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 20px;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 0;
+  margin-bottom: 20px;
+}
+.v-cell { padding-right: 12px; border-right: 1px solid var(--hair); }
+.v-cell:last-child { border-right: none; padding-right: 0; }
+.v-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.v-value {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.18;
+}
+.v-sub {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 16px;
+  padding: 14px 0 4px;
+}
+.kpi-item .k-lbl { font-size: 12px; color: var(--mute); }
+.kpi-item .k-val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.kpi-item .k-note { font-size: 12px; color: var(--mute); }
+
+/* Badges — always text + high-contrast color */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  vertical-align: middle;
+}
+.b-green { color: var(--green); background: var(--green-bg); }
+.b-amber { color: var(--amber); background: var(--amber-bg); }
+.b-red { color: var(--red); background: var(--red-bg); }
+.b-navy { color: var(--navy); background: var(--surface); }
+.b-gold { color: var(--gold); background: var(--gold-soft); }
+
+/* Sections & Typography */
+section {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.5vw, 30px);
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 24px 0 10px;
+}
+p { margin: 0 0 13px; max-width: 76ch; color: var(--ink2); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 76ch; }
+li { margin-bottom: 7px; color: var(--ink2); }
+strong { color: var(--ink); }
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--surface);
+  padding: 0 4px;
+  border-bottom: 1px solid var(--hair);
+}
+.cite {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cite:hover { text-decoration: underline; }
+
+/* Callout — hairline left bar, no card box */
+.callout {
+  border-left: 3px solid var(--gold);
+  padding: 10px 0 10px 18px;
+  margin: 18px 0 22px;
+  max-width: 76ch;
+}
+.callout p { margin-bottom: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+  padding: 9px 10px;
+  vertical-align: bottom;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+td.num, th.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+tr.total-row td {
+  font-weight: 700;
+  color: var(--navy);
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  background: var(--surface);
+}
+.t-note {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin: -14px 0 20px;
+}
+
+/* Two-column editorial split */
+.split-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 16px 0 22px;
+}
+.split-col {
+  border-top: 2px solid var(--navy);
+  padding-top: 12px;
+}
+.split-col.bear { border-top-color: var(--red); }
+.split-col.bull { border-top-color: var(--green); }
+
+/* Figures & SVGs */
+figure {
+  margin: 24px 0 28px;
+  padding: 0;
+}
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+figcaption {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+svg { display: block; width: 100%; height: auto; }
+.bar-hover { transition: opacity 0.15s ease; }
+.bar-hover:hover { opacity: 0.82; }
+
+/* Progress bar for Bull's Eye table */
+.mini-bar {
+  display: inline-block;
+  width: 64px;
+  height: 7px;
+  background: var(--hair);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.mini-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--navy);
+}
+
+/* Audit Block */
+pre.audit-md {
+  background: var(--surface);
+  border-left: 3px solid var(--navy);
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Sources list */
+.sources-list {
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 100%;
+  padding-left: 0;
+  list-style: none;
+}
+.sources-list li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.sources-list a {
+  color: var(--navy);
+  word-break: break-all;
+}
+
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+@media screen and (max-width: 820px) {
+  .verdict-strip { grid-template-columns: repeat(2, 1fr); }
+  .v-cell { border-right: none; border-bottom: 1px solid var(--hair); padding-bottom: 12px; }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .split-2 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-strip, .kpi-strip { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-meta">
+    <span><strong>SESIÓN A</strong> · Prompt Maestro v3.5</span>
+    <span><strong>CORTE:</strong> 2026-12-20 America/Mexico_City</span>
+    <span><strong>CIERRE DE REFERENCIA:</strong> 2026-12-18 16:00 EST (NASDAQ: WMT)</span>
+    <span><strong>HORIZONTE:</strong> 3–5 años · USD · Nivel Híbrido</span>
+  </div>
+  <h1>Walmart Inc. (NASDAQ: WMT): calidad empresarial excelente descontada a un precio que exige perfección</h1>
+  <p class="deck">Al cierre oficial del viernes 18 de diciembre de 2026 en $121.78 USD, Walmart combina una escala omnicanal líder y un ecosistema publicitario en expansión con una valoración de 36.8x–39.2x P/E Forward que implica un margen de seguridad negativo de −35.92% frente a nuestro valor justo central de $89.60 USD, activando veto operativo de compra.</p>
+
+  <div class="verdict-strip">
+    <div class="v-cell">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-value">EXCELENTE</div>
+      <div class="v-sub"><span class="badge b-green">81.5 / 100</span> · Cob. 100% · Conf. Alta</div>
+    </div>
+    <div class="v-cell">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-value">EVITAR</div>
+      <div class="v-sub"><span class="badge b-red">MoS −35.92%</span> · Cob. 100% · Conf. Media</div>
+    </div>
+    <div class="v-cell">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-value">NEUTRAL</div>
+      <div class="v-sub"><span class="badge b-amber">Mixto OHLCV</span> · Cob. 87.5% · Conf. Media</div>
+    </div>
+    <div class="v-cell">
+      <div class="v-label">Señal Operativa (Catálogo)</div>
+      <div class="v-value">DESCARTAR</div>
+      <div class="v-sub"><span class="badge b-red">VETO B EVITAR</span> · Techo ref. $76.16</div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="k-lbl">Precio Referencia</div>
+      <div class="k-val">$121.78</div>
+      <div class="k-note">Cierre 18-dic-2026 [E10]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Rango Justo Intersectado</div>
+      <div class="k-val">$85.97–$93.22</div>
+      <div class="k-note">Intersección 3 métodos</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Valor Justo Central</div>
+      <div class="k-val">$89.60</div>
+      <div class="k-note">Punto medio intersección</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Margen de Seguridad</div>
+      <div class="k-val">−35.92%</div>
+      <div class="k-note">Prima de +35.9% sobre VC</div>
+    </div>
+    <div class="kpi-item">
+      <div class="k-lbl">Precio Techo (MoS 15%)</div>
+      <div class="k-val">$76.16</div>
+      <div class="k-note">Referencia; no habilita compra</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- SECCIÓN 0 -->
+<section id="sec0">
+  <h2>0. Parámetros de entrada y tabla consolidada de huecos</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Parámetro</th>
+          <th>Valor efectivo aplicado</th>
+          <th>Parámetro</th>
+          <th>Valor efectivo aplicado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Empresa / Razón Social</strong></td>
+          <td>Walmart Inc. (CIK 0000104169) <a class="cite" href="#E1">[E1]</a></td>
+          <td><strong>Ticker y Bolsa Principal</strong></td>
+          <td>NASDAQ: WMT (Nasdaq Global Select Market) <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E10">[E10]</a></td>
+        </tr>
+        <tr>
+          <td><strong>Competidores Directos</strong></td>
+          <td>Costco Wholesale (NASDAQ: COST) y Target Corp. (NYSE: TGT) — elegidos por ser los dos comparables omnicanal/club de mayor escala en EE.UU. bajo US GAAP.</td>
+          <td><strong>Fecha y Hora de Corte</strong></td>
+          <td>2026-12-20 America/Mexico_City (domingo). Precio de referencia = último cierre oficial previo: viernes 2026-12-18 16:00 EST (15:00 CST) <a class="cite" href="#E10">[E10]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Horizonte / Moneda</strong></td>
+          <td>3–5 años / USD (dólares estadounidenses).</td>
+          <td><strong>Perfil de Riesgo</strong></td>
+          <td>NO PROPORCIONADO (sin datos personales ni de portafolio).</td>
+        </tr>
+        <tr>
+          <td><strong>Nivel / Formato</strong></td>
+          <td>HÍBRIDO / HTML_EDITORIAL_CLARO (autocontenido).</td>
+          <td><strong>Pregunta Central</strong></td>
+          <td>¿Es Walmart (WMT) una oportunidad atractiva hoy a 3–5 años o el precio ya descuenta el mejor escenario?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE / NO VERIFICABLE]</h3>
+  <p>Conforme a la regla de no repetición, todos los rubros sin verificación directa en fuentes abiertas durante esta sesión se consolidan aquí junto con su impacto en cobertura y confianza:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dato faltante</th>
+          <th>Motivo de indisponibilidad</th>
+          <th>Impacto en cobertura / confianza</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Desglose de SBC (Stock-Based Compensation) TTM en estado de flujos de efectivo</td>
+          <td>El 10-Q Q3 FY27 <a class="cite" href="#E1">[E1]</a> agrupa SBC dentro de «Other operating activities» ($1,502M en 9M FY27) y las notas del 10-K FY26 <a class="cite" href="#E6">[E6]</a> quedaron truncadas antes de la nota de compensación accionaria.</td>
+          <td>Resuelto sin pérdida de cobertura en B mediante la <strong>Vía (b)</strong> (FCF sin ajustar sobre acciones totalmente diluidas); impide mostrar FCF Yield ajustado por SBC para WMT.</td>
+        </tr>
+        <tr>
+          <td>Notas completas del 10-K FY26: obligaciones de compra incondicionales, arrendamientos no iniciados, calendario exacto de vencimientos de deuda &lt;24m (más allá del balance), concentración de proveedores y desglose CapEx de mantenimiento vs. crecimiento</td>
+          <td>El archivo HTML completo del 10-K FY26 en SEC EDGAR <a class="cite" href="#E6">[E6]</a> superó el límite de lectura y truncó las notas finales 1–13; se verificó lo contenido en las notas del 10-Q Q3 FY27 <a class="cite" href="#E1">[E1]</a>.</td>
+          <td>No bloquea dictámenes; reduce granularidad en el checklist de Fase 5 y exige usar depreciación y amortización ($15,504M TTM) como <span class="tag">[ESTIMACIÓN]</span> de CapEx de mantenimiento.</td>
+        </tr>
+        <tr>
+          <td>Consenso de calle de ingresos (Q4 FY26, Q1 FY27, Q2 FY27) y EPS consenso verificado en fuente abierta para Q4 FY26–Q2 FY27</td>
+          <td>Solo el consenso de Q3 FY27 ($0.64 EPS / $187.4B ingresos) se verificó en página abierta <a class="cite" href="#E33">[E33]</a>; los trimestres previos aparecieron solo en fragmentos no abiertos.</td>
+          <td>Subcriterio (5) de A evaluado con evidencia verificada de Q3 FY27 y cumplimiento vs. guía interna; baja ligeramente la puntuación otorgada a (5) sin volverlo no evaluable.</td>
+        </tr>
+        <tr>
+          <td>Línea de señal MACD (12,26,9), fechas exactas del rango 52 semanas ($102.15–$135.16) y opciones del 18-dic-2026 (disponibles al 17-dic-2026)</td>
+          <td>Las plataformas técnicas abiertas <a class="cite" href="#E12">[E12]</a><a class="cite" href="#E13">[E13]</a> reportan línea MACD pero omiten la señal; Barchart <a class="cite" href="#E31">[E31]</a> mostraba fecha 17-dic-2026 y XLP histórico <a class="cite" href="#E29">[E29]</a> al 16-dic-2026.</td>
+          <td>Cobertura de Dictamen C = 87.5% (7/8 indicadores); Confianza de C = Media.</td>
+        </tr>
+        <tr>
+          <td>ERP implícito de Damodaran actualizado a diciembre 2026 y timestamp exacto del bono secundario FINRA</td>
+          <td>La última entrada publicada y abierta de Damodaran corresponde al 13-mar-2026 (4.51%) <a class="cite" href="#E27">[E27]</a>; para Kd se priorizó el prospecto de emisión primaria de Walmart de oct-2026 <a class="cite" href="#E9">[E9]</a>.</td>
+          <td>Mantiene Confianza Media en Dictamen B; compensado con análisis de sensibilidad en WACC (±40 bps).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section id="fase1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p><span class="tag">[HECHO]</span> Walmart Inc. es el mayor minorista omnicanal del mundo, operando hipermercados (Supercenters), tiendas de descuento, clubes de precios (Sam's Club) y plataformas digitales en Estados Unidos y 18 mercados internacionales bajo su estrategia de precios bajos todos los días (<em>Everyday Low Prices</em>, EDLP) <a class="cite" href="#E6">[E6]</a>. <span class="tag">[HECHO]</span> En los últimos doce meses terminados el 31 de octubre de 2026 (TTM, por sus siglas en inglés <em>Trailing Twelve Months</em>), generó $745,179M en ingresos totales ($737,454M en ventas netas y $7,725M en membresías y otros ingresos) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Segmento</th>
+          <th class="num">Ventas Netas FY26 ($M)</th>
+          <th class="num">% FY26</th>
+          <th class="num">Ventas Netas 9M FY27 ($M)</th>
+          <th class="num">Crec. YoY 9M</th>
+          <th class="num">Utilidad Op. 9M FY27 ($M)</th>
+          <th class="num">Margen Op. 9M</th>
+          <th>Tendencia y motor clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Walmart U.S.</strong></td>
+          <td class="num">$482,975</td>
+          <td class="num">68.4%</td>
+          <td class="num">$367,327</td>
+          <td class="num">+3.8%</td>
+          <td class="num">$20,341</td>
+          <td class="num">5.5%</td>
+          <td><span class="tag">[HECHO]</span> Comp ex-combustible +2.9% en Q3 FY27; eCommerce +23% (~$30.6B Q3); publicidad Walmart Connect ex-VIZIO +36% <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Walmart International</strong></td>
+          <td class="num">$130,423</td>
+          <td class="num">18.5%</td>
+          <td class="num">$106,184</td>
+          <td class="num">+12.4%</td>
+          <td class="num">$4,669</td>
+          <td class="num">4.4%</td>
+          <td><span class="tag">[HECHO]</span> Liderado por México y Centroamérica ($42,497M en 9M), China ($24,203M) y Canadá ($18,421M); desfase calendario de Flipkart BBD en Q3 <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Sam's Club U.S.</strong></td>
+          <td class="num">$93,015</td>
+          <td class="num">13.2%</td>
+          <td class="num">$75,030</td>
+          <td class="num">+8.3%</td>
+          <td class="num">$1,899</td>
+          <td class="num">2.5%</td>
+          <td><span class="tag">[HECHO]</span> Comp ex-combustible +4.9% en Q3 (transacciones +5.1%); eCommerce +30%; membresías +2.2% en Q3 <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Corporativo y soporte</strong></td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">($2,263)</td>
+          <td class="num">—</td>
+          <td><span class="tag">[HECHO]</span> Gastos centrales no asignados e infraestructura tecnológica <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total Consolidado</td>
+          <td class="num">$706,413</td>
+          <td class="num">100.0%</td>
+          <td class="num">$548,541</td>
+          <td class="num">+6.0%</td>
+          <td class="num">$24,646</td>
+          <td class="num">4.5%</td>
+          <td><span class="tag">[HECHO]</span> Ingresos totales 9M FY27 (incl. $5,982M de membresías y otros): $554,523M <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Motor de monetización y transición de mezcla:</strong> <span class="tag">[HECHO]</span> El núcleo sigue siendo la rotación masiva de abarrotes (grocery) y mercancía general con capital de trabajo negativo (cuentas por pagar de $71,410M frente a inventarios de $70,630M al 31-oct-2026) <a class="cite" href="#E1">[E1]</a>. Sin embargo, el motor de expansión de márgenes está migrando hacia fuentes de alto margen bruto —lo que en el mercado se denomina el «volante» o <em>flywheel</em> digital—: publicidad global (~$6.4B en FY26 incluyendo VIZIO, +46% YoY; Walmart Connect EE.UU. +36% en Q3 FY27), ingresos por membresías globales (+17% en Q3 FY27) y servicios de cumplimiento para terceros (<em>marketplace</em>) <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E5">[E5]</a>.</p>
+  <p><strong>Geografía, estacionalidad y sensibilidad al precio:</strong> <span class="tag">[HECHO]</span> Aproximadamente 80.7% de las ventas netas 9M FY27 provienen de EE.UU. (Walmart U.S. + Sam's Club) y 19.4% de mercados internacionales <a class="cite" href="#E1">[E1]</a>. El ciclo de ventas es altamente estacional hacia el cuarto trimestre fiscal (noviembre–enero, que representó $188,913M o 26.7% de las ventas netas FY26) <a class="cite" href="#E5">[E5]</a>. <span class="tag">[HIPÓTESIS]</span> Su sensibilidad al precio es asimétricamente defensiva: en episodios de presión inflacionaria o desaceleración del consumo, Walmart capta tráfico por migración hacia precios bajos (<em>trade-down</em>), especialmente de hogares de ingresos altos —tendencia confirmada por la administración en Q3 FY27— <a class="cite" href="#E37">[E37]</a>, aunque debe defender su brecha de precios mediante rebajas activas (~7,700 <em>rollbacks</em> vigentes en nov-2026 frente a un promedio histórico de ~5,000) <a class="cite" href="#E37">[E37]</a>.</p>
+</section>
+
+<!-- FASE 2 -->
+<section id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p><span class="tag">[HECHO]</span> El régimen macroeconómico al cierre del 18 de diciembre de 2026 se caracteriza por una <strong>política monetaria nuevamente restrictiva</strong>, tasas largas cercanas al 5% e inflación persistente por encima de la meta de la Reserva Federal. El 9 de diciembre de 2026, el FOMC elevó por unanimidad (12–0) la tasa objetivo de fondos federales en +25 puntos base a <strong>4.00%–4.25%</strong>, citando fortaleza del PIB e inflación elevada <a class="cite" href="#E21">[E21]</a>, con proyecciones (SEP) que apuntan a dos alzas adicionales en 2027 <a class="cite" href="#E35">[E35]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Variable Macro / Intermercado</th>
+          <th class="num">Último Dato</th>
+          <th>Fecha / Periodo</th>
+          <th>Canal de transmisión específico hacia Walmart</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tasa Fed Funds / UST 2Y / UST 10Y</strong></td>
+          <td class="num">4.00–4.25% / 4.81% / 4.98%</td>
+          <td>9-dic / 18-dic-2026 <a class="cite" href="#E21">[E21]</a><a class="cite" href="#E22">[E22]</a></td>
+          <td><span class="tag">[HIPÓTESIS]</span> Un UST 10Y en 4.98% (curva 10Y–2Y en +17 bps) eleva la tasa de descuento (WACC) y presiona los múltiplos P/E de acciones defensivas con valuación tipo «bono de crecimiento» como WMT (36.8x–39.2x).</td>
+        </tr>
+        <tr>
+          <td><strong>CPI General / Core / Alimentos en casa</strong></td>
+          <td class="num">+3.7% / +2.9% / +3.1% YoY</td>
+          <td>Nov-2026 (pub. 10-dic) <a class="cite" href="#E23">[E23]</a></td>
+          <td><span class="tag">[HECHO]</span> La inflación en abarrotes de Walmart U.S. (+1.4% YoY en Q3 FY27) corre 170 bps por debajo del CPI nacional de alimentos en casa (+3.1%), reforzando su ventaja de precio pero comprimiendo margen bruto si los costos de proveedores rebotan <a class="cite" href="#E23">[E23]</a><a class="cite" href="#E37">[E37]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>PCE / Core PCE / Tasa de ahorro</strong></td>
+          <td class="num">+3.8% / +3.3% / 4.1%</td>
+          <td>Oct-2026 (pub. 25-nov) <a class="cite" href="#E24">[E24]</a></td>
+          <td><span class="tag">[HECHO]</span> El consumo real se estancó (−$5.8B MoM en oct) con tasa de ahorro baja (4.1%) y tasas de tarjeta de crédito en 21.19%–22.36% <a class="cite" href="#E24">[E24]</a><a class="cite" href="#E39">[E39]</a>; beneficia tráfico en básicos pero frena mercancía discrecional.</td>
+        </tr>
+        <tr>
+          <td><strong>Petróleo WTI / Gasolina / DXY / USD-MXN</strong></td>
+          <td class="num">$81.25 / $2.45 / 106.29 / 20.12</td>
+          <td>18-dic-2026 <a class="cite" href="#E34">[E34]</a></td>
+          <td><span class="tag">[HECHO]</span> El repunte anual de WTI (+43.75% YoY) ya generó &gt;$2B en costos incrementales de combustible respecto a la guía original FY27; un dólar fuerte (USD/MXN 20.12) reduce la conversión a USD de Walmex (principal motor internacional) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E34">[E34]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Ventas Minoristas EE.UU. / Spread Crédito IG</strong></td>
+          <td class="num">0.0% MoM (Control +0.7%) / 101 bps</td>
+          <td>Nov-2026 / 14-dic-2026 <a class="cite" href="#E25">[E25]</a><a class="cite" href="#E35">[E35]</a></td>
+          <td><span class="tag">[HECHO]</span> Clubes y supercentros crecieron +3.5% YoY en nov-2026 <a class="cite" href="#E35">[E35]</a>. Spreads corporativos ajustados (AA OAS en 74 bps <a class="cite" href="#E26">[E26]</a>) mantienen barato el acceso de Walmart al mercado de deuda frente a pares de menor calificación.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Métricas sectoriales clave (Retail Omnicanal) y factores específicos de finales de 2026</h3>
+  <ul>
+    <li><strong>Ventas mismas tiendas (<em>comp sales</em> ex-combustible):</strong> <span class="tag">[HECHO]</span> Walmart U.S. moderó su ritmo a +2.9% en Q3 FY27 (transacciones +1.5%, ticket +1.4%, contribución de eCommerce ~530 bps) frente a +4.5% un año antes, mientras Sam's Club aceleró a +4.9% (transacciones +5.1%) <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E37">[E37]</a>.</li>
+    <li><strong>Fallo arancelario IEEPA:</strong> <span class="tag">[HECHO]</span> Tras el fallo de la Suprema Corte (<em>Learning Resources, Inc. v. Trump</em>, 20-feb-2026) que anuló aranceles de emergencia IEEPA, Walmart registró reembolsos por ~$3.0B en 9M FY27 (~$2.9B en Q2 y ~$0.1B en Q3) como reducción del costo de ventas, lo cual ayudó a financiar rebajas de precios pero constituye un viento de cola no recurrente <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E37">[E37]</a>.</li>
+    <li><strong>Presión regulatoria farmacéutica (GLP-1 / Maximum Fair Price):</strong> <span class="tag">[HECHO]</span> Las reglas de precio máximo en medicamentos restaron 125 bps a ventas comparables en Q2 FY27 y presionan los márgenes de la división de salud y bienestar <a class="cite" href="#E37">[E37]</a>.</li>
+  </ul>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (12 meses, sin probabilidades inventadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario Macro 12M</th>
+          <th>Variable transmisora principal</th>
+          <th>Impacto esperado en fundamentales y valuación de WMT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Tasas arriba (UST 10Y &gt;5.5%)</strong></td>
+          <td>Tasa de descuento (WACC) y costo de crédito al consumidor.</td>
+          <td><span class="tag">[HIPÓTESIS]</span> Impacto operativo moderado (deuda neta baja de 1.11x EBITDA y vencimientos escalonados), pero <strong>impacto severo en valuación</strong> por compresión del múltiplo P/E Forward desde 36.8x–39.2x hacia su mediana histórica de 23.5x.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Tasas abajo (recorte Fed / UST 10Y &lt;4.2%)</strong></td>
+          <td>Expansión de múltiplos y alivio financiero al consumidor.</td>
+          <td><span class="tag">[HIPÓTESIS]</span> Sostiene o expande múltiplos de valoración y reactiva la demanda de mercancía general de mayor margen (hogar, electrónica, vestido), aunque podría reducir ligeramente la urgencia de <em>trade-down</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Recesión económica en EE.UU.</strong></td>
+          <td>Desempleo, ticket promedio y mezcla de abarrotes vs. discrecionales.</td>
+          <td><span class="tag">[HIPÓTESIS]</span> <strong>Relativamente defensivo en ingresos</strong> por migración de consumidores hacia abarrotes EDLP, pero compresión de margen operativo por mayor peso de alimentos (menor margen) y menor gasto publicitario de anunciantes en Walmart Connect.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Reaceleración con inflación persistente</strong></td>
+          <td>Costos laborales, fletes/diésel (WTI &gt;$90) y política arancelaria.</td>
+          <td><span class="tag">[HIPÓTESIS]</span> Impulsa ventas nominales por inflación de ticket, pero presiona SG&amp;A (salarios y logística) y obliga a absorber costos para mantener la brecha de precios, al tiempo que impide recortes de tasas y castiga el múltiplo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section id="fase3">
+  <h2>Fase 3 — Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+  <p>Evaluamos los 10 subcriterios fijos del marco Bull's Eye (donde una mayor puntuación siempre indica mejor calidad; la flecha señala el sentido favorable del dato bruto). El momento de precio está estrictamente excluido; el momento fundamental (sorpresas y guía) se evalúa separado del foso económico (<em>moat</em>).</p>
+
+  <figure>
+    <div class="fig-title">Walmart alcanza 81.5/100 (Calidad Excelente), impulsado por su escala omnicanal y disciplina en guías</div>
+    <svg viewBox="0 0 680 230" width="100%" role="img" aria-label="Desglose de puntuación Bull's Eye por pilar">
+      <!-- Gridlines -->
+      <line x1="175" y1="20" x2="175" y2="180" stroke="#D6DCE4" stroke-width="1"/>
+      <line x1="295" y1="20" x2="295" y2="180" stroke="#D6DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="415" y1="20" x2="415" y2="180" stroke="#D6DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="535" y1="20" x2="535" y2="180" stroke="#D6DCE4" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- Axis ticks -->
+      <text x="175" y="198" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">0%</text>
+      <text x="295" y="198" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">33%</text>
+      <text x="415" y="198" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">67%</text>
+      <text x="535" y="198" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">100%</text>
+      <!-- Pillar 1: Moat 29.5 / 35 = 84.3% -->
+      <g class="bar-hover">
+        <title>Moat: 29.5 / 35 puntos (84.3%)</title>
+        <text x="165" y="49" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F2537" text-anchor="end">Moat (35 pts)</text>
+        <rect x="175" y="32" width="360" height="24" fill="#EEF2F6"/>
+        <rect x="175" y="32" width="303.4" height="24" fill="#0F2537"/>
+        <text x="545" y="49" font-family="monospace" font-size="14" font-weight="700" fill="#0F2537">29.5 / 35 (84%)</text>
+      </g>
+      <!-- Pillar 2: Crecimiento 32.5 / 40 = 81.25% -->
+      <g class="bar-hover">
+        <title>Crecimiento: 32.5 / 40 puntos (81.3%)</title>
+        <text x="165" y="99" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F2537" text-anchor="end">Crecimiento (40 pts)</text>
+        <rect x="175" y="82" width="360" height="24" fill="#EEF2F6"/>
+        <rect x="175" y="82" width="292.5" height="24" fill="#1E4B6E"/>
+        <text x="545" y="99" font-family="monospace" font-size="14" font-weight="700" fill="#0F2537">32.5 / 40 (81%)</text>
+      </g>
+      <!-- Pillar 3: Salud Financiera 19.5 / 25 = 78.0% -->
+      <g class="bar-hover">
+        <title>Salud Financiera: 19.5 / 25 puntos (78.0%)</title>
+        <text x="165" y="149" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F2537" text-anchor="end">Salud Fin. (25 pts)</text>
+        <rect x="175" y="132" width="360" height="24" fill="#EEF2F6"/>
+        <rect x="175" y="132" width="280.8" height="24" fill="#8A6B1E"/>
+        <text x="545" y="149" font-family="monospace" font-size="14" font-weight="700" fill="#0F2537">19.5 / 25 (78%)</text>
+      </g>
+      <!-- Threshold line 80% -->
+      <line x1="463" y1="18" x2="463" y2="180" stroke="#14532D" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="463" y="14" font-family="monospace" font-size="12" font-weight="700" fill="#14532D" text-anchor="middle">Umbral Excelente (80%)</text>
+    </svg>
+    <figcaption>Puntuación Bull's Eye en escala 0–100 (porcentaje de aprovechamiento por pilar). Fuente: elaboración propia con base en reportes SEC [E1]–[E8].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th># y Subcriterio (Dirección)</th>
+          <th class="num">Pts</th>
+          <th class="num">Máx</th>
+          <th>Evidencia verificada y justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Ventaja demostrable</strong> (↑ ventaja)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:90%"></span></span>13.5</td>
+          <td class="num">15</td>
+          <td><span class="tag">[HECHO]</span> Escala de $745.2B TTM, densidad de tiendas usadas como centros de entrega (eCommerce EE.UU. +23% Q3) y ecosistema de alto margen (publicidad ~$6.4B FY26; Walmart Connect +36% Q3) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a><a class="cite" href="#E5">[E5]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Márgenes y tendencia 4T</strong> (↑ margen)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:75%"></span></span>7.5</td>
+          <td class="num">10</td>
+          <td><span class="tag">[HECHO]</span> Margen bruto 9M FY27 subió +44 bps a 24.7% (Q3 24.5%) <a class="cite" href="#E1">[E1]</a>; <span class="tag">[CÁLCULO]</span> margen EBIT normalizado ex-IEEPA de 4.07% ($30,354M/$745,179M) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a> refleja solidez pero sigue siendo un modelo estructuralmente estrecho.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Concentración clientes y dependencias</strong> (↓ conc.)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:85%"></span></span>8.5</td>
+          <td class="num">10</td>
+          <td><span class="tag">[HECHO]</span> Cero concentración de clientes &gt;25% (millones de hogares); dependencia acotada a importaciones (&lt;1/3 de ventas EE.UU.) <a class="cite" href="#E37">[E37]</a> y exposición moderada a regulación farmacéutica y aranceles.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Ingresos YoY / QoQ</strong> (↑ crec.)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:77%"></span></span>11.5</td>
+          <td class="num">15</td>
+          <td><span class="tag">[HECHO]</span> Ingresos totales Q3 FY27 $188,835M (+5.2% YoY, +4.5% cc) y 9M FY27 $554,523M (+6.1% YoY) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>. Descuenta puntos por desaceleración en comp EE.UU. (+2.9% vs +4.5% año previo).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Sorpresas EPS / ingresos 4T</strong> (↑ sorpresas)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:75%"></span></span>7.5</td>
+          <td class="num">10</td>
+          <td><span class="tag">[HECHO]</span> En Q3 FY27 batió consenso en EPS ajustado ($0.65 vs $0.64, +1.56%) e ingresos ($188.8B vs $187.4B, +0.78%) <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E33">[E33]</a>; superó guías internas en FY27, aunque consenso de calle Q4–Q2 es [NO VERIFICABLE] y Q2 tuvo impulso extraordinario IEEPA.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Guidance e historial de cumplimiento</strong> (↑ cumpl.)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:90%"></span></span>13.5</td>
+          <td class="num">15</td>
+          <td><span class="tag">[HECHO]</span> Dos revisiones al alza consecutivas en FY27: ventas netas cc de 3.5–4.5% → 4.9–5.2%; EBIT ajustado cc de 6.0–8.0% → 8.0–8.6%; EPS ajustado de $2.75–$2.85 → $2.84–$2.89 <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E3">[E3]</a><a class="cite" href="#E5">[E5]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>7. Deuda/caja neta, vencimientos y cobertura</strong> (↓ deuda, ↑ cob.)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:85%"></span></span>8.5</td>
+          <td class="num">10</td>
+          <td><span class="tag">[HECHO]</span> Ratings AA/Aa2/AA sin covenants financieros y $15.0B en revolventes no dispuestas <a class="cite" href="#E1">[E1]</a>; <span class="tag">[CÁLCULO]</span> Deuda Neta Vía (ii) $50,860M = 1.11x EBITDA norm. y cobertura EBIT norm./Interés neto = 14.5x ($30,354M/$2,097M) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>. Descuenta aumento de deuda CP ($12.28B) y $6.0B de caja restringida fuera de EE.UU.</td>
+        </tr>
+        <tr>
+          <td><strong>8. Conversión a FCF</strong> (↑ conv.)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:60%"></span></span>3.0</td>
+          <td class="num">5</td>
+          <td><span class="tag">[CÁLCULO]</span> CFO TTM robusto ($43,549M; 1.87x NI FY26 y 1.72x 9M FY27), pero CapEx elevado ($30,636M TTM, 4.15% de ventas netas) comprime FCF TTM a $12,913M (0.62x NI atribuible TTM) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>9. ROCE/ROIC y CAGR ventas 3A</strong> (↑ ambos)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:80%"></span></span>4.0</td>
+          <td class="num">5</td>
+          <td><span class="tag">[CÁLCULO]</span> ROCE normalizado TTM 16.67% ($30,354M / CE promedio $182,129M; GAAP 18.31%) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a> y ROI reportado 15.4% <a class="cite" href="#E1">[E1]</a>, más de 2x el WACC (7.09%); CAGR ventas 3A FY23–FY26 de 5.27% <a class="cite" href="#E14">[E14]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>10. Gobierno corporativo</strong> (↑ calidad)</td>
+          <td class="num"><span class="mini-bar"><span class="mini-bar-fill" style="width:80%"></span></span>4.0</td>
+          <td class="num">5</td>
+          <td><span class="tag">[HECHO]</span> Sucesión ordenada de CEO (John R. Furner desde feb-2026), CFO estable (John David Rainey), auditor EY sin cambios y Director Independiente Líder <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E8">[E8]</a>; descuenta control familiar (44.11% Walton Enterprises) <a class="cite" href="#E32">[E32]</a>.</td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL BULL'S EYE → DICTAMEN A: EXCELENTE</td>
+          <td class="num">81.5</td>
+          <td class="num">100</td>
+          <td>Cobertura subcriterios: 10/10 (100%) · Cobertura puntos: 100/100 (100%) · <strong>Cobertura oficial = 100%</strong> · Confianza: Alta.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Tres factores que más pesan en Dictamen A:</strong> (1) La conversión de su red física en infraestructura omnicanal y publicitaria de alto margen (Walmart Connect +36% YoY) que eleva el ROCE muy por encima del costo de capital; (2) la ejecución impecable en guías (dos alzas en FY27) respaldada por balance AA; y (3) la presión transitoria sobre la conversión a FCF derivada de un CapEx intensivo (~4% de ventas) para automatización logística.</p>
+  </div>
+</section>
+
+<!-- FASE 4 -->
+<section id="fase4">
+  <h2>Fase 4 — Valoración multimétodo y comparables → Dictamen B</h2>
+
+  <h3>1. Comparativa obligatoria vs. 2 pares directos (al cierre 2026-12-18)</h3>
+  <p><span class="tag">[HIPÓTESIS]</span> Se seleccionaron <strong>Costco Wholesale (COST)</strong> y <strong>Target Corp. (TGT)</strong> por operar en EE.UU. bajo US GAAP en retail masivo/club de gran escala con alta superposición de categorías (abarrotes y mercancía general). Nota de comparabilidad: los EBIT TTM estandarizados de StockAnalysis excluyen los reembolsos arancelarios IEEPA no recurrentes ($3.0B en WMT y $1.3B en TGT), y el ROCE de COST se ajusta por un dividendo especial por pagar de $13,314M en su balance Q1 FY27 que deprime artificialmente su capital empleado <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E18">[E18]</a><a class="cite" href="#E20">[E20]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (al 18-dic-2026)</th>
+          <th class="num">Walmart (WMT)</th>
+          <th class="num">Costco (COST)</th>
+          <th class="num">Target (TGT)</th>
+          <th>Fuente / Base de cálculo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Precio Cierre / Market Cap (básico)</strong></td>
+          <td class="num">$121.78 / $964.3B</td>
+          <td class="num">$1,041.02 / $462.0B</td>
+          <td class="num">$166.83 / $75.5B</td>
+          <td><span class="tag">[HECHO]</span> Cierre oficial 18-dic-2026 <a class="cite" href="#E10">[E10]</a><a class="cite" href="#E14">[E14]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>CAGR Ventas 3A (FY23→FY26)</strong></td>
+          <td class="num">5.27%</td>
+          <td class="num">7.76%</td>
+          <td class="num">−1.34%</td>
+          <td><span class="tag">[CÁLCULO]</span> (Ingresos FY26/FY23)<sup>1/3</sup>−1 <a class="cite" href="#E14">[E14]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>P/E Forward (S&amp;P / FactSet)</strong></td>
+          <td class="num">39.24x / 36.79x</td>
+          <td class="num">45.41x / 45.42x</td>
+          <td class="num">17.31x / 16.92x</td>
+          <td><span class="tag">[HECHO]</span> StockAnalysis (S&amp;P Global) / GuruFocus (FactSet) <a class="cite" href="#E14">[E14]</a><a class="cite" href="#E15">[E15]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>PEG (Fwd P/E ÷ Crec. EPS 3A %)</strong></td>
+          <td class="num">3.58x (10.95%)</td>
+          <td class="num">4.55x (9.98%)</td>
+          <td class="num">1.50x (11.54%)</td>
+          <td><span class="tag">[CÁLCULO]</span> Fwd P/E SA ÷ consenso EPS 3A (44/41/39 analistas) <a class="cite" href="#E14">[E14]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Margen Operativo TTM (Norm. / 10-Q)</strong></td>
+          <td class="num">4.07% / 4.48%</td>
+          <td class="num">3.84%</td>
+          <td class="num">5.17% / 6.21%</td>
+          <td><span class="tag">[CÁLCULO]</span> EBIT TTM / Ingresos TTM (Norm. ex-IEEPA vs 10-Q) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E14">[E14]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E20">[E20]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>ROCE (EBIT Norm. / CE)</strong></td>
+          <td class="num">16.67%</td>
+          <td class="num">25.82%*</td>
+          <td class="num">13.90%</td>
+          <td><span class="tag">[CÁLCULO]</span> *COST ajustado ex-$13.3B div. especial por pagar (sin ajuste: 36.23%) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E18">[E18]</a><a class="cite" href="#E20">[E20]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Distancia a Máximo 52 Semanas</strong></td>
+          <td class="num">−9.90%</td>
+          <td class="num">−7.36%</td>
+          <td class="num">−7.76%</td>
+          <td><span class="tag">[CÁLCULO]</span> Máx. 52s: WMT $135.16, COST $1,123.67, TGT $180.86 <a class="cite" href="#E11">[E11]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>FCF Yield TTM (sin ajustar)</strong></td>
+          <td class="num">1.33% (dil.)</td>
+          <td class="num">2.05%</td>
+          <td class="num">5.50%</td>
+          <td><span class="tag">[CÁLCULO]</span> WMT: $12,913M / $968,395M (Vía b); COST $9,466M; TGT $4,157M <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E14">[E14]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>EV / EBITDA TTM (Norm.)</strong></td>
+          <td class="num">22.37x</td>
+          <td class="num">31.02x</td>
+          <td class="num">10.17x</td>
+          <td><span class="tag">[CÁLCULO]</span> WMT Vía (ii) $1,025.8B / $45.86B; COST y TGT vía StockAnalysis <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E17">[E17]</a><a class="cite" href="#E19">[E19]</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="t-note"><strong>Ranking comparativo (calidad ajustada por precio):</strong> 1.º <strong>Target (TGT)</strong> en valoración pura (PEG 1.50x, FCF Yield 5.50%, EV/EBITDA 10.17x, pero con CAGR 3A negativo −1.34%); 2.º <strong>Walmart (WMT)</strong> en equilibrio relativo (mejor escala y crecimiento más sólido que TGT, menos extremo en múltiplo que COST, pero 56%–59% por encima de sus propias medianas históricas de 10 años: P/E Fwd 23.53x y EV/EBITDA 14.24x <a class="cite" href="#E15">[E15]</a><a class="cite" href="#E16">[E16]</a>); 3.º <strong>Costco (COST)</strong> en valoración (ROCE superior de 25.8%, pero PEG 4.55x y EV/EBITDA 31.0x aún más exigentes).</p>
+
+  <h3>2. Declaración de Vía SBC, Puente EV obligatorio (ASC 842) y WACC</h3>
+  <p><strong>Política anti doble conteo de SBC (Vía b declarada):</strong> <span class="tag">[HECHO]</span> Dado que Walmart no desglosa SBC por separado en su estado de flujos Q3 FY27 <a class="cite" href="#E1">[E1]</a>, aplicamos estrictamente la <strong>Vía (b)</strong> en todo el informe: FCF sin ajustar ($12,913M TTM) combinado con <strong>acciones totalmente diluidas</strong> (7,952 millones, promedio diluido Q3 FY27 según 10-Q Note 2 <a class="cite" href="#E1">[E1]</a>). Esta misma base fija el Market Cap del puente EV ($968,395M), el FCF Yield (1.33%) y el valor por acción en todos los métodos.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente del Puente de Valor Empresa (EV) — Balance al 31-oct-2026</th>
+          <th class="num">Vía (i) EV / EBITDAR ($M)</th>
+          <th class="num">Vía (ii) EV / EBITDA ($M) [Primaria]</th>
+          <th>Fuente y conciliación ASC 842</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Market Cap (Vía b: $121.78 × 7,952M acc. diluidas)</td>
+          <td class="num">$968,395</td>
+          <td class="num">$968,395</td>
+          <td><span class="tag">[CÁLCULO]</span> <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E10">[E10]</a> (Base básica 7,918.47M = $964,311M).</td>
+        </tr>
+        <tr>
+          <td>(+) Deuda total depurada de arrendamientos (CP $12,277 + LT&lt;1a $3,221 + LT $41,962)</td>
+          <td class="num">$57,460</td>
+          <td class="num">$57,460</td>
+          <td><span class="tag">[HECHO]</span> Balance Q3 FY27 10-Q (excluye pasivos por arrendamiento) <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr>
+          <td>(+) Arrendamientos financieros capitalizados (CP $893 + LT $5,939)</td>
+          <td class="num">$6,832</td>
+          <td class="num">$6,832</td>
+          <td><span class="tag">[HECHO]</span> Balance Q3 FY27 10-Q <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr>
+          <td>(+) Arrendamientos operativos capitalizados ASC 842 (CP $1,734 + LT $15,126)</td>
+          <td class="num">$16,860</td>
+          <td class="num">$0</td>
+          <td><span class="tag">[HECHO]</span> Incluidos solo en Vía (i) para consistencia con EBITDAR <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr>
+          <td>(+) Acciones preferentes ($0) + Interés no controlante ($6,245 + $293 redimible)</td>
+          <td class="num">$6,538</td>
+          <td class="num">$6,538</td>
+          <td><span class="tag">[HECHO]</span> Balance Q3 FY27 10-Q <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr>
+          <td>(−) Efectivo y equivalentes ($13,432) − Inversiones de corto plazo ($0)</td>
+          <td class="num">($13,432)</td>
+          <td class="num">($13,432)</td>
+          <td><span class="tag">[HECHO]</span> Balance Q3 FY27 10-Q ($6.0B fuera de EE.UU.) <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr class="total-row">
+          <td>Enterprise Value (EV) Consistente</td>
+          <td class="num">$1,042,653</td>
+          <td class="num">$1,025,793</td>
+          <td><span class="tag">[CÁLCULO]</span> Puente neto no-equity Vía (ii): $57,398M.</td>
+        </tr>
+        <tr>
+          <td>Denominador TTM Normalizado (ex-$3.0B reembolso IEEPA)</td>
+          <td class="num">EBITDAR: $48,478</td>
+          <td class="num">EBITDA: $45,858</td>
+          <td><span class="tag">[CÁLCULO]</span> EBIT norm. $30,354 + D&amp;A $15,504 (+ renta $2,620 en Vía i) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a><a class="cite" href="#E5">[E5]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Múltiplo Implícito (Norm. / Reportado GAAP)</strong></td>
+          <td class="num"><strong>21.51x</strong> / 20.25x</td>
+          <td class="num"><strong>22.37x</strong> / 21.00x</td>
+          <td><span class="tag">[CÁLCULO]</span> Sin mezcla ASC 842; Vía (ii) se elige como base primaria.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Costo de Capital Promedio Ponderado (WACC) — Fórmula:</strong> <em>WACC = [E/(D+E)]·K<sub>e</sub> + [D/(D+E)]·K<sub>d</sub>·(1−t)</em>. <span class="tag">[HECHO]</span> Tasa libre de riesgo R<sub>f</sub> = <strong>4.98%</strong> (UST 10Y al 18-dic-2026 <a class="cite" href="#E22">[E22]</a>); Prima de riesgo de mercado ERP = <strong>4.51%</strong> (Damodaran al 13-mar-2026 <a class="cite" href="#E27">[E27]</a>); Beta 5A mensual = <strong>0.51</strong> <a class="cite" href="#E14">[E14]</a> ⇒ <span class="tag">[CÁLCULO]</span> K<sub>e</sub> = 4.98% + 0.51 × 4.51% = <strong>7.28%</strong>. <span class="tag">[HECHO]</span> Para K<sub>d</sub> marginal (Nivel 1 de jerarquía), utilizamos el rendimiento al vencimiento en emisión primaria del bono senior de Walmart a 10 años (5.550% vencimiento 23-oct-2036, emitido el 19-oct-2026): <strong>K<sub>d</sub> antes de impuestos = 5.58%</strong> <a class="cite" href="#E9">[E9]</a> (validado contra referencia sintética AA 10Y de 5.64%–5.73% <a class="cite" href="#E22">[E22]</a><a class="cite" href="#E26">[E26]</a>). Con tasa impositiva efectiva t = <strong>24.0%</strong> (punto medio de la guía FY27 de 23.5%–24.5% <a class="cite" href="#E2">[E2]</a>), K<sub>d</sub>·(1−t) = <strong>4.24%</strong> (escudo fiscal aplicado una sola vez). Con pesos de mercado consistentes con Vía (ii) (E = $968,395M [93.77%], D = deuda + arrendamientos financieros = $64,292M [6.23%]), <span class="tag">[CÁLCULO]</span> <strong>WACC = 7.09%</strong>.</p>
+
+  <h3>3. Valoración agregable (3 métodos), intersección y Reverse DCF</h3>
+
+  <figure>
+    <div class="fig-title">La intersección de los tres métodos ($85.97–$93.22) ubica a Walmart 35.9% sobre su valor justo central</div>
+    <svg viewBox="0 0 680 280" width="100%" role="img" aria-label="Gráfico Football Field de valoración multimétodo de Walmart">
+      <!-- Scale: $50 to $135 -> width 440px starting at x=180 (1 USD = 5.176px) -->
+      <!-- Gridlines: 60, 80, 100, 120 -->
+      <line x1="231.8" y1="24" x2="231.8" y2="222" stroke="#D6DCE4" stroke-width="1"/>
+      <line x1="335.3" y1="24" x2="335.3" y2="222" stroke="#D6DCE4" stroke-width="1"/>
+      <line x1="438.8" y1="24" x2="438.8" y2="222" stroke="#D6DCE4" stroke-width="1"/>
+      <line x1="542.4" y1="24" x2="542.4" y2="222" stroke="#D6DCE4" stroke-width="1"/>
+      <text x="231.8" y="242" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">$60</text>
+      <text x="335.3" y="242" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">$80</text>
+      <text x="438.8" y="242" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">$100</text>
+      <text x="542.4" y="242" font-family="monospace" font-size="13" fill="#4B5563" text-anchor="middle">$120</text>
+
+      <!-- Highlighted Intersection Band: $85.97 (x=366.2) to $93.22 (x=403.7) -->
+      <rect x="366.2" y="24" width="37.5" height="198" fill="#FBF7EC" stroke="#8A6B1E" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- Method 1: DCF $62.03 (242.3) to $117.39 (528.8) -->
+      <g class="bar-hover">
+        <title>DCF (WACC 7.09%): $62.03 – $117.39 (centro $84.67)</title>
+        <text x="170" y="64" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F2537" text-anchor="end">1. DCF (5A + VT)</text>
+        <rect x="242.3" y="46" width="286.5" height="24" fill="#0F2537" opacity="0.85"/>
+        <text x="236" y="63" font-family="monospace" font-size="12.5" fill="#111827" text-anchor="end">$62.03</text>
+        <text x="534" y="63" font-family="monospace" font-size="12.5" fill="#111827">$117.39</text>
+      </g>
+
+      <!-- Method 2: EV/EBITDA Norm $85.97 (366.2) to $104.60 (462.6) -->
+      <g class="bar-hover">
+        <title>EV/EBITDA Norm (15x–18x): $85.97 – $104.60 (centro $95.28)</title>
+        <text x="170" y="114" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F2537" text-anchor="end">2. EV/EBITDA Norm.</text>
+        <rect x="366.2" y="96" width="96.4" height="24" fill="#1E4B6E"/>
+        <text x="360" y="113" font-family="monospace" font-size="12.5" fill="#111827" text-anchor="end">$85.97</text>
+        <text x="468" y="113" font-family="monospace" font-size="12.5" fill="#111827">$104.60</text>
+      </g>
+
+      <!-- Method 3: EV/Norm FCF $73.78 (303.1) to $93.22 (403.7) -->
+      <g class="bar-hover">
+        <title>EV/FCF Normalizado (25x–31x): $73.78 – $93.22 (centro $83.50)</title>
+        <text x="170" y="164" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F2537" text-anchor="end">3. EV/FCF Norm.</text>
+        <rect x="303.1" y="146" width="100.6" height="24" fill="#4A6B82"/>
+        <text x="297" y="163" font-family="monospace" font-size="12.5" fill="#111827" text-anchor="end">$73.78</text>
+        <text x="409" y="163" font-family="monospace" font-size="12.5" fill="#111827">$93.22</text>
+      </g>
+
+      <!-- Intersection summary row -->
+      <text x="170" y="206" font-family="sans-serif" font-size="14" font-weight="700" fill="#8A6B1E" text-anchor="end">Intersección (VC)</text>
+      <rect x="366.2" y="190" width="37.5" height="22" fill="#8A6B1E"/>
+      <circle cx="385.0" cy="201" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+      <text x="410" y="206" font-family="monospace" font-size="13" font-weight="700" fill="#8A6B1E">$85.97–$93.22 (VC $89.60)</text>
+
+      <!-- Price Ceiling line: $76.16 (x=315.4) -->
+      <line x1="315.4" y1="24" x2="315.4" y2="222" stroke="#14532D" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="315.4" y="16" font-family="monospace" font-size="12.5" font-weight="700" fill="#14532D" text-anchor="middle">Techo $76.16</text>
+
+      <!-- Current Price line: $121.78 (x=551.6) -->
+      <line x1="551.6" y1="24" x2="551.6" y2="222" stroke="#7F1D1D" stroke-width="2.5"/>
+      <text x="551.6" y="16" font-family="monospace" font-size="12.5" font-weight="700" fill="#7F1D1D" text-anchor="middle">Cierre $121.78</text>
+    </svg>
+    <figcaption>Rangos de valor justo por acción diluida (USD, base 7,952M acciones). La franja dorada muestra la intersección completa de los 3 métodos; la línea roja marca el cierre oficial del 18-dic-2026 [E10].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Método de Valoración</th>
+          <th class="num">Rango Justo ($/acc)</th>
+          <th class="num">Centro ($/acc)</th>
+          <th>Supuestos clave explícitos (base 7,952M acciones diluidas, puente EV Vía ii $57,398M)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. DCF (5 años + Valor Terminal)</strong></td>
+          <td class="num">$62.03 – $117.39</td>
+          <td class="num">$84.67</td>
+          <td><span class="tag">[ESTIMACIÓN]</span> Ingresos FY27E $748.8B; crec. FY28E–FY32E 4.0%–5.0% (Base 4.8% dec.); margen EBIT norm. 4.35% → 5.10% (+15 bps/año); CapEx baja de 3.4% a 2.5% de ventas; WACC 7.09% (±40 bps); g terminal 3.0%–3.5% <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a><a class="cite" href="#E22">[E22]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Múltiplo EV/EBITDA Normalizado</strong></td>
+          <td class="num">$85.97 – $104.60</td>
+          <td class="num">$95.28</td>
+          <td><span class="tag">[ESTIMACIÓN]</span> 15.0x–18.0x sobre EBITDA FY27E normalizado de $49.4B (EBIT Adj. FY26 $31.0B × 1.083 guía + D&amp;A $15.85B). Reconoce prima sobre mediana 10A (14.24x <a class="cite" href="#E16">[E16]</a>) por mezcla publicitaria/eCommerce, pero evita extrapolar el pico actual (22.4x).</td>
+        </tr>
+        <tr>
+          <td><strong>3. EV / FCF Norm. post-CapEx Mantenimiento</strong></td>
+          <td class="num">$73.78 – $93.22</td>
+          <td class="num">$83.50</td>
+          <td><span class="tag">[ESTIMACIÓN]</span> 25.0x–31.0x (FCF Yield normalizado 3.2%–4.0%) sobre FCF normalizado ex-IEEPA de $25,765M (= CFO TTM $43,549M − CapEx mant. estimado por D&amp;A $15,504M − impacto neto IEEPA $2,280M) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>.</td>
+        </tr>
+        <tr class="total-row">
+          <td>Intersección Completa (3/3 métodos)</td>
+          <td class="num">$85.97 – $93.22</td>
+          <td class="num">$89.60</td>
+          <td><span class="tag">[CÁLCULO]</span> MoS = ($89.60 − $121.78) ÷ $89.60 = <strong>−35.92%</strong> ⇒ <strong>Dictamen B: EVITAR</strong> (MoS ≤ −25%). Precio techo (MoS 15%): $76.16 (no habilita compra por veto).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Reverse DCF (expectativas implícitas — no genera rango):</strong> <span class="tag">[CÁLCULO]</span> Al precio de $121.78 (EV Vía ii de $1,025.8B) con WACC de 7.09% y crecimiento terminal de 3.25%, el mercado descuenta un crecimiento compuesto del FCF durante los próximos 10 años de <strong>8.03% anual</strong> partiendo del FCF normalizado post-mantenimiento ($25.77B), o de <strong>16.61% anual</strong> si se parte del FCF reportado actual ($12.91B) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E10">[E10]</a>. Esto implica que el precio ya descuenta una normalización agresiva del CapEx y una expansión sostenida de márgenes sin tropiezos macro ni compresión de múltiplos.</p>
+
+  <h3>4. Escenarios Bear / Base / Bull (sin probabilidades inventadas)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Escenario</th>
+          <th>Supuestos operativos (3–5 años)</th>
+          <th class="num">Valor Estimado ($/acc)</th>
+          <th class="num">Retorno vs $121.78</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bear (Bajista)</strong></td>
+          <td><span class="tag">[ESTIMACIÓN]</span> Comp EE.UU. &lt;2%, margen EBIT estancado en 4.1%–4.3%, CapEx pegado en 3.3%–3.6%, WACC 7.5%, g 3.0% o reversión a 14.5x EV/EBITDA.</td>
+          <td class="num">$62 – $74</td>
+          <td class="num">−49% a −39%</td>
+        </tr>
+        <tr>
+          <td><strong>Base (Central)</strong></td>
+          <td><span class="tag">[ESTIMACIÓN]</span> Ingresos +4.5%–5.0%, margen EBIT expande a ~5.0% por publicidad/eCommerce, CapEx converge a 2.5%, WACC 7.09%, múltiplo 15x–18x EBITDA.</td>
+          <td class="num">$86 – $93</td>
+          <td class="num">−29% a −24%</td>
+        </tr>
+        <tr>
+          <td><strong>Bull (Alcista)</strong></td>
+          <td><span class="tag">[ESTIMACIÓN]</span> Ingresos +5.2%+, Walmart Connect y membresías llevan margen EBIT a 5.5%, CapEx baja a 2.3%, WACC 6.7%, g 3.5% (múltiplo sostenido ~20x EBITDA).</td>
+          <td class="num">$115 – $125</td>
+          <td class="num">−6% a +3%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section id="fase5">
+  <h2>Fase 5 — Riesgos, alertas contables y calidad del beneficio (modo escéptico)</h2>
+
+  <h3>Riesgos estructurales, regulatorios y operativos respaldados por evidencia</h3>
+  <ul>
+    <li><strong>Riesgo estructural — Asimetría de múltiplos ante normalización de crecimiento:</strong> <span class="tag">[HECHO]</span> WMT cotiza a 36.8x–39.2x P/E Forward (+56% sobre su mediana 10A de 23.53x) mientras las ventas mismas tiendas en EE.UU. ya desaceleraron de +4.5% a +2.9% en Q3 FY27 <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E15">[E15]</a>. <em>Por qué el consenso puede subestimarlo:</em> trata a Walmart como plataforma tecnológica por Walmart Connect (~1% de ventas) pese a que &gt;95% de los ingresos siguen siendo retail de margen estrecho. <em>Dato confirmatorio:</em> dos trimestres consecutivos con comp EE.UU. &lt;2.5% o desaceleración de publicidad &lt;25%.</li>
+    <li><strong>Riesgo regulatorio/geopolítico — Reversión arancelaria, salud y litigios internacionales:</strong> <span class="tag">[HECHO]</span> La presión de precios máximos en medicamentos (Maximum Fair Price / GLP-1) restó 125 bps a ventas comparables en Q2 FY27 <a class="cite" href="#E37">[E37]</a>; además persisten ~100 casos en el MDL nacional de opioides, la demanda colectiva laboral de Asda (~77,000 empleados, fase 3 en nov-2026) y procesos regulatorios en Flipkart India y Walmex (COFECE) <a class="cite" href="#E1">[E1]</a>. <em>Dato confirmatorio:</em> reservas legales materiales (&gt;$1B) en futuros 10-Q o nueva imposición de aranceles vía estatutos alternos a IEEPA.</li>
+    <li><strong>Riesgo interno — Intensidad de capital y dependencia del reembolso IEEPA:</strong> <span class="tag">[HECHO]</span> El CapEx subió a $22,621M en 9M FY27 (+21.4% YoY; guía revisada al alza de ~3.5% a ~4.0% de ventas) mientras el FCF cayó a $6,815M en 9M FY27 (−22.8% YoY) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>. <em>Dato confirmatorio:</em> extensión de CapEx ≥4% en FY28 sin expansión proporcional de ROI (&lt;15%).</li>
+  </ul>
+
+  <h3>Escaneo de Banderas Rojas Contables</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bandera Roja Evaluada</th>
+          <th>Clasificación</th>
+          <th>Evidencia y evaluación de severidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Compresión de margen operativo</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td><span class="tag">[CÁLCULO]</span> Margen EBIT GAAP subió a 4.48% TTM, pero sin el reembolso extraordinario IEEPA ($3.0B) el margen normalizado es 4.07% (vs 4.18% GAAP FY26) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>. Severidad: Media.</td>
+        </tr>
+        <tr>
+          <td>CapEx subiendo con desaceleración de ventas</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td><span class="tag">[HECHO]</span> CapEx 9M FY27 creció +21.4% YoY ($22.6B) y guía subió a ~4.0% de ventas, mientras comp EE.UU. moderó a +2.9% <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>. Severidad: Media.</td>
+        </tr>
+        <tr>
+          <td>Ventas de insiders no programadas (ex-10b5-1)</td>
+          <td><span class="badge b-amber">INDICIO</span></td>
+          <td><span class="tag">[HECHO]</span> Ventas código S sin casilla 10b5-1 por $2.45B (dic-2025 a dic-2026), concentradas en Walton Family Holdings Trust ($2.44B, ninguna tras 16-jun-2026) y $1.0M del Controller (25-nov-2026); cero compras abiertas <a class="cite" href="#E32">[E32]</a>. Severidad: Baja-Media (liquidez rutinaria del Trust).</td>
+        </tr>
+        <tr>
+          <td>Cuentas por cobrar / inventarios sobre ventas</td>
+          <td><span class="badge b-green">SIN EVIDENCIA</span></td>
+          <td><span class="tag">[HECHO]</span> Inventarios crecieron +5.2% YoY en Q3 FY27, en línea exacta con ingresos (+5.2% YoY) <a class="cite" href="#E2">[E2]</a>.</td>
+        </tr>
+        <tr>
+          <td>Brecha utilidad vs. FCF por SBC</td>
+          <td><span class="badge b-navy">NO EVALUABLE</span></td>
+          <td><span class="tag">[HECHO]</span> SBC no desglosado en el estado de flujos del 10-Q Q3 FY27; la dilución neta fue mínima (25M premios dilutivos, 0.31% de acciones básicas) <a class="cite" href="#E1">[E1]</a>.</td>
+        </tr>
+        <tr>
+          <td>Deuda neta / EBITDA y vencimientos &lt;24m</td>
+          <td><span class="badge b-green">SIN EVIDENCIA</span></td>
+          <td><span class="tag">[HECHO]</span> Deuda neta Vía (ii) 1.11x EBITDA norm., $15.0B en revolventes no dispuestas y acceso fluido a bonos AA (emisión $3.0B en oct-2026) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E9">[E9]</a>.</td>
+        </tr>
+        <tr>
+          <td>Cambios de auditor / CFO / Restatement / Going concern</td>
+          <td><span class="badge b-green">SIN EVIDENCIA</span></td>
+          <td><span class="tag">[HECHO]</span> EY continúa como auditor y John David Rainey como CFO; transición de CEO a John Furner (feb-2026) fue planificada <a class="cite" href="#E6">[E6]</a><a class="cite" href="#E8">[E8]</a>. <strong>Cero banderas confirmadas de severidad alta</strong> (no activa tope sobre A ni MoS 25%).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q Q3 FY27 y 10-K FY26</h3>
+  <ol>
+    <li><strong>(i) Obligaciones de compra incondicionales y compromisos de CapEx:</strong> <span class="tag">[HECHO]</span> Nota 1 del 10-Q Q3 FY27 reporta obligaciones en programas de financiamiento a proveedores (<em>supplier finance</em>) por $7.5B al 31-oct-2026 (vs $6.0B al 31-ene-2026) dentro de cuentas por pagar <a class="cite" href="#E1">[E1]</a>. Tabla anual de obligaciones de compra incondicionales del 10-K FY26: [NO DISPONIBLE] por truncamiento del archivo.</li>
+    <li><strong>(ii) Compromisos fuera de balance y arrendamientos no iniciados:</strong> Sin hallazgo en notas revisadas del 10-Q Q3 FY27 <a class="cite" href="#E1">[E1]</a>; detalle anual de arrendamientos no iniciados del 10-K FY26: [NO DISPONIBLE].</li>
+    <li><strong>(iii) Litigios y contingencias materiales:</strong> <span class="tag">[HECHO]</span> Nota 5 del 10-Q Q3 FY27 detalla: acuerdo inmaterial en DOJ Opioides (ago-2026); ~100 casos pendientes en MDL 2804 + 16 casos EE.UU./Canadá; demanda Asda Equal Value (~77,000 empleados, fase 3 nov-2026); acuerdo inmaterial Spark Driver FTC; multa COFECE Walmex de MXN 93.4M (~$5M, apelada y suspendida); asuntos ED/CCI en Flipkart India; contingencia positiva de reembolsos arancelarios IEEPA (~$3.0B en 9M FY27) <a class="cite" href="#E1">[E1]</a>.</li>
+    <li><strong>(iv) Dilución potencial y SBC:</strong> <span class="tag">[HECHO]</span> Nota 2 del 10-Q Q3 FY27 reporta 25M de premios accionarios dilutivos en 9M FY27 (vs 39M en 9M FY26), llevando acciones diluidas a 7,952M en Q3 FY27 (vs 7,931M básicas); remanente de recompra de $22.4B al 31-oct-2026 <a class="cite" href="#E1">[E1]</a>. Detalle de RSU/opciones no devengadas del 10-K FY26: [NO DISPONIBLE].</li>
+    <li><strong>(v) CapEx total/mantenimiento y vidas útiles:</strong> <span class="tag">[HECHO]</span> CapEx total FY26 $26,642M y 9M FY27 $22,621M <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>; vidas útiles en 10-K FY26: edificios 3–40 años, mobiliario y equipo 2–30 años, transporte 3–15 años <a class="cite" href="#E6">[E6]</a>. Sin hallazgo de cambios en vidas útiles en las notas revisadas del 10-Q Q3 FY27; desglose de CapEx de mantenimiento: [NO DISPONIBLE].</li>
+    <li><strong>(vi) Deuda por vencimiento &lt;24 meses y covenants:</strong> <span class="tag">[HECHO]</span> Nota 3 y balance del 10-Q Q3 FY27: deuda de corto plazo $12,277M + vencimiento de deuda LT &lt;1 año $3,221M; líneas revolventes no dispuestas por $15.0B; <strong>cero covenants financieros</strong> y sin restricciones a dividendos/recompras <a class="cite" href="#E1">[E1]</a>. Vencimientos específicos entre 12 y 24 meses del 10-K FY26: [NO DISPONIBLE].</li>
+    <li><strong>(vii) Concentración de clientes y contratos materiales:</strong> Sin hallazgo de cliente individual &gt;10% en las notas revisadas del 10-Q Q3 FY27 <a class="cite" href="#E1">[E1]</a>; texto completo de concentración de proveedores del 10-K FY26: [NO DISPONIBLE].</li>
+  </ol>
+
+  <p><strong>Earnings Quality (Calidad del Beneficio — juicio cualitativo): MEDIA-ALTA (clasificación formal: Media).</strong> <span class="tag">[HECHO]</span> Los devengos son sumamente sanos: el flujo operativo supera consistentemente la utilidad neta consolidada (CFO/NI de 1.87x en FY26 y 1.72x en 9M FY27; devengos totales negativos de −$12,322M en 9M FY27) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>. Sin embargo, las ganancias reportadas de 9M FY27 incluyen ~$3.0B de reembolsos arancelarios IEEPA (~$0.29/acción después de impuestos) que inflan tanto el EBIT GAAP como el Ajustado, además de ajustes recurrentes por pérdidas/ganancias de inversiones en capital (+$0.21 en Q4 FY26, +$0.12 en Q2 FY27, +$0.03 en Q3 FY27) y un beneficio fiscal/de intereses extraordinario de $0.9B en Q2 FY27 <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E3">[E3]</a>. <em>Efecto en dictámenes:</em> se depuró el $3.0B IEEPA de toda la base de valoración de Fase 4 (Dictamen B) para evitar sobrevalorar el flujo recurrente.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> <span class="tag">[HIPÓTESIS]</span> Si un repunte inflacionario lleva el UST 10Y a ≥5.5% y reaparecen presiones arancelarias/combustible (+$2B anuales), la variable transmisora dual (expansión de WACC + compresión de margen bruto en 40–60 bps) provocaría una contracción simultánea de EBITDA normalizado y del múltiplo EV/EBITDA hacia su mediana histórica (~14.5x), generando una caída estimada de 35%–45% en el precio accionario desde $121.78 (severidad: Alta para el inversionista que entra hoy).</p>
+</section>
+
+<!-- FASE 6 -->
+<section id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p><span class="tag">[HECHO]</span> El análisis técnico se fundamenta en la serie diaria OHLCV fechada al cierre del viernes 18 de diciembre de 2026 ($121.78 USD, NASDAQ) proveniente de Walmart IR <a class="cite" href="#E10">[E10]</a>, Investing.com <a class="cite" href="#E11">[E11]</a> y Financhill <a class="cite" href="#E12">[E12]</a>. <em>Nota de integridad técnica:</em> el resumen predeterminado de Investing.com <a class="cite" href="#E13">[E13]</a> mostró pivotes estrechos ($121.16–$122.08) y ATR de $0.71 frente a un rango real diario de $2.39 el 18-dic, reflejando una temporalidad intradía; por ello, las medias móviles diarias oficiales se anclan a la serie diaria de Financhill <a class="cite" href="#E12">[E12]</a>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador Técnico (al 18-dic-2026)</th>
+          <th class="num">Lectura Verificada</th>
+          <th>Interpretación operativa y fuente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Precio Cierre / Volumen</strong></td>
+          <td class="num">$121.78 (+1.38%) / 66.81M</td>
+          <td><span class="tag">[HECHO]</span> Volumen ~3x superior al promedio diario (~19–23M) explicado por el vencimiento récord de opciones (<em>quadruple witching</em>) del 18-dic-2026 <a class="cite" href="#E10">[E10]</a><a class="cite" href="#E36">[E36]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Tendencia: SMA 50 / SMA 200 (diaria)</strong></td>
+          <td class="num">$123.73 / $118.85</td>
+          <td><span class="tag">[HECHO]</span> Precio ($121.78) <strong>debajo de SMA 50</strong> ($123.73, presión de corto plazo), pero <strong>encima de SMA 200</strong> ($118.85) y con SMA 50 &gt; SMA 200 (estructura primaria aún intacta) <a class="cite" href="#E12">[E12]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Osciladores: RSI (14) / MACD (12,26)</strong></td>
+          <td class="num">42.47 / −1.02</td>
+          <td><span class="tag">[HECHO]</span> Momento bajista moderado sin sobreventa (&lt;30); línea de señal MACD [NO DISPONIBLE] <a class="cite" href="#E12">[E12]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Soportes y Resistencias clave</strong></td>
+          <td class="num">Sop: $118.85–$119.43 | Res: $123.73–$132.87</td>
+          <td><span class="tag">[HECHO]</span> Mínimo reciente $119.43 (16-dic) y SMA 200 ($118.85); resistencia inmediata en SMA 50 ($123.73), zona previa de distribución ($126–$127) y techo de nov-27 ($132.87) <a class="cite" href="#E10">[E10]</a><a class="cite" href="#E12">[E12]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Fuerza Relativa vs S&amp;P 500 (SPY) y Sector (XLP)</strong></td>
+          <td class="num">WMT YTD +8.94% vs SPY +3.07% / XLP +15.34%</td>
+          <td><span class="tag">[HECHO]</span> Supera a SPY en YTD (+5.87 pp al 15-dic) y TTM (+0.36 pp), pero cae ligeramente frente a SPY en 30D (−6.08% vs −5.75%) y rezaga claramente al sector Consumo Básico XLP (+15.34% YTD al 16-dic) <a class="cite" href="#E28">[E28]</a><a class="cite" href="#E29">[E29]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Short Interest y Opciones (fechados)</strong></td>
+          <td class="num">SI 1.20% (3.6 días) | P/C Vol 1.43</td>
+          <td><span class="tag">[HECHO]</span> Short interest bajo al 30-nov-2026 (94.95M acciones, +13.9% quincenal) <a class="cite" href="#E30">[E30]</a>; opciones al 17-dic-2026 con IV 24.26% (IV Rank 27%) y Put/Call volumen 1.43 (sesgo defensivo) <a class="cite" href="#E31">[E31]</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Dictamen C: NEUTRAL</strong> (Cobertura: 7/8 = <strong>87.5%</strong>; Confianza: <strong>Media</strong>). <span class="tag">[HECHO]</span> Bajo los criterios cerrados del protocolo, el precio ($121.78) no cumple Favorable ni Constructivo (está debajo de SMA 50 de $123.73), pero tampoco cumple Deteriorado (se mantiene sobre la SMA 200 de $118.85, SMA 50 &gt; SMA 200 y no ha roto el soporte mayor de $118.85–$119.43) <a class="cite" href="#E10">[E10]</a><a class="cite" href="#E12">[E12]</a>. <strong>Disciplina de ejecución subordinada al techo:</strong> el precio techo fundamental de Fase 8 ($76.16 USD) manda como límite superior absoluto; cualquier soporte técnico actual ($118.85 o $102.16) queda muy por encima del techo y <strong>no habilita compra</strong>. Solo ante una corrección estructural por debajo de $76.16 se buscaría activación técnica (recuperación de SMA 50 con volumen y relación riesgo/beneficio ≥2:1 hacia $90+, invalidación bajo mínimo estructural previo). Sin tamaño de posición.</p>
+</section>
+
+<!-- FASE 7 -->
+<section id="fase7">
+  <h2>Fase 7 — Debate Bull vs. Bear, asimetrías y supuestos frágiles</h2>
+
+  <div class="split-2">
+    <div class="split-col bull">
+      <h3>Tesis Alcista (Bull Case — 3 pilares)</h3>
+      <ol>
+        <li><strong>Transformación estructural de márgenes vía ecosistema digital:</strong> <span class="tag">[HECHO]</span> La publicidad en Walmart Connect creció +36% en Q3 FY27 (negocio global de anuncios ~$6.4B en FY26) y las membresías globales +17% <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E5">[E5]</a>. <em>Invalidación:</em> desaceleración de publicidad &lt;15% YoY o estancamiento del margen bruto consolidado bajo 24.0%.</li>
+        <li><strong>Ganancia sostenida de cuota en hogares de altos ingresos:</strong> <span class="tag">[HECHO]</span> La administración confirmó que las ganancias de participación en Q3 FY27 estuvieron lideradas por hogares de ingresos altos atraídos por conveniencia omnicanal (eCommerce EE.UU. +23%) y precios bajos <a class="cite" href="#E2">[E2]</a><a class="cite" href="#E37">[E37]</a>. <em>Invalidación:</em> caída en transacciones de Walmart U.S. a terreno negativo por 2 trimestres.</li>
+        <li><strong>Apalancamiento operativo post-ciclo de CapEx:</strong> <span class="tag">[HECHO]</span> El gasto de capital de ~$30.6B TTM (4.15% de ventas) financia automatización de cadena de suministro <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E5">[E5]</a>; <span class="tag">[HIPÓTESIS]</span> al normalizarse hacia 2.5%–2.8% en 3–5 años, el FCF podría duplicarse por encima de $28B–$32B. <em>Invalidación:</em> CapEx ≥4.0% de ventas en FY28 sin mejora de ROI (&lt;15%).</li>
+      </ol>
+    </div>
+    <div class="split-col bear">
+      <h3>Tesis Bajista (Bear Case — 3 pilares)</h3>
+      <ol>
+        <li><strong>Valuación extrema frente a historia y tasas de 5%:</strong> <span class="tag">[HECHO]</span> Con UST 10Y en 4.98%, WMT cotiza a 36.8x–39.2x P/E Forward (+56% sobre su mediana 10A de 23.5x) y FCF Yield de 1.33% (365 bps debajo del bono del Tesoro libre de riesgo) <a class="cite" href="#E14">[E14]</a><a class="cite" href="#E15">[E15]</a><a class="cite" href="#E22">[E22]</a>. <em>Invalidación:</em> expansión sostenida del crecimiento de EPS &gt;16% anual por 3 años consecutivos.</li>
+        <li><strong>Desaceleración subyacente enmascarada por viento de cola IEEPA:</strong> <span class="tag">[HECHO]</span> Los $3.0B de reembolsos arancelarios en 9M FY27 impulsaron artificialmente el EBIT reportado, mientras las ventas comparables EE.UU. ya bajaron a +2.9% (vs +4.5% un año antes) <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E2">[E2]</a>. <em>Invalidación:</em> aceleración orgánica del comp EE.UU. &gt;4.5% con margen EBIT ex-reembolsos &gt;4.6%.</li>
+        <li><strong>Presiones estructurales en farmacia (GLP-1) y combustible:</strong> <span class="tag">[HECHO]</span> El tope regulatorio Maximum Fair Price restó 125 bps a comparables en Q2 FY27 y el repunte del crudo (+43.8% YoY) añadió &gt;$2B en costos de combustible <a class="cite" href="#E34">[E34]</a><a class="cite" href="#E37">[E37]</a>. <em>Invalidación:</em> estabilización del margen de salud y retorno de WTI bajo $65/bbl.</li>
+      </ol>
+    </div>
+  </div>
+
+  <p><strong>Asimetrías que el mercado puede estar pasando por alto:</strong> <span class="tag">[HIPÓTESIS]</span> (1) El mercado premia a Walmart con un múltiplo cercano al de Costco (39x vs 45x P/E Forward) pese a que el ROCE normalizado de Walmart (16.7%) es 9 puntos porcentuales inferior al de Costco (25.8%) y su intensidad de CapEx es mucho mayor; (2) el consenso puede subestimar la velocidad con que la publicidad retail (Walmart Connect) amortigua ciclos de rebajas si logra escalar por encima de $10B anuales hacia FY29.</p>
+
+  <h3>Los 4 supuestos más frágiles del modelo y su impacto si fallan</h3>
+  <ol>
+    <li><strong>Normalización del CapEx de 4.0% a 2.5% de ventas en el DCF:</strong> <span class="tag">[ESTIMACIÓN]</span> Si el CapEx estructural permanece en 3.3%–3.5% para defender el liderazgo omnicanal frente a Amazon, el valor central del DCF cae ~$14–$18/acción (hacia ~$68–$70).</li>
+    <li><strong>Expansión sostenida del margen EBIT normalizado (+15 bps/año hasta 5.1%):</strong> <span class="tag">[ESTIMACIÓN]</span> Si la guerra de precios en abarrotes o el costo laboral absorben el beneficio publicitario y el margen queda en 4.3%, el valor justo se reduce ~$12/acción.</li>
+    <li><strong>Beta histórica de 0.51 y WACC de 7.09%:</strong> <span class="tag">[ESTIMACIÓN]</span> Si la beta converge a 0.70 (nivel más propio de un múltiplo de crecimiento) o el UST 10Y sube a 5.5%, el WACC sube a ~7.9%–8.1% y el DCF central baja ~$16–$20/acción.</li>
+    <li><strong>Múltiplo normalizado de salida (15x–18x EV/EBITDA):</strong> <span class="tag">[ESTIMACIÓN]</span> Si el mercado revalúa a Walmart de vuelta a su mediana estricta de 10 años (14.2x), el extremo inferior del rango justo cae de $85.97 a ~$81.00.</li>
+  </ol>
+</section>
+
+<!-- FASE 8 -->
+<section id="fase8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+
+  <p><strong>Evaluación estricta por orden de precedencia (<code>BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA</code>):</strong></p>
+  <ol>
+    <li><strong>BLOQUEO:</strong> No aplica. El precio de referencia ($121.78, cierre oficial 18-dic-2026) coincide al centavo entre Google Finance, Walmart IR, Macrotrends e Investing.com <a class="cite" href="#E10">[E10]</a><a class="cite" href="#E11">[E11]</a>; la diferencia entre EBIT TTM 10-Q ($33,354M) y StockAnalysis ($30,354M) está conciliada al millón por el reembolso IEEPA de $3,000M <a class="cite" href="#E1">[E1]</a><a class="cite" href="#E14">[E14]</a>.</li>
+    <li><strong>DESCARTAR (Veto):</strong> <strong>SE CUMPLE — DETENER EVALUACIÓN AQUÍ.</strong> Aunque Dictamen A es <strong>Excelente</strong> (81.5/100, cobertura 100%, sin bandera roja confirmada alta), <strong>Dictamen B es Evitar</strong> (MoS = −35.92% ≤ −25%). Conforme a la regla de veto («B Evitar, aunque A sea Excelente: empresa buena, precio malo»), la señal oficial es <strong>DESCARTAR</strong>. El precio techo de $76.16 USD (calculado con MoS exigido de 15% sobre valor central $89.60) se reporta como referencia de disciplina y <em>no habilita compra</em>.</li>
+  </ol>
+
+  <h3>Tabla de cierre ejecutivo</h3>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr>
+          <td><strong>Respuesta a la Pregunta Central</strong></td>
+          <td><strong>No es oportunidad atractiva hoy:</strong> a $121.78 USD el precio ya descuenta el mejor escenario de automatización y publicidad, dejando un margen de seguridad negativo (−35.92%) pese a su excelente calidad. *(El horizonte de 3–5 años recomienda paciencia y seguimiento, sin alterar MoS, techo, dictámenes ni señal.)*</td>
+        </tr>
+        <tr>
+          <td><strong>Dictámenes A / B / C</strong></td>
+          <td><strong>A: Excelente</strong> (81.5/100 · Cob. 100% · Conf. Alta) | <strong>B: Evitar</strong> (MoS −35.92% · Cob. 100% · Conf. Media) | <strong>C: Neutral</strong> (Cob. 87.5% · Conf. Media)</td>
+        </tr>
+        <tr>
+          <td><strong>Precio de Referencia</strong></td>
+          <td><strong>$121.78 USD</strong> — Cierre oficial NASDAQ Global Select, viernes 18-dic-2026 16:00 EST <a class="cite" href="#E10">[E10]</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Rango Justo / Valor Central / MoS</strong></td>
+          <td>Rango intersectado: <strong>$85.97 – $93.22 USD</strong> | Valor Justo Central: <strong>$89.60 USD</strong> | Margen de Seguridad: <strong>−35.92%</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Precio Techo / Señal Operativa</strong></td>
+          <td>Precio Techo (MoS exigido 15%): <strong>$76.16 USD</strong> (referencia, no habilita compra por veto) | Señal: <span class="badge b-red">DESCARTAR</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tesis en 3 líneas</strong></td>
+          <td>Walmart ha construido el foso omnicanal más sólido del retail global, apalancando sus tiendas para escalar eCommerce (+23% EE.UU.) y publicidad de alto margen (+36%). Sin embargo, el mercado paga 36.8x–39.2x utilidades futuras y un FCF Yield de apenas 1.33% frente a bonos del Tesoro al 4.98%, con resultados 9M FY27 inflados por $3.0B en reembolsos arancelarios no recurrentes. Comprar a $121.78 traslada toda la asimetría de riesgo al comprador; la disciplina exige esperar un reajuste severo de valoración hacia la zona de $76–$86 USD.</td>
+        </tr>
+        <tr>
+          <td><strong>Línea de ruptura de la tesis</strong></td>
+          <td>Nuestra tesis de <em>descartar por precio</em> se invalidaría solo si Walmart demuestra un crecimiento compuesto sostenible de EBIT normalizado &gt;14% anual durante 3+ años (con CapEx cayendo &lt;2.5% de ventas) que eleve el valor justo central por encima de $145 USD, o si el precio corrige por debajo de $76.16 sin deterioro estructural de cuota ni de ROCE.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tablero de monitoreo (10 indicadores adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador Adelantado</th>
+          <th>Último Dato</th>
+          <th>Frecuencia / Fuente</th>
+          <th>Umbral de Alerta</th>
+          <th>Implicación operativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Comp sales Walmart U.S. (ex-fuel)</td>
+          <td>+2.9% (Q3 FY27) <a class="cite" href="#E2">[E2]</a></td>
+          <td>Trimestral / 10-Q</td>
+          <td>&lt; +2.0% por 2T</td>
+          <td>Confirma pérdida de impulso; presiona múltiplo P/E.</td>
+        </tr>
+        <tr>
+          <td>2. Crecimiento Walmart Connect EE.UU.</td>
+          <td>+36% YoY (Q3 FY27) <a class="cite" href="#E2">[E2]</a></td>
+          <td>Trimestral / ER</td>
+          <td>&lt; +20% YoY</td>
+          <td>Debilita la narrativa de expansión estructural de márgenes.</td>
+        </tr>
+        <tr>
+          <td>3. Margen EBIT normalizado (ex-IEEPA)</td>
+          <td>4.07% TTM <a class="cite" href="#E1">[E1]</a></td>
+          <td>Trimestral / 10-Q</td>
+          <td>&lt; 4.0% o &gt; 4.8%</td>
+          <td>&lt;4.0% deteriora calidad; &gt;4.8% obliga a revisar rango justo al alza.</td>
+        </tr>
+        <tr>
+          <td>4. CapEx / Ventas Netas</td>
+          <td>4.15% TTM <a class="cite" href="#E1">[E1]</a></td>
+          <td>Trimestral / 10-Q</td>
+          <td>Guía FY28 ≥ 4.0%</td>
+          <td>Posterga normalización del FCF y castiga DCF.</td>
+        </tr>
+        <tr>
+          <td>5. Conversión FCF / Utilidad Neta</td>
+          <td>0.62x TTM <a class="cite" href="#E1">[E1]</a></td>
+          <td>Trimestral / 10-Q</td>
+          <td>&lt; 0.50x en FY27</td>
+          <td>Indica absorción excesiva de caja por CapEx o inventarios.</td>
+        </tr>
+        <tr>
+          <td>6. Tasa UST 10 Años</td>
+          <td>4.98% (18-dic) <a class="cite" href="#E22">[E22]</a></td>
+          <td>Diario / Treasury.gov</td>
+          <td>&gt; 5.25% o &lt; 4.25%</td>
+          <td>&gt;5.25% cataliza compresión rápida de múltiplos defensivos.</td>
+        </tr>
+        <tr>
+          <td>7. P/E Forward WMT (NTM)</td>
+          <td>36.8x–39.2x <a class="cite" href="#E14">[E14]</a><a class="cite" href="#E15">[E15]</a></td>
+          <td>Semanal / FactSet</td>
+          <td>&lt; 25.0x</td>
+          <td>Reabre evaluación de entrada (cerca de mediana 10A 23.5x).</td>
+        </tr>
+        <tr>
+          <td>8. Crecimiento inventarios vs ventas</td>
+          <td>+5.2% vs +5.2% <a class="cite" href="#E2">[E2]</a></td>
+          <td>Trimestral / 10-Q</td>
+          <td>Inv. &gt; Ventas +300 bps</td>
+          <td>Señal temprana de rebajas forzadas (<em>markdowns</em>).</td>
+        </tr>
+        <tr>
+          <td>9. Precio WMT vs SMA 200 diaria</td>
+          <td>$121.78 vs $118.85 <a class="cite" href="#E12">[E12]</a></td>
+          <td>Diario / OHLCV</td>
+          <td>Cierre &lt; $118.50 c/vol</td>
+          <td>Activa Dictamen C = Deteriorado; posible fase correctiva mayor.</td>
+        </tr>
+        <tr>
+          <td>10. Reservas litigios (Opioides / Asda)</td>
+          <td>Pendientes (Nota 5) <a class="cite" href="#E1">[E1]</a></td>
+          <td>Trimestral / 10-Q</td>
+          <td>Cargo &gt; $1.5B</td>
+          <td>Impacta flujo de caja y calidad de gobierno/riesgo legal.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (URLs realmente abiertas)</h2>
+  <p>Todas las URLs listadas a continuación fueron abiertas y verificadas durante esta sesión antes de la fecha de corte (2026-12-20). Los datos sin fuente abierta se listan por separado en la sección de [NO VERIFICABLE].</p>
+  <ul class="sources-list">
+    <li id="E1"><strong>[E1]</strong> SEC EDGAR — Walmart Inc. Form 10-Q (Q3 FY27, periodo terminado 2026-10-31; firmado 2026-11-30): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm</a></li>
+    <li id="E2"><strong>[E2]</strong> SEC EDGAR — Walmart Inc. Q3 FY27 Earnings Release EX-99.1 (pub. 2026-11-19; periodo Q3 FY27): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm</a></li>
+    <li id="E3"><strong>[E3]</strong> SEC EDGAR — Walmart Inc. Q2 FY27 Earnings Release EX-99.1 (pub. 2026-08-20; periodo Q2 FY27): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000145/earningsreleasefy27q2.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416926000145/earningsreleasefy27q2.htm</a></li>
+    <li id="E4"><strong>[E4]</strong> SEC EDGAR — Walmart Inc. Q1 FY27 Earnings Release EX-99.1 (pub. 2026-05-21; periodo Q1 FY27): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000095/earningsreleasefy27q1.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416926000095/earningsreleasefy27q1.htm</a></li>
+    <li id="E5"><strong>[E5]</strong> SEC EDGAR — Walmart Inc. Q4 FY26 Earnings Release EX-99.1 (pub. 2026-02-19; periodo FY26/Q4 FY26): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000032/earningsreleasefy26q4.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416926000032/earningsreleasefy26q4.htm</a></li>
+    <li id="E6"><strong>[E6]</strong> SEC EDGAR — Walmart Inc. Form 10-K FY26 (periodo terminado 2026-01-31; radicado 2026-03-13): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm</a></li>
+    <li id="E7"><strong>[E7]</strong> SEC EDGAR — Walmart Inc. Q4 FY25 Earnings Release EX-99.1 (pub. 2025-02-20; periodo FY25/FY24): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416925000010/earningsreleasefy25q4.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/104169/000010416925000010/earningsreleasefy25q4.htm</a></li>
+    <li id="E8"><strong>[E8]</strong> Walmart IR — 2026 DEF 14A Proxy Statement (pub. 2026-04-23; fecha registro 2026-04-10): <a href="https://stock.walmart.com/sec-filings/all-sec-filings/content/0001193125-26-173673/wmt-20260423.htm" target="_blank" rel="noopener noreferrer">https://stock.walmart.com/sec-filings/all-sec-filings/content/0001193125-26-173673/wmt-20260423.htm</a></li>
+    <li id="E9"><strong>[E9]</strong> Walmart IR — Free Writing Prospectus Bonos USD Oct-2026 (fechado 2026-10-19; pub. 2026-10-20): <a href="https://stock.walmart.com/sec-filings/all-sec-filings/content/0001193125-26-425644/d48472dfwp.htm" target="_blank" rel="noopener noreferrer">https://stock.walmart.com/sec-filings/all-sec-filings/content/0001193125-26-425644/d48472dfwp.htm</a></li>
+    <li id="E10"><strong>[E10]</strong> Walmart IR — Historical Stock Data (OHLCV diario; cierre oficial 2026-12-18 16:00 EST): <a href="https://stock.walmart.com/stock-data/historical-data?_sp=a0482f76-b75a-4b08-bf80-60b9d32efbdf" target="_blank" rel="noopener noreferrer">https://stock.walmart.com/stock-data/historical-data?_sp=a0482f76-b75a-4b08-bf80-60b9d32efbdf</a></li>
+    <li id="E11"><strong>[E11]</strong> Investing.com — Walmart Historical Data (al cierre 2026-12-18): <a href="https://www.investing.com/equities/wal-mart-stores-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/wal-mart-stores-historical-data</a></li>
+    <li id="E12"><strong>[E12]</strong> Financhill — WMT Technical Analysis (barras diarias al cierre 2026-12-18): <a href="https://financhill.com/stock-price-chart/wmt-technical-analysis" target="_blank" rel="noopener noreferrer">https://financhill.com/stock-price-chart/wmt-technical-analysis</a></li>
+    <li id="E13"><strong>[E13]</strong> Investing.com — WMT Technicals (snapshot 2026-12-18 21:00 GMT): <a href="https://www.investing.com/equities/wal-mart-stores-technical" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/wal-mart-stores-technical</a></li>
+    <li id="E14"><strong>[E14]</strong> StockAnalysis — WMT Statistics (act. 2026-12-20; consenso 44 analistas, Beta, Fwd P/E): <a href="https://stockanalysis.com/stocks/wmt/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/wmt/statistics/</a></li>
+    <li id="E15"><strong>[E15]</strong> GuruFocus — WMT Forward P/E 10-Year History (al 2026-12-19): <a href="https://www.gurufocus.com/term/forward-pe-ratio/WMT" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/forward-pe-ratio/WMT</a></li>
+    <li id="E16"><strong>[E16]</strong> GuruFocus — WMT EV/EBITDA 10-Year History (al 2026-12-18): <a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/WMT" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/enterprise-value-to-ebitda/WMT</a></li>
+    <li id="E17"><strong>[E17]</strong> StockAnalysis — Costco Wholesale (COST) Statistics (act. 2026-12-20): <a href="https://stockanalysis.com/stocks/cost/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/cost/statistics/</a></li>
+    <li id="E18"><strong>[E18]</strong> SEC EDGAR — Costco Wholesale Form 10-Q Q1 FY27 (periodo terminado 2026-11-22): <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm</a></li>
+    <li id="E19"><strong>[E19]</strong> StockAnalysis — Target Corp. (TGT) Statistics (act. 2026-12-19): <a href="https://stockanalysis.com/stocks/tgt/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/tgt/statistics/</a></li>
+    <li id="E20"><strong>[E20]</strong> SEC EDGAR — Target Corp. Form 10-Q Q3 2026 (periodo terminado 2026-10-31): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/tgt-20261031.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/tgt-20261031.htm</a></li>
+    <li id="E21"><strong>[E21]</strong> Federal Reserve — FOMC Monetary Policy Statement (2026-12-09 14:00 EST): <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</a></li>
+    <li id="E22"><strong>[E22]</strong> U.S. Department of the Treasury — Daily Treasury Par Yield Curve Rates (2026-12-18): <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView" target="_blank" rel="noopener noreferrer">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView</a></li>
+    <li id="E23"><strong>[E23]</strong> Bureau of Labor Statistics (BLS) — CPI Summary USDL-26-1764 (pub. 2026-12-10; periodo nov-2026): <a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/news.release/cpi.nr0.htm</a></li>
+    <li id="E24"><strong>[E24]</strong> Bureau of Economic Analysis (BEA) — Personal Income &amp; Outlays BEA 26-51 (pub. 2026-11-25; oct-2026): <a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026</a></li>
+    <li id="E25"><strong>[E25]</strong> FRED — ICE BofA US Corporate Index OAS (BAMLC0A0CM; obs. 2026-12-14): <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A0CM</a></li>
+    <li id="E26"><strong>[E26]</strong> FRED — ICE BofA AA US Corporate Index OAS (BAMLC0A2CAA; obs. 2026-12-16): <a href="https://fred.stlouisfed.org/series/BAMLC0A2CAA" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A2CAA</a></li>
+    <li id="E27"><strong>[E27]</strong> Aswath Damodaran — The Price of Risk: Implied ERP 2026 (pub. 2026-03-15; dato 2026-03-13): <a href="https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html" target="_blank" rel="noopener noreferrer">https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html</a></li>
+    <li id="E28"><strong>[E28]</strong> FinanceCharts — WMT Total Return Performance vs SPY (act. 2026-12-15): <a href="https://www.financecharts.com/stocks/WMT/performance" target="_blank" rel="noopener noreferrer">https://www.financecharts.com/stocks/WMT/performance</a></li>
+    <li id="E29"><strong>[E29]</strong> FinanceCharts — XLP Total Return Performance vs SPY (act. 2026-12-16): <a href="https://www.financecharts.com/etfs/XLP/performance" target="_blank" rel="noopener noreferrer">https://www.financecharts.com/etfs/XLP/performance</a></li>
+    <li id="E30"><strong>[E30]</strong> MarketBeat — WMT Short Interest (FINRA pub. 2026-12-09; liquidación 2026-11-30): <a href="https://www.marketbeat.com/stocks/NASDAQ/WMT/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NASDAQ/WMT/short-interest/</a></li>
+    <li id="E31"><strong>[E31]</strong> Barchart — WMT Put/Call Ratios &amp; IV (fechado 2026-12-17): <a href="https://www.barchart.com/stocks/quotes/WMT/put-call-ratios" target="_blank" rel="noopener noreferrer">https://www.barchart.com/stocks/quotes/WMT/put-call-ratios</a></li>
+    <li id="E32"><strong>[E32]</strong> sec-api.io — WMT Top Holders &amp; Form 4 Insider Analysis (Q3 2026 / DEF 14A 2026): <a href="https://sec-api.io/insights/who-holds-walmart-inc-wmt-top-13f-holders-at-q3-2026-walton-enterprises-44-1-vanguard-5-4-sec-filing-analysis" target="_blank" rel="noopener noreferrer">https://sec-api.io/insights/who-holds-walmart-inc-wmt-top-13f-holders-at-q3-2026-walton-enterprises-44-1-vanguard-5-4-sec-filing-analysis</a></li>
+    <li id="E33"><strong>[E33]</strong> Perplexity Finance — WMT Q3 FY27 Earnings Consensus (2026-11-19): <a href="https://www.perplexity.ai/finance/WMT/earnings" target="_blank" rel="noopener noreferrer">https://www.perplexity.ai/finance/WMT/earnings</a></li>
+    <li id="E34"><strong>[E34]</strong> Trading Economics — Crude Oil, DXY &amp; FX (cierre 2026-12-18; act. 2026-12-20): <a href="https://tradingeconomics.com/commodity/crude-oil" target="_blank" rel="noopener noreferrer">https://tradingeconomics.com/commodity/crude-oil</a></li>
+    <li id="E35"><strong>[E35]</strong> KPMG Economics — November 2026 Retail Sales Analysis (pub. 2026-12-16): <a href="https://kpmg.com/us/en/articles/2026/november-2026-retail-sales.html" target="_blank" rel="noopener noreferrer">https://kpmg.com/us/en/articles/2026/november-2026-retail-sales.html</a></li>
+    <li id="E36"><strong>[E36]</strong> AI Bubble Monitor — Record Quadruple Witching Options Expiry (pub. 2026-12-18): <a href="https://aibubblemonitor.com/news/quadruple-witching-record-options-expiry-ai-rally" target="_blank" rel="noopener noreferrer">https://aibubblemonitor.com/news/quadruple-witching-record-options-expiry-ai-rally</a></li>
+    <li id="E37"><strong>[E37]</strong> StockTitan — Walmart Tariff Refund &amp; Lower Prices Analysis (pub. 2026-11-19; act. 2026-11-21): <a href="https://www.stocktitan.net/articles/walmart-tariff-refund-lower-prices-2026" target="_blank" rel="noopener noreferrer">https://www.stocktitan.net/articles/walmart-tariff-refund-lower-prices-2026</a></li>
+    <li id="E38"><strong>[E38]</strong> AlphaSpread — WMT EV/EBITDA Historical &amp; Forward (dic-2026): <a href="https://www.alphaspread.com/security/nasdaq/wmt/relative-valuation/ratio/enterprise-value-to-ebitda" target="_blank" rel="noopener noreferrer">https://www.alphaspread.com/security/nasdaq/wmt/relative-valuation/ratio/enterprise-value-to-ebitda</a></li>
+    <li id="E39"><strong>[E39]</strong> Federal Reserve G.19 — Consumer Credit Release (pub. 2026-12-07; oct-2026 prelim.): <a href="https://www.federalreserve.gov/releases/g19/current/" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/releases/g19/current/</a></li>
+  </ul>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA -->
+<section id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano listo para Sesión B — Red Team)</h2>
+  <pre class="audit-md" id="audit-block">## BLOQUE DE AUDITORÍA — SESIÓN A (Prompt Maestro v3.5)
+
+### 1. Parámetros efectivos (Sección 0)
+- Empresa: Walmart Inc. (CIK 0000104169)
+- Ticker y bolsa: NASDAQ: WMT (Nasdaq Global Select Market)
+- Competidores directos: Costco Wholesale (NASDAQ: COST), Target Corp. (NYSE: TGT)
+- Fecha y hora de corte: 2026-12-20 America/Mexico_City (cierre oficial previo: viernes 2026-12-18 16:00 EST / 15:00 CST)
+- Horizonte: 3-5 años | Moneda: USD | Perfil de riesgo: NO PROPORCIONADO (sin datos personales ni portafolio)
+- Nivel de lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+
+### 2. Precio de referencia conciliado
+- Precio de referencia: $121.78 USD (+1.38%, vol. 66,809,876 por quadruple witching)
+- Fuente, fecha y hora: Cierre oficial NASDAQ Global Select, viernes 2026-12-18 16:00 EST, conciliado en Walmart IR [E10], Investing.com [E11] y Google Finance (0.00% divergencia).
+
+### 3. Registro de Evidencia [E#]
+- 39 fuentes primarias/secundarias abiertas en esta sesión ([E1]–[E39], URLs completas en sección «Fuentes»).
+- Datos [NO VERIFICABLE] listados aparte: desglose SBC TTM en CF, notas completas 10-K FY26 (obligaciones de compra, arrendamientos no iniciados, vencimientos 12–24m, CapEx de mantenimiento), consenso calle Q4 FY26–Q2 FY27, línea de señal MACD, opciones 18-dic (disponibles al 17-dic).
+
+### 4. Valoración multimétodo, valor central, MoS y precio techo
+- Vía SBC declarada: Vía (b) — FCF sin ajustar ($12,913M TTM) con 7,952M acciones diluidas (Market Cap diluido $968,395M).
+- Puente EV (31-oct-2026): Vía (i) EV/EBITDAR = $1,042,653M / $48,478M = 21.51x; Vía (ii) primaria EV/EBITDA = $1,025,793M / $45,858M = 22.37x (normalizado ex-$3.0B IEEPA).
+- WACC: 7.09% (Rf 4.98% [E22], ERP 4.51% [E27], Beta 0.51 [E14] -> Ke 7.28%; Kd pre-tax 5.58% bono 2036 [E9], t 24.0% [E2] -> Kd*(1-t) 4.24%; pesos E 93.77%, D 6.23%).
+- Método 1 — DCF (5A + VT, WACC 7.09% ±40 bps, g 3.0%–3.5%): $62.03 – $117.39 (centro $84.67)
+- Método 2 — EV/EBITDA Normalizado (15.0x–18.0x FY27E $49.4B): $85.97 – $104.60 (centro $95.28)
+- Método 3 — EV/FCF Normalizado post-Mant. (25.0x–31.0x sobre $25.77B ex-IEEPA): $73.78 – $93.22 (centro $83.50)
+- Intersección completa (3/3 métodos): $85.97 – $93.22 USD
+- Valor justo central: $89.60 USD
+- Margen de Seguridad (MoS): -35.92% = ($89.60 - $121.78) / $89.60
+- MoS exigido: 15% (A Excelente + cobertura oficial 100% >= 80% + sin bandera roja confirmada alta)
+- Precio techo: $76.16 USD = $89.60 * (1 - 0.15) [referencia; no habilita compra por veto B Evitar]
+- Reverse DCF (informativo): implica CAGR de FCF a 10 años de 8.03% sobre FCF normalizado ($25.77B) o 16.61% sobre FCF reportado ($12.91B).
+
+### 5. Dictámenes A / B / C
+- Dictamen A (Calidad): EXCELENTE (81.5/100; Moat 29.5/35, Crecimiento 32.5/40, Salud 19.5/25) | Cobertura oficial: 100% (10/10 subcriterios, 100/100 pts) | Confianza: Alta.
+- Dictamen B (Valoración): EVITAR (MoS -35.92% <= -25%) | Cobertura: 100% (3/3 métodos + 2 pares) | Confianza: Media.
+- Dictamen C (Técnico): NEUTRAL (Precio $121.78 < SMA 50 $123.73, > SMA 200 $118.85, RSI 42.47, MACD -1.02) | Cobertura: 87.5% (7/8 indicadores) | Confianza: Media.
+
+### 6. Señal operativa oficial
+- Señal: DESCARTAR (Veto por Dictamen B = Evitar; evaluación detenida en nivel 2 de precedencia BLOQUEO > DESCARTAR > SOBRE TECHO > ESPERAR > EN ZONA).
+
+### 7. Supuestos más frágiles
+1. Normalización de CapEx desde 4.0% a 2.5% de ventas en el horizonte DCF.
+2. Expansión sostenida del margen EBIT normalizado (+15 bps/año hasta ~5.1%).
+3. Beta histórica 0.51 y WACC 7.09% frente a un entorno de UST 10Y en 4.98%.
+4. Múltiplo de salida normalizado 15x–18x EV/EBITDA vs mediana 10A de 14.24x.
+
+### 8. Checklist final obligatorio de Sesión A (conteo auditado)
+- Afirmaciones materiales etiquetadas ([HECHO]/[CÁLCULO]/[ESTIMACIÓN]/[HIPÓTESIS]): 105/105 (100.0% — HECHO: 64, CÁLCULO: 20, ESTIMACIÓN: 11, HIPÓTESIS: 10)
+- Cifras materiales verificables/derivadas con trazabilidad [E#] (URL abierta, fecha y periodo): 224 menciones trazables sobre 37 fuentes abiertas citadas en cuerpo (39 registradas en Fuentes); rubros [NO VERIFICABLE] listados aparte: 5 rubros consolidados en Sección 0.
+- Coherencia Dictámenes/Señal: Verificada sin contradicción (A Excelente + B Evitar + C Neutral -> DESCARTAR).
+- Cero datos inventados y placeholders sustituidos o declarados: Verificado.
+
+RESUMEN_WMT: A=Excelente (81.5/100, cob. 100%, conf. Alta) | B=Evitar (MoS -35.92%, cob. 100%, conf. Media) | C=Neutral (cob. 87.5%, conf. Media) | Señal=DESCARTAR | Valor Central=$89.60 USD | MoS=-35.92% | Precio Techo=$76.16 USD (ref., no habilita compra por veto)</pre>
+</section>
+
+<div class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada.
+</div>
+
+</main>
+</body>
+</html>

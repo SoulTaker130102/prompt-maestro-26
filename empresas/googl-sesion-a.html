@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alphabet Inc. (GOOGL) — Análisis Institucional Sesión A (Prompt Maestro v3.5)</title>
+<style>
+/* Utilitarian Financial Editorial · HTML_EDITORIAL_CLARO · 100% autocontenido sin CDN ni JS · Paleta azul marino / negro / gris acero / dorado discreto */
+:root {
+  --paper: #FFFFFF;
+  --surface: #F7F8FA;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --navy: #0F2537;
+  --steel: #334155;
+  --gold: #8A6D1D;
+  --gold-bg: #FEF9E7;
+  --red: #991B1B;
+  --red-bg: #FEF2F2;
+  --amber: #92400E;
+  --amber-bg: #FFFBEB;
+  --green: #166534;
+  --green-bg: #F0FDF4;
+  --pad-x: clamp(20px, 6vw, 84px);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding: 40px var(--pad-x) 72px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+h1 { font-size: clamp(28px, 3.6vw, 42px); margin: 8px 0 12px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(21px, 2.3vw, 27px); margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+h3 { font-size: 17.5px; margin: 24px 0 10px; color: var(--steel); }
+p { margin: 0 0 13px; max-width: 78ch; color: var(--ink2); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 78ch; }
+li { margin-bottom: 7px; color: var(--ink2); }
+a { color: #1D4ED8; text-decoration: underline; text-underline-offset: 2px; }
+code, .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 13px; }
+pre {
+  background: #F3F4F6;
+  border: 1px solid var(--hair);
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Portada editorial financiera */
+.cover {
+  border-top: 5px solid var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding: 24px 0 26px;
+  margin-bottom: 34px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+.deck {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--steel);
+  max-width: 74ch;
+  margin-bottom: 22px;
+}
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 14px;
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+.verdict-item {
+  border-left: 3px solid var(--navy);
+  padding: 4px 0 4px 12px;
+}
+.verdict-item.signal-box { border-left-color: var(--red); }
+.v-label { font-size: 12px; color: var(--mute); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.v-val { font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--navy); margin: 3px 0; }
+.v-sub { font-size: 12.5px; color: var(--mute); }
+/* Semáforos accesibles: SIEMPRE texto + color */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.b-red { color: var(--red); background: var(--red-bg); }
+.b-amber { color: var(--amber); background: var(--amber-bg); }
+.b-green { color: var(--green); background: var(--green-bg); }
+.b-navy { color: var(--navy); background: #EFF6FF; }
+.b-gray { color: var(--steel); background: #F3F4F6; }
+.tag {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--steel);
+  background: #F1F5F9;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 14px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 14px 0;
+  margin: 18px 0 24px;
+}
+.kpi-label { font-size: 12px; color: var(--mute); }
+.kpi-num { font-family: Georgia, serif; font-size: 21px; font-weight: 700; color: var(--navy); }
+.kpi-note { font-size: 12px; color: var(--mute); }
+/* Tablas */
+.table-wrap { overflow-x: auto; margin: 16px 0 22px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+th {
+  text-align: left;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-bottom: 2px solid var(--gold);
+  font-size: 12.5px;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.total-row td { font-weight: 700; background: #F1F5F9; border-top: 1.5px solid var(--navy); color: var(--navy); }
+/* Callout editorial */
+.callout {
+  border-left: 4px solid var(--gold);
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 18px 0;
+  max-width: 78ch;
+}
+.callout strong { color: var(--navy); }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 16px 0;
+}
+figure { margin: 22px 0; padding: 0; }
+.fig-title { font-family: Georgia, serif; font-size: 18.5px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+figcaption { font-size: 12.5px; color: var(--mute); margin-top: 8px; }
+.bar-row:hover { opacity: 0.85; }
+.disclaimer {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  color: var(--mute);
+  font-style: italic;
+}
+@media screen and (max-width: 780px) {
+  .verdict-strip, .grid-2 { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 28px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 11.5px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 5px 7px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, .verdict-strip, .kpi-row { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-meta">
+    <span><strong>Comité Independiente de Equity Research</strong> · Sesión A (Prompt Maestro v3.5)</span>
+    <span><strong>Corte:</strong> 2026-12-20 09:13 America/Mexico_City · <strong>Cierre oficial:</strong> 2026-12-18 16:00 EST (NASDAQ)</span>
+  </div>
+  <h1>Alphabet Inc. (GOOGL): calidad operativa sobresaliente eclipsada por un superciclo de CapEx IA que deja el precio sobre techo</h1>
+  <p class="deck">A USD 282.49 por acción <span class="tag">[HECHO]</span> [E9][E26], el mercado paga un descuento aparente en múltiplos contables (20.55x P/E forward), pero exige un crecimiento de ingresos del 20.1% anual compuesto por 5 años en flujo de caja libre descontado al 10.29% de WACC <span class="tag">[CÁLCULO]</span> [E1][E10][E18][E19][E21]. Con valor justo central de USD 230.21, margen de seguridad de −22.71% y precio techo de USD 195.68, la señal operativa es <strong>SOBRE TECHO</strong>.</p>
+  <div class="verdict-strip">
+    <div class="verdict-item">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-val">Buena (76.0/100)</div>
+      <div class="v-sub"><span class="badge b-green">BUENA</span> Cob. 100% · Conf. Media</div>
+    </div>
+    <div class="verdict-item">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val">Poco atractiva</div>
+      <div class="v-sub"><span class="badge b-amber">MoS −22.71%</span> Cob. 100% · Conf. Media</div>
+    </div>
+    <div class="verdict-item">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-val">Deteriorado</div>
+      <div class="v-sub"><span class="badge b-red">BAJO SMA50/200</span> Cob. 100% · Conf. Alta</div>
+    </div>
+    <div class="verdict-item signal-box">
+      <div class="v-label">Señal Operativa Sesión A</div>
+      <div class="v-val" style="color: var(--red);">SOBRE TECHO</div>
+      <div class="v-sub"><span class="badge b-red">PRECIO &gt; TECHO</span> Techo USD 195.68</div>
+    </div>
+  </div>
+</header>
+
+<section id="sec-0">
+  <h2>0. Parámetros de entrada efectivos y precisión de corte</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor efectivo</th><th>Nota metodológica</th></tr></thead>
+      <tbody>
+        <tr><td>Empresa / Razón social</td><td>Alphabet Inc.</td><td>Sin homónimos; matriz de Google LLC y Other Bets [E1].</td></tr>
+        <tr><td>Ticker y bolsa principal</td><td>GOOGL (Clase A, 1 voto) / NASDAQ</td><td>Cotización dual: GOOG (Clase C, 0 votos) cerró en USD 278.61 [E1][E9]. Referencia principal: GOOGL USD 282.49 [E9][E26].</td></tr>
+        <tr><td>Competidores directos (pares)</td><td>Microsoft Corp. (MSFT), Meta Platforms Inc. (META)</td><td>Elegidos por solapamiento directo: MSFT en nube hiperescala/IA empresarial y búsqueda; META en publicidad digital global y escala de CapEx IA.</td></tr>
+        <tr><td>Fecha y hora de corte</td><td>2026-12-20 09:13 America/Mexico_City</td><td>Corte en domingo; se usa último cierre oficial del viernes 2026-12-18 16:00 EST (NASDAQ) [E9][E26]. Límite web: fuentes sin fecha excluidas.</td></tr>
+        <tr><td>Horizonte / Moneda / Perfil</td><td>3–5 años · USD · NO PROPORCIONADO</td><td>Sin datos personales ni de portafolio. Horizonte y perfil no alteran MoS exigido, precio techo, dictámenes ni señal.</td></tr>
+        <tr><td>Pregunta central</td><td>¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</td><td>Enfoque HÍBRIDO (rigor institucional con traducción breve al primer uso de cada concepto técnico).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p>Alphabet monetiza la intención de búsqueda y la atención digital global mediante subastas publicitarias en Google Search y YouTube, suscripciones de consumo y ecosistemas móviles (Google Services), mientras escala infraestructura de cómputo en la nube, modelos de inteligencia artificial (Gemini 4) y chips propios (TPU) para empresas (Google Cloud) <span class="tag">[HECHO]</span> [E1][E3]. En el tercer trimestre de 2026 (Q3 2026), los ingresos consolidados alcanzaron USD 127,577 millones (+24.7% interanual, tasa anualizada superior a medio billón de dólares), consolidando 13 trimestres consecutivos de crecimiento de doble dígito <span class="tag">[HECHO]</span> [E2][E3].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Segmento / Línea de negocio</th><th class="num">Q3 2026 (USD M)</th><th class="num">% Ingresos Q3</th><th class="num">Var. YoY Q3</th><th class="num">OI Q3 2026 (USD M)</th><th class="num">Margen OI</th><th>Tendencia 4T y motor económico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Google Search &amp; other</td><td class="num">63,350</td><td class="num">49.7%</td><td class="num">+12.0%</td><td class="num">—</td><td class="num">—</td><td><span class="tag">[HECHO]</span> [E1][E2] Clics pagados +8%, CPC +4%; desaceleró desde +19.1% (Q1) y +16.8% (Q2) [E8].</td></tr>
+        <tr><td>YouTube ads</td><td class="num">11,207</td><td class="num">8.8%</td><td class="num">+9.2%</td><td class="num">—</td><td class="num">—</td><td><span class="tag">[HECHO]</span> [E2][E8] Living Room supera un tercio de publicidad YouTube [E3]; desaceleró desde +12.9% Q2.</td></tr>
+        <tr><td>Google Network</td><td class="num">7,455</td><td class="num">5.8%</td><td class="num">+1.4%</td><td class="num">—</td><td class="num">—</td><td><span class="tag">[HECHO]</span> [E1][E8] Impresiones −14%, costo por impresión +14%; negocio maduro y presionado.</td></tr>
+        <tr><td>Suscripciones, plataformas y dispositivos</td><td class="num">14,290</td><td class="num">11.2%</td><td class="num">+11.0%</td><td class="num">—</td><td class="num">—</td><td><span class="tag">[HECHO]</span> [E2][E8] &gt;150M suscriptores YouTube Music/Premium (incl. pruebas), Google One y Pixel.</td></tr>
+        <tr class="total-row"><td>Subtotal Google Services</td><td class="num">96,302</td><td class="num">75.5%</td><td class="num">+10.6%</td><td class="num">39,157</td><td class="num">40.7%</td><td><span class="tag">[HECHO]</span> [E2][E8] Motor de caja histórico; margen OI estable pero crecimiento moderándose.</td></tr>
+        <tr><td>Google Cloud (GCP, IA, TPU, Wiz)</td><td class="num">30,709</td><td class="num">24.1%</td><td class="num">+102.6%</td><td class="num">11,121</td><td class="num">36.2%</td><td><span class="tag">[HECHO]</span> [E2][E3] Expansión explosiva desde 14.8% de ingresos y 23.7% margen OI en Q3 2025; backlog USD 560.8B [E1].</td></tr>
+        <tr><td>Other Bets (Waymo, Verily, etc.)</td><td class="num">372</td><td class="num">0.3%</td><td class="num">+0.5%</td><td class="num">(2,047)</td><td class="num">N/A</td><td><span class="tag">[HECHO]</span> [E2] Pérdidas estructurales en I+D; Waymo levantó USD 5.0B en deuda propia sin garantía matriz en oct-2026 [E1].</td></tr>
+        <tr><td>Coberturas FX / Actividades corporativas</td><td class="num">194</td><td class="num">0.2%</td><td class="num">N/A</td><td class="num">(7,655)</td><td class="num">N/A</td><td><span class="tag">[HECHO]</span> [E2] I+D central de IA (DeepMind/modelos base) y gastos legales corporativos.</td></tr>
+        <tr class="total-row"><td>Total Consolidado Alphabet</td><td class="num">127,577</td><td class="num">100.0%</td><td class="num">+24.7%</td><td class="num">40,576</td><td class="num">31.8%</td><td><span class="tag">[HECHO]</span> [E2] Dos velocidades: Services (+11%) financia la carrera de cómputo de Cloud (+103%).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Geografía, ciclo de ventas y poder de fijación de precios:</strong> En Q3 2026, Estados Unidos representó el 53.0% de los ingresos (USD 67,681M, +39% YoY impulsado por contratos de Cloud/IA), EMEA el 25.6% (USD 32,695M, +9%), APAC el 15.6% (USD 19,906M, +12%) y Otras Américas el 5.6% (USD 7,101M, +17%) <span class="tag">[HECHO]</span> [E2]. En publicidad, el ciclo de ventas es instantáneo y autoservicio mediante subastas dinámicas sensibles al ciclo económico y al tipo de cambio (el FX fue el principal factor de desaceleración secuencial en Search en Q3) <span class="tag">[HECHO]</span> [E3]. En Google Cloud, el ciclo es empresarial y plurianual (contratos de varios años que elevaron el <em>backlog</em> —ingresos contratados pendientes de reconocer— a USD 560.8B, con &gt;55% ejecutable en 24 meses), lo que otorga visibilidad pero requiere inversión masiva por adelantado <span class="tag">[HECHO]</span> [E1]. El TAC (<em>Traffic Acquisition Cost</em>, pago a socios por distribuir búsqueda y anuncios) se mantuvo contenido en USD 16,366M (20.0% de ingresos publicitarios) <span class="tag">[HECHO]</span> [E2][E8].</p>
+</section>
+
+<section id="fase-2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p>El entorno macroeconómico al cierre del 18 de diciembre de 2026 es restrictivo y exigente para activos de larga duración (empresas cuyos flujos de caja dependen de años lejanos). El 9 de diciembre de 2026, la Reserva Federal elevó la tasa de fondos federales en 25 puntos base a un rango de <strong>4.00%–4.25%</strong> por decisión unánime (12–0), señalando actividad económica fuerte e inflación aún elevada <span class="tag">[HECHO]</span> [E22]. La inflación CPI de noviembre 2026 subió a <strong>3.7% YoY</strong> (subyacente 2.9%, energía +13.9%) <span class="tag">[HECHO]</span> [E23], mientras el Core PCE de octubre 2026 marcó <strong>3.3% YoY</strong> (general 3.8%) <span class="tag">[HECHO]</span> [E24]. El PIB real de EE. UU. en Q3 2026 creció <strong>+4.3%</strong> anualizado <span class="tag">[HECHO]</span> [E37] con desempleo estable en <strong>4.0%</strong> en noviembre (aunque nóminas no agrícolas cayeron en −6,000 puestos) <span class="tag">[HECHO]</span> [E36].</p>
+  <p>En tasas y divisas, el bono del Tesoro a 10 años (<em>UST 10Y</em>, tasa libre de riesgo de referencia) escaló a <strong>4.99%</strong> al 17-dic-2026 (2Y en <strong>4.81%</strong>; pendiente 10Y–2Y positiva pero plana en <strong>+0.17%</strong> al 18-dic) <span class="tag">[HECHO]</span> [E18][E40]. El índice dólar (DXY) cerró en <strong>106.29</strong> (cerca de su máximo de 52 semanas de 106.65), generando un viento en contra cambiario directo sobre el 47% de ingresos internacionales de Alphabet <span class="tag">[HECHO]</span> [E2][E25]. Los diferenciales de crédito (<em>OAS</em>, prima de riesgo sobre bonos del Tesoro) siguen ordenados: grado de inversión (IG) en <strong>1.01%</strong> (14-dic), categoría AA en <strong>0.74%</strong> (16-dic) y alto rendimiento (HY) en <strong>3.71%</strong> (17-dic) <span class="tag">[HECHO]</span> [E20][E40], lo que permitió a Alphabet emitir más de USD 80.8B en deuda durante 9M 2026 sin estrangulamiento financiero <span class="tag">[HECHO]</span> [E1].</p>
+
+  <h3>Métricas sectoriales adaptativas (Publicidad digital + Nube hiperescala / IA)</h3>
+  <ul>
+    <li><strong>Monetización publicitaria:</strong> Clics pagados en Search +8% YoY y CPC +4% en Q3 2026 (vs +13% clics en Q1 y Q2) <span class="tag">[HECHO]</span> [E1][E8]; tasa TAC estable en 20.0% <span class="tag">[HECHO]</span> [E8].</li>
+    <li><strong>Escala de IA y Nube:</strong> App Gemini alcanzó 1,000 millones de usuarios; APIs propias procesan ~32,000 millones de tokens/minuto (+40% QoQ, &gt;4x YoY); Google Cloud tiene 18 líneas de producto sobre USD 1B ARR, ~100 clientes de TPU (incl. Anthropic, Apple, Oracle, Crux AI) y margen operativo de 36.2% <span class="tag">[HECHO]</span> [E3].</li>
+    <li><strong>Intensidad de capital (CapEx/Ventas):</strong> Saltó de 22.7% en FY 2025 (USD 91.4B) a 33.9% TTM (USD 159.8B) y 40.3% en Q3 2026 (USD 51.4B), con guía FY 2026 de USD 195B–205B <span class="tag">[HECHO]</span> [E3][E8].</li>
+  </ul>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario macro 12 meses</th><th>Variable transmisora clave</th><th>Impacto cualitativo en Alphabet (sin probabilidades inventadas)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba (UST 10Y &gt;5.25%)</strong></td><td>WACC, costo de refinanciación de deuda y múltiplos de duración</td><td><span class="tag">[HIPÓTESIS]</span> Comprime el valor presente del flujo terminal (que concentra el valor cuando el FCF 2026–2027 es negativo) y encarece nuevas emisiones de bonos para financiar CapEx IA.</td></tr>
+        <tr><td><strong>2. Tasas abajo (recorte Fed)</strong></td><td>Tasa libre de riesgo (Rf) y apetito de inversión empresarial</td><td><span class="tag">[HIPÓTESIS]</span> Alivia el WACC de forma inmediata (+10% a +14% de valor intrínseco por cada −50 pbs en WACC) y sostiene presupuestos de marketing digital en PYMES.</td></tr>
+        <tr><td><strong>3. Recesión económica</strong></td><td>Gasto publicitario cíclico (Search/YouTube) y retrasos en Cloud</td><td><span class="tag">[HIPÓTESIS]</span> Doble golpe asimétrico: cae el flujo operativo de Google Services (64% de ingresos es publicidad [E8]) mientras persisten USD 213.4B en compromisos de compra &lt;12 meses [E1].</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación</strong></td><td>DXY fuerte, energía/electricidad (+3.7% YoY [E23]) y salarios IA</td><td><span class="tag">[HIPÓTESIS]</span> Sostiene ingresos nominales en EE. UU., pero presiona costos energéticos de centros de datos, mantiene tasas largas cerca de 5%+ y castiga ingresos en EMEA/APAC por dólar fuerte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fase-3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p>La puntuación evalúa estrictamente la calidad empresarial intrínseca en 10 subcriterios fijos (sin mezclar momento de precio). El momento fundamental (sorpresas y <em>guidance</em>) se reporta separado del foso competitivo (<em>moat</em>) para evitar confundir ventaja estructural con ruido trimestral.</p>
+
+  <figure>
+<div class="fig-title">Alphabet obtiene 76.0/100 (Buena): liderazgo comercial y Cloud chocan con conversión a FCF de 1.5/5</div>
+<svg viewBox="0 0 690 415" width="100%" role="img" aria-label="Puntaje Bull's Eye de 10 subcriterios para Alphabet">
+  <rect x="0" y="0" width="690" height="415" fill="none"/>
+  <text x="290" y="18" font-size="12" fill="#4B5563">0%</text>
+  <text x="425" y="18" text-anchor="middle" font-size="12" fill="#4B5563">50%</text>
+  <text x="560" y="18" text-anchor="end" font-size="12" fill="#4B5563">100% del máximo</text>
+  <line x1="290" y1="24" x2="290" y2="394" stroke="#D1D5DB" stroke-width="1"/>
+  <line x1="425" y1="24" x2="425" y2="394" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="560" y1="24" x2="560" y2="394" stroke="#D1D5DB" stroke-width="1"/>
+  <g class="bar-row"><title>1. Ventaja demostrable (Moat): 13.5 / 15 (90%)</title><text x="278" y="50" text-anchor="end" font-size="13" fill="#1F2937">1. Ventaja demostrable (Moat)</text><rect x="290" y="36" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="36" width="243.0" height="18" rx="2" fill="#0F2537"/><text x="572" y="50" font-size="13" font-weight="600" fill="#0F2537">13.5/15 (90%)</text></g><g class="bar-row"><title>2. Márgenes y tendencia 4T (Moat): 8.0 / 10 (80%)</title><text x="278" y="86" text-anchor="end" font-size="13" fill="#1F2937">2. Márgenes y tendencia 4T (Moat)</text><rect x="290" y="72" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="72" width="216.0" height="18" rx="2" fill="#0F2537"/><text x="572" y="86" font-size="13" font-weight="600" fill="#0F2537">8.0/10 (80%)</text></g><g class="bar-row"><title>3. Concentración / dependencias (Moat): 7.5 / 10 (75%)</title><text x="278" y="122" text-anchor="end" font-size="13" fill="#1F2937">3. Concentración / dependencias (Moat)</text><rect x="290" y="108" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="108" width="202.5" height="18" rx="2" fill="#0F2537"/><text x="572" y="122" font-size="13" font-weight="600" fill="#0F2537">7.5/10 (75%)</text></g><g class="bar-row"><title>4. Ingresos YoY / QoQ (Crec.): 14.0 / 15 (93%)</title><text x="278" y="158" text-anchor="end" font-size="13" fill="#1F2937">4. Ingresos YoY / QoQ (Crec.)</text><rect x="290" y="144" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="144" width="252.0" height="18" rx="2" fill="#1E4D7B"/><text x="572" y="158" font-size="13" font-weight="600" fill="#0F2537">14.0/15 (93%)</text></g><g class="bar-row"><title>5. Sorpresas EPS / Ingresos 4T (Crec.): 6.5 / 10 (65%)</title><text x="278" y="194" text-anchor="end" font-size="13" fill="#1F2937">5. Sorpresas EPS / Ingresos 4T (Crec.)</text><rect x="290" y="180" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="180" width="175.5" height="18" rx="2" fill="#1E4D7B"/><text x="572" y="194" font-size="13" font-weight="600" fill="#0F2537">6.5/10 (65%)</text></g><g class="bar-row"><title>6. Guidance y cumplimiento (Crec.): 10.5 / 15 (70%)</title><text x="278" y="230" text-anchor="end" font-size="13" fill="#1F2937">6. Guidance y cumplimiento (Crec.)</text><rect x="290" y="216" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="216" width="189.0" height="18" rx="2" fill="#1E4D7B"/><text x="572" y="230" font-size="13" font-weight="600" fill="#0F2537">10.5/15 (70%)</text></g><g class="bar-row"><title>7. Deuda / caja / cobertura (Salud): 7.5 / 10 (75%)</title><text x="278" y="266" text-anchor="end" font-size="13" fill="#1F2937">7. Deuda / caja / cobertura (Salud)</text><rect x="290" y="252" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="252" width="202.5" height="18" rx="2" fill="#8A6D1D"/><text x="572" y="266" font-size="13" font-weight="600" fill="#0F2537">7.5/10 (75%)</text></g><g class="bar-row"><title>8. Conversión a FCF (Salud): 1.5 / 5 (30%)</title><text x="278" y="302" text-anchor="end" font-size="13" fill="#1F2937">8. Conversión a FCF (Salud)</text><rect x="290" y="288" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="288" width="81.0" height="18" rx="2" fill="#991B1B"/><text x="572" y="302" font-size="13" font-weight="600" fill="#0F2537">1.5/5 (30%)</text></g><g class="bar-row"><title>9. ROCE / ROIC y CAGR 3A (Salud): 4.5 / 5 (90%)</title><text x="278" y="338" text-anchor="end" font-size="13" fill="#1F2937">9. ROCE / ROIC y CAGR 3A (Salud)</text><rect x="290" y="324" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="324" width="243.0" height="18" rx="2" fill="#8A6D1D"/><text x="572" y="338" font-size="13" font-weight="600" fill="#0F2537">4.5/5 (90%)</text></g><g class="bar-row"><title>10. Gobierno corporativo (Salud): 2.5 / 5 (50%)</title><text x="278" y="374" text-anchor="end" font-size="13" fill="#1F2937">10. Gobierno corporativo (Salud)</text><rect x="290" y="360" width="270" height="18" rx="2" fill="#E5E7EB"/><rect x="290" y="360" width="135.0" height="18" rx="2" fill="#8A6D1D"/><text x="572" y="374" font-size="13" font-weight="600" fill="#0F2537">2.5/5 (50%)</text></g>
+</svg>
+<figcaption>Fuente: [CÁLCULO] sobre [E1], [E2], [E3], [E4], [E8], [E9], [E29], [E30]. Cobertura oficial: 100% (10/10 subcriterios y 100/100 pts).</figcaption>
+</figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Subcriterio fijo (dirección)</th><th class="num">Puntaje</th><th class="num">Máx.</th><th>Evidencia verificada y justificación</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Ventaja demostrable — Moat (↑)</td><td class="num">13.5</td><td class="num">15</td><td><span class="tag">[HECHO]</span> [E1][E3] Ecosistema integrado único (Search 5Y récord de consultas, YouTube, Gemini 1B usuarios, Cloud +103% con TPUs propios y Wiz). Descuento de 1.5 pts por remedios conductuales DOJ y multas DMA [E30][E35].</td></tr>
+        <tr><td class="num">2</td><td>Márgenes y tendencia 4T — Moat (↑)</td><td class="num">8.0</td><td class="num">10</td><td><span class="tag">[HECHO]</span> [E2][E5][E6][E7] Margen OI: 31.57% (Q4 25) → 36.12% (Q1 26) → 34.03% (Q2) → 31.81% (Q3); TTM 33.32%. Cloud expandió margen a 36.2%, pero Q3 cedió −222 pbs QoQ y viene presión por depreciación y cómputo puente [E3].</td></tr>
+        <tr><td class="num">3</td><td>Concentración clientes &gt;25% y dependencias — Moat (↓)</td><td class="num">7.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> [E1][E8] Base publicitaria atomizada (ningún cliente &gt;25% de ventas totales), aunque la nota textual del 10-K FY25 quedó truncada [NO DISPONIBLE]. Creciente dependencia en contratos concentrados de IA (Anthropic ≥USD 114.5B; Crux AI USD 16.8B parte relacionada) [E1][E8].</td></tr>
+        <tr><td class="num">4</td><td>Ingresos YoY / QoQ — Crecimiento (↑)</td><td class="num">14.0</td><td class="num">15</td><td><span class="tag">[HECHO]</span> [E2][E7] Q3 2026 USD 127.6B (+24.7% YoY, +6.5% QoQ); TTM USD 471.1B. Único matiz: desaceleración gradual en Search (+19.1% → +16.8% → +12.0%) [E8].</td></tr>
+        <tr><td class="num">5</td><td>Sorpresas EPS / ingresos 4T — Mom. Fund. (↑)</td><td class="num">6.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> [E29][E38] Superó EPS en Q4 25 (+8.1%), Q1 26 (+92.1%) y Q2 26 (+217.4%, inflado por ganancias de inversión), pero falló en Q3 26 (−29.1% en EPS GAAP y −0.34% en ingresos vs consenso USD 128B).</td></tr>
+        <tr><td class="num">6</td><td>Guidance y cumplimiento — Mom. Fund. (↑)</td><td class="num">10.5</td><td class="num">15</td><td><span class="tag">[HECHO]</span> [E3][E5][E8] No emite guía de ingresos/EPS. Su guía de CapEx FY26 subió de USD 175–185B (feb) a USD 180–190B (abr) y USD 195–205B (jul/oct), anticipando «incremento significativo» en 2027; ejecución en Cloud sobresaliente pero baja previsibilidad de gasto.</td></tr>
+        <tr><td class="num">7</td><td>Deuda/caja neta, vencimientos y cobertura — Salud (↓/↑)</td><td class="num">7.5</td><td class="num">10</td><td><span class="tag">[HECHO]</span> [E1][E2] Caja y valores negociables USD 265.1B vs deuda+arrendamientos USD 150.3B; cobertura intereses 51.0x <span class="tag">[CÁLCULO]</span>; deuda corriente solo USD 1.02B. Penalizado por salto de deuda (USD 11.9B FY24 → USD 126.1B), USD 75.2B en acciones SpaceX restringidas y USD 924.4B en compromisos de compra [E1][E8].</td></tr>
+        <tr><td class="num">8</td><td>Conversión a FCF — Salud (↑)</td><td class="num">1.5</td><td class="num">5</td><td><span class="tag">[HECHO]</span> [E2][E14] FCF cayó de USD 73.3B (FY25) a USD 19.7B TTM, siendo negativo en Q2 (−USD 5.9B) y Q3 (−USD 9.1B); FCF post-SBC TTM es −USD 10.66B <span class="tag">[CÁLCULO]</span>.</td></tr>
+        <tr><td class="num">9</td><td>ROCE / ROIC y CAGR ventas 3A — Salud (↑)</td><td class="num">4.5</td><td class="num">5</td><td><span class="tag">[HECHO]</span> [E9] ROIC TTM 28.73%; <span class="tag">[CÁLCULO]</span> ROCE sobre capital empleado promedio 23.06% (18.07% sobre cierre) [E1][E9]; CAGR ventas 3A (FY22–25) 12.51% <span class="tag">[CÁLCULO]</span> [E8][E9].</td></tr>
+        <tr><td class="num">10</td><td>Gobierno corporativo — Salud (↑)</td><td class="num">2.5</td><td class="num">5</td><td><span class="tag">[HECHO]</span> [E1][E4][E8] Auditoría EY limpia (96.2% ratificada) y CFO estable; penalizado por control accionario de fundadores (52.7% votos vía Clase B), freno total de recompras (USD 0 en 9M 26) combinado con USD 61.9B en emisiones de capital/preferentes dilutivas en 2026 [E1].</td></tr>
+        <tr class="total-row"><td class="num">—</td><td>TOTAL BULL'S EYE (Moat 29.0/35 · Crec. 31.0/40 · Salud 16.0/25)</td><td class="num">76.0</td><td class="num">100</td><td><strong>Dictamen A: BUENA</strong> (65 a &lt;80). Cobertura oficial: min(10/10, 100/100) = <strong>100%</strong>. Confianza: <strong>Media</strong> (por huecos en notas 10-K FY25 y consenso ingresos Q4 25–Q2 26).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Los 3 factores que más pesan en Calidad:</strong> (1) Aceleración histórica de Google Cloud (+102.6% YoY con 36.2% de margen operativo y USD 560.8B de backlog) que diversifica el foso más allá de Search <span class="tag">[HECHO]</span> [E1][E2]; (2) colapso transitorio pero severo de la conversión a flujo de caja libre (FCF negativo en Q2–Q3 2026 y proyectado en −USD 54.3B en FY27E) por el despliegue de CapEx IA <span class="tag">[HECHO]</span> [E14]; y (3) cambio estructural de asignación de capital, pasando de recompras masivas a emisiones de deuda (USD 80.8B) y capital/preferentes (USD 61.9B) en 2026 <span class="tag">[HECHO]</span> [E1].</p>
+</section>
+
+<section id="fase-4">
+  <h2>Fase 4 — Valoración → Dictamen B</h2>
+  <h3>1. Comparativo obligatorio frente a pares directos (MSFT y META)</h3>
+  <p>Se seleccionan <strong>Microsoft (MSFT)</strong> y <strong>Meta Platforms (META)</strong> como pares más comparables bajo US GAAP y misma escala hiperescala/IA: MSFT compite frontalmente en nube (Azure), modelos IA y búsqueda; META compite directamente por presupuestos publicitarios globales y ejecuta un ciclo comparable de CapEx IA. <em>Nota de comparabilidad:</em> el año fiscal de MSFT cierra el 30 de junio (se usa FY22–FY25 junio para simetría de 3A, y TTM al 30-sep-2026 para todas las métricas corrientes); META ejecutó una emisión de USD 25B el 27-oct-2026 posterior al balance del 30-sep <span class="tag">[HECHO]</span> [E11][E12][E13].</p>
+  <p><strong>Vía SBC declarada (anti doble conteo):</strong> se adopta la <strong>Vía (a)</strong> en todo el informe: <code>FCF ajustado = FCF TTM − SBC TTM</code> (tratando la compensación en acciones como gasto económico real) emparejado con <strong>acciones actuales/básicas</strong> (<code>12,294M</code> para GOOGL, <code>7,427M</code> MSFT, <code>2,556M</code> META), fijando la misma base accionaria para Capitalización Bursátil (Market Cap), FCF Yield, Puente EV y valor por acción <span class="tag">[HECHO]</span> [E1][E11][E12].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Métrica (cierre 2026-12-18)</th><th class="num">Alphabet (GOOGL)</th><th class="num">Microsoft (MSFT)</th><th class="num">Meta Platforms (META)</th><th>Fuente / Fórmula</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio de cierre oficial (USD)</td><td class="num">$282.49</td><td class="num">$452.15</td><td class="num">$712.46</td><td><span class="tag">[HECHO]</span> [E9][E11][E12]</td></tr>
+        <tr><td>Market Cap (base acciones básicas)</td><td class="num">$3,472.93B</td><td class="num">$3,358.12B</td><td class="num">$1,821.05B</td><td><span class="tag">[CÁLCULO]</span> P × acc. básicas [E1][E9][E11][E12]</td></tr>
+        <tr><td>CAGR Ventas 3A (FY22–FY25)</td><td class="num">12.51%</td><td class="num">12.42%</td><td class="num">19.89%</td><td><span class="tag">[CÁLCULO]</span> [E9][E11][E12] (MSFT FY23–26: 16.12%)</td></tr>
+        <tr><td>P/E Forward (NTM / FY+1)</td><td class="num">20.55x</td><td class="num">21.77x</td><td class="num">21.92x</td><td><span class="tag">[HECHO]</span> Consenso StockAnalysis [E9][E11][E12]</td></tr>
+        <tr><td>Crec. EPS esperado 3A (consenso)</td><td class="num">20.23%</td><td class="num">20.44%</td><td class="num">12.63%</td><td><span class="tag">[HECHO]</span> StockAnalysis 3Y EPS Forecast [E9][E11][E12]</td></tr>
+        <tr><td>PEG (P/E Fwd ÷ Crec. EPS 3A %)</td><td class="num">1.02x (rep. 1.18)</td><td class="num">1.07x (rep. 1.32)</td><td class="num">1.74x (rep. 1.13)</td><td><span class="tag">[CÁLCULO]</span> fórmula cerrada; rep. [E9][E11][E12]</td></tr>
+        <tr><td>Margen Operativo (TTM)</td><td class="num">33.32%</td><td class="num">47.10%</td><td class="num">37.78%</td><td><span class="tag">[HECHO]</span> [E9][E11][E12]</td></tr>
+        <tr><td>ROIC (TTM) / ROCE cierre</td><td class="num">28.73% / 18.07%</td><td class="num">28.45% / 26.01%</td><td class="num">34.46% / 21.95%</td><td><span class="tag">[HECHO]</span> [E9][E11][E12] (GOOGL ROCE prom: 23.06%)</td></tr>
+        <tr><td>Distancia a máximo 52 semanas</td><td class="num">−30.87%</td><td class="num">−19.14%</td><td class="num">−8.64%</td><td><span class="tag">[CÁLCULO]</span> vs 52W High [E13]</td></tr>
+        <tr><td>FCF Yield Vía (a) [(FCF−SBC)/Mcap]</td><td class="num">−0.31%</td><td class="num">+1.41%</td><td class="num">+0.09%</td><td><span class="tag">[CÁLCULO]</span> [E9][E11][E12] (GOOGL FCF−SBC: −$10.66B)</td></tr>
+        <tr><td>EV/EBITDA Operativo (TTM)</td><td class="num">18.13x (Vía ii)</td><td class="num">16.66x</td><td class="num">15.95x</td><td><span class="tag">[CÁLCULO]</span> GOOGL puente propio; pares [E11][E12]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ranking relativo de las 3:</strong> <strong>1.º Microsoft (MSFT)</strong> — mayor margen operativo (47.1%), mejor ROCE (26.0%) y único FCF Yield post-SBC cómodamente positivo (+1.41%) a 16.66x EV/EBITDA <span class="tag">[HIPÓTESIS]</span>; <strong>2.º Meta (META)</strong> — mayor crecimiento histórico 3A (19.9%) y ROIC (34.5%) a menor EV/EBITDA (15.95x), pero menor crecimiento EPS esperado (12.6%) y FCF post-SBC casi plano (+0.09%) <span class="tag">[HIPÓTESIS]</span>; <strong>3.º Alphabet (GOOGL)</strong> — lidera en aceleración reciente de ingresos (+25% YoY) y P/E forward más bajo (20.55x), pero paga la factura de ser la más intensiva en CapEx con FCF Yield post-SBC negativo (−0.31%) y EV/EBITDA operativo más alto (18.13x) <span class="tag">[HIPÓTESIS]</span>.</p>
+
+  <h3>2. Puente EV obligatorio (al 30-sep-2026) y regla ASC 842 sin mezcla</h3>
+  <p>Bajo la norma contable estadounidense <strong>ASC 842</strong>, se declara la <strong>Vía (ii)</strong> como par principal consistente: <em>EV excluyendo pasivos por arrendamiento operativo e incluyendo solo arrendamientos financieros (USD 3,705M)</em>, emparejado con <em>EBITDA operativo reportado después del costo de arrendamiento operativo (USD 185,520M)</em> <span class="tag">[HECHO]</span> [E1][E9]. Se muestra también el EV de la Vía (i) por transparencia. <em>Nota de conciliación Market Cap:</em> el precio GOOGL (USD 282.49) × 12,294M acciones básicas arroja USD 3,472.93B [E1][E9], lo que difiere en +0.75% (&lt;1%) frente al Market Cap mixto Clase A/B/C reportado por Google Finance (USD 3,446.86B, pues Clase C GOOG cotiza en USD 278.61).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente Enterprise Value (EV)</th><th class="num">USD Millones</th><th>Detalle y trazabilidad contable (30-sep-2026)</th></tr></thead>
+      <tbody>
+        <tr><td>Market Cap (Vía a: 12,294M acciones básicas × $282.49)</td><td class="num">3,472,932</td><td><span class="tag">[CÁLCULO]</span> [E1][E9][E26] Portada 10-Q al 21-oct-2026: A 5,888M + B 827M + C 5,579M.</td></tr>
+        <tr><td>(+) Deuda financiera total (depurada de arrendamientos)</td><td class="num">126,118</td><td><span class="tag">[HECHO]</span> [E1] Nota 6: porción corriente $1,016M + largo plazo $125,102M (valor facial $127,485M).</td></tr>
+        <tr><td>(+) Arrendamientos financieros capitalizados (ASC 842)</td><td class="num">3,705</td><td><span class="tag">[HECHO]</span> [E1] Nota 4: corriente $1,053M + no corriente $2,652M.</td></tr>
+        <tr><td>(+) Acciones preferentes convertibles obligatorias (Series A y B)</td><td class="num">19,000</td><td><span class="tag">[HECHO]</span> [E1] 19M acc. × $1,000 preferencia de liquidación (valor en libros $18,023M neto de capped calls).</td></tr>
+        <tr><td>(+) Interés no controlante (NCI)</td><td class="num">6,900</td><td><span class="tag">[HECHO]</span> [E1] Nota 7: ~$6.9B (incluye $825M NCI redimible).</td></tr>
+        <tr><td>(−) Efectivo y equivalentes</td><td class="num">(56,334)</td><td><span class="tag">[HECHO]</span> [E1][E2] Efectivo libre sin restricción.</td></tr>
+        <tr><td>(−) Valores negociables de corto plazo (Marketable securities)</td><td class="num">(208,764)</td><td><span class="tag">[HECHO]</span> [E1] Nota 3: incluye <strong>$75,200M en acciones de SpaceX con restricciones de venta CP</strong>.</td></tr>
+        <tr class="total-row"><td>Enterprise Value (EV) — Vía (ii) BASE [par: EBITDA op. $185,520M]</td><td class="num">3,363,557</td><td><span class="tag">[CÁLCULO]</span> <strong>USD 3,363.56B</strong> → EV/EBITDA op. = <strong>18.13x</strong> (sin SpaceX restringido: $3,438.76B / 18.54x).</td></tr>
+        <tr><td>(+) Arrendamientos operativos capitalizados (solo Vía i)</td><td class="num">20,508</td><td><span class="tag">[HECHO]</span> [E1] Nota 4: corriente $3,693M + no corriente $16,815M.</td></tr>
+        <tr class="total-row"><td>Enterprise Value (EV) — Vía (i) [par: EBITDAR]</td><td class="num">3,384,065</td><td><span class="tag">[CÁLCULO]</span> <strong>USD 3,384.07B</strong> (EBITDAR TTM parcial por truncado de costo arrend. FY25 en 10-K).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Costo de capital (WACC) y jerarquía de costo de deuda marginal (Kd)</h3>
+  <p>El <strong>WACC</strong> (<em>Weighted Average Cost of Capital</em>, tasa mínima de rendimiento exigida por accionistas y acreedores) se calcula con insumos de mercado vigentes al corte:</p>
+  <ul>
+    <li><strong>Tasa libre de riesgo (Rf):</strong> <strong>4.99%</strong> (UST 10Y, FRED DGS10 al 17-dic-2026) <span class="tag">[HECHO]</span> [E18].</li>
+    <li><strong>Prima de riesgo de mercado (ERP):</strong> <strong>4.62%</strong> (ERP implícito de EE. UU. al 1-dic-2026, Aswath Damodaran NYU Stern) <span class="tag">[HECHO]</span> [E21].</li>
+    <li><strong>Beta (5A):</strong> <strong>1.20</strong> (StockAnalysis / Simply Wall St al 18-dic-2026) <span class="tag">[HECHO]</span> [E9][E13] → <strong>Costo del Equity (Ke)</strong> = <code>4.99% + 1.20 × 4.62% = 10.53%</code> <span class="tag">[CÁLCULO]</span> [E9][E18][E21].</li>
+    <li><strong>Costo marginal de deuda (Kd) antes de impuestos — Jerarquía Nivel 1:</strong> Rendimiento al vencimiento (YTM) del bono senior vigente <code>GOOGL 5.450% 15Aug2036</code> (US02079KCS42): Ask 5.646% / Bid 5.688% al 15-dic-2026 → punto medio <strong>5.67%</strong> <span class="tag">[HECHO]</span> [E19]. Verificación Nivel 2: calificación Moody's <code>Aa2</code> / S&amp;P <code>AA+</code> [E39] + ICE BofA AA OAS 0.74% (16-dic) [E20] + Rf 4.99% = 5.73% <span class="tag">[CÁLCULO]</span> (corrobora Nivel 1).</li>
+    <li><strong>Escudo fiscal aplicado una sola vez:</strong> tasa efectiva TTM <code>t = 18.06%</code> [E9] → <code>Kd·(1−t) = 5.67% × (1 − 0.1806) = 4.65%</code> <span class="tag">[CÁLCULO]</span> [E9][E19].</li>
+    <li><strong>Pesos de capital y WACC:</strong> <code>E = $3,472.93B (95.89%)</code>, <code>D = deuda $126.12B + arrend. fin. $3.71B + preferentes $19.00B = $148.82B (4.11%)</code> → <strong>WACC = <code>0.9589 × 10.53% + 0.0411 × 4.65% = 10.29%</code></strong> <span class="tag">[CÁLCULO]</span> [E1][E9][E18][E19][E21].</li>
+  </ul>
+
+  <h3>4. Valoración multimétodo, divergencia y Reverse DCF</h3>
+  <figure>
+<div class="fig-title">El DCF ($205–$256) diverge de los múltiplos contables ($293–$364) por el superciclo de CapEx IA</div>
+<svg viewBox="0 0 690 335" width="100%" role="img" aria-label="Campo de valoración comparando DCF, P/E Forward, EV/EBITDA, precio actual y precio techo">
+  <line x1="258.5" y1="42" x2="258.5" y2="282" stroke="#E5E7EB" stroke-width="1"/><text x="258.5" y="300" text-anchor="middle" font-size="12" fill="#4B5563">$150</text><line x1="339.2" y1="42" x2="339.2" y2="282" stroke="#E5E7EB" stroke-width="1"/><text x="339.2" y="300" text-anchor="middle" font-size="12" fill="#4B5563">$200</text><line x1="420.0" y1="42" x2="420.0" y2="282" stroke="#E5E7EB" stroke-width="1"/><text x="420.0" y="300" text-anchor="middle" font-size="12" fill="#4B5563">$250</text><line x1="500.8" y1="42" x2="500.8" y2="282" stroke="#E5E7EB" stroke-width="1"/><text x="500.8" y="300" text-anchor="middle" font-size="12" fill="#4B5563">$300</text><line x1="581.5" y1="42" x2="581.5" y2="282" stroke="#E5E7EB" stroke-width="1"/><text x="581.5" y="300" text-anchor="middle" font-size="12" fill="#4B5563">$350</text>
+  <g class="bar-row"><title>DCF Base (WACC±50pb): $204.53 – $255.90 (central $230.21)</title><text x="198" y="75" text-anchor="end" font-size="13" fill="#1F2937">DCF Base (WACC±50pb)</text><rect x="346.5" y="62" width="83.0" height="18" rx="2" fill="#0F2537" opacity="0.88"/><circle cx="388.0" cy="71" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/><text x="346.5" y="94" text-anchor="middle" font-size="12" fill="#374151">$205</text><text x="429.5" y="94" text-anchor="middle" font-size="12" fill="#374151">$256</text></g><g class="bar-row"><title>DCF Bear – Bull: $135.09 – $333.20 (central $227.37)</title><text x="198" y="129" text-anchor="end" font-size="13" fill="#1F2937">DCF Bear – Bull</text><rect x="234.4" y="116" width="320.0" height="18" rx="2" fill="#64748B" opacity="0.88"/><circle cx="383.4" cy="125" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/><text x="234.4" y="148" text-anchor="middle" font-size="12" fill="#374151">$135</text><text x="554.4" y="148" text-anchor="middle" font-size="12" fill="#374151">$333</text></g><g class="bar-row"><title>P/E Fwd (19x–23x FY27E): $292.79 – $354.43 (central $323.61)</title><text x="198" y="183" text-anchor="end" font-size="13" fill="#1F2937">P/E Fwd (19x–23x FY27E)</text><rect x="489.1" y="170" width="99.6" height="18" rx="2" fill="#1E4D7B" opacity="0.88"/><circle cx="538.9" cy="179" r="4.5" fill="#FFFFFF" stroke="#1E4D7B" stroke-width="2"/><text x="489.1" y="202" text-anchor="middle" font-size="12" fill="#374151">$293</text><text x="588.7" y="202" text-anchor="middle" font-size="12" fill="#374151">$354</text></g><g class="bar-row"><title>EV/EBITDA Fwd (14.5x–17.5x): $303.53 – $364.49 (central $334.01)</title><text x="198" y="237" text-anchor="end" font-size="13" fill="#1F2937">EV/EBITDA Fwd (14.5x–17.5x)</text><rect x="506.5" y="224" width="98.4" height="18" rx="2" fill="#2563EB" opacity="0.88"/><circle cx="555.7" cy="233" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="506.5" y="256" text-anchor="middle" font-size="12" fill="#374151">$304</text><text x="604.9" y="256" text-anchor="middle" font-size="12" fill="#374151">$364</text></g>
+  <!-- Precio Techo $195.68 -->
+  <line x1="332.3" y1="36" x2="332.3" y2="282" stroke="#9A7B2C" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="332.3" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#7C5E10">Techo $195.68</text>
+  <!-- Valor Central $230.21 -->
+  <line x1="388.0" y1="36" x2="388.0" y2="282" stroke="#0F2537" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <text x="388.0" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F2537">Central $230.21</text>
+  <!-- Precio Actual $282.49 -->
+  <line x1="472.5" y1="36" x2="472.5" y2="282" stroke="#991B1B" stroke-width="2.2"/>
+  <text x="472.5" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">Precio $282.49</text>
+</svg>
+<figcaption>USD por acción básica (12,294M, Vía a). Intersección completa vacía: rige el método más conservador (DCF, central $230.21). Fuente: [CÁLCULO] sobre [E1], [E9], [E10], [E18], [E19], [E21].</figcaption>
+</figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método aplicado (base 12,294M acc. básicas, Vía a)</th><th class="num">Rango justo (USD/acc)</th><th class="num">Punto medio</th><th>Supuestos clave y fundamento</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Método 1: DCF 5 años (FY27E–FY31E, FCFF post-SBC)</strong></td><td class="num"><strong>$204.53 – $255.90</strong></td><td class="num"><strong>$230.21</strong></td><td><span class="tag">[ESTIMACIÓN]</span> Parte de ingresos FY26E $499.6B [E10]; crec. 25%/16%/13%/10%/8% (hasta $972.5B); margen OI 31.5%→34.0% (ya descuenta SBC en EBIT GAAP, evitando doble conteo); CapEx baja de 34% en FY27E a 14.5% terminal (D&amp;A 8.5%→11.5%); WACC 10.29% ±50 pbs; g terminal 3.50% ±25 pbs; + caja neta Vía (ii) $109.38B [E1].</td></tr>
+        <tr><td><strong>Método 2: P/E Forward normalizado (FY27E)</strong></td><td class="num">$292.79 – $354.43</td><td class="num">$323.61</td><td><span class="tag">[ESTIMACIÓN]</span> 19.0x–23.0x sobre EPS ajustado consenso FY27E de $15.41 [E10] (vs promedio histórico NTM 5A de 22.0x [E14] y pares MSFT 21.8x / META 21.9x [E11][E12]).</td></tr>
+        <tr><td><strong>Método 3: EV/EBITDA Forward (Vía ii, FY27E)</strong></td><td class="num">$303.53 – $364.49</td><td class="num">$334.01</td><td><span class="tag">[ESTIMACIÓN]</span> 14.5x–17.5x (descuento vs promedio 5A de 19.62x [E17] por intensidad de CapEx) sobre EBITDA operativo estimado FY27E de $249.8B (margen 40.0%) + caja neta Vía (ii) $109.38B.</td></tr>
+        <tr class="total-row"><td>Combinación oficial (intersección completa = VACÍA)</td><td class="num">$204.53 – $255.90</td><td class="num">$230.21</td><td><span class="tag">[CÁLCULO]</span> Intersección de los 3 métodos vacía ($255.90 &lt; $292.79). Rige el método más conservador (menor punto medio): <strong>DCF ($230.21)</strong>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Explicación de la divergencia entre métodos:</strong> Los múltiplos contables (P/E y EV/EBITDA) valoran la utilidad operativa de FY27E antes de que el choque total de USD 195B–205B anuales de CapEx se refleje en depreciación (vida útil de 6 años en servidores [E3]), mientras que el DCF exige cobrar hoy el flujo de caja negativo de 2026–2027 descontado al 10.29% <span class="tag">[HIPÓTESIS]</span>. Como referencia, el <strong>CapEx de mantenimiento</strong> estimado mediante depreciación de PP&amp;E TTM es de USD 28.00B <span class="tag">[ESTIMACIÓN]</span> [E2], apenas 17.5% del CapEx total TTM (USD 159.80B), lo que prueba que el 82.5% del gasto actual es expansión de alto riesgo de retorno.</p>
+  <p><strong>Escenarios DCF (sin probabilidades no calibradas):</strong> <strong>Bear = USD 135.09</strong> (crec. ingresos 18%→6%, margen OI 29.5%→30.0%, CapEx terminal 16.5%, WACC 10.79%, g 3.0%) | <strong>Base = USD 227.37</strong> (rango sensibilidad $204.53–$255.90, central $230.21) | <strong>Bull = USD 333.20</strong> (crec. 28%→10%, margen OI 33.0%→36.5%, CapEx terminal 13.5%, WACC 9.79%, g 4.0%) <span class="tag">[ESTIMACIÓN]</span>.</p>
+  <p><strong>Reverse DCF (expectativas implícitas, no genera rango):</strong> Al precio de USD 282.49, manteniendo la trayectoria base de márgenes, CapEx y WACC de 10.29% (g = 3.5%), el mercado descuenta un <strong>CAGR de ingresos de 20.08% anual durante los próximos 5 años</strong> (llevando ventas de USD 500B a ~USD 1.25 billones en FY31E) <span class="tag">[CÁLCULO]</span> [E1][E9][E10][E18][E19][E21].</p>
+  <div class="callout"><strong>Dictamen B = Poco atractiva</strong> — Margen de seguridad <code>MoS = ($230.21 − $282.49) ÷ $230.21 = −22.71%</code> <span class="tag">[CÁLCULO]</span> (umbral <code>−25% &lt; MoS ≤ −10%</code>). Cobertura de B: <strong>100%</strong> (3/3 métodos con datos + tabla de pares completa). Confianza: <strong>Media</strong> debido a la brecha de USD 93–104/acción entre flujo descontado y múltiplos contables.</div>
+</section>
+
+<section id="fase-5">
+  <h2>Fase 5 — Riesgos y alertas contables (modo escéptico)</h2>
+  <h3>Riesgos estructurales, regulatorios e internos</h3>
+  <ul>
+    <li><strong>Riesgo estructural — Retorno sobre el superciclo de CapEx IA y compromisos fuera de balance:</strong> Alphabet acumula <strong>USD 924.4B en compromisos de compra</strong> (USD 213.4B a menos de 12 meses) y <strong>USD 130.5B en arrendamientos aún no iniciados</strong> <span class="tag">[HECHO]</span> [E1]. El consenso suele mirar el backlog de Cloud (USD 560.8B) sin contrastarlo contra USD 1.05 billones en obligaciones de gasto comprometidas; el dato confirmatorio sería una caída del margen operativo de Cloud bajo 30% al entrar la depreciación masiva <span class="tag">[HIPÓTESIS]</span>.</li>
+    <li><strong>Riesgo regulatorio y antimonopolio (EE. UU. y UE):</strong> En EE. UU., el fallo final de DOJ Search prohibió acuerdos exclusivos de distribución y ordenó compartir datos de índice (apelado por ambas partes en ene/feb-2026), mientras DOJ Ad Tech impuso remedios conductuales y monitor por 6 años (sin desinversión forzosa) en sep-2026 <span class="tag">[HECHO]</span> [E1][E30]. En la UE, la Comisión impuso <strong>€890M</strong> en multas DMA en jul-2026 (tras pagar USD 5.2B por Android en jul-2026 y provisionar USD 3.5B por Ad Tech UE en Q3 2025) <span class="tag">[HECHO]</span> [E1][E35]. El dato confirmatorio de deterioro sería pérdida de cuota de Search o alza del TAC sobre 22% <span class="tag">[HIPÓTESIS]</span>.</li>
+    <li><strong>Riesgo interno — Financiación circular en IA y concentración en activos ilíquidos:</strong> Alphabet reportó USD 129.6B en ganancias pre-impuesto por revaluación de inversiones en TTM (con USD 135.2B en valores no negociables concentrados principalmente en una compañía privada y USD 75.2B en acciones restringidas de SpaceX), al tiempo que comprometió hasta USD 40B en financiamiento/inversión con Anthropic y USD 10B en respaldos a su cliente relacionado Crux AI (backlog USD 16.8B) <span class="tag">[HECHO]</span> [E1][E8].</li>
+  </ul>
+
+  <h3>Matriz de banderas rojas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera roja evaluada</th><th>Estado</th><th>Evidencia verificada y severidad</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen operativo</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> [E2][E7] Margen OI cedió de 36.1% (Q1) a 34.0% (Q2) y 31.8% (Q3 2026), aunque TTM (33.3%) sigue sobre FY25 (32.0%).</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-red">CONFIRMADA</span></td><td><span class="tag">[HECHO]</span> [E2][E8] CapEx TTM saltó a USD 159.8B (+75% vs FY25) mientras Search desaceleró de +19.1% (Q1) a +12.0% (Q3) y YouTube de +12.9% a +9.2%. Severidad Media-Alta (operativa, no activa tope de A).</td></tr>
+        <tr><td>Ventas de insiders no programadas (ex 10b5-1)</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> [E34] En H2 2026 solo se registraron ventas menores (82–83 acc./mes de F. Arnold bajo plan 10b5-1) y donaciones/retenciones fiscales.</td></tr>
+        <tr><td>Cuentas por cobrar / inventario sobre ventas</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> [E1] Cuentas por cobrar crecieron +15.7% YTD (por debajo de +23.6% ventas 9M; DSO 52.5d vs 50.8d), pero inventario saltó 5.5x (USD 2.44B → USD 13.31B) por acumulación de TPUs.</td></tr>
+        <tr><td>Brecha utilidad vs FCF por SBC y CapEx</td><td><span class="badge b-red">CONFIRMADA</span></td><td><span class="tag">[HECHO]</span> [E1][E2] Utilidad neta TTM USD 235.7B vs FCF USD 19.7B (y FCF−SBC −USD 10.7B) por ganancias no monetarias de inversiones ($129.6B) y CapEx ($159.8B). Severidad Media.</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24M</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> [E1] Mantiene caja neta (USD 109.4B Vía ii); deuda corriente solo USD 1.02B frente a USD 56.3B en efectivo libre y USD 10B revolvente. (Calendario exacto 2027–2028 [NO DISPONIBLE]).</td></tr>
+        <tr><td>Cambios de auditor / CFO / Restatement / Going concern</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> [E4][E8] EY ratificado (96.2%), CFO Anat Ashkenazi estable; cambio de PAO (abr/jun 2026) sin desacuerdos contables.</td></tr>
+        <tr><td>Capitalización agresiva</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> [E1] Interés capitalizado subió 3.3x (USD 301M en 9M 25 → USD 1,000M en 9M 26) y PP&amp;E aún no puesto en servicio alcanzó USD 145.3B (no inicia depreciación hasta activarse).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q Q3 2026 y 10-K FY 2025</h3>
+  <ol>
+    <li><strong>(i) Obligaciones de compra incondicionales y CapEx:</strong> USD 924.4B totales al 30-sep-2026 (USD 802.1B &gt;1 año en Nota 10 + órdenes abiertas; USD 213.4B exigibles en &lt;12 meses), frente a USD 149.1B al cierre 2025 <span class="tag">[HECHO]</span> [E1][E4].</li>
+    <li><strong>(ii) Compromisos fuera de balance y arrendamientos no iniciados:</strong> Arrendamientos no iniciados por USD 130.5B (2026–2031, plazos 1–26 años, Nota 4); respaldos a centros de datos USD 75.7B (USD 48.0B derivados de crédito + USD 27.7B futuros); financiamiento VIE no consolidado USD 31.9B; compromisos de capital USD 21.9B; garantías financieras USD 22.8B (Nota 5 y 10) <span class="tag">[HECHO]</span> [E1].</li>
+    <li><strong>(iii) Litigios y contingencias materiales:</strong> Nota 10: pago USD 5.2B (EC Android, jul-2026); provisión acumulada de multas en pasivo corriente USD 13,807M; apelaciones en curso de DOJ Search, EC Ad Tech (€3.0B), EU DMA (€890M) y PriceRunner (~USD 2.1B); cumplimiento en Epic/Play y DOJ Ad Tech conductual <span class="tag">[HECHO]</span> [E1].</li>
+    <li><strong>(iv) Dilución potencial y SBC:</strong> Nota 13: 284M RSUs/PSUs pendientes de consolidar (valor promedio USD 227.39), costo SBC no reconocido de USD 61.8B en 2.8 años; 19M acciones preferentes convertibles obligatorias en may-2029 (con <em>capped calls</em> hasta USD 532.67 A / USD 527.80 C); programa ATM con USD 27.6B disponibles <span class="tag">[HECHO]</span> [E1].</li>
+    <li><strong>(v) CapEx total, mantenimiento y vida útil:</strong> CapEx TTM USD 159.8B (~65% servidores/redes, ~35% centros de datos [E3]) vs D&amp;A PP&amp;E USD 28.0B (5.7x). Vida útil servidores generalmente 6 años, edificios 7–40 años [E3]; sin hallazgo de cambio de vida útil en notas revisadas del 10-Q Q3 2026 [E1].</li>
+    <li><strong>(vi) Deuda por vencimiento &lt;24M y covenants:</strong> Nota 6: deuda corriente USD 1,016M, papel comercial USD 0 (programa USD 25B), línea revolvente USD 10B sin uso (USD 4B vence abr-2027, USD 6B abr-2030); emisiones 9M 2026 por USD 80.8B [E1]. Desglose anual exacto 2027–2028 y texto de covenants: <em>sin hallazgo en notas revisadas</em> (10-K FY25 truncado en p. 47) [NO DISPONIBLE].</li>
+    <li><strong>(vii) Concentración de clientes y contratos materiales:</strong> Nota de concentración &gt;10% del 10-K FY25: <em>sin hallazgo en notas revisadas</em> (truncado en p. 47) [NO DISPONIBLE]. Contratos materiales revelados: backlog Cloud USD 560.8B incl. USD 16.8B Crux AI (Nota 2) [E1]; compromiso Anthropic ≥USD 114.5B (2026–2033) vía S-1 citado en [E8]; adquisiciones Wiz (USD 29.5B) e Intersect (USD 5.9B) en mar-2026 (Nota 8) [E1].</li>
+  </ol>
+
+  <p><strong>Earnings Quality (juicio cualitativo): Media.</strong> La utilidad neta GAAP 9M 2026 (USD 201.2B) supera al flujo operativo (USD 127.1B) en +USD 74.1B únicamente por USD 126.8B en ganancias no monetarias de inversiones (USD 116.3B no realizadas) <span class="tag">[HECHO]</span> [E1]. Al depurar ese efecto, la conversión operativa (OCF vs utilidad operativa) es robusta, pero la calidad se modera por el salto en PP&amp;E pendiente de pago en cuentas por pagar (USD 35.9B vs USD 14.6B) y USD 145.3B de PP&amp;E aún sin depreciar <span class="tag">[HECHO]</span> [E1]. Efecto: justifica excluir el P/E GAAP TTM (14.77x) de la valoración en Fase 4 y descontar el puntaje de salud en Fase 3.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> Si el gasto corporativo en IA desacelera 20% en 2027–2028 → la utilización de los USD 145.3B en activos por activar cae → la depreciación fija (6 años) comprime el margen operativo de Cloud en −600 a −800 pbs mientras persisten USD 213.4B en compromisos de compra &lt;12M → FCF negativo se extiende más allá de 2028, obligando a emitir más deuda/capital y llevando la acción hacia el escenario Bear (USD 135) <span class="tag">[HIPÓTESIS]</span>. <strong>Efecto en dictámenes:</strong> al no existir bandera roja confirmada de la lista de tope (restatement, going concern, cambio inexplicable auditor/CFO, vencimientos &lt;24M sin refinanciar), <strong>no se activa el tope sobre A ni el MoS de 25%</strong> (se mantiene MoS exigido de 15%).</p>
+</section>
+
+<section id="fase-6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p>Todos los indicadores proceden de series OHLCV fechadas al cierre oficial del viernes 18 de diciembre de 2026 (NASDAQ: USD 282.49, rango intradía USD 276.03–283.27, volumen 59.6M vs promedio 251d de 32.0M por vencimiento trimestral de opciones) <span class="tag">[HECHO]</span> [E26][E27].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador técnico (al 2026-12-18)</th><th class="num">Valor</th><th>Lectura operativa y trazabilidad</th></tr></thead>
+      <tbody>
+        <tr><td>Precio cierre vs SMA 50 / SMA 200</td><td class="num">$282.49 / $297.49 / $334.19</td><td><span class="tag">[HECHO]</span> [E27][E31] <strong>Precio &lt; SMA 50 (−5.04%) &lt; SMA 200 (−15.47%)</strong>: estructura bajista confirmada (cruce de la muerte activo).</td></tr>
+        <tr><td>RSI (14) y MACD (12, 26, 9)</td><td class="num">49.41 / −6.03 (Señal −6.84)</td><td><span class="tag">[HECHO]</span> [E27] Rebote técnico de corto plazo desde sobreventa (mínimo 52s en $259.00 el 16-dic [E26]); MACD aún en terreno negativo.</td></tr>
+        <tr><td>Soportes y resistencias clave</td><td class="num">Sop: $270.7 / $259.0 · Res: $297.5 / $324.6</td><td><span class="tag">[HECHO]</span> [E16][E26][E31] <strong>Ruptura de soporte con volumen creciente:</strong> gap bajista tras Q3 el 29-oct ($324.64 → $283.60, −12.6%) y ruptura del mínimo de mar-2026 ($272.95) el 20-nov ($265.29, vol. 58.5M) y 11-dic (mín. $262.07, vol. 44.9M).</td></tr>
+        <tr><td>Fuerza relativa vs SPY y XLC</td><td class="num">−16.2 pp YTD vs SPY / −6.3 pp vs XLC</td><td><span class="tag">[CÁLCULO]</span> [E17][E28] GOOGL YTD −9.50% (3M −18.67%, 6M −22.35%) vs SPY +6.7% YTD (3M −4.4%) y XLC −3.2% YTD (3M +1.5%). Debilidad relativa severa.</td></tr>
+        <tr><td>Short Interest (liq. 30-nov-2026)</td><td class="num">87.52M acc. (0.81% float)</td><td><span class="tag">[HECHO]</span> [E32] +11.27% quincenal; 2.1 días para cubrir. Bajo en % pero en ascenso tras Q3.</td></tr>
+        <tr><td>Opciones Put/Call (18-dic-2026)</td><td class="num">Vol 0.53 / OI 0.72 (IV 34.1%)</td><td><span class="tag">[HECHO]</span> [E33] Posicionamiento táctico constructivo en calls tras rebote en $259, sin revertir tendencia primaria.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout"><strong>Dictamen C = Deteriorado</strong> — Cumple simultáneamente los dos criterios cerrados: (1) <code>Precio ($282.49) &lt; SMA 50 ($297.49) &lt; SMA 200 ($334.19)</code> y (2) ruptura de soporte previo ($272.95) con volumen creciente (58.5M el 20-nov y 44.9M el 11-dic [E26]). Cobertura de C: <strong>100%</strong> (7/7 indicadores con fuente fechada). Confianza: <strong>Alta</strong>.</div>
+  <p><strong>Disciplina de ejecución (subordinada al precio techo de USD 195.68):</strong> Aunque técnicamente existe soporte de corto plazo en USD 259.00–270.68 y resistencia en USD 297.49 (SMA 50), <strong>toda zona técnica sobre USD 195.68 queda subordinada al techo fundamental</strong>. <em>Zona de interés operativa:</em> USD 175–195 (solo si el precio converge bajo el techo). <em>Condición de activación:</em> recuperación confirmada sobre SMA 50 con volumen y fuerza relativa positiva frente a SPY por debajo de USD 195.68, o bien mejora estructural del valor justo central tras normalización de CapEx. <em>Invalidación técnica de rebote actual:</em> cierre diario bajo USD 259.00. <em>Objetivo de referencia (relación R/B ≥ 2:1 desde techo USD 195.68):</em> hacia valor central USD 230.21–255.90 con invalidación bajo USD 175 (R/B ~2.1:1 a 2.9:1) <span class="tag">[HIPÓTESIS]</span>. Sin dimensionamiento de posición.</p>
+</section>
+
+<section id="fase-7">
+  <h2>Fase 7 — Bull vs Bear y autocrítica</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Tesis Alcista (Bull)</h3>
+      <ol>
+        <li><strong>Google Cloud se consolida como motor de USD 120B+ anualizados:</strong> Creció +102.6% YoY a USD 30.7B en Q3 con margen OI de 36.2% y backlog de USD 560.8B <span class="tag">[HECHO]</span> [E1][E2]. <em>Invalidación:</em> crecimiento Cloud cae bajo 45% YoY o margen OI perfora 28%.</li>
+        <li><strong>Integración vertical con TPUs propios protege márgenes frente a rivales:</strong> ~100 clientes adoptan TPUs y la API de Gemini 4 crece &gt;4x YoY en tokens <span class="tag">[HECHO]</span> [E3]. <em>Invalidación:</em> migración de clientes clave (Anthropic/Apple) fuera de TPU o sobrecostos de cómputo puente por más de 2 trimestres.</li>
+        <li><strong>Múltiplo P/E Forward deprimido vs historia y activos ocultos:</strong> Cotiza a 20.55x P/E forward (vs 22x promedio 5A [E14]) con USD 265.1B en caja/valores negociables y USD 135.2B en inversiones privadas <span class="tag">[HECHO]</span> [E1][E9]. <em>Invalidación:</em> recorte de EPS FY27E consenso bajo USD 13.50.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Tesis Bajista (Bear)</h3>
+      <ol>
+        <li><strong>Destrucción temporal de flujo libre y dilución activa:</strong> FCF negativo en Q2 (−USD 5.9B) y Q3 (−USD 9.1B), consenso −USD 54.3B en FY27E, USD 0 en recompras y USD 61.9B en emisiones de capital/preferentes en 2026 <span class="tag">[HECHO]</span> [E1][E14]. <em>Invalidación:</em> CapEx FY27E guiado bajo USD 180B con retorno a FCF positivo antes de 2028.</li>
+        <li><strong>Pasivos y compromisos descomunales con tasas al 5%:</strong> USD 924.4B en compromisos de compra, USD 130.5B en arrendamientos no iniciados y deuda multiplicada por 10x (USD 126.1B) con UST 10Y en 4.99% <span class="tag">[HECHO]</span> [E1][E18]. <em>Invalidación:</em> reducción material de compromisos o tasa UST 10Y bajo 3.75%.</li>
+        <li><strong>Desaceleración del negocio publicitario núcleo bajo cerco regulatorio:</strong> Search desaceleró de +19.1% (Q1) a +12.0% (Q3) y YouTube a +9.2%, mientras operan remedios DOJ y multas DMA (€890M) <span class="tag">[HECHO]</span> [E8][E30][E35]. <em>Invalidación:</em> reaceleración de Search &gt;15% YoY con TAC ≤20%.</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>Asimetría que el mercado puede estar subestimando:</strong> La cartera de activos no operativos (USD 75.2B en acciones de SpaceX restringidas + USD 135.2B en inversiones no negociables = ~USD 210B antes de impuestos, ~6% del Market Cap [E1]) amortigua el balance, pero la asimetría negativa es mayor: si los USD 145.3B de PP&amp;E aún no activados entran a depreciarse justo cuando se enfríe la demanda de cómputo, la compresión simultánea de EPS y múltiplos sería abrupta <span class="tag">[HIPÓTESIS]</span>.</p>
+  <p><strong>Los 5 supuestos más frágiles y su impacto si fallan:</strong> (1) <em>Normalización del CapEx de 34% a 14.5% en FY31E</em> (si permanece en 19%, el valor DCF cae ~−USD 45/acc); (2) <em>Sostenibilidad del margen OI consolidado en 32%–34%</em> (cada −200 pbs resta ~USD 22/acc); (3) <em>WACC de 10.29% con UST 10Y en 4.99%</em> (+50 pbs en WACC reduce valor DCF en ~USD 20/acc); (4) <em>Monetización íntegra del backlog Cloud de USD 560.8B sin impagos de laboratorios IA</em>; y (5) <em>Liquidez íntegra de los USD 75.2B en SpaceX dentro de caja neta</em> (excluirlos resta USD 6.12/acc al puente EV) <span class="tag">[ESTIMACIÓN]</span>.</p>
+</section>
+
+<section id="fase-8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+  <p><strong>Evaluación en orden estricto de precedencia:</strong> (1) <em>BLOQUEO</em>: descartado (cierre oficial verificado y cifras conciliadas &lt;1%). (2) <em>DESCARTAR (veto)</em>: descartado (A es <code>Buena</code> y B es <code>Poco atractiva</code> con MoS −22.71%, sin cruzar el veto de −25%). (3) <strong><em>SOBRE TECHO</em>: SE CUMPLE Y DETIENE LA EVALUACIÓN</strong> — precio de referencia (USD 282.49) supera el precio techo (USD 195.68 = <code>$230.21 × (1 − 0.15)</code>) en +44.36% <span class="tag">[CÁLCULO]</span>. <em>(Aunque C Deteriorado también activaría ESPERAR bajo techo, la jerarquía v3.5 dicta que SOBRE TECHO prevalece cuando precio &gt; techo.)</em></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th colspan="2">Tabla de Cierre — Comité de Decisión (Sesión A)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Respuesta a la pregunta central</strong></td><td>No es oportunidad atractiva hoy: aunque Alphabet mantiene calidad empresarial <strong>Buena</strong>, a USD 282.49 el precio descuenta un 20.1% de CAGR de ingresos por 5 años y cotiza 44.4% por encima de nuestro precio techo (USD 195.68) <span class="tag">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>Dictámenes A / B / C</strong></td><td><strong>A: Buena (76.0/100)</strong> [Cob. 100%, Conf. Media] · <strong>B: Poco atractiva (MoS −22.71%)</strong> [Cob. 100%, Conf. Media] · <strong>C: Deteriorado</strong> [Cob. 100%, Conf. Alta].</td></tr>
+        <tr><td><strong>Precio de referencia</strong></td><td><strong>USD 282.49</strong> (GOOGL, cierre oficial NASDAQ, viernes 2026-12-18 16:00 EST) <span class="tag">[HECHO]</span> [E9][E26].</td></tr>
+        <tr><td><strong>Rango justo y valor central</strong></td><td>DCF $204.53–$255.90 | P/E Fwd $292.79–$354.43 | EV/EBITDA Fwd $303.53–$364.49 (intersección vacía → método más conservador: DCF). <strong>Valor central: USD 230.21</strong> <span class="tag">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>MoS y Precio Techo</strong></td><td><strong>MoS: −22.71%</strong> · MoS exigido: 15% (A Buena, cobertura 100% ≥80%, sin bandera de tope) → <strong>Precio Techo: USD 195.68</strong> <span class="tag">[CÁLCULO]</span>.</td></tr>
+        <tr><td><strong>Señal operativa del catálogo</strong></td><td><span class="badge b-red">SOBRE TECHO</span> (Precedencia: precio $282.49 &gt; techo $195.68).</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>Alphabet combina un duopolio publicitario maduro con el hipercrecimiento de Google Cloud (+103% YoY, 36.2% margen OI). Sin embargo, el choque de CapEx IA (USD 195–205B FY26E, USD 924.4B en compromisos) volvió negativo el FCF y elevó deuda y dilución justo con tasas largas al 5%. En horizonte 3–5 años, la disciplina exige esperar convergencia bajo USD 195.68 o evidencia verificable de inflexión del FCF antes de entrar <span class="tag">[HIPÓTESIS]</span>.</td></tr>
+        <tr><td><strong>Línea de ruptura de tesis</strong></td><td>La tesis de cautela se rompe al alza si la guía de CapEx FY27E confirma pico de inversión y el FCF post-SBC retorna a &gt;USD 80B anuales con Cloud &gt;50% YoY; la calidad empresarial se rompe a la baja si Search cae bajo +5% YoY o el margen operativo consolidado perfora 27% <span class="tag">[HIPÓTESIS]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Panel de monitoreo (10 indicadores adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador adelantado</th><th class="num">Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación en tesis</th></tr></thead>
+      <tbody>
+        <tr><td>1. Guía CapEx FY 2027</td><td class="num">«Aumento signif.» vs $195–205B FY26</td><td>Trimestral / Q4 Call (feb-2027) [E3]</td><td>&gt;USD 240B anuales</td><td>Presiona FCF negativo hasta 2029; rebaja valor DCF.</td></tr>
+        <tr><td>2. FCF trimestral (OCF − CapEx)</td><td class="num">−USD 9.1B (Q3 2026)</td><td>Trimestral / 10-Q [E2]</td><td>&lt;−USD 15B/trim por 2T</td><td>Acelera necesidades de deuda/emisiones ATM.</td></tr>
+        <tr><td>3. Crecimiento ingresos Google Cloud</td><td class="num">+102.6% YoY (Q3 26)</td><td>Trimestral / 10-Q [E2]</td><td>&lt;+50% YoY</td><td>Cuestiona el retorno del USD 1T en compromisos.</td></tr>
+        <tr><td>4. Margen operativo Google Cloud</td><td class="num">36.2% (Q3 26)</td><td>Trimestral / 10-Q [E2]</td><td>&lt;30.0%</td><td>Confirma presión de depreciación y cómputo puente.</td></tr>
+        <tr><td>5. Crecimiento Search &amp; other</td><td class="num">+12.0% YoY (Q3 26)</td><td>Trimestral / 10-Q [E8]</td><td>&lt;+7.0% YoY</td><td>Señal de canibalización IA o erosión por remedios DOJ.</td></tr>
+        <tr><td>6. Tasa TAC (% ingresos publicidad)</td><td class="num">20.0% (Q3 26)</td><td>Trimestral / 10-Q [E8]</td><td>&gt;22.0%</td><td>Pérdida de poder de negociación en distribución móvil.</td></tr>
+        <tr><td>7. Compromisos de compra totales</td><td class="num">USD 924.4B (sep-26)</td><td>Trimestral / 10-Q Nota 10 [E1]</td><td>&gt;USD 1.1 billones</td><td>Incrementa rigidez financiera ante ciclo adverso.</td></tr>
+        <tr><td>8. Emisiones bajo programa ATM</td><td class="num">USD 12.4B Q3 ($27.6B disp.)</td><td>Trimestral / 10-Q [E1]</td><td>Agotamiento rápido sin recompras</td><td>Confirma dilución estructural de accionistas.</td></tr>
+        <tr><td>9. Rendimiento UST 10Y (FRED DGS10)</td><td class="num">4.99% (17-dic-2026)</td><td>Diaria / FRED [E18]</td><td>&gt;5.25% sostenido</td><td>Eleva WACC &gt;10.6% y comprime techo bajo USD 180.</td></tr>
+        <tr><td>10. Estructura técnica GOOGL vs SMA 50/200</td><td class="num">$282.49 vs $297.5 / $334.2</td><td>Diaria / NASDAQ [E27]</td><td>Cierre &lt;$259.00 (mín. 52s)</td><td>Confirma nueva pierna bajista en Dictamen C.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato faltante</th><th>Por qué falta (causa verificada)</th><th>Impacto en cobertura / confianza</th></tr></thead>
+      <tbody>
+        <tr><td>Calendario exacto de vencimientos de deuda 2027–2028 y covenants (Nota 6 10-K FY25)</td><td>PDF oficial <code>GOOG-10-K-2025.pdf</code> [E4] truncado en p. 47 (antes de notas al estado financiero).</td><td>Cobertura A no cae (hay deuda corriente y revolvente en 10-Q [E1]); baja Confianza de A a Media.</td></tr>
+        <tr><td>Costo de arrendamiento operativo anual FY2025 (ASC 842)</td><td>Mismo truncado del 10-K FY25 (se verificó 9M 2026 $2,797M y 9M 2025 $2,434M en 10-Q [E1]).</td><td>Mitigado limpiamente eligiendo Vía (ii) en Fase 4 (EV sin arrend. op. vs EBITDA op.); sin impacto en cobertura B.</td></tr>
+        <tr><td>Nota literal de concentración de clientes &gt;10% (10-K FY25)</td><td>Truncado del 10-K FY25 en p. 47.</td><td>Evaluado con desglose de segmentos y contratos Cloud [E1][E8]; baja Confianza de A a Media.</td></tr>
+        <tr><td>Consenso de ingresos Q4 2025, Q1 2026 y Q2 2026</td><td>Fuentes abiertas [E29][E38] mostraron EPS 4T completos e ingresos consenso solo para Q3 2026.</td><td>Baja ligeramente precisión del subcriterio 5; ya reflejado en Confianza Media de A.</td></tr>
+        <tr><td>Consenso ingresos FY2028E y EV/EBITDA forward de pares</td><td>Detrás de muro de pago en StockAnalysis [E10].</td><td>No afecta métodos aplicados (se usó FY27E consenso abierto y DCF propio); sin impacto en cobertura B.</td></tr>
+        <tr><td>Observación FRED 18-dic-2026 (DGS10/DGS2/OAS) y Core PCE nov-2026</td><td>Rezagos oficiales de publicación (FRED próximo corte 21-dic; BEA PCE nov sale 23-dic) [E18][E24].</td><td>Sin impacto material; se declararon fechas exactas vigentes al corte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (100% URLs abiertas en esta sesión)</h2>
+  <p>Todas las cifras externas del informe provienen exclusivamente de las URLs abiertas durante esta sesión y listadas a continuación. <strong>Cifras [NO VERIFICABLE] utilizadas en el informe: 0</strong> (todo dato no abierto se declaró explícitamente <code>[NO DISPONIBLE]</code> en la tabla consolidada).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">ID</th><th>Fuente / Documento</th><th class="num">Fecha pub.</th><th>Periodo</th><th>URL abierta</th></tr></thead>
+      <tbody>
+        <tr><td class="num"><strong>[E1]</strong></td><td>Alphabet Inc. Form 10-Q (Q3 2026)</td><td class="num">2026-10-28</td><td>Q3 2026 / 9M 2026 (al 30-sep-2026)</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf" target="_blank" rel="noopener noreferrer">https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf</a></td></tr>
+<tr><td class="num"><strong>[E2]</strong></td><td>Alphabet Inc. Form 8-K Ex. 99.1 (Q3 2026 Earnings Release)</td><td class="num">2026-10-28</td><td>Q3 2026 / 9M 2026</td><td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm</a></td></tr>
+<tr><td class="num"><strong>[E3]</strong></td><td>Alphabet Q3 2026 Earnings Call Transcript (IR)</td><td class="num">2026-10-28</td><td>Q3 2026</td><td><a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx" target="_blank" rel="noopener noreferrer">https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx</a></td></tr>
+<tr><td class="num"><strong>[E4]</strong></td><td>Alphabet Inc. Form 10-K (FY 2025)</td><td class="num">2026-02-04</td><td>FY 2025 (al 31-dic-2025)</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf" target="_blank" rel="noopener noreferrer">https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf</a></td></tr>
+<tr><td class="num"><strong>[E5]</strong></td><td>Alphabet Q4 2025 Earnings Release (Ex. 99.1)</td><td class="num">2026-02-04</td><td>Q4 2025 / FY 2025</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/2025q4-alphabet-earnings-release.pdf" target="_blank" rel="noopener noreferrer">https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/2025q4-alphabet-earnings-release.pdf</a></td></tr>
+<tr><td class="num"><strong>[E6]</strong></td><td>Alphabet Q1 2026 Earnings Release (Ex. 99.1)</td><td class="num">2026-04-29</td><td>Q1 2026</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q1/2026q1-alphabet-earnings-release.pdf" target="_blank" rel="noopener noreferrer">https://s206.q4cdn.com/479360582/files/doc_financials/2026/q1/2026q1-alphabet-earnings-release.pdf</a></td></tr>
+<tr><td class="num"><strong>[E7]</strong></td><td>Alphabet Q2 2026 Earnings Release (Ex. 99.1)</td><td class="num">2026-07-22</td><td>Q2 2026</td><td><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-release.pdf" target="_blank" rel="noopener noreferrer">https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-release.pdf</a></td></tr>
+<tr><td class="num"><strong>[E8]</strong></td><td>sec-api.io — Alphabet Q3 2026 SEC Filing Analysis (incl. DEF 14A 2026 & Anthropic S-1)</td><td class="num">2026-10-29</td><td>FY 2021–Q3 2026</td><td><a href="https://sec-api.io/insights/alphabet-googl-q3-2026-earnings-sec-filing-analysis" target="_blank" rel="noopener noreferrer">https://sec-api.io/insights/alphabet-googl-q3-2026-earnings-sec-filing-analysis</a></td></tr>
+<tr><td class="num"><strong>[E9]</strong></td><td>StockAnalysis — GOOGL Statistics, Financials & Balance Sheet</td><td class="num">2026-12-20</td><td>Cierre 2026-12-18 / TTM Q3 2026</td><td><a href="https://stockanalysis.com/stocks/googl/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/googl/statistics/</a></td></tr>
+<tr><td class="num"><strong>[E10]</strong></td><td>StockAnalysis — GOOGL Forecast (Consenso 51 analistas)</td><td class="num">2026-12-16</td><td>FY2026E–FY2027E</td><td><a href="https://stockanalysis.com/stocks/googl/forecast/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/googl/forecast/</a></td></tr>
+<tr><td class="num"><strong>[E11]</strong></td><td>StockAnalysis — MSFT Statistics, Income Statement, Balance Sheet & Cash Flow</td><td class="num">2026-12-20</td><td>Cierre 2026-12-18 / TTM al 30-sep-2026</td><td><a href="https://stockanalysis.com/stocks/msft/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/msft/statistics/</a></td></tr>
+<tr><td class="num"><strong>[E12]</strong></td><td>StockAnalysis — META Statistics, Income Statement, Balance Sheet & Cash Flow</td><td class="num">2026-12-20</td><td>Cierre 2026-12-18 / TTM al 30-sep-2026</td><td><a href="https://stockanalysis.com/stocks/meta/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/meta/statistics/</a></td></tr>
+<tr><td class="num"><strong>[E13]</strong></td><td>Simply Wall St — GOOGL, MSFT, META 52-Week Range & Corporate Events</td><td class="num">2026-12-18</td><td>EoD 2026-12-18</td><td><a href="https://simplywall.st/stocks/us/media/nasdaq-googl/alphabet" target="_blank" rel="noopener noreferrer">https://simplywall.st/stocks/us/media/nasdaq-googl/alphabet</a></td></tr>
+<tr><td class="num"><strong>[E14]</strong></td><td>TIKR — Alphabet Negative FCF & Historical NTM P/E Analysis</td><td class="num">2026-12-15</td><td>Q2–Q3 2026 / FY2026E–FY2028E</td><td><a href="https://www.tikr.com/blog/alphabet-will-do-well-if-ai-decelerates-too-per-gil-luria-its-negative-free-cash-flow-explains-why" target="_blank" rel="noopener noreferrer">https://www.tikr.com/blog/alphabet-will-do-well-if-ai-decelerates-too-per-gil-luria-its-negative-free-cash-flow-explains-why</a></td></tr>
+<tr><td class="num"><strong>[E15]</strong></td><td>PrimeXBT — GOOG Consensus EPS (Zacks / S&P Global)</td><td class="num">2026-12-11</td><td>FY2027E–FY2028E</td><td><a href="https://primexbt.com/market-research/goog-stock-forecast/" target="_blank" rel="noopener noreferrer">https://primexbt.com/market-research/goog-stock-forecast/</a></td></tr>
+<tr><td class="num"><strong>[E16]</strong></td><td>MacroTrends — GOOGL Historical P/E Ratio & Adjusted Close History</td><td class="num">2026-12-19</td><td>2021–2026</td><td><a href="https://www.macrotrends.net/stocks/charts/GOOGL/alphabet/pe-ratio" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/GOOGL/alphabet/pe-ratio</a></td></tr>
+<tr><td class="num"><strong>[E17]</strong></td><td>FinanceCharts — GOOG Historical EV/EBITDA & GOOGL Total Return</td><td class="num">2026-12-18</td><td>1Y / 5Y / 10Y al 2026-12-18</td><td><a href="https://www.financecharts.com/stocks/GOOG/value/ev-to-ebitda" target="_blank" rel="noopener noreferrer">https://www.financecharts.com/stocks/GOOG/value/ev-to-ebitda</a></td></tr>
+<tr><td class="num"><strong>[E18]</strong></td><td>FRED — Market Yield on U.S. Treasury 10Y (DGS10), 2Y (DGS2) & 10Y-2Y (T10Y2Y)</td><td class="num">2026-12-18</td><td>Al 2026-12-17 / 2026-12-18</td><td><a href="https://fred.stlouisfed.org/series/dgs10" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/dgs10</a></td></tr>
+<tr><td class="num"><strong>[E19]</strong></td><td>Bondsupermart — GOOGL 5.450% 15Aug2036 Senior Note (US02079KCS42)</td><td class="num">2026-12-15</td><td>Indicativo 2026-12-15 16:02</td><td><a href="https://www.bondsupermart.com/bsm/bond-factsheet/US02079KCS42" target="_blank" rel="noopener noreferrer">https://www.bondsupermart.com/bsm/bond-factsheet/US02079KCS42</a></td></tr>
+<tr><td class="num"><strong>[E20]</strong></td><td>FRED — ICE BofA AA US Corporate OAS (BAMLC0A2CAA), IG OAS (BAMLC0A0CM) & HY OAS (BAMLH0A0HYM2)</td><td class="num">2026-12-18</td><td>Al 2026-12-14 / 2026-12-16 / 2026-12-17</td><td><a href="https://fred.stlouisfed.org/series/BAMLC0A2CAA" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A2CAA</a></td></tr>
+<tr><td class="num"><strong>[E21]</strong></td><td>Aswath Damodaran (NYU Stern) — Implied US Equity Risk Premium</td><td class="num">2026-12-01</td><td>Al 2026-12-01</td><td><a href="https://pages.stern.nyu.edu/~adamodar/" target="_blank" rel="noopener noreferrer">https://pages.stern.nyu.edu/~adamodar/</a></td></tr>
+<tr><td class="num"><strong>[E22]</strong></td><td>Federal Reserve — FOMC Statement (Dec 9, 2026)</td><td class="num">2026-12-09</td><td>Decisión FOMC dic-2026</td><td><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</a></td></tr>
+<tr><td class="num"><strong>[E23]</strong></td><td>BLS — CPI Nov 2026 & Employment Situation Summary Nov 2026</td><td class="num">2026-12-17</td><td>Noviembre 2026</td><td><a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm</a></td></tr>
+<tr><td class="num"><strong>[E24]</strong></td><td>BEA — Personal Income & Outlays (Oct 2026 PCE) & Q3 2026 GDP (2nd Est.)</td><td class="num">2026-11-25</td><td>Oct 2026 / Q3 2026</td><td><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener noreferrer">https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026</a></td></tr>
+<tr><td class="num"><strong>[E25]</strong></td><td>Investing.com — US Dollar Index (DXY) Historical Data</td><td class="num">2026-12-19</td><td>Cierre 2026-12-18</td><td><a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/indices/usdollar-historical-data</a></td></tr>
+<tr><td class="num"><strong>[E26]</strong></td><td>Yatırımcı.AI — GOOGL Daily OHLCV Historical Data</td><td class="num">2026-12-18</td><td>Nov–Dic 2026 (cierre 2026-12-18)</td><td><a href="https://yatirimci.ai/en/us-stock-market/googl/historical-data" target="_blank" rel="noopener noreferrer">https://yatirimci.ai/en/us-stock-market/googl/historical-data</a></td></tr>
+<tr><td class="num"><strong>[E27]</strong></td><td>AlgovestIQ & Trendlyne — GOOGL Technical Indicators (SMA 50/200, RSI, MACD, Pivots)</td><td class="num">2026-12-18</td><td>Cierre 2026-12-18 16:30 EST</td><td><a href="https://www.algovestiq.com/stock/googl/technicals" target="_blank" rel="noopener noreferrer">https://www.algovestiq.com/stock/googl/technicals</a></td></tr>
+<tr><td class="num"><strong>[E28]</strong></td><td>MarketChameleon — SPY & XLC Market Snapshot; MarketBeat — GOOGL Short Interest; Barchart — Put/Call</td><td class="num">2026-12-18</td><td>Al 2026-12-18 / Short Int. 2026-11-30</td><td><a href="https://marketchameleon.com/Reports/marketSnapshot" target="_blank" rel="noopener noreferrer">https://marketchameleon.com/Reports/marketSnapshot</a></td></tr>
+<tr><td class="num"><strong>[E29]</strong></td><td>Public.com & Perplexity Finance — GOOGL 4Q Earnings Surprises; StockTitan — Form 4 H2 2026</td><td class="num">2026-12-18</td><td>Q4 2025–Q3 2026 / H2 2026</td><td><a href="https://public.com/stocks/googl/earnings" target="_blank" rel="noopener noreferrer">https://public.com/stocks/googl/earnings</a></td></tr>
+<tr><td class="num"><strong>[E30]</strong></td><td>U.S. DOJ (PR 25-902 & PR 26-1071) & European Commission DMA News (€890M Fine)</td><td class="num">2026-09-16</td><td>2025–2026</td><td><a href="https://www.justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google" target="_blank" rel="noopener noreferrer">https://www.justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google</a></td></tr>
+<tr><td class="num"><strong>[E31]</strong></td><td>Trendlyne — GOOGL Technical Analysis & Classic Pivots</td><td class="num">2026-12-18</td><td>Cierre 2026-12-18</td><td><a href="https://trendlyne.com/us/equity/technical-analysis/GOOGL/1553044/alphabet-inc-ordinary-shares-class-a/" target="_blank" rel="noopener noreferrer">https://trendlyne.com/us/equity/technical-analysis/GOOGL/1553044/alphabet-inc-ordinary-shares-class-a/</a></td></tr>
+<tr><td class="num"><strong>[E32]</strong></td><td>MarketBeat — GOOGL Short Interest</td><td class="num">2026-12-09</td><td>Liquidación 2026-11-30</td><td><a href="https://www.marketbeat.com/stocks/NASDAQ/GOOGL/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NASDAQ/GOOGL/short-interest/</a></td></tr>
+<tr><td class="num"><strong>[E33]</strong></td><td>Barchart — GOOGL Options Put/Call Ratios</td><td class="num">2026-12-20</td><td>Sesión 2026-12-18</td><td><a href="https://www.barchart.com/stocks/quotes/GOOGL/put-call-ratios" target="_blank" rel="noopener noreferrer">https://www.barchart.com/stocks/quotes/GOOGL/put-call-ratios</a></td></tr>
+<tr><td class="num"><strong>[E34]</strong></td><td>StockTitan — Alphabet Form 4 Insider Filings (H2 2026)</td><td class="num">2026-12-18</td><td>Jul–Dic 2026</td><td><a href="https://www.stocktitan.net/sec-filings/GOOGM/form-4.html" target="_blank" rel="noopener noreferrer">https://www.stocktitan.net/sec-filings/GOOGM/form-4.html</a></td></tr>
+<tr><td class="num"><strong>[E35]</strong></td><td>European Commission — Google €890M DMA Fines</td><td class="num">2026-07-23</td><td>Julio 2026</td><td><a href="https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en" target="_blank" rel="noopener noreferrer">https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en</a></td></tr>
+<tr><td class="num"><strong>[E36]</strong></td><td>BLS — Employment Situation Summary (Nov 2026)</td><td class="num">2026-12-04</td><td>Noviembre 2026</td><td><a href="https://www.bls.gov/news.release/empsit.nr0.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/news.release/empsit.nr0.htm</a></td></tr>
+<tr><td class="num"><strong>[E37]</strong></td><td>BEA — Gross Domestic Product (Q3 2026 2nd Est.)</td><td class="num">2026-11-25</td><td>Q3 2026</td><td><a href="https://www.bea.gov/data/gdp/gross-domestic-product" target="_blank" rel="noopener noreferrer">https://www.bea.gov/data/gdp/gross-domestic-product</a></td></tr>
+<tr><td class="num"><strong>[E38]</strong></td><td>Perplexity Finance — GOOG Q3 2026 Revenue & EPS Consensus</td><td class="num">2026-10-28</td><td>Q3 2026</td><td><a href="https://www.perplexity.ai/finance/GOOG/earnings" target="_blank" rel="noopener noreferrer">https://www.perplexity.ai/finance/GOOG/earnings</a></td></tr>
+<tr><td class="num"><strong>[E39]</strong></td><td>Investing.com — Moody's Aa2 Rating on Alphabet Debt</td><td class="num">2026-05-15</td><td>Mayo 2026</td><td><a href="https://www.investing.com/news/stock-market-news/alphabet-stock-receives-aa2-rating-from-moodys-on-new-debt-93CH-4693306" target="_blank" rel="noopener noreferrer">https://www.investing.com/news/stock-market-news/alphabet-stock-receives-aa2-rating-from-moodys-on-new-debt-93CH-4693306</a></td></tr>
+<tr><td class="num"><strong>[E40]</strong></td><td>FRED — US 2Y (DGS2), 10Y-2Y (T10Y2Y), IG OAS (BAMLC0A0CM), HY OAS (BAMLH0A0HYM2)</td><td class="num">2026-12-18</td><td>Dic 2026</td><td><a href="https://fred.stlouisfed.org/series/t10y2y" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/t10y2y</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano — listo para Sesión B Red Team)</h2>
+  <pre><code># BLOQUE DE AUDITORÍA — SESIÓN A (ALPHABET INC. / GOOGL)
+
+## (1) Parámetros efectivos (Sección 0)
+- Empresa: Alphabet Inc. | Ticker/Bolsa: GOOGL (Clase A, NASDAQ; ref. dual GOOG Clase C $278.61)
+- Pares directos: Microsoft Corp. (MSFT), Meta Platforms Inc. (META)
+- Fecha y hora de corte: 2026-12-20 09:13 America/Mexico_City (cierre oficial previo: viernes 2026-12-18 16:00 EST)
+- Horizonte: 3-5 años | Moneda: USD | Perfil de riesgo: NO PROPORCIONADO | Enfoque: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+- Sin datos personales, portafolio ni tamaño de posición.
+
+## (2) Precio de referencia verificado
+- GOOGL (NASDAQ): USD 282.49 (cierre oficial viernes 2026-12-18 16:00 EST; rango día $276.03-$283.27; vol. 59.6M; 52W High $408.61 / Low $259.00) [E9][E26].
+- Conciliación Market Cap: Vía (a) 12,294M acciones básicas [E1] × $282.49 = USD 3,472.93B (vs Market Cap mixto A/B/C USD 3,446.86B, brecha +0.75% &lt;1% por descuento de GOOG $278.61; conciliado, sin BLOQUEO).
+
+## (3) Registro de Evidencia [E#]
+- 40 fuentes verificadas [E1]–[E40] con URL abierta en esta sesión, fecha de publicación y periodo en la sección «Fuentes».
+- Cifras [NO VERIFICABLE] usadas: 0. Huecos declarados como [NO DISPONIBLE]: 6 rubros consolidados en tabla de Fase 8 (sin ocultar ninguno).
+
+## (4) Valoración, Puente EV, WACC, MoS y Precio Techo
+- Vía SBC: Vía (a) — FCF ajustado (FCF − SBC = −$10.66B TTM) con acciones básicas actuales (12,294M) en Market Cap, FCF Yield (−0.31%), Puente EV y valor por acción.
+- Regla ASC 842: Vía (ii) — EV sin arrendamientos operativos, con arrendamientos financieros ($3,705M) + deuda depurada ($126,118M) + preferentes ($19,000M) + NCI ($6,900M) − caja y valores negociables ($265,098M) = EV USD 3,363.56B (EV/EBITDA op. 18.13x sobre EBITDA $185,520M). EV Vía (i) mostrado: USD 3,384.07B.
+- WACC: 10.29% (Rf 4.99% [E18] + Beta 1.20 [E9] × ERP 4.62% [E21] = Ke 10.53%; Kd pre-tax 5.67% bono 2036 [E19] × (1 − 18.06% [E9]) = 4.65%; pesos E 95.89% / D 4.11%).
+- Rango justo por método (USD/acción básica):
+  1. DCF 5A post-SBC (Base WACC ±50pb, g ±25pb): $204.53 – $255.90 (punto medio $230.21; Bear $135.09 / Base $227.37 / Bull $333.20).
+  2. P/E Forward (19x–23x EPS FY27E $15.41 [E10]): $292.79 – $354.43 (punto medio $323.61).
+  3. EV/EBITDA Forward (14.5x–17.5x EBITDA FY27E $249.8B): $303.53 – $364.49 (punto medio $334.01).
+- Regla de combinación: Intersección completa de los 3 métodos = VACÍA ($255.90 &lt; $292.79) ⇒ rige el método más conservador (menor punto medio): DCF.
+- Valor justo central: USD 230.21 | MoS: −22.71% | MoS exigido: 15% (A Buena, cobertura 100% ≥80%, sin bandera roja de tope) | Precio Techo: USD 195.68.
+- Reverse DCF (solo expectativas implícitas): a $282.49 descuenta CAGR de ingresos de 20.08%/año por 5 años.
+
+## (5) Dictámenes A / B / C (cobertura y confianza)
+- Dictamen A (Calidad Bull's Eye): BUENA — 76.0/100 (Moat 29.0/35, Crecimiento 31.0/40, Salud 16.0/25) | Cobertura oficial: 100% (min(10/10, 100/100)) | Confianza: Media.
+- Dictamen B (Valoración): POCO ATRACTIVA (MoS −22.71%, umbral −25% &lt; MoS ≤ −10%) | Cobertura: 100% (3/3 métodos + 2 pares) | Confianza: Media.
+- Dictamen C (Técnico): DETERIORADO ($282.49 &lt; SMA 50 $297.49 &lt; SMA 200 $334.19; FR vs SPY −16.2 pp YTD; ruptura soporte $272.95 con volumen creciente) | Cobertura: 100% (7/7 indicadores fechados) | Confianza: Alta.
+
+## (6) Señal operativa del catálogo
+- SOBRE TECHO (precedencia BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA; precio $282.49 &gt; techo $195.68).
+
+## (7) Supuestos más frágiles (top 5)
+1. Convergencia del CapEx de 34% (FY27E) a 14.5% (FY31E).
+2. Estabilidad del margen operativo consolidado en 32%–34% pese a ola de depreciación de PP&amp;E ($145.3B por activar).
+3. Sensibilidad del WACC (10.29%) al bono UST 10Y (4.99%).
+4. Calidad crediticia y conversión real del backlog Cloud ($560.8B) y contratos con laboratorios IA (Anthropic, Crux AI).
+5. Tratamiento de liquidez de los USD 75.2B en acciones restringidas de SpaceX dentro de caja neta.
+
+## Checklist final de Sesión A (conteo programático verificado)
+- (1) Afirmaciones/bloques materiales etiquetados en Fases 1–8: 139/139 (100% — [HECHO]: 91, [CÁLCULO]: 27, [ESTIMACIÓN]: 6, [HIPÓTESIS]: 15).
+- (2) Trazabilidad verificable: 271 citas a 39 códigos [E#] únicos con URL abierta, fecha y periodo; 0 cifras [NO VERIFICABLE] sin respaldo.
+- (3) Dictámenes A/B/C y señal SOBRE TECHO sin contradicción lógica.
+- (4) Cero datos inventados; 6 huecos declarados explícitamente como [NO DISPONIBLE].
+</code></pre>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada.
+</footer>
+
+</body>
+</html>

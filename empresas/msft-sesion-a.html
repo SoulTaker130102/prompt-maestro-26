@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Corporation (MSFT) — Auditoría Institucional Sesión A | Prompt Maestro v3.5</title>
+<style>
+/* Utilitarian Editorial Finance · HTML_EDITORIAL_CLARO · 100% Self-Contained (No CDN/Scripts/External Fonts) · Navy/Black/Steel/Discreet Gold */
+:root {
+  --paper: #FFFFFF;
+  --paper-soft: #F8FAFC;
+  --navy: #0F2537;
+  --navy-mid: #1B365D;
+  --ink: #111827;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --hair-soft: #E2E8F0;
+  --gold: #8A6D1F;
+  --gold-bg: #FBF8EE;
+  --green: #14532D;
+  --green-bg: #ECFDF5;
+  --amber: #78350F;
+  --amber-bg: #FFFBEB;
+  --red: #7F1D1D;
+  --red-bg: #FEF2F2;
+  --pad-x: clamp(20px, 7vw, 96px);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding: 40px var(--pad-x) 84px;
+}
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.cover {
+  border-top: 5px solid var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding: 28px 0 26px;
+  margin-bottom: 36px;
+}
+.cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.cover h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.12;
+  color: var(--navy);
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.cover .deck {
+  font-size: 17px;
+  color: var(--ink2);
+  max-width: 78ch;
+  margin: 0 0 22px;
+}
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+.v-item {
+  border-left: 3px solid var(--navy-mid);
+  padding-left: 12px;
+}
+.v-item.signal-item {
+  border-left-color: var(--red);
+}
+.v-label {
+  font-size: 12px;
+  color: var(--mute);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.v-val {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.v-sub {
+  font-size: 12.5px;
+  color: var(--ink2);
+  margin-top: 3px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green); border: 1px solid #A7F3D0; }
+.b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #FDE68A; }
+.b-red { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
+.b-slate { background: #F1F5F9; color: #1E293B; border: 1px solid #CBD5E1; }
+.b-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid #E5D5A3; }
+
+section {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 2.6vw, 29px);
+  color: var(--navy);
+  margin: 0 0 14px;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+h3 {
+  font-size: 17px;
+  color: var(--navy-mid);
+  margin: 22px 0 8px;
+  font-weight: 700;
+}
+p {
+  margin: 0 0 12px;
+  max-width: 82ch;
+}
+ul, ol {
+  margin: 8px 0 14px 20px;
+  padding: 0;
+  max-width: 82ch;
+}
+li {
+  margin-bottom: 7px;
+}
+.tag {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy-mid);
+}
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+}
+.nowrap { white-space: nowrap; }
+.num {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+  padding: 8px 10px;
+  background: var(--paper-soft);
+}
+thead th.num { text-align: right; }
+tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hair-soft);
+  vertical-align: top;
+}
+tbody tr.total-row td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  background: var(--paper-soft);
+}
+.callout {
+  border-left: 4px solid var(--gold);
+  background: var(--paper-soft);
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+.callout strong { color: var(--navy); }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 16px 0;
+}
+.formula-box {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  background: var(--paper-soft);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 10px 14px;
+  margin: 12px 0;
+  color: var(--navy);
+  overflow-x: auto;
+}
+figure {
+  margin: 22px 0 26px;
+  padding: 0;
+}
+.fig-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+figcaption {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 6px;
+}
+.bar-row:hover rect { opacity: 0.85; }
+.url-cell {
+  word-break: break-all;
+  font-size: 12px;
+  max-width: 340px;
+}
+a {
+  color: var(--navy-mid);
+  text-decoration: underline;
+}
+pre.audit-md {
+  background: var(--paper-soft);
+  border: 1px solid var(--hair);
+  padding: 16px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+@media screen and (max-width: 680px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+<!-- PORTADA EDITORIAL -->
+<header class="cover">
+  <div class="cover-top">
+    <span>Comité Institucional de Equity Research · Sesión A (Prompt Maestro v3.5)</span>
+    <span class="mono">Corte: 2026-12-20 09:02 CST (America/Mexico_City) · Cierre NASDAQ: 2026-12-18 16:00 EST</span>
+  </div>
+  <h1>Microsoft Corporation (MSFT): franquicia de calidad élite sin margen de seguridad suficiente frente a su ciclo récord de CapEx</h1>
+  <p class="deck">Al cierre oficial de $452.15 USD (viernes 18 de diciembre de 2026), Microsoft ofrece un negocio excepcional (85/100) respaldado por $677B en cartera comercial, pero cotiza 8.5% por encima del precio techo disciplinado ($416.91 USD) en un entorno de tasas del Tesoro a 10 años en 4.98% e inversión de capital histórica.</p>
+  <div class="verdict-strip">
+    <div class="v-item">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-val">Excelente <span class="badge b-green">85 / 100</span></div>
+      <div class="v-sub">Cobertura oficial 100% · Confianza Alta</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val">Neutral <span class="badge b-amber">MoS +7.81%</span></div>
+      <div class="v-sub">Central $490.48 · Rango $477.17–$503.79 · Conf. Media</div>
+    </div>
+    <div class="v-item">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-val">Neutral <span class="badge b-slate">Mixto</span></div>
+      <div class="v-sub">P &gt; SMA200 ($449.48) pero P &lt; SMA50 ($501.81) · Conf. Alta</div>
+    </div>
+    <div class="v-item signal-item">
+      <div class="v-label">Señal Sesión A · Catálogo Único</div>
+      <div class="v-val"><span class="badge b-red">SOBRE TECHO</span></div>
+      <div class="v-sub">Precio $452.15 &gt; Techo $416.91 (MoS exigido 15%)</div>
+    </div>
+  </div>
+</header>
+
+<!-- SECCIÓN 0: PARÁMETROS -->
+<section id="sec-0">
+  <h2>0. Parámetros efectivos de entrada y corte temporal</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor efectivo</th><th>Nota metodológica</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Empresa / Ticker / Bolsa</strong></td><td class="mono">Microsoft Corporation · MSFT · NASDAQ</td><td>Identificación inequívoca sin homónimos; norma contable US GAAP [E1].</td></tr>
+        <tr><td><strong>Competidores directos</strong></td><td class="mono">Alphabet Inc. (GOOGL) · Amazon.com, Inc. (AMZN)</td><td>Elegidos por ser los otros dos hiperescaladores globales de nube pública, IA empresarial y ecosistema digital [E17][E18].</td></tr>
+        <tr><td><strong>Fecha y hora de corte</strong></td><td class="mono">2026-12-20 09:02 (America/Mexico_City)</td><td>Corte en domingo; precio de referencia = último cierre oficial NASDAQ del viernes 2026-12-18 16:00:01 EST ($452.15 USD) [E29][E16].</td></tr>
+        <tr><td><strong>Horizonte / Moneda / Perfil</strong></td><td class="mono">3–5 AÑOS · USD · Perfil NO PROPORCIONADO</td><td>Sin datos personales ni portafolio. Horizonte y perfil no alteran MoS exigido, precio techo, dictámenes ni señal.</td></tr>
+        <tr><td><strong>Pregunta central</strong></td><td colspan="2">¿Es Microsoft (MSFT) una oportunidad atractiva hoy a $452.15 USD o el precio ya descuenta el mejor escenario considerando el ciclo récord de CapEx en IA?</td></tr>
+        <tr><td><strong>Lenguaje / Formato</strong></td><td class="mono">HÍBRIDO · HTML_EDITORIAL_CLARO</td><td>Rigor institucional con breve traducción en la primera mención de cada término técnico.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section id="fase-1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p><span class="tag">[HECHO]</span> Microsoft diseña, licencia y opera infraestructura de nube (Azure), plataformas de productividad e inteligencia artificial agéntica (Microsoft 365, Copilot, GitHub, Dynamics 365, LinkedIn) y sistemas de cómputo personal y videojuegos (Windows, Surface, Xbox, búsqueda) [E1][E3]. Su modelo monetiza mediante suscripciones empresariales recurrentes por asiento, consumo elástico de cómputo/IA en la nube y licenciamiento de software [E1][E4].</p>
+  <p><span class="tag">[HECHO]</span> A partir del año fiscal 2027 (anunciado en septiembre de 2026), Microsoft reorganizó su reporte en dos segmentos operativos: <strong>Agents and Infra</strong> (nube empresarial, Azure, productividad corporativa, IA agéntica y seguridad) y <strong>Devices and Consumer</strong> (Windows OEM, dispositivos, Xbox y publicidad/búsqueda) [E1][E2].</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Segmento (estructura FY27)</th><th class="num">Q1 FY27 ($M)</th><th class="num">% Ingresos</th><th class="num">YoY %</th><th class="num">EBIT Q1 FY27 ($M)</th><th class="num">Margen EBIT</th><th class="num">FY2026 ($M)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Agents and Infra</strong> <span class="tag">[HECHO]</span> [E1][E2]</td><td class="num">$76,795</td><td class="num">83.2%</td><td class="num">+25%</td><td class="num">$40,558</td><td class="num">52.8%</td><td class="num">$268,127</td></tr>
+        <tr><td><strong>Devices and Consumer</strong> <span class="tag">[HECHO]</span> [E1][E2]</td><td class="num">$15,484</td><td class="num">16.8%</td><td class="num">-3%</td><td class="num">$5,357</td><td class="num">34.6%</td><td class="num">$63,712</td></tr>
+        <tr class="total-row"><td>Total Consolidado <span class="tag">[HECHO]</span> [E1][E2]</td><td class="num">$92,279</td><td class="num">100.0%</td><td class="num">+19%</td><td class="num">$45,915</td><td class="num">49.8%</td><td class="num">$331,839</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li><strong>Motor de monetización y cartera:</strong> <span class="tag">[HECHO]</span> Microsoft Cloud alcanzó $63.9B en Q1 FY27 (+30% YoY; margen bruto 66%) y Azure creció +48% YoY hasta $33,165M [E1]. El <em>Commercial RPO</em> (<em>Remaining Performance Obligation</em>, ingresos contratados aún no devengados) saltó +73% YoY a <strong>$677B</strong> con duración ponderada de 2.3 años (~30% reconocible en los próximos 12 meses) [E1][E4].</li>
+    <li><strong>Geografía:</strong> <span class="tag">[HECHO]</span> En FY2026, Estados Unidos aportó $170,794M (51.47%) y otros países $161,045M (48.53%) [E2]. En Q1 FY27 la mezcla fue 53.6% EE.UU. ($49,459M) y 46.4% internacional ($42,820M) [E1].</li>
+    <li><strong>Ciclo de ventas y sensibilidad al precio:</strong> <span class="tag">[HIPÓTESIS]</span> Los contratos empresariales plurianuales (<em>Enterprise Agreements</em>) generan ciclos de venta largos pero altísimos costos de cambio (<em>switching costs</em>), lo que otorga fuerte poder de fijación de precios en software corporativo; en contraste, Windows OEM (-22% YoY en Q1 FY27) y Xbox (-2% YoY) son cíclicos y sensibles al consumo [E1][E4].</li>
+  </ul>
+</section>
+
+<!-- FASE 2 -->
+<section id="fase-2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p><span class="tag">[HECHO]</span> El régimen macroeconómico al cierre de diciembre de 2026 es de <strong>crecimiento robusto con inflación persistente y política monetaria restrictiva</strong>: el 9 de diciembre de 2026 la Reserva Federal elevó la tasa de fondos federales en +25 pb al rango <strong>4.00%–4.25%</strong> (votación unánime 12–0) y proyectó en su <em>dot plot</em> (mapa de puntos de expectativas del FOMC) una mediana de <strong>4.6% para 2027</strong> [E26][E26b]. El PIB real de EE.UU. creció +4.3% anualizado en Q3 2026 (impulsado por inversión en propiedad intelectual y software) [E27b], mientras el CPI de noviembre marcó +3.7% YoY (Core CPI +2.9% YoY) y el Core PCE de octubre subió a +3.3% YoY [E27][E27c].</p>
+  <p><span class="tag">[HECHO]</span> Al 18 de diciembre de 2026, el bono del Tesoro a 10 años (UST 10Y) cerró en <strong>4.98%</strong> y el de 2 años en <strong>4.81%</strong>, dejando una curva 10Y–2Y positiva de <strong>+17 pb</strong> [E24][E28]. El índice dólar (DXY) cerró en <strong>106.29</strong> (cerca de su máximo de 52 semanas de 106.65; +2.34% en el último mes), creando un viento en contra cambiario sobre el 46%–49% de ingresos no estadounidenses de Microsoft [E29b][E1]. Los diferenciales de crédito permanecen contenidos (IG OAS 101 pb al 14-dic; HY OAS 371 pb al 17-dic; NFCI -0.433), reflejando liquidez holgada para emisores AAA [E28].</p>
+  <p><span class="tag">[HECHO]</span> En el plano sectorial de nube/IA (métricas clave: <em>ARR/RPO</em>, crecimiento de nube, margen bruto de nube e intensidad de CapEx), el gasto conjunto de los 5 grandes hiperescaladores proyectado para 2026 escaló hacia $660–$690B (+55% YoY en guía inicial) con severos cuellos de botella eléctricos (tiempos de espera de transformadores de 128 semanas y colas de interconexión de hasta 7 años en Virginia del Norte) [E34]. Microsoft confirmó $45.2B de CapEx total incluyendo arrendamientos financieros en Q1 FY27 y proyectó más de $50B en Q2 FY27 (~$170B en año calendario 2026) [E4].</p>
+
+  <h3>Sensibilidad cualitativa a 4 escenarios macro (próximos 12 meses)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario macro 12M</th><th>Variable transmisora clave</th><th>Impacto esperado en MSFT <span class="tag">[HIPÓTESIS]</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba</strong> (UST 10Y &gt; 5.5%)</td><td>Tasa de descuento (WACC) y costo de fondeo marginal</td><td>Compresión directa de múltiplos (P/E y EV/EBITDAR) por duración larga de flujos post-CapEx; impacto operativo acotado gracias a balance AAA y cobertura de intereses de 50.6x [CÁLCULO] [E1][E2].</td></tr>
+        <tr><td><strong>2. Tasas abajo</strong> (UST 10Y &lt; 4.25%)</td><td>Expansión de múltiplos y alivio cambiario (DXY más débil)</td><td>Expansión relevante de valor presente en DCF (+10% a +15% por cada -50 pb en WACC) y viento a favor en traducción de ingresos internacionales (48.5% en FY26) [E2].</td></tr>
+        <tr><td><strong>3. Recesión</strong> (contracción PIB/empleo)</td><td>Recorte de asientos M365, optimización de gasto Azure y PC/OEM</td><td>Desaceleración de licencias por asiento y caída adicional en Devices &amp; Consumer; sin embargo, $677B de RPO comercial amortiguan la caída de ingresos frente a software no esencial [E1].</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación</strong></td><td>Costos energéticos/eléctricos (+3.7% YoY CPI electricidad) y salarios IA</td><td>Presión en margen bruto de Microsoft Cloud (ya guiado a ~65% en Q2 FY27 desde 66% en Q1) compensada parcialmente por poder de fijación de precios en renovaciones enterprise [E4][E27].</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section id="fase-3">
+  <h2>Fase 3 — Calidad Bull's Eye (0–100) → Dictamen A</h2>
+  <p><span class="tag">[CÁLCULO]</span> Evaluando los 10 subcriterios fijos del marco Bull's Eye (más puntos = mejor calidad; sin mezclar momentum de precio), Microsoft obtiene <strong>85 / 100</strong> con <strong>cobertura oficial del 100%</strong> (10/10 subcriterios con evidencia; 100% de puntos evaluables), lo que otorga un <strong>Dictamen A: Excelente</strong> (umbral ≥80) con confianza <strong>Alta</strong> [E1]–[E15]. El momentum fundamental (sorpresas y cumplimiento de guía: 21/25) se reporta separado de la ventaja competitiva estructural (<em>Moat</em>: 30/35).</p>
+
+  <figure>
+    <div class="fig-title">Microsoft alcanza 85/100 en calidad empresarial; la conversión a FCF y la concentración en OpenAI son los únicos lastres</div>
+    <svg viewBox="0 0 660 430" width="100%" role="img" aria-label="Puntuación Bull's Eye de Microsoft: 85 de 100 puntos">
+  <rect x="0" y="0" width="660" height="430" fill="none"/>
+  <line x1="252" y1="18" x2="252" y2="412" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="402" y1="18" x2="402" y2="412" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="552" y1="18" x2="552" y2="412" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="252" y="13" font-size="12" fill="#64748B" font-family="monospace">0%</text>
+  <text x="394" y="13" font-size="12" fill="#64748B" font-family="monospace">50%</text>
+  <text x="536" y="13" font-size="12" fill="#64748B" font-family="monospace">100%</text>
+  
+      <g class="bar-row">
+        <title>1. Ventaja demostrable (Moat): 14/15 (93%)</title>
+        <text x="240" y="47" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">1. Ventaja demostrable (Moat)</text>
+        <rect x="252" y="32" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="32" width="280" height="20" rx="3" fill="#1B365D"/>
+        <text x="540" y="47" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">14/15</text>
+      </g>
+      <g class="bar-row">
+        <title>2. Márgenes y tendencia 4T: 9/10 (90%)</title>
+        <text x="240" y="85" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">2. Márgenes y tendencia 4T</text>
+        <rect x="252" y="70" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="70" width="270" height="20" rx="3" fill="#1B365D"/>
+        <text x="530" y="85" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">9/10</text>
+      </g>
+      <g class="bar-row">
+        <title>3. Concentración clientes: 7/10 (70%)</title>
+        <text x="240" y="123" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">3. Concentración clientes</text>
+        <rect x="252" y="108" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="108" width="210" height="20" rx="3" fill="#9A7B2C"/>
+        <text x="470" y="123" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">7/10</text>
+      </g>
+      <g class="bar-row">
+        <title>4. Ingresos YoY / QoQ: 14/15 (93%)</title>
+        <text x="240" y="161" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">4. Ingresos YoY / QoQ</text>
+        <rect x="252" y="146" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="146" width="280" height="20" rx="3" fill="#1B365D"/>
+        <text x="540" y="161" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">14/15</text>
+      </g>
+      <g class="bar-row">
+        <title>5. Sorpresas EPS / Ingresos: 8/10 (80%)</title>
+        <text x="240" y="199" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">5. Sorpresas EPS / Ingresos</text>
+        <rect x="252" y="184" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="184" width="240" height="20" rx="3" fill="#475569"/>
+        <text x="500" y="199" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">8/10</text>
+      </g>
+      <g class="bar-row">
+        <title>6. Guidance y cumplimiento: 13/15 (87%)</title>
+        <text x="240" y="237" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">6. Guidance y cumplimiento</text>
+        <rect x="252" y="222" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="222" width="260" height="20" rx="3" fill="#1B365D"/>
+        <text x="520" y="237" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">13/15</text>
+      </g>
+      <g class="bar-row">
+        <title>7. Deuda, vencim. y cobertura: 8/10 (80%)</title>
+        <text x="240" y="275" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">7. Deuda, vencim. y cobertura</text>
+        <rect x="252" y="260" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="260" width="240" height="20" rx="3" fill="#1B365D"/>
+        <text x="500" y="275" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">8/10</text>
+      </g>
+      <g class="bar-row">
+        <title>8. Conversión a FCF: 3/5 (60%)</title>
+        <text x="240" y="313" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">8. Conversión a FCF</text>
+        <rect x="252" y="298" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="298" width="180" height="20" rx="3" fill="#9A7B2C"/>
+        <text x="440" y="313" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">3/5</text>
+      </g>
+      <g class="bar-row">
+        <title>9. ROCE/ROIC y CAGR 3A: 5/5 (100%)</title>
+        <text x="240" y="351" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">9. ROCE/ROIC y CAGR 3A</text>
+        <rect x="252" y="336" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="336" width="300" height="20" rx="3" fill="#1B365D"/>
+        <text x="560" y="351" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">5/5</text>
+      </g>
+      <g class="bar-row">
+        <title>10. Gobierno corporativo: 4/5 (80%)</title>
+        <text x="240" y="389" text-anchor="end" font-size="13" fill="#1E293B" font-family="sans-serif">10. Gobierno corporativo</text>
+        <rect x="252" y="374" width="300" height="20" rx="3" fill="#E2E8F0"/>
+        <rect x="252" y="374" width="240" height="20" rx="3" fill="#1B365D"/>
+        <text x="500" y="389" font-size="13" font-weight="700" fill="#0F2537" font-family="monospace">4/5</text>
+      </g>
+</svg>
+    <figcaption>Puntuación Bull's Eye sobre 100 puntos (10 subcriterios fijos). Fuente: cálculos propios sobre SEC 10-Q Q1 FY27 [E1], 10-K FY26 [E2][E3], DEF 14A [E8] y reportes IR [E4]–[E7].</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th># Subcriterio fijo (dirección)</th><th class="num">Pts</th><th class="num">Máx</th><th>Evidencia verificada y justificación</th></tr></thead>
+      <tbody>
+        <tr><td>1. Ventaja demostrable — Moat (↑ ventaja)</td><td class="num">14</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Cloud $63.9B (+30%), Azure +48%, RPO $677B (+73%), Copilot DAU +5x YoY [E1][E4]. -1 pt por designación DMA gatekeeper UE (dic 2026) y fin de exclusividad OpenAI [E10][E14].</td></tr>
+        <tr><td>2. Márgenes y tendencia 4T (↑ margen)</td><td class="num">9</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Margen EBIT GAAP: Q2 FY26 47.09%, Q3 46.33%, Q4 45.11%, Q1 FY27 49.76% (TTM 47.10%) [E1][E5][E6][E7]. -1 pt por leve compresión bruta (-126 pb YoY en Q1) por depreciación IA [E1].</td></tr>
+        <tr><td>3. Concentración clientes &gt;25% y dependencias (↓ dep.)</td><td class="num">7</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Ningún cliente &gt;25% [E2], pero OpenAI escaló a 10.8% de ingresos en Q1 FY27 ($10.0B vs 7.3% en FY26) [E1][E2]; alta dependencia de energía/GPUs [E34].</td></tr>
+        <tr><td>4. Ingresos YoY / QoQ (↑ crecimiento)</td><td class="num">14</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Q1 FY27 $92.28B (+19% YoY; +2.5% QoQ vs Q4 FY26 $90.01B); TTM $346.45B (+17.9% YoY) [E1][E7]. -1 pt por debilidad en Devices &amp; Consumer (-3% YoY) [E1].</td></tr>
+        <tr><td>5. Sorpresas EPS / ingresos 4T (↑ positivas)</td><td class="num">8</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Beats verificados en Q3 FY26 (EPS $4.27 vs $4.09e; racha de 7 beats consecutivos) [E13] y Q1 FY27 (EPS $4.89 vs $4.73e; Rev $92.28B vs $90.69Be) [E9]. Consenso Q2/Q4 FY26 [NO DISPONIBLE].</td></tr>
+        <tr><td>6. Guidance y cumplimiento (↑ cumplimiento)</td><td class="num">13</td><td class="num">15</td><td><span class="tag">[HECHO]</span> Superó guía Q1 FY27 en ingresos ($92.28B vs $89.85–$90.95B) y Azure (+48% vs 44–45% CC); guía Q2 FY27 $96.0–$97.1B [E4][E9]. -2 pts por escalada de CapEx por encima de guías previas [E4][E34].</td></tr>
+        <tr><td>7. Deuda/caja neta, vencimientos y cobertura (↓ deuda, ↑ cob.)</td><td class="num">8</td><td class="num">10</td><td><span class="tag">[HECHO]</span> Rating AAA/Aaa [E35]; cobertura intereses TTM 50.6x <span class="tag">[CÁLCULO]</span> [E1][E2]; caja+ST inv $64.51B vs vencimientos &lt;24m $7.4B (incl. bono Nov 2028) [E1][E11]. -2 pts por deuda neta con arrendamientos ($69.42B) y $364.6B no iniciados [E1].</td></tr>
+        <tr><td>8. Conversión a FCF (↑ conversión)</td><td class="num">3</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> OCF TTM $195.88B (137% de Utilidad Neta), pero CapEx $135.92B reduce FCF a $59.96B (42.0% de NI) y FCF post-SBC a $47.40B (33.2%) [E1][E2].</td></tr>
+        <tr><td>9. ROCE/ROIC y CAGR ventas 3A (↑ ambos)</td><td class="num">5</td><td class="num">5</td><td><span class="tag">[CÁLCULO]</span> ROCE TTM 26.82% (EBIT $163.19B / capital empleado prom. $608.49B) [E1][E2]; ROIC 28.45% [E16]; CAGR ventas 3A FY23–FY26 16.12% [E2][E12].</td></tr>
+        <tr><td>10. Gobierno corporativo (↑ calidad)</td><td class="num">4</td><td class="num">5</td><td><span class="tag">[HECHO]</span> 11/12 consejeros independientes, Lead Independent Director activa, Deloitte auditor desde 1983, sin ventas insiders no-10b5-1, Say-on-Pay &gt;91% [E8][E15]. -1 pt por CEO/Presidente combinado [E8].</td></tr>
+        <tr class="total-row"><td>Total Bull's Eye · Dictamen A: EXCELENTE</td><td class="num">85</td><td class="num">100</td><td>Cobertura oficial: 100% = min(10/10 subcriterios, 100% puntos). Confianza: Alta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Los 3 factores que más pesan en Dictamen A:</strong> (1) Poder de franquicia en nube e IA empresarial (RPO de $677B y Azure +48% YoY) [E1]; (2) rentabilidad operativa sobresaliente (margen EBIT de 47.1% y ROCE de 26.8%) [E1][E2]; y (3) la tensión entre la solidez del balance AAA y la fuerte caída en la conversión a flujo de caja libre por la ola histórica de CapEx IA [E1][E4].
+  </div>
+</section>
+
+<!-- FASE 4 -->
+<section id="fase-4">
+  <h2>Fase 4 — Valoración → Dictamen B</h2>
+
+  <h3>Comparativa obligatoria frente a 2 pares directos (cierre 2026-12-18)</h3>
+  <p><span class="tag">[HIPÓTESIS]</span> Se seleccionan <strong>Alphabet (GOOGL)</strong> y <strong>Amazon (AMZN)</strong> por ser los dos competidores más directos en infraestructura hiperescala (AWS y Google Cloud) e inversión masiva en IA. <strong>Limitaciones de comparabilidad declaradas:</strong> Microsoft cierra año fiscal el 30 de junio (CAGR 3A = FY23→FY26), mientras GOOGL y AMZN cierran el 31 de diciembre (CAGR 3A = FY22→FY25); Amazon mezcla comercio minorista de menor margen con AWS; tanto GOOGL como AMZN exhiben ganancias no operativas relevantes en TTM que deprimen su P/E histórico respecto al P/E forward [E17][E18]. Para SBC TTM de AMZN no se abrió documento SEC, por lo que su FCF Yield ajustado ex-SBC se declara <span class="mono">[NO DISPONIBLE]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Métrica (cierre 2026-12-18 / TTM 2026-09-30)</th>
+          <th class="num">MSFT (Vía a)</th>
+          <th class="num">GOOGL</th>
+          <th class="num">AMZN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Precio de cierre oficial (USD) <span class="tag">[HECHO]</span> [E16][E17][E18]</td><td class="num">$452.15</td><td class="num">$282.49</td><td class="num">$264.38</td></tr>
+        <tr><td>Market Cap (acciones básicas, $B) <span class="tag">[HECHO]</span> [E16][E17][E18]</td><td class="num">$3,357.75B</td><td class="num">$3,446.86B</td><td class="num">$2,858.78B</td></tr>
+        <tr><td>CAGR Ventas 3A (FY23–26 MSFT; FY22–25 pares) <span class="tag">[CÁLCULO]</span> [E2][E12][E19][E19b][E19c]</td><td class="num">16.12%</td><td class="num">12.51%</td><td class="num">11.73%</td></tr>
+        <tr><td>P/E Forward (consenso NTM) <span class="tag">[HECHO]</span> [E16][E17][E18]</td><td class="num">21.77x</td><td class="num">20.55x</td><td class="num">26.71x</td></tr>
+        <tr><td>Crec. EPS esperado 3A (consenso StockAnalysis) <span class="tag">[HECHO]</span> [E16][E17][E18]</td><td class="num">20.44%</td><td class="num">20.23%</td><td class="num">25.12%</td></tr>
+        <tr><td>PEG (P/E Fwd ÷ Crec. EPS %; reportado SA) <span class="tag">[CÁLCULO]</span> [E16][E17][E18]</td><td class="num">1.07x (1.32x)</td><td class="num">1.02x (1.18x)</td><td class="num">1.06x (1.10x)</td></tr>
+        <tr><td>Margen Operativo GAAP TTM <span class="tag">[HECHO]</span> [E1][E16][E17][E18]</td><td class="num">47.10%</td><td class="num">33.32%</td><td class="num">13.09%</td></tr>
+        <tr><td>ROCE / ROIC TTM <span class="tag">[CÁLCULO]</span> [E1][E2][E16][E17][E18]</td><td class="num">26.82% / 28.45%</td><td class="num">18.07% / 28.73%</td><td class="num">10.59% / 13.06%</td></tr>
+        <tr><td>Distancia a máximo 52 semanas <span class="tag">[CÁLCULO]</span> [E16][E17][E18]</td><td class="num">-19.14%</td><td class="num">-30.87%</td><td class="num">-7.93%</td></tr>
+        <tr><td>FCF Yield TTM (Vía a: post-SBC / Mkt Cap básico; sin ajustar) <span class="tag">[CÁLCULO]</span> [E1][E2][E17][E33]</td><td class="num">1.41% (1.79%)</td><td class="num">-0.31% (0.57%)</td><td class="num">[NO DISP.] (-1.64%)</td></tr>
+        <tr><td>EV / EBITDA TTM (EV/EBITDAR MSFT Vía i = 16.13x) <span class="tag">[HECHO]</span> [E16][E17][E18]</td><td class="num">16.56x (16.66x)</td><td class="num">18.10x</td><td class="num">16.60x</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ranking relativo de las 3 compañías <span class="tag">[HIPÓTESIS]</span>:</strong> <strong>1.º Microsoft (MSFT)</strong> lidera en calidad operativa (margen EBIT 47.1%, ROCE 26.8%, CAGR 16.1% y único FCF Yield post-SBC positivo de 1.41%) [E1][E16]; <strong>2.º Alphabet (GOOGL)</strong> presenta el múltiplo Forward más bajo (20.55x; PEG 1.02x) y posición de caja neta (+$114.8B), pero con mayor compresión de FCF ex-SBC (-0.31%) [E17][E33]; <strong>3.º Amazon (AMZN)</strong> muestra la mayor aceleración esperada de EPS (25.1%), pero con el múltiplo Forward más alto (26.71x) y FCF TTM negativo (-$46.89B) por $215.2B de CapEx [E18].</p>
+
+  <h3>Política anti doble conteo SBC, Puente EV obligatorio y Regla ASC 842</h3>
+  <p><span class="tag">[HECHO]</span> <strong>Vía SBC declarada — Vía (a):</strong> Se utiliza <strong>FCF ajustado restando SBC</strong> (<em>Stock-Based Compensation</em>, compensación basada en acciones: $59,957M − $12,556M = <strong>$47,401M</strong> TTM) combinado con <strong>acciones actuales/básicas</strong> (<strong>7,426.194552M</strong> al 22 de octubre de 2026 según portada del 10-Q) [E1][E2]. Esta misma base accionaria fija el Market Cap del puente EV y el divisor por acción de todos los métodos EV, evitando descontar doblemente la dilución por RSU.</p>
+  <p><span class="tag">[HECHO]</span> <strong>Regla ASC 842 (arrendamientos):</strong> En la Nota 12 del 10-Q Q1 FY27 se verifica que los arrendamientos financieros ($70,973M) y operativos ($27,477M) se registran <em>separados</em> de la deuda financiera ($35,481M), dentro de otros pasivos corrientes y no corrientes [E1]. Se adopta la <strong>Vía (i)</strong> como base principal: <strong>EV incluyendo todos los arrendamientos (operativos + financieros)</strong> contra <strong>EBITDAR TTM</strong> (EBITDA + costo de arrendamiento operativo TTM de $7,206M = $212,528M) [CÁLCULO] [E1][E2]. Se muestra también la Vía (ii) en la tabla para total transparencia.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente EV (al 2026-09-30; cierre 2026-12-18)</th><th class="num">Monto ($M)</th><th>Fuente y consistencia</th></tr></thead>
+      <tbody>
+        <tr><td>Market Cap (Vía a: 7,426.19M acciones básicas × $452.15) <span class="tag">[CÁLCULO]</span></td><td class="num">$3,357,754</td><td>Portada 10-Q [E1] × cierre NASDAQ [E29][E16].</td></tr>
+        <tr><td>(+) Deuda financiera total (CP $4,391M + LP $31,090M, depurada de arrend.) <span class="tag">[HECHO]</span></td><td class="num">$35,481</td><td>Balance 10-Q Q1 FY27 [E1] (no incluye arrendamientos).</td></tr>
+        <tr><td>(+) Arrendamientos financieros capitalizados (CP $5,005M + LP $65,968M) <span class="tag">[HECHO]</span></td><td class="num">$70,973</td><td>Nota 12 10-Q Q1 FY27 (ASC 842) [E1].</td></tr>
+        <tr><td>(+) Arrendamientos operativos capitalizados (CP $5,758M + LP $21,719M) <span class="tag">[HECHO]</span></td><td class="num">$27,477</td><td>Nota 12 10-Q Q1 FY27 (incluidos solo en Vía i) [E1].</td></tr>
+        <tr><td>(+) Acciones preferentes ($0) + NCI ($0) + Otros pasivos tipo deuda ($0) <span class="tag">[HECHO]</span></td><td class="num">$0</td><td>Balance 10-Q Q1 FY27 [E1].</td></tr>
+        <tr><td>(−) Efectivo y equivalentes ($20,281M) e Inversiones CP ($44,228M)* <span class="tag">[HECHO]</span></td><td class="num">-$64,509</td><td>Balance 10-Q [E1]. *Incluye $12.6B restringidos por proveedor.</td></tr>
+        <tr class="total-row"><td>Enterprise Value (EV) — Vía (i) Principal (con arrend. op. y fin.) <span class="tag">[CÁLCULO]</span></td><td class="num">$3,427,176</td><td>Deuda Neta Vía (i): $69,422M · EV/EBITDAR = <strong>16.13x</strong> ($212,528M).</td></tr>
+        <tr><td><em>Referencia: EV — Vía (ii) (excl. arrendamientos operativos)</em> <span class="tag">[CÁLCULO]</span></td><td class="num"><em>$3,399,699</em></td><td>Deuda Neta Vía (ii): $41,945M · EV/EBITDA = <strong>16.56x</strong> ($205,322M).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><span class="tag">[HECHO]</span> <em>Nota de evento subsecuente:</em> El 4 de noviembre de 2026 cerró la emisión de $25,000M en notas senior no garantizadas [E11]. Dado que incrementa deuda y caja en igual magnitud antes de gastos de emisión, su efecto inmediato sobre el EV es neutral; eleva la deuda + arrendamientos pro-forma a $158,931M [CÁLCULO] [E1][E11].</p>
+
+  <h3>Costo de capital (WACC) y jerarquía de Costo de Deuda (Kd)</h3>
+  <div class="formula-box">
+    Ke = Rf (4.98%) + Beta (1.06) × ERP (4.51%) = 9.76%  |  Kd pre-tax = 5.55%  |  Kd × (1 − 20.0%) = 4.44%<br>
+    WACC = 96.16% × 9.76% + 3.84% × 4.44% = <strong>9.56%</strong>  [CÁLCULO] [E1][E4][E11][E16][E24][E25]
+  </div>
+  <p><span class="tag">[HECHO]</span> <strong>Insumos verificados:</strong> Tasa libre de riesgo <em>Rf</em> = 4.98% (UST 10Y al 2026-12-18) [E24]; <em>Beta</em> 5A mensual = 1.06 [E16]; prima de riesgo de mercado <em>ERP</em> = 4.51% (Damodaran implícito, última cifra abierta 2026-03-13; limitación temporal declarada) [E25]. Para el costo marginal de deuda <em>Kd</em> pre-impuestos se aplica el Nivel 1 de la jerarquía: cupón de la emisión primaria MSFT a 10 años (Nov 2036, <strong>5.55%</strong>, fijada el 2026-10-29) [E11], consistente con el YTM secundario del bono MSFT 2035 (5.214% al 2026-12-07) [E22] y el índice ICE BofA AAA (5.51% al 2026-12-15) [E23]. El escudo fiscal (tasa efectiva 20.0% según Q1 FY27 20.29% y guía Q2 ~20% [E1][E4]) se aplica una sola vez en la fórmula del WACC.</p>
+
+  <h3>Valoración multimétodo, intersección y Reverse DCF</h3>
+  <p><span class="tag">[ESTIMACIÓN]</span> Se aplican tres métodos independientes (todos expresados por acción sobre 7,426.19M acciones básicas y descontando deuda neta Vía i de $69,422M):</p>
+  <ol>
+    <li><strong>Método 1 — DCF a 5 años (FY27–FY31, flujo libre no apalancado post-SBC, WACC 9.56%, g terminal 4.0%):</strong> <span class="tag">[ESTIMACIÓN]</span> Crecimiento de ingresos base de 18%, 16%, 14%, 12% y 10% (CAGR 5A de 14.0%, conservador frente al 19% actual y 21% consenso 3A [E1][E16]); margen EBIT GAAP (ya descuenta SBC) de 46.5% a 48.0%; depreciación subiendo de 13.5% a 18.0% de ingresos; y moderación gradual del CapEx de 38% a 21% de ingresos hacia el año 5 (uFCF post-SBC pasa de $50.7B en Año 1 a $234.6B en Año 5). Valor base: <strong>$433.25</strong>; rango de sensibilidad (WACC ±50 pb; g 3.75%–4.25%): <strong>$379.48 – $503.79</strong>. Escenarios: <strong>Bear $264.47</strong> (CAGR 10.2%, CapEx pegajoso 24% en Año 5, WACC 10.06%, g 3.5%) · <strong>Base $433.25</strong> · <strong>Bull $584.93</strong> (CAGR 16.0%, CapEx 19% en Año 5, WACC 9.06%, g 4.25%) — sin probabilidades por ausencia de calibración estadística verificable.</li>
+    <li><strong>Método 2 — Múltiplos normalizados EV/EBITDAR (ASC 842 Vía i):</strong> <span class="tag">[ESTIMACIÓN]</span> La mediana histórica de 10 años de EV/EBITDA de MSFT es 19.68x (rango 12.24x–28.26x; actual 15.37x–16.66x) [E21][E16]. Ajustando por UST 10Y en 4.98%, se aplica un múltiplo justo de <strong>17.0x – 20.0x</strong> sobre el EBITDAR TTM de $212,528M [E1][E2] ⇒ rango <strong>$477.17 – $563.03</strong> (punto medio $520.10).</li>
+    <li><strong>Método 3 — EV/FCF normalizado post-CapEx de mantenimiento (Vía a post-SBC):</strong> <span class="tag">[ESTIMACIÓN]</span> Al no desglosar Microsoft su CapEx de mantenimiento [NO DISPONIBLE], se estima igual a la depreciación y amortización TTM ($42,131M) [E1][E2]. Así, el poder de generación de FCF de mantenimiento post-SBC es $195,878M − $42,131M − $12,556M = <strong>$141,191M</strong> [CÁLCULO]. Aplicando <strong>24.0x – 28.0x</strong> (descuento relevante frente a la mediana histórica de 10 años de EV/FCF de 34.08x [E21c]) ⇒ rango <strong>$446.95 – $523.00</strong> (punto medio $484.98).</li>
+  </ol>
+
+  <figure>
+    <div class="fig-title">La intersección de los 3 métodos centra el valor justo en $490.48, pero el precio actual ($452.15) supera el techo de $416.91</div>
+    <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Campo de valoración multimétodo de MSFT en USD por acción">
+  <line x1="196.6" y1="45" x2="196.6" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="196.6" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$250</text><line x1="254.7" y1="45" x2="254.7" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="254.7" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$300</text><line x1="312.8" y1="45" x2="312.8" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="312.8" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$350</text><line x1="370.9" y1="45" x2="370.9" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="370.9" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$400</text><line x1="429.1" y1="45" x2="429.1" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="429.1" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$450</text><line x1="487.2" y1="45" x2="487.2" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="487.2" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$500</text><line x1="545.3" y1="45" x2="545.3" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="545.3" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$550</text><line x1="603.4" y1="45" x2="603.4" y2="345" stroke="#E2E8F0" stroke-width="1"/><text x="603.4" y="362" text-anchor="middle" font-size="12" fill="#64748B" font-family="monospace">$600</text>
+  
+      <g class="bar-row">
+        <title>DCF 5A (WACC 9.56%): $379.48 – $503.79 (Base/Medio: $433.25)</title>
+        <text x="175" y="80" text-anchor="end" font-size="13" font-weight="400" fill="#0F2537" font-family="sans-serif">DCF 5A (WACC 9.56%)</text>
+        <rect x="347.1" y="65" width="144.5" height="20" rx="3" fill="#1B365D" opacity="0.82"/>
+        <circle cx="409.6" cy="75.0" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+        <text x="341.1" y="79" text-anchor="end" font-size="12" fill="#334155" font-family="monospace">$379</text>
+        <text x="497.6" y="79" text-anchor="start" font-size="12" fill="#334155" font-family="monospace">$504</text>
+      </g>
+      <g class="bar-row">
+        <title>EV/EBITDAR (17x–20x): $477.17 – $563.03 (Base/Medio: $520.10)</title>
+        <text x="175" y="136" text-anchor="end" font-size="13" font-weight="400" fill="#0F2537" font-family="sans-serif">EV/EBITDAR (17x–20x)</text>
+        <rect x="460.6" y="121" width="99.8" height="20" rx="3" fill="#334155" opacity="0.82"/>
+        <circle cx="510.5" cy="131.0" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+        <text x="454.6" y="135" text-anchor="end" font-size="12" fill="#334155" font-family="monospace">$477</text>
+        <text x="566.4" y="135" text-anchor="start" font-size="12" fill="#334155" font-family="monospace">$563</text>
+      </g>
+      <g class="bar-row">
+        <title>EV/FCF Mant. (24x–28x): $446.95 – $523.00 (Base/Medio: $484.98)</title>
+        <text x="175" y="192" text-anchor="end" font-size="13" font-weight="400" fill="#0F2537" font-family="sans-serif">EV/FCF Mant. (24x–28x)</text>
+        <rect x="425.5" y="177" width="88.4" height="20" rx="3" fill="#475569" opacity="0.82"/>
+        <circle cx="469.7" cy="187.0" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+        <text x="419.5" y="191" text-anchor="end" font-size="12" fill="#334155" font-family="monospace">$447</text>
+        <text x="519.9" y="191" text-anchor="start" font-size="12" fill="#334155" font-family="monospace">$523</text>
+      </g>
+      <g class="bar-row">
+        <title>Intersección 3 métodos: $477.17 – $503.79 (Base/Medio: $490.48)</title>
+        <text x="175" y="248" text-anchor="end" font-size="13" font-weight="700" fill="#0F2537" font-family="sans-serif">Intersección 3 métodos</text>
+        <rect x="460.6" y="233" width="30.9" height="26" rx="3" fill="#9A7B2C" opacity="0.95"/>
+        <circle cx="476.1" cy="246.0" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+        <text x="454.6" y="247" text-anchor="end" font-size="12" fill="#334155" font-family="monospace">$477</text>
+        <text x="497.6" y="247" text-anchor="start" font-size="12" fill="#334155" font-family="monospace">$504</text>
+      </g>
+      <g class="bar-row">
+        <title>Escenarios Bear–Bull: $264.47 – $584.93 (Base/Medio: $433.25)</title>
+        <text x="175" y="304" text-anchor="end" font-size="13" font-weight="400" fill="#0F2537" font-family="sans-serif">Escenarios Bear–Bull</text>
+        <rect x="213.4" y="289" width="372.4" height="20" rx="3" fill="#94A3B8" opacity="0.82"/>
+        <circle cx="409.6" cy="299.0" r="4.5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+        <text x="207.4" y="303" text-anchor="end" font-size="12" fill="#334155" font-family="monospace">$264</text>
+        <text x="591.9" y="303" text-anchor="start" font-size="12" fill="#334155" font-family="monospace">$585</text>
+      </g>
+  <line x1="390.6" y1="42" x2="390.6" y2="345" stroke="#15803D" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="390.6" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D" font-family="monospace">Techo $416.91</text>
+  <line x1="431.6" y1="42" x2="431.6" y2="345" stroke="#B91C1C" stroke-width="2.2"/>
+  <text x="431.6" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C" font-family="monospace">Precio $452.15</text>
+  <line x1="476.1" y1="42" x2="476.1" y2="345" stroke="#9A7B2C" stroke-width="2" stroke-dasharray="3,3"/>
+  <text x="480.1" y="34" text-anchor="start" font-size="12" font-weight="700" fill="#9A7B2C" font-family="monospace">Central $490.48</text>
+</svg>
+    <figcaption>Rangos por acción en USD (base 7,426.19M acciones básicas, Vía a). Puntos blancos = valor base o medio. Fuente: modelo propio sobre [E1][E2][E16][E21][E24][E25].</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>Combinación, Reverse DCF y Dictamen B:</strong> <span class="tag">[CÁLCULO]</span> La intersección completa de los 3 métodos arroja un <strong>rango justo de $477.17 – $503.79 USD</strong>, con <strong>valor justo central de $490.48 USD</strong>. El Margen de Seguridad (MoS = ($490.48 − $452.15) ÷ $490.48) es de <strong>+7.81%</strong>, lo que ubica el <strong>Dictamen B en Neutral</strong> (frontera excluyente: −10% &lt; MoS &lt; +10%; cobertura 3/3 = 100%; confianza <strong>Media</strong> por la brecha estructural entre el DCF penalizado por CapEx IA y los múltiplos de poder de ganancia). <strong>Reverse DCF (expectativas implícitas):</strong> a $452.15 con WACC 9.56% y sendero base de márgenes/CapEx, el mercado ya descuenta un crecimiento compuesto de ingresos de <strong>15.13% anual durante 5 años</strong>, además de una normalización disciplinada del CapEx hacia 21% de ventas.
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section id="fase-5">
+  <h2>Fase 5 — Riesgos y alertas contables (modo escéptico)</h2>
+
+  <h3>Riesgos estructurales, regulatorios e internos sustentados en evidencia</h3>
+  <ul>
+    <li><strong>Riesgo estructural — Retorno sobre el superciclo de CapEx y $364.6B fuera de balance:</strong> <span class="tag">[HECHO]</span> Microsoft acumula $135.92B de CapEx en efectivo TTM y <strong>$364.6B en arrendamientos de centros de datos aún no iniciados</strong> (+$35.5B en un solo trimestre) [E1][E2]. <em>Por qué el consenso puede subestimarlo:</em> el mercado asume vida útil de 6 años para servidores/GPUs, pero la aceleración de arquitectura IA podría comprimir la vida económica real a 3–4 años <span class="tag">[HIPÓTESIS]</span>. <em>Dato confirmatorio:</em> caída del margen bruto de Microsoft Cloud debajo de 63% o deterioro de activos (<em>impairment</em>) en PP&amp;E.</li>
+    <li><strong>Riesgo estructural — Concentración creciente y reestructura con OpenAI:</strong> <span class="tag">[HECHO]</span> OpenAI ya representa el <strong>10.8% de los ingresos totales en Q1 FY27</strong> ($10.0B) tras haberse eliminado la exclusividad de nube en abril de 2026 [E1][E10]. <em>Dato confirmatorio:</em> desaceleración de Azure debajo de 35% YoY o aumento de cuentas por cobrar vencidas de OpenAI (hoy $7.2B) [E1].</li>
+    <li><strong>Riesgo regulatorio y fiscal — DMA en Europa, FTC y disputa IRS por $28.9B:</strong> <span class="tag">[HECHO]</span> El 8 de diciembre de 2026 la Comisión Europea designó a Azure como <em>gatekeeper</em> bajo la Ley de Mercados Digitales (DMA), otorgando 6 meses para cumplir reglas de interoperabilidad y licenciamiento [E14]; persiste investigación administrativa activa de la FTC [E10] y la disputa abierta con el IRS por $28.9B más intereses/multas (periodos 2004–2013; pasivo fiscal no reconocido total de $30.6B) [E1][E2]. <em>Dato confirmatorio:</em> multa formal DMA/FTC o fallo judicial adverso del IRS.</li>
+  </ul>
+
+  <h3>Tablero de banderas rojas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera roja evaluada</th><th>Estado</th><th>Evidencia verificada</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> Margen bruto cayó -126 pb YoY en Q1 FY27 (67.79% vs 69.05%); guía MSFT Cloud GM ~65% en Q2 [E1][E4]. Margen EBIT expandió a 49.76%.</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-slate">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> CapEx se disparó (+103% YoY en Q1 FY27), pero ingresos (+19%) y Azure (+48%) aceleraron [E1].</td></tr>
+        <tr><td>Ventas de insiders no programadas (ex 10b5-1)</td><td><span class="badge b-slate">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> Ventas recientes de Amy Hood (sep–nov 2026) bajo plan 10b5-1; movimiento de Nadella fue donación [E15].</td></tr>
+        <tr><td>Cuentas por cobrar / inventarios &gt; ventas</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> DSO bajó estacionalmente a 61.9d en Q1 FY27, pero cuentas por cobrar de facilitación de servidores en Otros Activos Corrientes subieron a $35.7B (+28% QoQ) [E1].</td></tr>
+        <tr><td>Brecha Utilidad vs FCF por SBC / CapEx</td><td><span class="badge b-red">CONFIRMADA (Media)</span></td><td><span class="tag">[CÁLCULO]</span> FCF post-SBC ($47.40B) equivale solo a 33.2% de Utilidad Neta GAAP ($142.63B) por CapEx récord y $12.56B de SBC [E1][E2]. No activa tope de severidad alta.</td></tr>
+        <tr><td>Deuda neta / EBITDA y vencimientos &lt;24m</td><td><span class="badge b-slate">SIN EVIDENCIA</span></td><td><span class="tag">[CÁLCULO]</span> Deuda neta Vía (i) / EBITDAR = 0.33x; vencimientos &lt;24m ($7.4B incl. bono Nov 2028) cubiertos 8.7x por caja+ST inv [E1][E11].</td></tr>
+        <tr><td>Cambio de auditor / CFO / Restatement / Going concern</td><td><span class="badge b-slate">SIN EVIDENCIA</span></td><td><span class="tag">[HECHO]</span> Deloitte desde 1983, Amy Hood CFO vigente, sin restatements ni dudas de negocio en marcha [E2][E3][E8].</td></tr>
+        <tr><td>Capitalización agresiva / cambio de vida útil</td><td><span class="badge b-amber">INDICIO</span></td><td><span class="tag">[HECHO]</span> Sin cambio de vida útil en FY26 (servidores 2–6 años), pero el alargamiento de 4 a 6 años en FY23 mantiene menor depreciación relativa [E2][E12].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Checklist obligatorio de notas al 10-Q Q1 FY27 y 10-K FY26</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rubro obligatorio</th><th>Hallazgo verificado y nota consultada</th></tr></thead>
+      <tbody>
+        <tr><td>(i) Obligaciones de compra y compromisos CapEx</td><td><span class="tag">[HECHO]</span> Compromisos de compra: FY27 $169,008M y posteriores $25,052M; construcción: $34.6B ($29,848M FY27) — 10-K Item 7 y Nota 6 [E2][E3].</td></tr>
+        <tr><td>(ii) Fuera de balance y arrendamientos no iniciados</td><td><span class="tag">[HECHO]</span> <strong>$364.6B</strong> en arrendamientos operativos/financieros no iniciados al 2026-09-30 (inicio FY27–FY34, plazos 1–20 años), desde $329.1B en jun 2026 — 10-Q Nota 12 [E1].</td></tr>
+        <tr><td>(iii) Litigios y contingencias materiales</td><td><span class="tag">[HECHO]</span> Pasivo legal acumulado $582M (+$400M pérdida razonablemente posible) — Nota 13 [E1]; disputa IRS $28.9B + intereses ($30.6B pasivo fiscal no reconocido) — Nota 10 [E1]; DMA UE [E14]; FTC activa [E10]. Demanda NYT/copyright y CMA UK: [NO DISPONIBLE].</td></tr>
+        <tr><td>(iv) Dilución potencial y SBC</td><td><span class="tag">[HECHO]</span> SBC FY26 $12,405M (Q1 FY27 $3,134M); 78M acciones no consolidadas (RSUs/PSUs) con $24.8B de gasto por reconocer (3 años); 292M autorizadas para otorgar + 57M ESPP — 10-K Nota 17 / 10-Q Nota 2 [E1][E2].</td></tr>
+        <tr><td>(v) CapEx total/mantenimiento y vida útil activos</td><td><span class="tag">[HECHO]</span> CapEx efectivo TTM $135.92B (Q1 FY27 total con arrend. fin. $45.2B, ~3/4 CPUs/GPUs) [E1][E4]. CapEx de mantenimiento: [NO DISPONIBLE]. Vida útil servidores/red: 2–6 años sin cambio en FY26 (cambio previo 4→6 años en FY23) — Nota 1 [E2][E12].</td></tr>
+        <tr><td>(vi) Deuda por vencimiento &lt;24m y covenants</td><td><span class="tag">[HECHO]</span> Vencimientos al 2026-09-30: FY27 $4,400M, FY28 $0 — Nota 9 [E1]; emisión subsecuente Nov 2026 añade $3,000M con vencimiento Nov 3, 2028 [E11]. Sin covenants financieros restrictivos detectados (texto exacto prospecto [NO DISPONIBLE]).</td></tr>
+        <tr><td>(vii) Concentración clientes y contratos materiales</td><td><span class="tag">[HECHO]</span> Sin cliente &gt;10% en FY26 salvo OpenAI que alcanzó 10.8% en Q1 FY27 ($10.0B; AR $7.2B; inversión método participación ~24%, $12.0B fondeados de $13.0B) — Nota 1 y 18 [E1][E2].</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Earnings Quality (calidad del beneficio — juicio cualitativo): <span class="badge b-green">ALTA (con cautela por IA)</span></strong> <span class="tag">[HIPÓTESIS]</span> El flujo operativo TTM ($195.88B) supera en 1.37x a la utilidad neta GAAP ($142.63B), descartando inflación por devengos [CÁLCULO] [E1][E2]. Las partidas no recurrentes de OpenAI se reconcilian con transparencia (en Q1 FY27 +$272M pre-tax; en FY26 +$6.5B) [E1][E2]. La cautela radica en la fuerte divergencia entre utilidad contable y flujo libre por la capitalización masiva de hardware IA. <em>Efecto en dictámenes:</em> ya recogido en subcriterio #8 de A (3/5) y en el DCF de B; sin bandera confirmada de severidad alta, por lo que no se activa tope sobre A ni MoS de 25%.</p>
+  <p><strong>Prueba de estrés (cadena causal):</strong> <span class="tag">[HIPÓTESIS]</span> Si la monetización de IA agéntica se retrasa 18 meses mientras entran en balance $100B+ de los $364.6B en arrendamientos comprometidos [E1], la depreciación adicional y los costos de energía comprimirían el margen EBIT hacia 44%–45% (escenario Bear DCF), reduciendo el valor intrínseco hacia ~$264–$310 USD por acción (severidad <strong>Alta</strong>; variable transmisora: utilización de GPUs y margen bruto de Microsoft Cloud).</p>
+</section>
+
+<!-- FASE 6 -->
+<section id="fase-6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p><span class="tag">[HECHO]</span> Con base en series OHLCV fechadas al cierre oficial del <strong>viernes 18 de diciembre de 2026</strong> (NASDAQ: Apertura $445.22, Máximo $453.76, Mínimo $441.78, <strong>Cierre $452.15</strong>, +2.95%, Volumen 62.87M en sesión de vencimiento trimestral de opciones) [E29][E30], la estructura técnica de Microsoft es <strong>mixta en transición</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador técnico (al 2026-12-18)</th><th class="num">Valor verificado</th><th>Lectura operativa</th></tr></thead>
+      <tbody>
+        <tr><td>Precio vs SMA 50 / SMA 200 <span class="tag">[HECHO]</span> [E30][E30b]</td><td class="num">$452.15 / $501.81 / $449.48</td><td>SMA 50 &gt; Precio &gt; SMA 200. -9.9% bajo SMA 50; recuperó SMA 200 (+0.6%) el 18-dic.</td></tr>
+        <tr><td>RSI (14) y MACD (12, 26, 9) <span class="tag">[HECHO]</span> [E30][E30b]</td><td class="num">43.16 / -19.68</td><td>RSI en zona neutral-débil; MACD aún en territorio negativo por debajo de su señal.</td></tr>
+        <tr><td>Soportes / Resistencias clave <span class="tag">[HECHO]</span> [E29][E30b]</td><td class="num">S: $438.68, $429.52, $418.67</td><td>Resistencias: $470.99, $486.48, $501.81 (SMA 50). Mínimo reciente: $418.67 (2026-12-16).</td></tr>
+        <tr><td>Volumen y tendencia <span class="tag">[HECHO]</span> [E29][E30]</td><td class="num">62.87M vs 30.14M (20d)</td><td>2.09x media 20d el 18-dic (triple witching). Ruptura previa de SMA 200 (10–16 dic, prom. 29.8M) fue revertida el 17–18 dic.</td></tr>
+        <tr><td>Fuerza relativa vs S&amp;P 500 (SPY) y Sector (XLK) <span class="tag">[CÁLCULO]</span></td><td class="num">3M: -3.93 pp / +2.82 pp</td><td>Negativa vs SPY en 1M (-12.13 pp), 3M (-3.93 pp) y 1A (-13.83 pp); positiva solo en 6M (+21.77 pp) (Google Finance).</td></tr>
+        <tr><td>Short Interest (FINRA 2026-11-30) <span class="tag">[HECHO]</span> [E31]</td><td class="num">1.08% float (2.8 días)</td><td>80.19M acciones cortas (+19.9% vs 13-nov); nivel absoluto bajo.</td></tr>
+        <tr><td>Opciones e IV30 (2026-12-18) <span class="tag">[HECHO]</span> [E32][E32b]</td><td class="num">IV30 30.85%–32.0%</td><td>Put/Call volumen 0.41 (alcista); OI Put/Call 0.61 (neutral); movimiento implícito 7d ±3.8%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Dictamen C: <span class="badge b-slate">NEUTRAL</span></strong> | Cobertura: <strong>100%</strong> (10/10 indicadores con fuente fechada) | Confianza: <strong>Alta</strong>. Bajo los criterios cerrados de Fase 6, MSFT no es <em>Favorable</em> ni <em>Constructivo</em> (cotiza por debajo de la SMA 50 y con fuerza relativa negativa vs S&amp;P 500), pero tampoco mantiene vigente una condición de <em>Deteriorado</em> al cierre del 18-dic: aunque rompió la SMA 200 entre el 10 y el 16 de diciembre con volumen moderadamente creciente ($418.67 mínimo el 2026-12-16 [E29]), recuperó tanto $438.68 como la SMA 200 ($449.48) con fuerte volumen el 17–18 de diciembre [E29][E30b].</p>
+  <p><strong>Disciplina de ejecución (subordinada al precio techo de $416.91):</strong> Aunque el soporte técnico inmediato se ubica en $429.52–$438.68, el <strong>precio techo fundamental ($416.91) manda como límite superior</strong>. <em>Zona de interés subordinada:</em> $390–$416.91 (alineada con soporte de $409.54 [E30b]). <em>Condición de activación:</em> cierre semanal ≤$416.91 seguido de giro positivo en MACD/RSI &gt;45 o recuperación de media móvil de corto plazo. <em>Invalidación técnica:</em> pérdida en cierre semanal de $380.00 (-8.9% desde techo). <em>Objetivo:</em> retorno hacia el valor justo central ($490.48) y resistencia de $501.81, ofreciendo relación riesgo/beneficio ≥2.1:1 desde $415 USD [CÁLCULO]. Sin tamaño de posición.</p>
+</section>
+
+<!-- FASE 7 -->
+<section id="fase-7">
+  <h2>Fase 7 — Bull vs Bear y autocrítica</h2>
+  <div class="two-col">
+    <div>
+      <h3>Tesis Alcista (Bull Case)</h3>
+      <ol>
+        <li><strong>Visibilidad contractual inigualable:</strong> <span class="tag">[HECHO]</span> $677B en RPO comercial (+73% YoY) y Azure acelerando a +48% YoY garantizan crecimiento de doble dígito alto a 3 años [E1][E4]. <em>Invalidación:</em> caída del crecimiento de Azure por debajo de 30% YoY durante 2 trimestres.</li>
+        <li><strong>Apalancamiento operativo real en IA:</strong> <span class="tag">[HECHO]</span> Pese a la inversión récord, el margen EBIT subió a 49.76% en Q1 FY27 con gastos operativos creciendo solo +6% YoY frente a +19% en ingresos [E1]. <em>Invalidación:</em> margen EBIT consolidado por debajo de 44%.</li>
+        <li><strong>Múltiplo descontado vs historia propia:</strong> <span class="tag">[HECHO]</span> P/E TTM de 23.6x y EV/EBITDA de 16.6x cotizan ~24% y ~16% por debajo de sus medianas de 10 años (31.2x y 19.7x) [E20][E21]. <em>Invalidación:</em> consolidación estructural de UST 10Y &gt;5.5% que impida re-expansión de múltiplos.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Tesis Bajista (Bear Case)</h3>
+      <ol>
+        <li><strong>Compresión severa del flujo de caja libre:</strong> <span class="tag">[CÁLCULO]</span> FCF Yield post-SBC cayó a apenas 1.41% mientras el CapEx anualizado apunta a ~$170B en CY26 y se acumulan $364.6B en arrendamientos futuros [E1][E4]. <em>Invalidación:</em> CapEx cayendo por debajo de 25% de ingresos sin frenar crecimiento de Azure.</li>
+        <li><strong>Dependencia de OpenAI sin exclusividad:</strong> <span class="tag">[HECHO]</span> OpenAI aporta 10.8% de los ingresos de Q1 FY27, pero la exclusividad de nube terminó en abril de 2026 [E1][E10]. <em>Invalidación:</em> diversificación de cargas IA de terceros que mantenga Azure &gt;40% aun si OpenAI modera gasto.</li>
+        <li><strong>Viento en contra de tasas, dólar y regulación:</strong> <span class="tag">[HECHO]</span> UST 10Y en 4.98%, Fed proyectando 4.6% en 2027, DXY en 106.29 y designación DMA en Europa presionan múltiplos y costos de cumplimiento [E14][E24][E26][E29b]. <em>Invalidación:</em> recorte de tasas Fed hacia &lt;3.5% y resolución sin sanciones materiales en UE/IRS.</li>
+      </ol>
+    </div>
+  </div>
+
+  <p><strong>Asimetrías que el mercado puede estar subestimando <span class="tag">[HIPÓTESIS]</span>:</strong> (1) El mercado penaliza hoy el 100% del CapEx como si fuera perpetuo, pero si una fracción relevante de los $677B de RPO convierte a flujos de alto margen a partir de FY28–FY29, la expansión de FCF sería explosiva; (2) inversamente, el consenso puede subestimar el impacto contable y financiero de incorporar progresivamente $364.6B de arrendamientos al balance.</p>
+  <p><strong>Los 5 supuestos más frágiles del análisis <span class="tag">[HIPÓTESIS]</span>:</strong> (1) Normalización del CapEx de 38% a 21% de ventas en 5 años (si permanece en 28%, el DCF base cae ~$65/acción); (2) vida útil económica de GPUs de 6 años; (3) retención del gasto de OpenAI tras el fin de exclusividad; (4) ERP de Damodaran fechado en marzo 2026 (4.51% — si se usa 5.0% estilo Kroll, el WACC sube a 10.06% y el DCF base baja a ~$385); y (5) estimación de CapEx de mantenimiento igual a D&amp;A ($42.13B) en el Método 3.</p>
+</section>
+
+<!-- FASE 8 -->
+<section id="fase-8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+  <p><strong>Evaluación estricta por precedencia (Catálogo Único):</strong> (1) <em>BLOQUEO:</em> No aplica — precio oficial $452.15 conciliado al 0.00% y trazabilidad [E#] íntegra. (2) <em>DESCARTAR:</em> No aplica — A es Excelente y B es Neutral (sin vetos). (3) <em>SOBRE TECHO:</em> <strong>SE ACTIVA</strong> — precio de referencia ($452.15) supera el precio techo ($416.91 = $490.48 × (1 − 15%)). Aunque también concurren condiciones de <em>ESPERAR</em> (B Neutral y C Neutral), por regla estricta de jerarquía prevalece <strong>SOBRE TECHO</strong>.</p>
+
+  <h3>Tabla de cierre ejecutivo</h3>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td><strong>Respuesta a Pregunta Central</strong></td><td>Microsoft es una empresa excepcional, pero a $452.15 USD no ofrece suficiente margen de seguridad: cotiza 8.5% sobre el precio techo ($416.91) descontando 15.1% de crecimiento anual a 5 años bajo un entorno de tasas altas y CapEx récord.</td></tr>
+        <tr><td><strong>Dictámenes A / B / C</strong></td><td><strong>A: Excelente (85/100)</strong> [Cob. 100%, Conf. Alta] · <strong>B: Neutral (MoS +7.81%)</strong> [Cob. 100%, Conf. Media] · <strong>C: Neutral</strong> [Cob. 100%, Conf. Alta].</td></tr>
+        <tr><td><strong>Precio de referencia</strong></td><td class="mono">$452.15 USD (cierre oficial NASDAQ, viernes 2026-12-18 16:00:01 EST) [E29][E16].</td></tr>
+        <tr><td><strong>Rango justo y Valor central</strong></td><td class="mono">$477.17 – $503.79 USD (intersección 3 métodos) · Valor central: <strong>$490.48 USD</strong>.</td></tr>
+        <tr><td><strong>MoS y Precio techo</strong></td><td class="mono">MoS actual: <strong>+7.81%</strong> · MoS exigido: 15% · Precio techo: <strong>$416.91 USD</strong>.</td></tr>
+        <tr><td><strong>Señal operativa Sesión A</strong></td><td><span class="badge b-red">SOBRE TECHO</span> (sin tamaño de posición; horizonte 3–5 años sugiere paciencia disciplinada hacia ≤$416.91 con confirmación técnica).</td></tr>
+        <tr><td><strong>Tesis en 3 líneas</strong></td><td>Microsoft lidera la transición hacia nube e IA empresarial con $677B de RPO, Azure al +48% y margen EBIT de 49.8%, consolidando un foso de calidad élite. Sin embargo, el choque simultáneo de un UST 10Y en 4.98%, $135.9B de CapEx TTM y $364.6B en arrendamientos no iniciados comprime el FCF Yield a 1.41%. A $452.15 el margen de seguridad (+7.8%) es insuficiente frente al techo exigido de $416.91, por lo que la disciplina manda no perseguir el precio.</td></tr>
+        <tr><td><strong>Línea de ruptura</strong></td><td>La tesis de calidad se rompería si Azure cae por debajo de 30% YoY mientras el CapEx sigue sobre 30% de ingresos, si el margen bruto de Microsoft Cloud perfora 62% por obsolescencia de GPUs, o si surge una sanción regulatoria/fiscal (IRS/DMA) que deteriore la generación de caja estructural.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tablero de monitoreo adelantado (10 indicadores)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador adelantado</th><th class="num">Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>Crecimiento Azure YoY (CC)</td><td class="num">+48% [E1]</td><td>Trimestral / 10-Q</td><td>&lt; 38% YoY</td><td>Cuestiona retorno del CapEx IA y CAGR 5A.</td></tr>
+        <tr><td>Margen bruto Microsoft Cloud</td><td class="num">66% [E1]</td><td>Trimestral / Call IR</td><td>&lt; 63% (guía Q2 ~65%)</td><td>Confirma compresión por depreciación/energía.</td></tr>
+        <tr><td>CapEx efectivo / Ingresos TTM</td><td class="num">39.2% [E1][E2]</td><td>Trimestral / 10-Q</td><td>&gt; 42% sin aceleración</td><td>Reduce valor justo DCF por menor FCF.</td></tr>
+        <tr><td>Arrendamientos no iniciados</td><td class="num">$364.6B [E1]</td><td>Trimestral / Nota 12</td><td>&gt; $420B</td><td>Eleva apalancamiento futuro implícito.</td></tr>
+        <tr><td>Commercial RPO y % NTM</td><td class="num">$677B / 30% [E4]</td><td>Trimestral / Call IR</td><td>Crec. RPO &lt; 25% YoY</td><td>Señal temprana de saturación de demanda IA.</td></tr>
+        <tr><td>Peso ingresos OpenAI</td><td class="num">10.8% [E1]</td><td>Trimestral / Nota 1</td><td>&gt; 15% o caída abrupta</td><td>Riesgo de concentración / pérdida de carga.</td></tr>
+        <tr><td>UST 10Y (Rf)</td><td class="num">4.98% [E24]</td><td>Diaria / US Treasury</td><td>&gt; 5.50% o &lt; 4.25%</td><td>Desplaza WACC y valor central ±10–14%.</td></tr>
+        <tr><td>Precio MSFT vs Techo y SMA 50</td><td class="num">$452.15 [E29]</td><td>Diaria / NASDAQ</td><td>≤ $416.91 o &gt; $501.81</td><td>Habilita entrada disciplinada o cambio técnico.</td></tr>
+        <tr><td>Cumplimiento DMA UE (plazo 6m)</td><td class="num">Designado 12-08 [E14]</td><td>Evento / Com. Europea</td><td>Multa o remedio estructural</td><td>Impacta bundling y márgenes en Europa.</td></tr>
+        <tr><td>Resolución disputa IRS ($28.9B)</td><td class="num">$30.6B pasivo [E1]</td><td>Trimestral / Nota 10</td><td>Fallo adverso &gt; provisión</td><td>Salida extraordinaria de caja.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de huecos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato [NO DISPONIBLE]</th><th>Por qué falta</th><th>Impacto en cobertura / confianza</th></tr></thead>
+      <tbody>
+        <tr><td>CapEx de mantenimiento desglosado (MSFT)</td><td>Microsoft no reporta separación mantenimiento vs crecimiento en 10-K/10-Q [E1][E2].</td><td>Se usa D&amp;A TTM como [ESTIMACIÓN] en Método 3; baja confianza de B a Media.</td></tr>
+        <tr><td>Consenso EPS/Ingresos exacto Q2 y Q4 FY26</td><td>Sin fuente abierta con consenso histórico exacto para esos dos trimestres (sí en Q3 FY26 y Q1 FY27).</td><td>Impacto menor en subcriterio #5 de A (evidencia parcial verificada).</td></tr>
+        <tr><td>EV/EBITDA Forward (MSFT, GOOGL, AMZN)</td><td>Búsqueda y páginas abiertas no reportan consenso EV/EBITDA forward.</td><td>Sin impacto en Dictamen B (se usa EV/EBITDAR TTM y DCF).</td></tr>
+        <tr><td>SBC TTM abierto de Amazon (AMZN)</td><td>10-Q Q3 2026 de AMZN no abierto en esta sesión (solo visto en snippet no citado).</td><td>Se excluye FCF Yield ex-SBC de AMZN en tabla de pares sin afectar valuación de MSFT.</td></tr>
+        <tr><td>Estado dic 2026 demanda NYT y decisión CMA UK</td><td>URLs bloqueadas por política de navegación o no abiertas directamente.</td><td>Documentado en checklist Fase 5; riesgo legal cualitativamente cubierto.</td></tr>
+        <tr><td>ERP Damodaran actualizado a diciembre 2026</td><td>Última publicación abierta de Damodaran corresponde al 13 de marzo de 2026 (4.51%) [E25].</td><td>Declarado como supuesto frágil #4 en Fase 7 y sensibilizado en WACC.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (100% URLs abiertas)</h2>
+  <p>Todas las URLs listadas a continuación fueron abiertas y verificadas durante esta sesión antes de la fecha de corte (2026-12-20). Adicionalmente se utilizó la salida estructurada de <em>Google Finance</em> (sin URL pública) para conciliación de cierres del 2026-12-18 y retornos relativos 1S–1A de MSFT, SPY y XLK.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Código</th><th>Fuente</th><th>Fecha pub.</th><th>Periodo</th><th>URL verificada</th></tr></thead>
+      <tbody>
+        <tr><td class="mono"><strong>[E1]</strong></td><td>SEC EDGAR — Microsoft Corp. Form 10-Q (Q1 FY2027)</td><td class="mono nowrap">2026-10-28</td><td>3M terminado 2026-09-30</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm</a></td></tr><tr><td class="mono"><strong>[E2]</strong></td><td>SEC EDGAR — Microsoft Form 8-K Ex. 99.1 (Estados reexpresados FY24–FY26 y 18 Notas)</td><td class="mono nowrap">2026-10-28</td><td>FY2024–FY2026 (cierre 2026-06-30)</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm</a></td></tr><tr><td class="mono"><strong>[E3]</strong></td><td>SEC EDGAR — Microsoft Corp. Form 10-K (FY2026)</td><td class="mono nowrap">2026-07-29</td><td>FY2026 (cierre 2026-06-30)</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm</a></td></tr><tr><td class="mono"><strong>[E4]</strong></td><td>Microsoft IR — Transcripción Conferencia Q1 FY2027 y Guía Q2 FY2027</td><td class="mono nowrap">2026-10-28</td><td>Q1 FY2027 / Guía Q2 FY2027</td><td class="url-cell"><a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1</a></td></tr><tr><td class="mono"><strong>[E5]</strong></td><td>Microsoft IR — Comunicado de Resultados Q2 FY2026</td><td class="mono nowrap">2026-01-28</td><td>Q2 FY2026 (cierre 2025-12-31)</td><td class="url-cell"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/press-release-webcast" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/press-release-webcast</a></td></tr><tr><td class="mono"><strong>[E6]</strong></td><td>Microsoft IR — Comunicado de Resultados Q3 FY2026</td><td class="mono nowrap">2026-04-29</td><td>Q3 FY2026 (cierre 2026-03-31)</td><td class="url-cell"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2026-q3/press-release-webcast" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/investor/earnings/fy-2026-q3/press-release-webcast</a></td></tr><tr><td class="mono"><strong>[E7]</strong></td><td>Microsoft IR — Comunicado de Resultados Q4 FY2026</td><td class="mono nowrap">2026-07-29</td><td>Q4 FY2026 (cierre 2026-06-30)</td><td class="url-cell"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast</a></td></tr><tr><td class="mono"><strong>[E8]</strong></td><td>SEC EDGAR — Microsoft DEF 14A Proxy Statement 2026</td><td class="mono nowrap">2026-10-21</td><td>Asamblea Anual 2026-12-08</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm</a></td></tr><tr><td class="mono"><strong>[E9]</strong></td><td>MLQ Research — Análisis Q1 FY2027 (Beats vs consenso LSEG y bookings)</td><td class="mono nowrap">2026-11-05</td><td>Q1 FY2027</td><td class="url-cell"><a href="https://mlq.ai/research/microsoft-q1-fy2027-azure-up-48-to-33-2b-revenue-92-3b-q2-guide-of-96-0b-to-97-1/" target="_blank" rel="noopener noreferrer">https://mlq.ai/research/microsoft-q1-fy2027-azure-up-48-to-33-2b-revenue-92-3b-q2-guide-of-96-0b-to-97-1/</a></td></tr><tr><td class="mono"><strong>[E10]</strong></td><td>AI Lawsuit Tracker — Investigación FTC sobre Microsoft–OpenAI</td><td class="mono nowrap">2026-11-14</td><td>Nov 2024 – Nov 2026</td><td class="url-cell"><a href="https://ailawsuittracker.com/cases/ftc-investigation-microsoft-openai-partnership/" target="_blank" rel="noopener noreferrer">https://ailawsuittracker.com/cases/ftc-investigation-microsoft-openai-partnership/</a></td></tr><tr><td class="mono"><strong>[E11]</strong></td><td>SEC EDGAR — Microsoft Form 8-K Emisión $25,000M Notas Senior</td><td class="mono nowrap">2026-11-04</td><td>Evento subsecuente 2026-10-29 / 11-04</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm</a></td></tr><tr><td class="mono"><strong>[E12]</strong></td><td>SEC EDGAR — Microsoft Form 8-K Ex. 99.1 (Estados FY2022–FY2024)</td><td class="mono nowrap">2024-10-30</td><td>FY2022–FY2024</td><td class="url-cell"><a href="https://www.sec.gov/Archives/edgar/data/789019/000095017024132722/msft-ex99_1.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/789019/000095017024132722/msft-ex99_1.htm</a></td></tr><tr><td class="mono"><strong>[E13]</strong></td><td>24/7 Wall St. — Resultados Q3 FY2026 y racha de sorpresas</td><td class="mono nowrap">2026-04-29</td><td>Q3 FY2026</td><td class="url-cell"><a href="https://247wallst.com/companies/msft/earnings/2026/Q3/" target="_blank" rel="noopener noreferrer">https://247wallst.com/companies/msft/earnings/2026/Q3/</a></td></tr><tr><td class="mono"><strong>[E14]</strong></td><td>Comisión Europea — Designación DMA Gatekeeper para Azure y AWS</td><td class="mono nowrap">2026-12-08</td><td>Dic 2026 (plazo 6 meses)</td><td class="url-cell"><a href="https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en" target="_blank" rel="noopener noreferrer">https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en</a></td></tr><tr><td class="mono"><strong>[E15]</strong></td><td>Celsmar — Transacciones de Insiders MSFT (Form 4)</td><td class="mono nowrap">2026-11-10</td><td>TTM hasta 2026-11-10</td><td class="url-cell"><a href="https://celsmar.com/en/stocks/microsoft/insiders" target="_blank" rel="noopener noreferrer">https://celsmar.com/en/stocks/microsoft/insiders</a></td></tr><tr><td class="mono"><strong>[E16]</strong></td><td>StockAnalysis — Estadísticas y múltiplos MSFT</td><td class="mono nowrap">2026-12-20</td><td>Cierre 2026-12-18 / TTM 2026-09-30</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/msft/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/msft/statistics/</a></td></tr><tr><td class="mono"><strong>[E17]</strong></td><td>StockAnalysis — Estadísticas y múltiplos GOOGL</td><td class="mono nowrap">2026-12-20</td><td>Cierre 2026-12-18 / TTM 2026-09-30</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/googl/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/googl/statistics/</a></td></tr><tr><td class="mono"><strong>[E18]</strong></td><td>StockAnalysis — Estadísticas y múltiplos AMZN</td><td class="mono nowrap">2026-12-20</td><td>Cierre 2026-12-18 / TTM 2026-09-30</td><td class="url-cell"><a href="https://stockanalysis.com/stocks/amzn/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/amzn/statistics/</a></td></tr><tr><td class="mono"><strong>[E19]</strong></td><td>Macrotrends — Ingresos anuales y TTM (MSFT, GOOGL, AMZN)</td><td class="mono nowrap">2026-12-18</td><td>FY2022–FY2026 / TTM 2026-09-30</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/MSFT/microsoft/revenue" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/MSFT/microsoft/revenue</a></td></tr><tr><td class="mono"><strong>[E20]</strong></td><td>FullRatio — P/E histórico MSFT (3A/5A/10A/15A)</td><td class="mono nowrap">2026-12-18</td><td>2017–2026</td><td class="url-cell"><a href="https://fullratio.com/stocks/nasdaq-msft/pe-ratio" target="_blank" rel="noopener noreferrer">https://fullratio.com/stocks/nasdaq-msft/pe-ratio</a></td></tr><tr><td class="mono"><strong>[E21]</strong></td><td>GuruFocus — Forward P/E, EV/EBITDA y EV/FCF históricos 10A MSFT</td><td class="mono nowrap">2026-12-18</td><td>2016–2026</td><td class="url-cell"><a href="https://www.gurufocus.com/term/enterprise-value-to-ebitda/MSFT" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/enterprise-value-to-ebitda/MSFT</a></td></tr><tr><td class="mono"><strong>[E22]</strong></td><td>FSM Global — Rendimientos YTM bonos corporativos MSFT (2027–2062)</td><td class="mono nowrap">2026-12-07</td><td>Mercado secundario 2026-12-07</td><td class="url-cell"><a href="https://fsm.global/sg/bonds/factsheet/US594918CC64/MSFT-2-525-01Jun2050-Corp-USD-" target="_blank" rel="noopener noreferrer">https://fsm.global/sg/bonds/factsheet/US594918CC64/MSFT-2-525-01Jun2050-Corp-USD-</a></td></tr><tr><td class="mono"><strong>[E23]</strong></td><td>FRED — ICE BofA AAA US Corporate Effective Yield (BAMLC0A1CAAAEY)</td><td class="mono nowrap">2026-12-16</td><td>Serie diaria hasta 2026-12-15</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY</a></td></tr><tr><td class="mono"><strong>[E24]</strong></td><td>US Treasury — Daily Par Yield Curve Rates (2Y y 10Y)</td><td class="mono nowrap">2026-12-18</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView" target="_blank" rel="noopener noreferrer">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView</a></td></tr><tr><td class="mono"><strong>[E25]</strong></td><td>Damodaran (Musings on Markets) — Implied Equity Risk Premium 2026</td><td class="mono nowrap">2026-03-15</td><td>Inicio 2026 y 2026-03-13</td><td class="url-cell"><a href="https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html" target="_blank" rel="noopener noreferrer">https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html</a></td></tr><tr><td class="mono"><strong>[E26]</strong></td><td>Federal Reserve — Comunicado FOMC y Proyecciones SEP (Dot Plot)</td><td class="mono nowrap">2026-12-09</td><td>Reunión 8–9 dic 2026 / 2026–2029</td><td class="url-cell"><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm</a></td></tr><tr><td class="mono"><strong>[E27]</strong></td><td>BLS — CPI News Release (USDL-26-1764) y BEA — Core PCE / PIB Q3 2026</td><td class="mono nowrap">2026-12-10</td><td>CPI Nov 2026 / PCE Oct 2026 / PIB Q3 2026</td><td class="url-cell"><a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener noreferrer">https://www.bls.gov/news.release/cpi.nr0.htm</a></td></tr><tr><td class="mono"><strong>[E28]</strong></td><td>FRED — Curva T10Y2Y, Spreads IG/HY (BAMLC0A0CM, BAMLH0A0HYM2) y NFCI</td><td class="mono nowrap">2026-12-18</td><td>Dic 2026 (hasta 12-18)</td><td class="url-cell"><a href="https://fred.stlouisfed.org/series/t10y2y" target="_blank" rel="noopener noreferrer">https://fred.stlouisfed.org/series/t10y2y</a></td></tr><tr><td class="mono"><strong>[E29]</strong></td><td>Investing.com — Serie diaria OHLCV MSFT y DXY (20 sesiones)</td><td class="mono nowrap">2026-12-18</td><td>2026-11-20 a 2026-12-18</td><td class="url-cell"><a href="https://www.investing.com/equities/microsoft-corp-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/equities/microsoft-corp-historical-data</a></td></tr><tr><td class="mono"><strong>[E30]</strong></td><td>Barchart &amp; Watt Street — Indicadores técnicos diarios MSFT (SMA/RSI/MACD/S-R)</td><td class="mono nowrap">2026-12-19</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://www.barchart.com/stocks/quotes/MSFT/technical-analysis" target="_blank" rel="noopener noreferrer">https://www.barchart.com/stocks/quotes/MSFT/technical-analysis</a></td></tr><tr><td class="mono"><strong>[E31]</strong></td><td>MarketBeat — Short Interest FINRA MSFT</td><td class="mono nowrap">2026-12-09</td><td>Liquidación 2026-11-30</td><td class="url-cell"><a href="https://www.marketbeat.com/stocks/NASDAQ/MSFT/short-interest/" target="_blank" rel="noopener noreferrer">https://www.marketbeat.com/stocks/NASDAQ/MSFT/short-interest/</a></td></tr><tr><td class="mono"><strong>[E32]</strong></td><td>OptionCharts &amp; Market Chameleon — Opciones e IV30 MSFT</td><td class="mono nowrap">2026-12-18</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://optioncharts.io/options/MSFT" target="_blank" rel="noopener noreferrer">https://optioncharts.io/options/MSFT</a></td></tr><tr><td class="mono"><strong>[E33]</strong></td><td>Simply Wall St — SBC TTM de Alphabet (GOOGL)</td><td class="mono nowrap">2026-12-17</td><td>TTM 2026-09-30</td><td class="url-cell"><a href="https://simplywall.st/stocks/us/media/nasdaq-goog.n/alphabet/past" target="_blank" rel="noopener noreferrer">https://simplywall.st/stocks/us/media/nasdaq-goog.n/alphabet/past</a></td></tr><tr><td class="mono"><strong>[E34]</strong></td><td>Introl — CapEx Hiperescaladores 2026 y cuellos de botella eléctricos</td><td class="mono nowrap">2026-02-20</td><td>Guía inicio 2026</td><td class="url-cell"><a href="https://introl.com/blog/hyperscaler-capex-690-billion-microsoft-azure-power-bottleneck-2026" target="_blank" rel="noopener noreferrer">https://introl.com/blog/hyperscaler-capex-690-billion-microsoft-azure-power-bottleneck-2026</a></td></tr><tr><td class="mono"><strong>[E35]</strong></td><td>INDmoney — Emisión de bonos MSFT $25B y ratings AAA/Aaa</td><td class="mono nowrap">2026-11-04</td><td>Oct–Nov 2026</td><td class="url-cell"><a href="https://www.indmoney.com/blog/us-stocks/microsoft-25-billion-bond-sale-ai-spending" target="_blank" rel="noopener noreferrer">https://www.indmoney.com/blog/us-stocks/microsoft-25-billion-bond-sale-ai-spending</a></td></tr><tr><td class="mono"><strong>[E19b]</strong></td><td>Macrotrends — Ingresos Alphabet (GOOGL)</td><td class="mono nowrap">2026-12-18</td><td>FY2022–FY2025 / TTM 2026-09-30</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/GOOG/alphabet/revenue" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/GOOG/alphabet/revenue</a></td></tr><tr><td class="mono"><strong>[E19c]</strong></td><td>Macrotrends — Ingresos Amazon (AMZN)</td><td class="mono nowrap">2026-12-18</td><td>FY2022–FY2025 / TTM 2026-09-30</td><td class="url-cell"><a href="https://www.macrotrends.net/stocks/charts/AMZN/amazon/revenue" target="_blank" rel="noopener noreferrer">https://www.macrotrends.net/stocks/charts/AMZN/amazon/revenue</a></td></tr><tr><td class="mono"><strong>[E21b]</strong></td><td>GuruFocus — Forward P/E histórico MSFT</td><td class="mono nowrap">2026-12-19</td><td>2016–2026</td><td class="url-cell"><a href="https://www.gurufocus.com/term/forward-pe-ratio/MSFT" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/forward-pe-ratio/MSFT</a></td></tr><tr><td class="mono"><strong>[E21c]</strong></td><td>GuruFocus — EV/FCF histórico MSFT</td><td class="mono nowrap">2026-12-18</td><td>2016–2026</td><td class="url-cell"><a href="https://www.gurufocus.com/term/enterprise-value-to-fcf/MSFT" target="_blank" rel="noopener noreferrer">https://www.gurufocus.com/term/enterprise-value-to-fcf/MSFT</a></td></tr><tr><td class="mono"><strong>[E26b]</strong></td><td>Federal Reserve — Comunicado FOMC</td><td class="mono nowrap">2026-12-09</td><td>Reunión 8–9 dic 2026</td><td class="url-cell"><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</a></td></tr><tr><td class="mono"><strong>[E27b]</strong></td><td>BEA — PIB Q3 2026 (2ª estimación) y Utilidades Corporativas</td><td class="mono nowrap">2026-11-25</td><td>Q3 2026</td><td class="url-cell"><a href="https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026" target="_blank" rel="noopener noreferrer">https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026</a></td></tr><tr><td class="mono"><strong>[E27c]</strong></td><td>BEA — Índice de Precios Core PCE</td><td class="mono nowrap">2026-11-25</td><td>Jul–Oct 2026</td><td class="url-cell"><a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy" target="_blank" rel="noopener noreferrer">https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy</a></td></tr><tr><td class="mono"><strong>[E29b]</strong></td><td>Investing.com — Índice Dólar (DXY) Histórico</td><td class="mono nowrap">2026-12-18</td><td>Nov–Dic 2026</td><td class="url-cell"><a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">https://www.investing.com/indices/usdollar-historical-data</a></td></tr><tr><td class="mono"><strong>[E30b]</strong></td><td>Watt Street — Técnicos y Soportes/Resistencias MSFT</td><td class="mono nowrap">2026-12-19</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://thewattstreet.com/stocks/msft/" target="_blank" rel="noopener noreferrer">https://thewattstreet.com/stocks/msft/</a></td></tr><tr><td class="mono"><strong>[E32b]</strong></td><td>Market Chameleon — Volatilidad Implícita MSFT</td><td class="mono nowrap">2026-12-18</td><td>Cierre 2026-12-18</td><td class="url-cell"><a href="https://marketchameleon.com/Overview/MSFT/IV/" target="_blank" rel="noopener noreferrer">https://marketchameleon.com/Overview/MSFT/IV/</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA -->
+<section id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano para Sesión B Red Team)</h2>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — SESIÓN A (LISTO PARA SESIÓN B RED TEAM)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: Microsoft Corporation
+- Ticker y bolsa: MSFT / NASDAQ
+- Competidores directos: Alphabet Inc. (GOOGL, NASDAQ) y Amazon.com, Inc. (AMZN, NASDAQ)
+- Fecha y hora de corte: 2026-12-20 09:02, America/Mexico_City
+- Horizonte: 3-5 AÑOS
+- Moneda base: USD
+- Perfil de riesgo: NO PROPORCIONADO (sin datos personales ni portafolio)
+- Pregunta central: ¿Es Microsoft (MSFT) una oportunidad atractiva hoy a $452.15 USD o el precio ya descuenta el mejor escenario considerando el ciclo récord de CapEx en IA?
+- Nivel de lenguaje: HÍBRIDO | Formato de salida: HTML_EDITORIAL_CLARO
+
+## 2. Precio de referencia oficial
+- Precio de referencia: $452.15 USD (cierre oficial NASDAQ, viernes 2026-12-18 16:00:01 EST / 15:00:01 CST America/Mexico_City; el corte 2026-12-20 cae en domingo).
+- Fuentes conciliadas: Google Finance (estructurado), Investing.com [E29], StockAnalysis [E16], Barchart [E30], Watt Street [E30b], Macrotrends [E19]. Divergencia entre fuentes: 0.00%.
+- Base accionaria declarada (Vía a anti doble conteo SBC): 7,426.194552M acciones básicas al 2026-10-22 [E1]; Market Cap = $3,357,754M.
+
+## 3. Registro de Evidencia [E#] (resumen trazable — 100% URLs abiertas)
+- [E1] SEC EDGAR — Microsoft Corp. Form 10-Q (Q1 FY2027) | Fecha: 2026-10-28 | Periodo: 3M terminado 2026-09-30 | URL: https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm
+- [E2] SEC EDGAR — Microsoft Form 8-K Ex. 99.1 (Estados reexpresados FY24–FY26 y 18 Notas) | Fecha: 2026-10-28 | Periodo: FY2024–FY2026 (cierre 2026-06-30) | URL: https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm
+- [E3] SEC EDGAR — Microsoft Corp. Form 10-K (FY2026) | Fecha: 2026-07-29 | Periodo: FY2026 (cierre 2026-06-30) | URL: https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm
+- [E4] Microsoft IR — Transcripción Conferencia Q1 FY2027 y Guía Q2 FY2027 | Fecha: 2026-10-28 | Periodo: Q1 FY2027 / Guía Q2 FY2027 | URL: https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1
+- [E5] Microsoft IR — Comunicado de Resultados Q2 FY2026 | Fecha: 2026-01-28 | Periodo: Q2 FY2026 (cierre 2025-12-31) | URL: https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/press-release-webcast
+- [E6] Microsoft IR — Comunicado de Resultados Q3 FY2026 | Fecha: 2026-04-29 | Periodo: Q3 FY2026 (cierre 2026-03-31) | URL: https://www.microsoft.com/en-us/investor/earnings/fy-2026-q3/press-release-webcast
+- [E7] Microsoft IR — Comunicado de Resultados Q4 FY2026 | Fecha: 2026-07-29 | Periodo: Q4 FY2026 (cierre 2026-06-30) | URL: https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast
+- [E8] SEC EDGAR — Microsoft DEF 14A Proxy Statement 2026 | Fecha: 2026-10-21 | Periodo: Asamblea Anual 2026-12-08 | URL: https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm
+- [E9] MLQ Research — Análisis Q1 FY2027 (Beats vs consenso LSEG y bookings) | Fecha: 2026-11-05 | Periodo: Q1 FY2027 | URL: https://mlq.ai/research/microsoft-q1-fy2027-azure-up-48-to-33-2b-revenue-92-3b-q2-guide-of-96-0b-to-97-1/
+- [E10] AI Lawsuit Tracker — Investigación FTC sobre Microsoft–OpenAI | Fecha: 2026-11-14 | Periodo: Nov 2024 – Nov 2026 | URL: https://ailawsuittracker.com/cases/ftc-investigation-microsoft-openai-partnership/
+- [E11] SEC EDGAR — Microsoft Form 8-K Emisión $25,000M Notas Senior | Fecha: 2026-11-04 | Periodo: Evento subsecuente 2026-10-29 / 11-04 | URL: https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm
+- [E12] SEC EDGAR — Microsoft Form 8-K Ex. 99.1 (Estados FY2022–FY2024) | Fecha: 2024-10-30 | Periodo: FY2022–FY2024 | URL: https://www.sec.gov/Archives/edgar/data/789019/000095017024132722/msft-ex99_1.htm
+- [E13] 24/7 Wall St. — Resultados Q3 FY2026 y racha de sorpresas | Fecha: 2026-04-29 | Periodo: Q3 FY2026 | URL: https://247wallst.com/companies/msft/earnings/2026/Q3/
+- [E14] Comisión Europea — Designación DMA Gatekeeper para Azure y AWS | Fecha: 2026-12-08 | Periodo: Dic 2026 (plazo 6 meses) | URL: https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en
+- [E15] Celsmar — Transacciones de Insiders MSFT (Form 4) | Fecha: 2026-11-10 | Periodo: TTM hasta 2026-11-10 | URL: https://celsmar.com/en/stocks/microsoft/insiders
+- [E16] StockAnalysis — Estadísticas y múltiplos MSFT | Fecha: 2026-12-20 | Periodo: Cierre 2026-12-18 / TTM 2026-09-30 | URL: https://stockanalysis.com/stocks/msft/statistics/
+- [E17] StockAnalysis — Estadísticas y múltiplos GOOGL | Fecha: 2026-12-20 | Periodo: Cierre 2026-12-18 / TTM 2026-09-30 | URL: https://stockanalysis.com/stocks/googl/statistics/
+- [E18] StockAnalysis — Estadísticas y múltiplos AMZN | Fecha: 2026-12-20 | Periodo: Cierre 2026-12-18 / TTM 2026-09-30 | URL: https://stockanalysis.com/stocks/amzn/statistics/
+- [E19] Macrotrends — Ingresos anuales y TTM (MSFT, GOOGL, AMZN) | Fecha: 2026-12-18 | Periodo: FY2022–FY2026 / TTM 2026-09-30 | URL: https://www.macrotrends.net/stocks/charts/MSFT/microsoft/revenue
+- [E20] FullRatio — P/E histórico MSFT (3A/5A/10A/15A) | Fecha: 2026-12-18 | Periodo: 2017–2026 | URL: https://fullratio.com/stocks/nasdaq-msft/pe-ratio
+- [E21] GuruFocus — Forward P/E, EV/EBITDA y EV/FCF históricos 10A MSFT | Fecha: 2026-12-18 | Periodo: 2016–2026 | URL: https://www.gurufocus.com/term/enterprise-value-to-ebitda/MSFT
+- [E22] FSM Global — Rendimientos YTM bonos corporativos MSFT (2027–2062) | Fecha: 2026-12-07 | Periodo: Mercado secundario 2026-12-07 | URL: https://fsm.global/sg/bonds/factsheet/US594918CC64/MSFT-2-525-01Jun2050-Corp-USD-
+- [E23] FRED — ICE BofA AAA US Corporate Effective Yield (BAMLC0A1CAAAEY) | Fecha: 2026-12-16 | Periodo: Serie diaria hasta 2026-12-15 | URL: https://fred.stlouisfed.org/series/BAMLC0A1CAAAEY
+- [E24] US Treasury — Daily Par Yield Curve Rates (2Y y 10Y) | Fecha: 2026-12-18 | Periodo: Cierre 2026-12-18 | URL: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView
+- [E25] Damodaran (Musings on Markets) — Implied Equity Risk Premium 2026 | Fecha: 2026-03-15 | Periodo: Inicio 2026 y 2026-03-13 | URL: https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html
+- [E26] Federal Reserve — Comunicado FOMC y Proyecciones SEP (Dot Plot) | Fecha: 2026-12-09 | Periodo: Reunión 8–9 dic 2026 / 2026–2029 | URL: https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm
+- [E27] BLS — CPI News Release (USDL-26-1764) y BEA — Core PCE / PIB Q3 2026 | Fecha: 2026-12-10 | Periodo: CPI Nov 2026 / PCE Oct 2026 / PIB Q3 2026 | URL: https://www.bls.gov/news.release/cpi.nr0.htm
+- [E28] FRED — Curva T10Y2Y, Spreads IG/HY (BAMLC0A0CM, BAMLH0A0HYM2) y NFCI | Fecha: 2026-12-18 | Periodo: Dic 2026 (hasta 12-18) | URL: https://fred.stlouisfed.org/series/t10y2y
+- [E29] Investing.com — Serie diaria OHLCV MSFT y DXY (20 sesiones) | Fecha: 2026-12-18 | Periodo: 2026-11-20 a 2026-12-18 | URL: https://www.investing.com/equities/microsoft-corp-historical-data
+- [E30] Barchart &amp; Watt Street — Indicadores técnicos diarios MSFT (SMA/RSI/MACD/S-R) | Fecha: 2026-12-19 | Periodo: Cierre 2026-12-18 | URL: https://www.barchart.com/stocks/quotes/MSFT/technical-analysis
+- [E31] MarketBeat — Short Interest FINRA MSFT | Fecha: 2026-12-09 | Periodo: Liquidación 2026-11-30 | URL: https://www.marketbeat.com/stocks/NASDAQ/MSFT/short-interest/
+- [E32] OptionCharts &amp; Market Chameleon — Opciones e IV30 MSFT | Fecha: 2026-12-18 | Periodo: Cierre 2026-12-18 | URL: https://optioncharts.io/options/MSFT
+- [E33] Simply Wall St — SBC TTM de Alphabet (GOOGL) | Fecha: 2026-12-17 | Periodo: TTM 2026-09-30 | URL: https://simplywall.st/stocks/us/media/nasdaq-goog.n/alphabet/past
+- [E34] Introl — CapEx Hiperescaladores 2026 y cuellos de botella eléctricos | Fecha: 2026-02-20 | Periodo: Guía inicio 2026 | URL: https://introl.com/blog/hyperscaler-capex-690-billion-microsoft-azure-power-bottleneck-2026
+- [E35] INDmoney — Emisión de bonos MSFT $25B y ratings AAA/Aaa | Fecha: 2026-11-04 | Periodo: Oct–Nov 2026 | URL: https://www.indmoney.com/blog/us-stocks/microsoft-25-billion-bond-sale-ai-spending
+
+## 4. Valoración multimétodo, valor central, MoS y precio techo
+- Vía SBC declarada: Vía (a) — FCF ajustado restando SBC ($59,957M - $12,556M = $47,401M) sobre acciones básicas (7,426.19M); sin doble conteo de dilución.
+- Puente EV (2026-09-30): Market Cap $3,357,754M + Deuda financiera depurada $35,481M + Arrendamientos financieros $70,973M + Arrendamientos operativos $27,477M + Preferentes $0 + NCI $0 - Efectivo e inv. ST $64,509M = EV Vía (i) $3,427,176M (EV/EBITDAR TTM 16.13x sobre $212,528M). EV Vía (ii) excl. arrendamientos operativos = $3,399,699M (EV/EBITDA TTM 16.56x sobre $205,322M). Evento subsecuente: emisión $25,000M bonos senior (2026-11-04 [E11]), neutral en EV neto de caja recibida.
+- WACC = 9.56%: Rf 4.98% (UST 10Y 2026-12-18 [E24]) + Beta 1.06 [E16] × ERP 4.51% (Damodaran 2026-03-13 [E25]) = Ke 9.76%; Kd pre-tax 5.55% (bono MSFT 10Y Nov 2036 [E11], consistente con YTM 2035 5.21% [E22] e índice AAA 5.51% [E23]); t = 20.0% [E1][E4] =&gt; Kd(1-t) = 4.44% (escudo fiscal aplicado una sola vez); wE 96.16%, wD 3.84%.
+- Método 1 — DCF 5 años (post-SBC, WACC 9.56%, g 4.0%): Base $433.25; rango sensibilidad (WACC ±50 bps, g 3.75%–4.25%) = $379.48 – $503.79 (Bear $264.47 / Base $433.25 / Bull $584.93).
+- Método 2 — EV/EBITDAR normalizado (ASC 842 Vía i, 17.0x–20.0x sobre $212,528M): $477.17 – $563.03 (medio $520.10).
+- Método 3 — EV/FCF normalizado post-CapEx de mantenimiento ([ESTIMACIÓN] = D&amp;A TTM $42,131M; FCF norm. post-SBC = $141,191M; 24.0x–28.0x): $446.95 – $523.00 (medio $484.98).
+- Rango justo intersectado (intersección de los 3 métodos): $477.17 – $503.79.
+- Valor justo central: $490.48 USD.
+- Reverse DCF (expectativas implícitas a $452.15): CAGR de ingresos de 15.13% anual durante 5 años bajo sendero base de márgenes/CapEx y WACC 9.56%.
+- Margen de Seguridad (MoS): ($490.48 - $452.15) / $490.48 = +7.81%.
+- MoS exigido: 15% (A Excelente, cobertura oficial A = 100% &gt;= 80%, sin bandera roja confirmada de severidad alta).
+- Precio techo: $490.48 × (1 - 0.15) = $416.91 USD.
+
+## 5. Dictámenes A/B/C con cobertura y confianza
+- Dictamen A (Calidad Empresarial): Excelente (85/100) | Cobertura oficial: 100% (10/10 subcriterios; 100% puntos) | Confianza: Alta.
+- Dictamen B (Atractivo de Valoración): Neutral (MoS +7.81%) | Cobertura: 100% (3/3 métodos; tabla de pares con huecos declarados) | Confianza: Media.
+- Dictamen C (Momento Técnico): Neutral | Cobertura: 100% (10/10 indicadores con fuentes fechadas al 2026-12-18) | Confianza: Alta.
+
+## 6. Señal operativa Sesión A
+- Señal final: SOBRE TECHO (precedencia: BLOQUEO no aplica -&gt; DESCARTAR no aplica -&gt; SOBRE TECHO aplica porque $452.15 &gt; $416.91; prevalece sobre ESPERAR por B/C Neutral).
+
+## 7. Supuestos más frágiles
+1. Normalización del CapEx de 38% a 21% de ingresos en 5 años pese a $364.6B de arrendamientos no iniciados (FY27–FY34).
+2. Vida útil contable de servidores/GPUs (2–6 años) frente a obsolescencia acelerada de silicio IA.
+3. Monetización y concentración de OpenAI (10.8% de ingresos en Q1 FY27 tras fin de exclusividad cloud en abril 2026).
+4. Tasa libre de riesgo UST 10Y en 4.98% y dot plot Fed 2027 en 4.6%, con ERP de Damodaran fechado en marzo 2026 (4.51%).
+5. Estimación de CapEx de mantenimiento igual a D&amp;A TTM ($42.13B) en el Método 3 ante ausencia de desglose SEC.
+
+## 8. Checklist final obligatorio Sesión A (conteo verificado por script)
+- Conteo auditado (Fases 1–8): 99 afirmaciones/bloques materiales etiquetados ([HECHO]: 61, [CÁLCULO]: 24, [ESTIMACIÓN]: 5, [HIPÓTESIS]: 9; cobertura de etiquetado 100% sobre bloques materiales evaluados). Trazabilidad de cifras: 270 citas a 44 códigos [E#] únicos con URL realmente abierta, fecha y periodo; 9 menciones explícitas de [NO DISPONIBLE] consolidadas en la tabla de huecos (0 cifras sin verificar presentadas como hecho).
+- Dictámenes y señal sin contradicción: VERIFICADO.
+- Ningún dato inventado / placeholders sustituidos o declarados como [NO DISPONIBLE]: VERIFICADO.
+</pre>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada.
+</footer>
+</main>
+</body>
+</html>

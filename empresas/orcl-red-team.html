@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Team v2.0 — Auditoría Institucional: Oracle Corporation (NYSE: ORCL)</title>
+<style>
+/* Utilitarian · Finance / Deep Equity Audit · Answer-first institutional cover · System Editorial Serif + Sans + Mono (zero external CDN/fonts per Prompt Maestro v3.5) · Crisp white #FFFFFF + Cool grey #F4F6F8 + Navy #0B1F3A + Discreet Gold #7A5910 · 0px radius · Emphasis: Signal Degradation DESCARTAR · Signature: Valuation Range SVG · Charts: Range/Bar, Grouped Cashflow, Bull's Eye Horizontal Bars */
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F8;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --navy: #0B1F3A;
+  --accent: #0B1F3A;
+  --accent-text: #0B1F3A;
+  --accent-2: #9A7218;
+  --accent-2-text: #7A5910;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+  --warn: #7A5910;
+  --warn-bg: #FFFBEB;
+  --ok: #14532D;
+  --ok-bg: #F0FDF4;
+  --pad-x: clamp(24px, 8vw, 96px);
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Typography */
+h1, h2, h3 { color: var(--navy); margin: 0; text-wrap: pretty; }
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  padding-top: 18px;
+  border-top: 2px solid var(--navy);
+  margin-bottom: 16px;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+p { margin: 0 0 14px; color: var(--ink2); max-width: 72ch; }
+.deck {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 70ch;
+  margin-top: 14px;
+  margin-bottom: 24px;
+}
+
+.sec-s { margin-top: 56px; }
+
+/* Cover / Answer-first Verdict Strip (Open Canvas, Hairlines Only, 0 Cards) */
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.85rem;
+  color: var(--mute);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 24px;
+}
+.cover-meta strong { color: var(--navy); font-weight: 600; }
+
+.verdict-band {
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 28px var(--pad-x);
+  background: var(--band);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  margin-top: 24px;
+}
+.verdict-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+.v-item { border-left: 3px solid var(--hair); padding-left: 14px; }
+.v-item.v-danger { border-left-color: var(--danger); }
+.v-item.v-warn { border-left-color: var(--warn); }
+.v-label {
+  font-size: 0.8rem;
+  color: var(--mute);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.v-val {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.v-val.danger { color: var(--danger); }
+.v-val.warn { color: var(--warn); }
+.v-sub {
+  font-size: 0.82rem;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Semantic Status Tags (Always Text + Color, AAA Contrast) */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-bottom: 2px solid currentColor;
+  vertical-align: baseline;
+}
+.tag-h { color: var(--navy); }
+.tag-c { color: #1E3A5F; }
+.tag-e { color: var(--accent-2-text); }
+.tag-p { color: #5B21B6; }
+.tag-na { color: var(--danger); }
+
+.sev-alta { color: var(--danger); font-weight: 700; }
+.sev-media { color: var(--warn); font-weight: 700; }
+.sev-baja { color: var(--ok); font-weight: 700; }
+
+.ev-ref {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--accent-2-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Open Editorial Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 10px 10px 10px 0;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: 1.5px solid var(--navy); }
+td.num, th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+tr.row-highlight td { font-weight: 700; color: var(--navy); }
+
+/* Two-Column Editorial Split (Hairlines, No Boxes) */
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  margin: 18px 0;
+}
+.split-col {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+/* Lists */
+ul, ol { margin: 8px 0 18px; padding-left: 20px; max-width: 76ch; }
+li { margin-bottom: 8px; color: var(--ink2); }
+li strong { color: var(--navy); }
+
+/* Pull Quote / Callout */
+blockquote {
+  margin: 24px 0;
+  padding: 6px 0 6px 20px;
+  border-left: 4px solid var(--accent-2);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--navy);
+  max-width: 66ch;
+}
+
+/* Figures & Inline SVG Charts */
+figure {
+  margin: 28px 0 32px;
+  padding: 0;
+}
+.fig-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+figcaption {
+  font-size: 0.82rem;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+svg.chart .bar-group { transition: opacity 0.15s ease; }
+svg.chart:hover .bar-group { opacity: 0.78; }
+svg.chart .bar-group:hover { opacity: 1; }
+
+/* Formula Block */
+.eq-block {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--navy);
+  border-left: 3px solid var(--navy);
+  padding: 8px 0 8px 14px;
+  margin: 14px 0 18px;
+  line-height: 1.6;
+}
+
+/* Sources List */
+.sources-list {
+  list-style: none;
+  padding-left: 0;
+  max-width: 100%;
+  font-size: 0.85rem;
+}
+.sources-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+}
+.sources-list a {
+  color: var(--navy);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+/* Plain Markdown Audit Block */
+pre.audit-md {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--band);
+  padding: 18px 20px;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  margin: 16px 0 24px;
+}
+
+.disclaimer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font-size: 0.84rem;
+  color: var(--mute);
+}
+
+@media screen and (max-width: 820px) {
+  .verdict-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-2 { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 520px) {
+  .verdict-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-grid, .split-2 { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- PORTADA Y VEREDICTO INMEDIATO -->
+<header>
+  <div class="cover-meta">
+    <span><strong>Protocolo:</strong> Red Team v2.0 (Prompt Maestro v3.5)</span>
+    <span><strong>Emisora:</strong> Oracle Corporation (NYSE: ORCL)</span>
+    <span><strong>Corte:</strong> 2026-12-20 America/Mexico_City (Cierre NYSE 2026-12-18 16:00 EST)</span>
+    <span><strong>Horizonte:</strong> 3–5 años · Moneda: USD · Nivel: Híbrido</span>
+  </div>
+  <h1>El costo de deuda BBB- y la quema de -$43.2B en flujo libre degradan a Oracle de SOBRE TECHO a DESCARTAR</h1>
+  <p class="deck">
+    <span class="tag tag-c">[CÁLCULO]</span> Al sustituir supuestos benignos de Sesión A por el rendimiento marginal real de bonos Oracle (<strong>8.78%</strong> <span class="ev-ref">[E6]</span>), el Tesoro a 10 años en <strong>4.99%</strong> <span class="ev-ref">[E14]</span> y la dilución accionaria reciente (<span class="ev-ref">[E2][E10]</span>), el valor justo central cae de $120.67 a <strong>$78.72</strong> (MoS <strong>-53.03%</strong>), activando el veto por Dictamen B <strong>Evitar</strong>. El horizonte de 3–5 años no modifica el margen de seguridad exigido ni el veto.
+  </p>
+
+  <div class="verdict-band">
+    <div class="verdict-grid">
+      <div class="v-item v-danger">
+        <div class="v-label">Señal Operativa v2.0</div>
+        <div class="v-val danger">DESCARTAR</div>
+        <div class="v-sub">Degradada desde SOBRE TECHO (veto B Evitar). RT-0: Aprobado sin bloqueo.</div>
+      </div>
+      <div class="v-item v-danger">
+        <div class="v-label">Valor Central · MoS</div>
+        <div class="v-val">$78.72</div>
+        <div class="v-sub">Precio $120.46 <span class="ev-ref">[E1]</span> · MoS <strong>-53.03%</strong> · Techo v2.0: $59.04 (no habilita compra).</div>
+      </div>
+      <div class="v-item v-warn">
+        <div class="v-label">Dictamen A (Calidad)</div>
+        <div class="v-val warn">Mixta 50.6</div>
+        <div class="v-sub">Baja desde 63.5/100 · Cobertura 90% · Confianza Media-Alta.</div>
+      </div>
+      <div class="v-item v-danger">
+        <div class="v-label">Dictámenes B y C</div>
+        <div class="v-val danger">Evitar / Constr.</div>
+        <div class="v-sub">B: Evitar (Cob. 75%, Conf. Media) · C: Constructivo sin confirmación (Cob. 67%).</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- RT-0 INTEGRIDAD -->
+<section class="sec-s" id="rt-0">
+  <h2>RT-0 · Integridad, conciliación de precio y corte temporal</h2>
+  <p>
+    <span class="tag tag-h">[HECHO]</span> La fecha de corte del mandato es domingo 2026-12-20 (America/Mexico_City); al ser fin de semana, el precio de referencia oficial corresponde al último cierre de NYSE del viernes <strong>2026-12-18 a las 16:00 EST</strong>: <strong>$120.46 USD</strong> (+$0.45 / +0.38% vs cierre previo $120.01; rango diario $118.64–$121.47; volumen 42,323,894 acciones) <span class="ev-ref">[E1][E5]</span>.
+  </p>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> Al contrastar el precio de Sesión A ($120.46) contra las fuentes primarias y de mercado abiertas (<span class="ev-ref">[E1][E5]</span>), la divergencia es <strong>0.00%</strong> (umbral de bloqueo &gt;1%). Por tanto, <strong>Estado RT-0 = APROBADO (sin BLOQUEO)</strong>. Se detectó una discrepancia no bloqueante de definición en el portal de Relación con Inversionistas de Oracle <span class="ev-ref">[E1]</span>, que aún imprime una capitalización desactualizada de $360.38B (con conteo accionario previo a las emisiones de noviembre de 2026), frente a los <strong>$378.18B</strong> reales sobre 3,139.447 millones de acciones básicas <span class="ev-ref">[E5][E10]</span> y <strong>$379.45B</strong> sobre 3,150 millones de acciones diluidas guiadas <span class="ev-ref">[E2]</span>.
+  </p>
+  <p>
+    <span class="tag tag-h">[HECHO]</span> <em>Límite declarado de búsqueda web:</em> los motores de búsqueda no garantizan filtrado temporal perfecto; todas las fuentes citadas <span class="ev-ref">[E1]</span>–<span class="ev-ref">[E16]</span> fueron abiertas íntegramente en esta sesión y muestran fechas verificables iguales o anteriores al 2026-12-20. Ninguna fuente sin fecha fue incorporada como prueba.
+  </p>
+</section>
+
+<!-- RT-1 TAXONOMÍA EPISTÉMICA -->
+<section class="sec-s" id="rt-1">
+  <h2>RT-1 · Auditoría de taxonomía epistémica y trazabilidad de Sesión A</h2>
+  <p>
+    <span class="tag tag-h">[HECHO]</span> El mandato entregó el resumen de salida de Sesión A (A Mixta 63.5/100; B Neutral; C Constructivo sin confirmación; señal SOBRE TECHO; precio $120.46; valor justo $120.67; MoS +0.17%; techo $90.50), pero no adjuntó el Registro de Evidencia <span class="ev-ref">[E#]</span> ni las fórmulas subyacentes de Sesión A. Conforme al Anexo de Reglas v3.5, la ausencia de URL abierta o respaldo documental en el informe auditado clasifica dichas afirmaciones base como <span class="tag tag-na">[NO VERIFICABLE]</span> y degrada la confianza original, pero <strong>no activa BLOQUEO por sí sola</strong> al no existir prueba de manipulación.
+  </p>
+  <p>
+    <span class="tag tag-p">[HIPÓTESIS]</span> Para eliminar todo anclaje, este comité Red Team reconstruyó la evidencia desde cero utilizando 16 fuentes abiertas (<span class="ev-ref">[E1]</span>–<span class="ev-ref">[E16]</span>), etiquetando el 100% de las afirmaciones materiales y trazando cada cifra derivada a sus insumos. Las principales afirmaciones de Sesión A que carecen de sustento al confrontar los estados financieros Q2 FY2027 (cerrados el 30 de noviembre de 2026) son: (1) el valor intrínseco de $120.67, incompatible con un WACC (costo promedio ponderado de capital) de 12.20% y un FCF (flujo de caja libre) TTM de -$43.17B <span class="ev-ref">[E5][E6][E14]</span>; (2) la calificación de calidad 63.5/100, que subestima la rebaja crediticia a BBB- y la concentración de ~47% del backlog en OpenAI <span class="ev-ref">[E8]</span>; y (3) el techo de $90.50, derivado de un valor central sobreestimado.
+  </p>
+</section>
+
+<!-- RT-2 AUDITORÍA CONTABLE FORENSE -->
+<section class="sec-s" id="rt-2">
+  <h2>RT-2 · Auditoría contable forense, deuda neta, dilución y calidad del beneficio</h2>
+  <p>
+    <span class="tag tag-h">[HECHO]</span> Oracle cerró su segundo trimestre fiscal 2027 (Q2 FY2027, terminado el 30 de noviembre de 2026; Form 10-Q presentado el 15 de diciembre de 2026) con ingresos de <strong>$22,089M</strong> (+38% YoY), impulsados por infraestructura en la nube (IaaS: $10.0B, +146% YoY), mientras el software tradicional cayó -4% ($5.6B), hardware -7% ($0.7B) y servicios -2% ($1.4B) <span class="ev-ref">[E2][E3][E4]</span>. Sin embargo, el crecimiento contable oculta tensiones severas de flujo de caja, estructura de capital y calidad de utilidades.
+  </p>
+
+  <div class="split-2">
+    <div class="split-col">
+      <h3>Reconciliación GAAP vs Non-GAAP y SBC</h3>
+      <p>
+        <span class="tag tag-h">[HECHO]</span> En Q2 FY2027, el EPS (utilidad por acción) GAAP fue <strong>$1.58</strong> frente al Non-GAAP de <strong>$2.04</strong> (+29.1% de brecha) <span class="ev-ref">[E2][E3]</span>. La utilidad neta GAAP ($4,958M) cayó <strong>-19.2% YoY</strong> porque Q2 FY2026 incluía una ganancia no recurrente de $2.7B por Ampere <span class="ev-ref">[E2][E3]</span>. La compensación en acciones (SBC, <em>Stock-Based Compensation</em>) sumó <strong>$2,267M en 1H FY2027</strong> ($1,127M Q1 + $1,140M Q2) <span class="ev-ref">[E3][E4]</span>.
+      </p>
+      <p>
+        <span class="tag tag-c">[CÁLCULO]</span> <strong>Vía SBC declarada — Vía (b):</strong> usamos <strong>3,150M acciones totalmente diluidas</strong> (guía Q3 FY2027 de Oracle que incorpora RSU/opciones <span class="ev-ref">[E2]</span>) con FCF TTM sin ajustar (-$43.17B <span class="ev-ref">[E5]</span>), evitando el doble conteo de SBC. Esto arroja una capitalización diluida de <strong>$379.45B</strong> ($120.46 × 3.150B <span class="ev-ref">[E1][E2]</span>) y un <strong>FCF Yield de -11.38%</strong> (-$43.17B ÷ $379.45B <span class="ev-ref">[E1][E2][E5]</span>). Las acciones básicas ya saltaron <strong>+9.0% en 6 meses</strong> (2,880M a 3,139.447M) tras emitir 141M vía ATM ($19.9B netos) y 86.207M a $116/acción ($10B brutos) en noviembre de 2026 <span class="ev-ref">[E2][E10]</span>. Adicionalmente, la acción preferente Serie D ($4,954M) convertirá en enero de 2029 en 25.0M–31.2M acciones <span class="ev-ref">[E4][E10]</span>; se contabiliza en el puente EV como preferente para no duplicarla en el denominador accionario.
+      </p>
+    </div>
+    <div class="split-col">
+      <h3>Earnings Quality (BAJA), CapEx y Vida Útil de GPUs</h3>
+      <p>
+        <span class="tag tag-p">[HIPÓTESIS]</span> Clasificamos la calidad del beneficio (<em>Earnings Quality</em>) como <strong>BAJA</strong>. <span class="tag tag-h">[HECHO]</span> En 1H FY2027, el flujo operativo (OCF) de $29,510M dependió en un <strong>40.2%</strong> de <strong>$11,867M en prepagos de clientes</strong> (ingresos diferidos con componente de financiamiento significativo), mientras las cuentas por cobrar crecieron +31.5% en 6 meses ($10,385M a $13,653M; DSO <span class="tag tag-c">[CÁLCULO]</span> de <strong>56.2 días</strong> = $13,653M ÷ [$22,089M ÷ 91]) y el CapEx no pagado en efectivo alcanzó $6,782M <span class="ev-ref">[E4]</span>.
+      </p>
+      <p>
+        <span class="tag tag-h">[HECHO]</span> Oracle extendió la vida útil contable de servidores y redes de 4 a 5 años en FY2023 (-$434M gasto) y de 5 a <strong>6 años en FY2025</strong> (-$733M gasto / +$573M utilidad neta), manteniéndola en 6 años en FY2026–Q1 FY2027, en contraste directo con Amazon (AWS), que acortó la vida útil de servidores de 6 a 5 años en 2025 (+$1.4B depreciación) por obsolescencia acelerada de GPUs de IA <span class="ev-ref">[E11]</span>. Con $152.79B en PP&amp;E neto (+125.1% YoY <span class="ev-ref">[E3][E4]</span>), esta política infla el margen operativo GAAP reportado.
+      </p>
+    </div>
+  </div>
+
+  <!-- SVG 2: Cash Burn & CapEx -->
+  <figure>
+    <div class="fig-title">El gasto de capital de $94.5B TTM absorbe casi el doble del flujo operativo y abre un déficit de -$43.2B</div>
+    <svg class="chart" viewBox="0 0 680 390" role="img" aria-label="Comparativa de OCF, CapEx y FCF de Oracle en Q2 FY27, 1H FY27 y TTM">
+      <!-- Grid & Zero Line -->
+      <line x1="88" y1="45" x2="650" y2="45" stroke="#D1D5DB" stroke-width="1"/>
+      <line x1="88" y1="100" x2="650" y2="100" stroke="#D1D5DB" stroke-width="1"/>
+      <line x1="88" y1="155" x2="650" y2="155" stroke="#111827" stroke-width="1.5"/>
+      <line x1="88" y1="210" x2="650" y2="210" stroke="#D1D5DB" stroke-width="1"/>
+      <line x1="88" y1="265" x2="650" y2="265" stroke="#D1D5DB" stroke-width="1"/>
+      <line x1="88" y1="320" x2="650" y2="320" stroke="#D1D5DB" stroke-width="1"/>
+
+      <!-- Y Axis Labels (scale: 1B = 1.65px; zero = 155; +60B = 56, -100B = 320) -->
+      <text x="78" y="50" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">+$67B</text>
+      <text x="78" y="105" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">+$33B</text>
+      <text x="78" y="160" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#111827">$0B</text>
+      <text x="78" y="215" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">-$33B</text>
+      <text x="78" y="270" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">-$67B</text>
+      <text x="78" y="325" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">-$100B</text>
+
+      <!-- Legend -->
+      <rect x="100" y="12" width="14" height="14" fill="#0B1F3A"/>
+      <text x="120" y="24" font-family="sans-serif" font-size="13" fill="#111827">Flujo Operativo (OCF)</text>
+      <rect x="290" y="12" width="14" height="14" fill="#64748B"/>
+      <text x="310" y="24" font-family="sans-serif" font-size="13" fill="#111827">CapEx (salida)</text>
+      <rect x="440" y="12" width="14" height="14" fill="#991B1B"/>
+      <text x="460" y="24" font-family="sans-serif" font-size="13" fill="#111827">Flujo Libre (FCF)</text>
+
+      <!-- Group 1: Q2 FY27 (OCF +6.4B -> h=10.6; CapEx -30.8B -> h=50.8; FCF -24.4B -> h=40.3) -->
+      <g class="bar-group">
+        <title>Q2 FY2027: OCF +$6.41B, CapEx -$30.83B, FCF -$24.42B</title>
+        <rect x="115" y="144.4" width="38" height="10.6" fill="#0B1F3A"/>
+        <text x="134" y="137" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0B1F3A">+$6.4</text>
+        <rect x="158" y="155" width="38" height="50.8" fill="#64748B"/>
+        <text x="177" y="222" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#334155">-$30.8</text>
+        <rect x="201" y="155" width="38" height="40.3" fill="#991B1B"/>
+        <text x="220" y="211" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">-$24.4</text>
+        <text x="177" y="358" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#111827">Q2 FY2027</text>
+      </g>
+
+      <!-- Group 2: 1H FY27 (OCF +29.5B -> h=48.7, prepayments 11.9B; CapEx -59.3B -> h=97.9; FCF -29.8B -> h=49.2) -->
+      <g class="bar-group">
+        <title>1H FY2027: OCF +$29.51B (incluye $11.87B prepagos), CapEx -$59.32B, FCF -$29.81B</title>
+        <rect x="305" y="106.3" width="38" height="48.7" fill="#0B1F3A"/>
+        <rect x="305" y="106.3" width="38" height="19.6" fill="#9A7218"/>
+        <text x="324" y="99" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0B1F3A">+$29.5</text>
+        <text x="324" y="83" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#7A5910">($11.9 prepago)</text>
+        <rect x="348" y="155" width="38" height="97.9" fill="#64748B"/>
+        <text x="367" y="269" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#334155">-$59.3</text>
+        <rect x="391" y="155" width="38" height="49.2" fill="#991B1B"/>
+        <text x="410" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">-$29.8</text>
+        <text x="367" y="358" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#111827">1H FY2027 (6M)</text>
+      </g>
+
+      <!-- Group 3: TTM (OCF +51.3B -> h=84.6; CapEx -94.5B -> h=155.8; FCF -43.2B -> h=71.2) -->
+      <g class="bar-group">
+        <title>TTM a Nov 30, 2026: OCF +$51.28B, CapEx -$94.45B, FCF -$43.17B</title>
+        <rect x="495" y="70.4" width="38" height="84.6" fill="#0B1F3A"/>
+        <text x="514" y="63" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0B1F3A">+$51.3</text>
+        <rect x="538" y="155" width="38" height="155.8" fill="#64748B"/>
+        <text x="557" y="328" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#334155">-$94.5</text>
+        <rect x="581" y="155" width="38" height="71.2" fill="#991B1B"/>
+        <text x="600" y="242" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">-$43.2</text>
+        <text x="557" y="358" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#111827">Últimos 12M (TTM)</text>
+      </g>
+    </svg>
+    <figcaption>Miles de millones de USD ($B). Porción dorada en 1H FY2027 representa prepagos de clientes ($11.87B) dentro del OCF. Fuentes: Oracle Form 10-Q Q2 FY2027 <span class="ev-ref">[E3][E4]</span> y StockAnalysis / S&amp;P Global <span class="ev-ref">[E5]</span>.</figcaption>
+  </figure>
+
+  <h3>Checklist obligatorio de notas al 10-Q/10-K y fuera de balance</h3>
+  <ul>
+    <li><strong>(i) Obligaciones incondicionales y CapEx:</strong> <span class="tag tag-h">[HECHO]</span> $34.15B en obligaciones incondicionales de compra (Q1 FY2027 10-Q <span class="ev-ref">[E4]</span>; cifra actualizada Q2 <span class="tag tag-na">[NO DISPONIBLE]</span>); guía de CapEx FY2027 de <strong>$90–95B</strong> <span class="ev-ref">[E2]</span>.</li>
+    <li><strong>(ii) Compromisos fuera de balance y arrendamientos no iniciados:</strong> <span class="tag tag-h">[HECHO]</span> <strong>$288B</strong> en arrendamientos de centros de datos aún no iniciados (plazos de 15–19 años, iniciando Q2 FY27–FY29), frente a un RPO donde el 84% se reconoce en 5 años (Q1 FY27 10-Q <span class="ev-ref">[E4]</span>; actualización Q2 <span class="tag tag-na">[NO DISPONIBLE]</span>).</li>
+    <li><strong>(iii) Litigios y contingencias:</strong> <span class="tag tag-h">[HECHO]</span> Demanda colectiva bursátil (<em>putative securities class action</em>) presentada el 3 de febrero de 2026 y enmendada el 14 de julio de 2026; suplemento de $700M al Plan de Reestructuración 2026 ($2.1B) <span class="ev-ref">[E4]</span>.</li>
+    <li><strong>(iv) Dilución potencial y SBC:</strong> <span class="tag tag-h">[HECHO]</span> +259M acciones emitidas en 6M (+9.0%), 1H SBC $2,267M y conversión obligatoria Serie D de 25.0M–31.2M acciones en enero 2029 <span class="ev-ref">[E4][E10]</span>.</li>
+    <li><strong>(v) CapEx de mantenimiento y vida útil:</strong> <span class="tag tag-h">[HECHO]</span> Vida útil de servidores en 6 años (sin cambio en el periodo tras alargarla en FY23 y FY25) <span class="ev-ref">[E11]</span>; CapEx de mantenimiento no desglosado <span class="tag tag-na">[NO DISPONIBLE]</span> (se usa D&amp;A TTM de $12.21B <span class="ev-ref">[E5]</span> como aproximación <span class="tag tag-e">[ESTIMACIÓN]</span>).</li>
+    <li><strong>(vi) Vencimientos &lt;24 meses y covenants:</strong> <span class="tag tag-h">[HECHO]</span> Vencimientos de principal de $7,210M en FY27 y $10,145M en FY28 ($17.36B acumulados <span class="ev-ref">[E9]</span>); línea revolvente de $10B sin disponer (vence marzo 2031) con <em>covenant</em> (cláusula financiera) de EBITDA consolidado ≥ 3.0x gasto por intereses neto <span class="ev-ref">[E9]</span>.</li>
+    <li><strong>(vii) Concentración de clientes:</strong> <span class="tag tag-h">[HECHO]</span> Contrato OpenAI / Stargate estimado en <strong>~$300B (~47% del RPO total de $638B)</strong>, que requiere ~$60B/año frente a ingresos anualizados estimados de OpenAI de ~$24B <span class="ev-ref">[E8]</span>.</li>
+  </ul>
+
+  <h3>Puente Enterprise Value (EV) obligatorio — Regla ASC 842 Vía (ii)</h3>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> Siguiendo la regla ASC 842 sin mezcla, adoptamos la <strong>Vía (ii)</strong>: el EV excluye los pasivos por arrendamientos operativos ($37.80B no corrientes + porción corriente) e incluye exclusivamente la deuda financiera bancaria/bonos ($134.85B <span class="ev-ref">[E4]</span>), emparejada con el EBITDA reportado ($39.66B TTM <span class="ev-ref">[E5]</span>), que ya descuenta el gasto de arrendamiento operativo. Se reporta además el EV de referencia de la Vía (i) ($537.99B incluyendo todos los pasivos por arrendamiento según S&amp;P Global $187.85B <span class="ev-ref">[E5]</span>); no se calcula EV/EBITDAR porque el costo exacto de arrendamiento operativo Q2 es <span class="tag tag-na">[NO DISPONIBLE]</span>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente del Puente EV (Vía SBC b · 3,150M acciones diluidas)</th>
+          <th class="num">Monto ($B)</th>
+          <th>Etiqueta y Trazabilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Capitalización bursátil diluida ($120.46 × 3.150B)</td>
+          <td class="num">379.45</td>
+          <td><span class="tag tag-c">[CÁLCULO]</span> <span class="ev-ref">[E1][E2]</span></td>
+        </tr>
+        <tr>
+          <td>(+) Deuda financiera total depurada (corto $9.92B + largo $124.93B; excl. arrend. op.)</td>
+          <td class="num">134.85</td>
+          <td><span class="tag tag-h">[HECHO]</span> <span class="ev-ref">[E4]</span></td>
+        </tr>
+        <tr>
+          <td>(+) Acciones preferentes convertibles obligatorias Serie D (6.50%)</td>
+          <td class="num">4.95</td>
+          <td><span class="tag tag-h">[HECHO]</span> <span class="ev-ref">[E4]</span></td>
+        </tr>
+        <tr>
+          <td>(+) Interés no controlante (NCI)</td>
+          <td class="num">0.48</td>
+          <td><span class="tag tag-h">[HECHO]</span> <span class="ev-ref">[E4]</span></td>
+        </tr>
+        <tr>
+          <td>(−) Efectivo y equivalentes ($33.88B) + Inversiones corto plazo ($0.85B)</td>
+          <td class="num">-34.74</td>
+          <td><span class="tag tag-h">[HECHO]</span> <span class="ev-ref">[E4][E5]</span></td>
+        </tr>
+        <tr class="row-highlight">
+          <td>Enterprise Value (EV) Vía (ii) — Base para EV/EBITDA (12.23x TTM)</td>
+          <td class="num">484.99</td>
+          <td><span class="tag tag-c">[CÁLCULO]</span> <span class="ev-ref">[E1][E2][E4][E5]</span></td>
+        </tr>
+        <tr>
+          <td><em>Referencia:</em> EV Vía (i) incl. todos los arrendamientos ($187.85B deuda S&amp;P Global)</td>
+          <td class="num">537.99</td>
+          <td><span class="tag tag-c">[CÁLCULO]</span> <span class="ev-ref">[E1][E2][E4][E5]</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EVIDENCIA CONTRARIA Y COMPARATIVA DE PARES -->
+<section class="sec-s" id="contraria">
+  <h2>Evidencia contraria (bonos, opciones, insiders y pares)</h2>
+  <p>
+    <span class="tag tag-h">[HECHO]</span> El mercado de deuda corporativa ya descuenta estrés crediticio que el precio accionario ignora: S&amp;P degradó a Oracle a <strong>BBB-</strong> (un escalón sobre grado especulativo / <em>junk</em>) el 9 de julio de 2026; Moody's mantiene <strong>Baa2 con perspectiva Negativa</strong> señalando la exposición a OpenAI y pasivos tipo deuda &gt;4x EBITDA; el CDS a 5 años superó <strong>198 bps</strong> <span class="ev-ref">[E7][E8]</span>. El bono senior <em>ORCL 5.200% 26Sep2035</em> cotizaba el 11 de diciembre de 2026 a 78.37 centavos por dólar, equivalente a un <strong>Ask YTM de 8.783%</strong> (Bid YTM 9.142%) <span class="ev-ref">[E6]</span>, y la emisión de $10B de noviembre de 2026 requirió cupones de hasta <strong>8.65%</strong> <span class="ev-ref">[E3]</span>.
+  </p>
+  <p>
+    <span class="tag tag-h">[HECHO]</span> <strong>Insiders y gobierno:</strong> Larry Ellison posee 1,158.4M acciones (38.2% al 21 sep 2026), de las cuales <strong>413M están pignoradas en garantía (35.7% de su participación</strong>, subiendo desde 346M), generando riesgo de llamadas de margen si la acción cae <span class="ev-ref">[E10]</span>. Entre diciembre de 2025 y diciembre de 2026, los directivos vendieron $85.3M (92% bajo planes 10b5-1), incluyendo ventas <em>no programadas</em> del CEO Clay Magouyrk ($3.48M) y el presidente Mark Hura ($2.95M), frente a una sola compra de un consejero externo ($3.48M a $139.35) <span class="ev-ref">[E10]</span>. <strong>Opciones:</strong> el 18 de diciembre de 2026 se negociaron 332.44K contratos con una razón Put/Call de volumen de <strong>0.49</strong> (vs promedio 20D de 0.77), reflejando posicionamiento especulativo alcista tras el reporte Q2 <span class="ev-ref">[E13]</span>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emisora (Norma)</th>
+          <th class="num">Mkt Cap ($B)</th>
+          <th class="num">CAGR 3A Est.</th>
+          <th class="num">PEG</th>
+          <th class="num">Margen Op.</th>
+          <th class="num">ROIC / ROCE</th>
+          <th class="num">Dist. Máx 52s</th>
+          <th class="num">FCF Yield</th>
+          <th class="num">EV/EBITDA · P/E Fwd</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-highlight">
+          <td>ORCL (US GAAP) <span class="ev-ref">[E5]</span></td>
+          <td class="num">379.5</td>
+          <td class="num">39.9%</td>
+          <td class="num">0.46</td>
+          <td class="num">35.3%</td>
+          <td class="num">11.9% / 9.8%</td>
+          <td class="num">-51.9%</td>
+          <td class="num">-11.38%</td>
+          <td class="num">12.2x* · 13.4x</td>
+        </tr>
+        <tr>
+          <td>MSFT (US GAAP) <span class="ev-ref">[E15]</span></td>
+          <td class="num">3,360.0</td>
+          <td class="num">21.0%</td>
+          <td class="num">1.32</td>
+          <td class="num">47.1%</td>
+          <td class="num">28.5% / 26.0%</td>
+          <td class="num">-19.1%</td>
+          <td class="num">+1.79%</td>
+          <td class="num">16.7x · 21.8x</td>
+        </tr>
+        <tr>
+          <td>SAP (IFRS†) <span class="ev-ref">[E16]</span></td>
+          <td class="num">230.8</td>
+          <td class="num">11.5%</td>
+          <td class="num">1.33</td>
+          <td class="num">29.1%</td>
+          <td class="num">18.7% / 20.0%</td>
+          <td class="num">-21.9%</td>
+          <td class="num">+4.25%</td>
+          <td class="num">16.6x† · 23.3x</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> <em>Notas de comparabilidad:</em> *EV/EBITDA de ORCL calculado bajo Vía (ii) ($484.99B ÷ $39.66B = 12.23x <span class="ev-ref">[E1][E2][E4][E5]</span>); StockAnalysis reporta 13.40x con arrendamientos. †SAP reporta bajo <strong>IFRS</strong> (IFRS 16 excluye costo de arrendamiento del EBITDA; no comparable en la misma base que US GAAP sin ajuste), por lo que su EV/EBITDA se muestra con advertencia. <strong>Ranking de calidad ajustada por riesgo:</strong> 1. MSFT (ROIC 28.5%, FCF +$60B, Deuda/EBITDA 0.63x, Altman Z 8.28 <span class="ev-ref">[E15]</span>); 2. SAP (ROIC 18.7%, FCF Yield +4.25%, Deuda/EBITDA 0.85x <span class="ev-ref">[E16]</span>); 3. ORCL (crecimiento superior en ingresos, pero ROIC inferior al WACC, FCF Yield -11.38% y Altman Z 1.57 <span class="ev-ref">[E5]</span>).
+  </p>
+</section>
+
+<!-- RT-3 VALORACIÓN MULTIMÉTODO -->
+<section class="sec-s" id="rt-3">
+  <h2>RT-3 · Reconstrucción de valoración multimétodo y sensibilidad al Tesoro 10Y</h2>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> Construimos el WACC con rigor de mercado bajo la jerarquía de Kd (Nivel 1: YTM de bono propio <em>ORCL 5.200% 2035</em> = <strong>8.783%</strong> antes de impuestos <span class="ev-ref">[E6]</span>, aplicando el escudo fiscal una sola vez con tasa efectiva TTM de <strong>17.97%</strong> <span class="ev-ref">[E5]</span> ⇒ Kd·(1−t) = <strong>7.205%</strong>). Con tasa libre de riesgo UST 10Y (FRED DGS10 al 17 dic 2026) = <strong>4.99%</strong> <span class="ev-ref">[E14]</span>, ERP <span class="tag tag-e">[ESTIMACIÓN]</span> = <strong>5.00%</strong> y Beta 5A = <strong>1.81</strong> <span class="ev-ref">[E5]</span>, resulta Ke = <strong>14.04%</strong>. Ponderando por valores de mercado (E = $379.45B [73.1%]; D financiera + preferentes = $139.81B [26.9%]):
+  </p>
+  <div class="eq-block">
+    WACC = 0.7308 × 14.04% + 0.2692 × 8.783% × (1 − 0.1797) = 10.26% + 1.94% = <strong>12.20%</strong><br>
+    Sensibilidad UST 10Y (spread constante 379 bps): UST 4.50% ⇒ WACC 11.73% | UST 4.99% ⇒ 12.20% | UST 5.50% ⇒ 12.68%
+  </div>
+
+  <p>
+    <span class="tag tag-e">[ESTIMACIÓN]</span> <strong>Aplicación de los métodos y Válvula RT-3:</strong> Se intentaron 4 métodos. El método <em>EV/FCF normalizado post-CapEx mantenimiento</em> se declara <span class="tag tag-na">[NO CUANTIFICABLE]</span> debido al FCF TTM negativo (-$43.17B <span class="ev-ref">[E5]</span>) y se excluye de la combinación (cobertura de B = 3/4 = <strong>75%</strong>; confianza <strong>Media</strong>). Quedan <strong>3 métodos defendibles</strong>:
+  </p>
+  <ol>
+    <li><strong>Método 1 · DCF (2H FY27–FY32 + Valor Terminal, g = 3.5%):</strong> <span class="tag tag-e">[ESTIMACIÓN]</span> Escenario Base (2H FY27 -$5B; FY28 -$4B; FY29 +$15B [vs guía optimista &gt;$30B <span class="ev-ref">[E2]</span>]; FY30 +$28B; FY31 +$38B; FY32 +$45B) arroja un valor central de <strong>$78.45/acción</strong> al WACC de 12.20% (EV $352.7B; Equity $247.1B). El rango por sensibilidad UST 10Y (5.50% a 4.50%) es <strong>$71.24 – $86.19</strong> (punto medio <strong>$78.72</strong>). Escenarios extremos: Bear (g = 3.0%, FCF FY32 $30B) = <strong>$32.52</strong>; Bull (ejecución cercana a guía, g = 4.0%, FCF FY32 $68B) = <strong>$150.77</strong>.</li>
+    <li><strong>Método 2 · Múltiplo EV/EBITDA Normalizado (Vía ii):</strong> <span class="tag tag-e">[ESTIMACIÓN]</span> Aplicando 9.0x–11.5x (descuento obligado frente a MSFT 16.7x por crédito BBB- y CapEx) sobre EBITDA FY27E de $45.5B (50% sobre guía de ingresos &gt;$90B <span class="ev-ref">[E2]</span>), resulta EV $409.5B–$523.2B y <strong>$96.49 – $132.60/acción</strong> (punto medio <strong>$114.55</strong>).</li>
+    <li><strong>Método 3 · P/E GAAP Forward Normalizado:</strong> <span class="tag tag-e">[ESTIMACIÓN]</span> El P/E histórico de ORCL en 10 años promedia 28.9x (mediana 26.8x; mínimo 15.1x en feb 2021 <span class="ev-ref">[E12]</span>), pero corresponde a un perfil de software ligero en capital. Aplicando 13.0x–16.5x sobre EPS GAAP FY27E estimado de $6.30 (77.5% de la guía Non-GAAP &gt;$8.10 <span class="ev-ref">[E2]</span>) se obtiene <strong>$81.90 – $103.95/acción</strong> (punto medio <strong>$92.92</strong>).</li>
+  </ol>
+
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> <strong>Regla de combinación (Anexo v3.5):</strong> La intersección completa de los tres rangos ($71.24–$86.19 ∩ $96.49–$132.60 ∩ $81.90–$103.95) es <strong>vacía</strong> porque los múltiplos sobre EBITDA/EPS ignoran el desembolso masivo de CapEx ($90–95B en FY27) que el DCF sí captura. Ante intersección vacía, manda el punto medio del <strong>método más conservador</strong> (menor punto medio): <strong>DCF = $78.72</strong>. Así, <strong>MoS = ($78.72 − $120.46) ÷ $78.72 = −53.03%</strong> (umbral ≤ −25% ⇒ <strong>Dictamen B = Evitar</strong>). Con MoS exigido de 25%, el <strong>Precio techo v2.0 = $78.72 × 0.75 = $59.04</strong> (no habilita compra por veto activo).
+  </p>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> <strong>Reverse DCF (expectativas implícitas, sin rango):</strong> A $120.46 (EV Vía ii $484.99B) con WACC 12.20% y g = 3.5%, el mercado exige que Oracle multiplique por <strong>1.37x</strong> nuestra trayectoria base de FCF, generando <strong>$20.5B en FY29, $38.3B en FY30 y $61.5B en FY32</strong> sin dilución adicional ni deterioro de márgenes.
+  </p>
+
+  <!-- SVG 1: Valuation Bridge -->
+  <figure>
+    <div class="fig-title">El costo de deuda BBB- (8.78%) derrumba el valor intrínseco a $78.72 y activa el veto DESCARTAR</div>
+    <svg class="chart" viewBox="0 0 680 390" role="img" aria-label="Rangos de valoración Red Team v2.0 frente a Sesión A y precio actual">
+      <!-- X scale: $0 to $160 -> x from 190 to 630 (440px => 2.75 px per $) -->
+      <line x1="190" y1="320" x2="630" y2="320" stroke="#111827" stroke-width="1.5"/>
+      <!-- Vertical gridlines: $40 (300), $80 (410), $120 (520), $160 (630) -->
+      <line x1="300" y1="35" x2="300" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+      <line x1="410" y1="35" x2="410" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+      <line x1="520" y1="35" x2="520" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+      <line x1="630" y1="35" x2="630" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+
+      <!-- Current Price Dashed Line: $120.46 -> 190 + 120.46*2.75 = 521.3 -->
+      <line x1="521.3" y1="25" x2="521.3" y2="320" stroke="#991B1B" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="521.3" y="18" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">Precio $120.46</text>
+
+      <!-- Row 1: Sesión A ($120.67 central, techo $90.50) y=60 -->
+      <g class="bar-group">
+        <title>Sesión A: Valor central $120.67, Precio techo $90.50</title>
+        <text x="178" y="65" text-anchor="end" font-family="sans-serif" font-size="14" fill="#4B5563">Sesión A (ref.)</text>
+        <line x1="438.9" y1="60" x2="521.8" y2="60" stroke="#9CA3AF" stroke-width="4"/>
+        <circle cx="438.9" cy="60" r="5" fill="#6B7280"/>
+        <circle cx="521.8" cy="60" r="6" fill="#374151"/>
+        <text x="430" y="50" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#4B5563">Techo $90.50</text>
+        <text x="534" y="65" font-family="ui-monospace, monospace" font-size="13" fill="#374151">$120.67</text>
+      </g>
+
+      <!-- Row 2: EV/EBITDA Vía ii ($96.49 - $132.60, mid $114.55) y=118 -->
+      <g class="bar-group">
+        <title>Método 2 EV/EBITDA Vía (ii) 9.0x-11.5x: $96.49 a $132.60 (punto medio $114.55)</title>
+        <text x="178" y="123" text-anchor="end" font-family="sans-serif" font-size="14" fill="#111827">EV/EBITDA Vía (ii)</text>
+        <rect x="455.3" y="108" width="99.3" height="20" fill="#CBD5E1"/>
+        <circle cx="505.0" cy="118" r="5" fill="#0B1F3A"/>
+        <text x="562" y="123" font-family="ui-monospace, monospace" font-size="13" fill="#111827">$96.5–$132.6</text>
+      </g>
+
+      <!-- Row 3: P/E GAAP Forward ($81.90 - $103.95, mid $92.92) y=176 -->
+      <g class="bar-group">
+        <title>Método 3 P/E GAAP 13.0x-16.5x: $81.90 a $103.95 (punto medio $92.92)</title>
+        <text x="178" y="181" text-anchor="end" font-family="sans-serif" font-size="14" fill="#111827">P/E GAAP Fwd</text>
+        <rect x="415.2" y="166" width="60.7" height="20" fill="#CBD5E1"/>
+        <circle cx="445.5" cy="176" r="5" fill="#0B1F3A"/>
+        <text x="484" y="181" font-family="ui-monospace, monospace" font-size="13" fill="#111827">$81.9–$104.0</text>
+      </g>
+
+      <!-- Row 4: DCF Base WACC 12.2% ($71.24 - $86.19, central $78.72) y=234 -->
+      <g class="bar-group">
+        <title>Método 1 DCF (más conservador): $71.24 a $86.19 (valor central $78.72)</title>
+        <text x="178" y="239" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#0B1F3A">DCF Base (Central)</text>
+        <rect x="385.9" y="224" width="41.1" height="20" fill="#0B1F3A"/>
+        <circle cx="406.5" cy="234" r="6" fill="#9A7218" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="435" y="239" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0B1F3A">$71.2–$86.2 (mid $78.72)</text>
+      </g>
+
+      <!-- Row 5: Precio Techo v2.0 ($59.04) y=290 -->
+      <g class="bar-group">
+        <title>Precio techo v2.0 (MoS 25%): $59.04 (no habilita compra por veto DESCARTAR)</title>
+        <text x="178" y="295" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#991B1B">Techo v2.0 (MoS 25%)</text>
+        <rect x="190" y="282" width="162.4" height="16" fill="#991B1B"/>
+        <text x="360" y="295" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">$59.04 (Veto activo)</text>
+      </g>
+
+      <!-- X Axis Ticks -->
+      <text x="190" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">$0</text>
+      <text x="300" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">$40</text>
+      <text x="410" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">$80</text>
+      <text x="520" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">$120</text>
+      <text x="630" y="344" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4B5563">$160</text>
+      <text x="410" y="372" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4B5563">Valor por acción (USD) — Intersección vacía ⇒ manda el punto medio más conservador (DCF $78.72)</text>
+    </svg>
+    <figcaption>USD por acción sobre 3,150M acciones diluidas (Vía SBC b). Cálculos Red Team con insumos de <span class="ev-ref">[E1][E2][E4][E5][E6][E14]</span>.</figcaption>
+  </figure>
+
+  <h3>Top 5 supuestos más vulnerables y su impacto en el rango justo</h3>
+  <ol>
+    <li><strong>Ejecución del contrato OpenAI/Stargate ($300B):</strong> <span class="tag tag-p">[HIPÓTESIS]</span> Si OpenAI renegocia o difiere 25% de su rampa, el valor justo DCF cae hacia el escenario Bear ($32.52 <span class="ev-ref">[E8]</span>).</li>
+    <li><strong>Inflexión a FCF positivo en 2H FY28 y &gt;$30B en FY29:</strong> <span class="tag tag-h">[HECHO]</span> Fitch ya proyecta FCF positivo solo hasta FY29 <span class="ev-ref">[E7]</span>; cada año adicional de CapEx en $80B+ destruye ~$8–10/acción en valor presente.</li>
+    <li><strong>Costo marginal de deuda (8.78%) y defensa del grado de inversión:</strong> <span class="tag tag-h">[HECHO]</span> Una baja de 1 escalón por S&amp;P (BBB- → BB+) dispararía spreads &gt;500 bps, elevando el WACC sobre 13% y recortando el DCF en ~$10/acción <span class="ev-ref">[E6][E8]</span>.</li>
+    <li><strong>Vida útil contable de 6 años para GPUs/servidores:</strong> <span class="tag tag-c">[CÁLCULO]</span> Alinear a 5 años (como AWS <span class="ev-ref">[E11]</span>) reduce el EPS GAAP en -$0.53/acción; a 4 años lo recorta en -$1.33/acción.</li>
+    <li><strong>Cese de dilución accionaria tras +9.0% en 6 meses:</strong> <span class="tag tag-h">[HECHO]</span> Emitir otros $20B en capital a precios deprimidos para proteger el rating BBB- diluiría ~5% adicional el valor por acción <span class="ev-ref">[E2][E10]</span>.</li>
+  </ol>
+</section>
+
+<!-- RT-4 STEEL-MAN BEAR CASE -->
+<section class="sec-s" id="rt-4">
+  <h2>RT-4 · Steel-Man Bear Case cuantificado y gatillos de invalidación</h2>
+  <blockquote>
+    Oracle está financiando con deuda al borde de grado especulativo (8.78%) y arrendamientos rígidos de 15–19 años ($288B fuera de balance) infraestructura de IA con vida útil económica de 4–5 años, concentrada en casi la mitad de su cartera en un solo cliente no rentable a escala de $60B/año.
+  </blockquote>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> <strong>Impacto cuantificado en EPS y FCF (con datos verificados):</strong> (1) <em>Obsolescencia de GPUs:</em> revertir la vida útil de servidores de 6 a 5 años (estándar AWS <span class="ev-ref">[E11]</span>) sobre ~70% de la depreciación anualizada 1H FY27 ($14.60B <span class="ev-ref">[E4]</span>) suma +$2.04B en depreciación anual (<strong>-$0.53 EPS</strong> neto de impuestos; a 4 años, +$5.11B o <strong>-$1.33 EPS</strong>). (2) <em>Refinanciamiento a 8.78%:</em> refinanciar $17.36B de vencimientos FY27–FY28 <span class="ev-ref">[E9]</span> desde el costo implícito actual de 4.39% ($5.92B interés anualizado ÷ $134.85B <span class="ev-ref">[E4]</span>) más $25B de deuda nueva a 8.783% <span class="ev-ref">[E6]</span> añade <strong>+$2.96B/año en intereses</strong> (<strong>-$0.77 EPS</strong> y <strong>-$2.43B/año en FCF</strong>). (3) <em>Retraso del 25% en OpenAI:</em> -$15B/año en ingresos FY28–FY30 a 35% margen operativo restan -$5.25B EBIT (<strong>-$1.37 EPS</strong> y <strong>-$4.31B/año en OCF</strong>). El golpe combinado alcanza <strong>-$2.67/acción en EPS</strong> (recorte de ~42% sobre el EPS GAAP FY27E) y <strong>-$6.74B/año en flujo de caja</strong>.
+  </p>
+  <h3>Tres gatillos cuantitativos de invalidación del caso bajista</h3>
+  <ol>
+    <li><strong>Inflexión real de flujo de caja:</strong> FCF trimestral positivo (&gt;$0) durante dos trimestres consecutivos sin depender de prepagos de clientes ni financiamiento de proveedores <span class="ev-ref">[E2][E4]</span>.</li>
+    <li><strong>Compresión del costo de deuda:</strong> Retorno del YTM del bono <em>ORCL 2035</em> por debajo de <strong>6.25%</strong> y estabilización del rating S&amp;P en BBB- con perspectiva Estable o superior <span class="ev-ref">[E6][E8]</span>.</li>
+    <li><strong>Diversificación y disciplina de balance:</strong> Reducción de la concentración de OpenAI bajo el <strong>25% del RPO</strong> junto con congelación de emisiones de capital y deuda neta/EBITDA bajo <strong>3.0x</strong> <span class="ev-ref">[E5][E8]</span>.</li>
+  </ol>
+</section>
+
+<!-- MATRIZ DE AUDITORÍA (SEPARADA DE RECALIFICACIÓN) -->
+<section class="sec-s" id="matriz">
+  <h2>Matriz de auditoría Red Team (hallazgos separados de recalificación)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Afirmación original (Sesión A)</th>
+          <th>Problema detectado en auditoría</th>
+          <th>Severidad</th>
+          <th>Corrección propuesta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Valor justo central $120.67 y Dictamen B Neutral (MoS +0.17%)</td>
+          <td><span class="tag tag-c">[CÁLCULO]</span> Ignora Kd marginal real (8.78% <span class="ev-ref">[E6]</span>), UST 10Y (4.99% <span class="ev-ref">[E14]</span>), WACC 12.20% y déficit de -$43.2B FCF <span class="ev-ref">[E5]</span>.</td>
+          <td class="sev-alta">Alta</td>
+          <td>Rebajar valor central a <strong>$78.72</strong> (DCF más conservador), MoS <strong>-53.03%</strong> y Dictamen B a <strong>Evitar</strong>.</td>
+        </tr>
+        <tr>
+          <td>Señal operativa SOBRE TECHO (precio techo $90.50)</td>
+          <td><span class="tag tag-h">[HECHO]</span> Con Dictamen B = Evitar (MoS ≤ -25%), la regla de precedencia activa el veto obligatorio DESCARTAR.</td>
+          <td class="sev-alta">Alta</td>
+          <td>Degradar señal a <strong>DESCARTAR</strong> y recalcular precio techo v2.0 a <strong>$59.04</strong> (sin habilitar compra).</td>
+        </tr>
+        <tr>
+          <td>Dictamen A Mixta 63.5/100</td>
+          <td><span class="tag tag-h">[HECHO]</span> Subestima rebaja S&amp;P BBB-, Altman Z 1.57, pignoración de 413M acciones Ellison y concentración 47% en OpenAI <span class="ev-ref">[E5][E8][E10]</span>.</td>
+          <td class="sev-alta">Alta</td>
+          <td>Recalificar Bull's Eye A a <strong>Mixta 50.6/100</strong> (al borde de Débil; cobertura 90%, confianza Media-Alta).</td>
+        </tr>
+        <tr>
+          <td>Fuentes y fórmulas de Sesión A no verificables en entrada</td>
+          <td><span class="tag tag-h">[HECHO]</span> El bloque de auditoría y URLs de Sesión A no se suministraron; trazabilidad original ausente.</td>
+          <td class="sev-media">Media</td>
+          <td>Declarar trazabilidad original <span class="tag tag-na">[NO VERIFICABLE]</span> (sin BLOQUEO) y respaldar 100% con <span class="ev-ref">[E1]</span>–<span class="ev-ref">[E16]</span>.</td>
+        </tr>
+        <tr>
+          <td>Dictamen C Constructivo sin confirmación</td>
+          <td><span class="tag tag-h">[HECHO]</span> Coincide con la regla ($120.46 &gt; SMA50 $118.37, pero SMA50 ≤ SMA200 $148.74 y fuerza relativa -44.1 pp <span class="ev-ref">[E5]</span>).</td>
+          <td class="sev-baja">Baja</td>
+          <td>Mantener <strong>Constructivo sin confirmación</strong> (cobertura 67%, confianza Media; MACD no disponible).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- RECALIFICACIÓN BULL'S EYE A Y RT-5 DECISIÓN FINAL -->
+<section class="sec-s" id="rt-5">
+  <h2>RT-5 · Recalificación A/B/C y decisión operativa final</h2>
+  <p>
+    <span class="tag tag-c">[CÁLCULO]</span> <strong>Recalificación Bull's Eye A (10 subcriterios fijos):</strong> Evaluamos 9 de 10 subcriterios (90 de 100 puntos; <em>Sorpresas 4T</em> se declara <span class="tag tag-na">[NO EVALUABLE]</span> al no abrir la serie histórica exacta de consenso trimestral). Cobertura oficial = min(9/10, 90%) = <strong>90%</strong> (confianza Media-Alta). Puntuación bruta: Moat 19.0/35 (Ventaja 10.5/15, Márgenes 6.5/10, Concentración 2.0/10) + Crecimiento 20.0/30 evaluables (Ingresos 11.5/15, Sorpresas N/E, Guidance 8.5/15) + Salud Financiera 6.5/25 (Deuda/Vencimientos 2.0/10, Conversión FCF 0.5/5, ROCE/CAGR 2.5/5, Gobierno 1.5/5) = <strong>45.5/90 ⇒ 50.6/100 (Mixta)</strong>. Los 3 factores que más pesan son: (1) quema de FCF de -$43.2B con deuda BBB- al 8.78%, (2) concentración de ~47% del RPO en OpenAI, y (3) dilución del +9.0% con 413M acciones pignoradas.
+  </p>
+
+  <!-- SVG 3: Bull's Eye Breakdown -->
+  <figure>
+    <div class="fig-title">La concentración en OpenAI y la fragilidad financiera recortan la calidad Bull's Eye a 50.6/100</div>
+    <svg class="chart" viewBox="0 0 680 430" role="img" aria-label="Puntuación porcentual por subcriterio Bull's Eye de Oracle">
+      <!-- X scale: 0% to 100% -> x from 220 to 600 (380px => 3.8px per %) -->
+      <line x1="220" y1="20" x2="220" y2="395" stroke="#111827" stroke-width="1.5"/>
+      <line x1="410" y1="20" x2="410" y2="395" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="600" y1="20" x2="600" y2="395" stroke="#E5E7EB" stroke-width="1"/>
+
+      <!-- 1. Ingresos YoY/QoQ: 11.5/15 = 76.7% -->
+      <g class="bar-group"><title>Ingresos YoY/QoQ: 11.5 / 15 (76.7%)</title>
+        <text x="210" y="42" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">4. Ingresos YoY/QoQ (15)</text>
+        <rect x="220" y="28" width="291.3" height="20" fill="#0B1F3A"/>
+        <text x="519" y="42" font-family="ui-monospace, monospace" font-size="13" fill="#0B1F3A">11.5/15</text>
+      </g>
+      <!-- 2. Ventaja demostrable: 10.5/15 = 70.0% -->
+      <g class="bar-group"><title>Ventaja demostrable: 10.5 / 15 (70.0%)</title>
+        <text x="210" y="80" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">1. Ventaja / Moat (15)</text>
+        <rect x="220" y="66" width="266.0" height="20" fill="#0B1F3A"/>
+        <text x="494" y="80" font-family="ui-monospace, monospace" font-size="13" fill="#0B1F3A">10.5/15</text>
+      </g>
+      <!-- 3. Márgenes 4T: 6.5/10 = 65.0% -->
+      <g class="bar-group"><title>Márgenes y tendencia 4T: 6.5 / 10 (65.0%)</title>
+        <text x="210" y="118" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">2. Márgenes 4T (10)</text>
+        <rect x="220" y="104" width="247.0" height="20" fill="#334155"/>
+        <text x="475" y="118" font-family="ui-monospace, monospace" font-size="13" fill="#334155">6.5/10</text>
+      </g>
+      <!-- 4. Guidance: 8.5/15 = 56.7% -->
+      <g class="bar-group"><title>Guidance y cumplimiento: 8.5 / 15 (56.7%)</title>
+        <text x="210" y="156" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">6. Guidance (15)</text>
+        <rect x="220" y="142" width="215.3" height="20" fill="#334155"/>
+        <text x="443" y="156" font-family="ui-monospace, monospace" font-size="13" fill="#334155">8.5/15</text>
+      </g>
+      <!-- 5. ROCE/ROIC & CAGR: 2.5/5 = 50.0% -->
+      <g class="bar-group"><title>ROCE/ROIC y CAGR 3A: 2.5 / 5 (50.0%)</title>
+        <text x="210" y="194" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">9. ROCE/CAGR 3A (5)</text>
+        <rect x="220" y="180" width="190.0" height="20" fill="#9A7218"/>
+        <text x="418" y="194" font-family="ui-monospace, monospace" font-size="13" fill="#7A5910">2.5/5</text>
+      </g>
+      <!-- 6. Gobierno: 1.5/5 = 30.0% -->
+      <g class="bar-group"><title>Gobierno corporativo: 1.5 / 5 (30.0%)</title>
+        <text x="210" y="232" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">10. Gobierno (5)</text>
+        <rect x="220" y="218" width="114.0" height="20" fill="#991B1B"/>
+        <text x="342" y="232" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">1.5/5</text>
+      </g>
+      <!-- 7. Concentración: 2.0/10 = 20.0% -->
+      <g class="bar-group"><title>Concentración clientes >25%: 2.0 / 10 (20.0%)</title>
+        <text x="210" y="270" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">3. Concentración (10)</text>
+        <rect x="220" y="256" width="76.0" height="20" fill="#991B1B"/>
+        <text x="304" y="270" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">2.0/10</text>
+      </g>
+      <!-- 8. Deuda/Vencimientos: 2.0/10 = 20.0% -->
+      <g class="bar-group"><title>Deuda, vencimientos y cobertura: 2.0 / 10 (20.0%)</title>
+        <text x="210" y="308" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">7. Deuda y cobertura (10)</text>
+        <rect x="220" y="294" width="76.0" height="20" fill="#991B1B"/>
+        <text x="304" y="308" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">2.0/10</text>
+      </g>
+      <!-- 9. Conversión FCF: 0.5/5 = 10.0% -->
+      <g class="bar-group"><title>Conversión a FCF: 0.5 / 5 (10.0%)</title>
+        <text x="210" y="346" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111827">8. Conversión FCF (5)</text>
+        <rect x="220" y="332" width="38.0" height="20" fill="#991B1B"/>
+        <text x="266" y="346" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#991B1B">0.5/5</text>
+      </g>
+      <!-- 10. Sorpresas 4T: NO EVALUABLE -->
+      <g class="bar-group"><title>Sorpresas EPS/ingresos 4T: NO EVALUABLE (renormalizado sobre 90 pts)</title>
+        <text x="210" y="384" text-anchor="end" font-family="sans-serif" font-size="13" fill="#4B5563">5. Sorpresas 4T (10)</text>
+        <text x="228" y="384" font-family="ui-monospace, monospace" font-size="13" fill="#7A5910">[NO EVALUABLE — renormalizado]</text>
+      </g>
+      <text x="410" y="418" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4B5563">Porcentaje del máximo por subcriterio (línea punteada = 50%)</text>
+    </svg>
+    <figcaption>Puntuación renormalizada: 45.5/90 = 50.6/100 (Mixta). Cobertura oficial: 90%. Fuentes: <span class="ev-ref">[E2]</span>–<span class="ev-ref">[E11]</span>.</figcaption>
+  </figure>
+
+  <h3>Tabla final obligatoria RT-5</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campo obligatorio RT-5</th>
+          <th>Resultado Red Team v2.0</th>
+          <th>Comparativa vs Sesión A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Estado RT-0</strong></td>
+          <td><strong>APROBADO (sin BLOQUEO)</strong> · Cierre NYSE 2026-12-18 16:00 EST = $120.46 <span class="ev-ref">[E1][E5]</span></td>
+          <td>Conciliado (0.00% divergencia)</td>
+        </tr>
+        <tr>
+          <td><strong>Rango justo v2.0 y valor central</strong></td>
+          <td>DCF $71.24–$86.19 | EV/EBITDA $96.49–$132.60 | P/E $81.90–$103.95 ⇒ <strong>Central $78.72</strong> (intersección vacía; manda DCF más conservador)</td>
+          <td>Baja <strong>-34.8%</strong> desde $120.67</td>
+        </tr>
+        <tr>
+          <td><strong>MoS %</strong></td>
+          <td><strong>-53.03%</strong> (($78.72 − $120.46) ÷ $78.72)</td>
+          <td>Degrada -53.20 pp desde +0.17%</td>
+        </tr>
+        <tr>
+          <td><strong>Precio techo v2.0</strong></td>
+          <td><strong>$59.04</strong> ($78.72 × 0.75; MoS exigido 25% — <em>no habilita compra por veto activo</em>)</td>
+          <td>Baja desde $90.50</td>
+        </tr>
+        <tr class="row-highlight">
+          <td><strong>Señal operativa</strong></td>
+          <td class="sev-alta">DESCARTAR (veto por Dictamen B Evitar)</td>
+          <td class="sev-alta">Degradada desde SOBRE TECHO</td>
+        </tr>
+        <tr>
+          <td><strong>Dictámenes A, B y C reemitidos</strong></td>
+          <td><strong>A:</strong> Mixta 50.6/100 (Cob. 90%, Conf. Media-Alta)<br><strong>B:</strong> Evitar (Cob. 75%, Conf. Media)<br><strong>C:</strong> Constructivo sin confirmación (Cob. 67%, Conf. Media)</td>
+          <td>A: baja de 63.5 a 50.6<br>B: degrada Neutral → Evitar<br>C: sin cambio</td>
+        </tr>
+        <tr>
+          <td><strong>Desacuerdos con Sesión A</strong></td>
+          <td>Sesión A valuó ORCL sin incorporar el Kd marginal de mercado (8.78%), la tasa UST 10Y (4.99%), la quema de -$43.2B FCF ni la concentración de 47% en OpenAI. Manda la señal más conservadora: <strong>DESCARTAR</strong>.</td>
+          <td>Desacuerdo registrado; rige Red Team v2.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TABLA ÚNICA DE HUECOS [NO DISPONIBLE / NO VERIFICABLE] -->
+<section class="sec-s" id="huecos">
+  <h2>Huecos declarados ([NO DISPONIBLE] / [NO VERIFICABLE])</h2>
+  <ul>
+    <li><strong>Registro de Evidencia [E#] y fórmulas originales de Sesión A</strong> — <span class="tag tag-na">[NO VERIFICABLE]</span>: no fueron adjuntados al mandato. Impacto: baja la trazabilidad de Sesión A sin activar BLOQUEO; Red Team reconstruyó la evidencia de forma independiente.</li>
+    <li><strong>Serie histórica de sorpresas EPS/ingresos (últimos 4 trimestres)</strong> — <span class="tag tag-na">[NO DISPONIBLE]</span>: no se abrió tabla de consenso trimestral histórico. Impacto: subcriterio (5) de Bull's Eye marcado <em>No evaluable</em> (cobertura A = 90%, confianza Media-Alta).</li>
+    <li><strong>Actualización exacta Q2 FY2027 de arrendamientos no iniciados y obligaciones incondicionales</strong> — <span class="tag tag-na">[NO DISPONIBLE]</span>: no se abrió la nota textual Q2 completa; se utilizaron las cifras verificadas de Q1 FY2027 10-Q ($288B y $34.15B <span class="ev-ref">[E4]</span>). Impacto: subestima potencialmente compromisos adicionales firmados en Q2.</li>
+    <li><strong>Costo de arrendamiento operativo Q2 FY2027 (para EBITDAR Vía i) y CapEx de mantenimiento desglosado</strong> — <span class="tag tag-na">[NO DISPONIBLE]</span>: no desglosados en las fuentes abiertas. Impacto: se aplicó ASC 842 Vía (ii) sin mezcla y D&amp;A TTM como aproximación de CapEx de mantenimiento.</li>
+    <li><strong>Indicador MACD, DIO (inventarios) y niveles institucionales de soporte/resistencia</strong> — <span class="tag tag-na">[NO DISPONIBLE]</span>: serie OHLCV con MACD no abierta; hardware es solo 3.2% de ingresos. Impacto: cobertura técnica de Dictamen C = 67% (confianza Media).</li>
+  </ul>
+</section>
+
+<!-- REGISTRO DE EVIDENCIA / FUENTES -->
+<section class="sec-s" id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E1]–[E16]</h2>
+  <p>Todas las URL listadas a continuación fueron abiertas íntegramente en esta sesión (jerarquía Nivel 1–3, fechadas en o antes del corte 2026-12-20).</p>
+  <ul class="sources-list">
+    <li><span class="ev-ref">[E1]</span><div><strong>Oracle Investor Relations (Nivel 1)</strong> · Pub. 2026-12-18 16:00 EST · Cierre oficial NYSE ORCL $120.46 · <a href="https://investor.oracle.com/stock-information/default.aspx?LanguageId=1&print=1" target="_blank" rel="noopener noreferrer">https://investor.oracle.com/stock-information/default.aspx?LanguageId=1&amp;print=1</a></div></li>
+    <li><span class="ev-ref">[E2]</span><div><strong>Oracle Q2 FY2027 Earnings Release (Nivel 1)</strong> · Pub. 2026-12-14 · Periodo Q2 FY27 (al 2026-11-30) · <a href="https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/" target="_blank" rel="noopener noreferrer">https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/</a></div></li>
+    <li><span class="ev-ref">[E3]</span><div><strong>EdgarStack — Análisis Form 10-Q Q2 FY2027 (Nivel 1/3, EDGAR 0001193125-26-497485)</strong> · Pub. 2026-12-16 · Periodo Q2 FY27 · <a href="https://edgarstack.com/research/orcl-10q-q2-fy2027" target="_blank" rel="noopener noreferrer">https://edgarstack.com/research/orcl-10q-q2-fy2027</a></div></li>
+    <li><span class="ev-ref">[E4]</span><div><strong>RoboInvestor — Estados XBRL Form 10-Q Q2 FY27 y Notas Q1 FY27 (Nivel 1/3)</strong> · Pub. 2026-12-15 / 2026-09-16 · Periodo 1H FY27 · <a href="https://roboinvestor.ai/research/orcl" target="_blank" rel="noopener noreferrer">https://roboinvestor.ai/research/orcl</a></div></li>
+    <li><span class="ev-ref">[E5]</span><div><strong>StockAnalysis / S&amp;P Global — ORCL Statistics (Nivel 3)</strong> · Pub. 2026-12-19 · Cierre 2026-12-18 y TTM Q2 FY27 · <a href="https://stockanalysis.com/stocks/orcl/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/orcl/statistics/</a></div></li>
+    <li><span class="ev-ref">[E6]</span><div><strong>Bondsupermart — ORCL 5.200% 26Sep2035 Bond Factsheet (Nivel 3)</strong> · Pub. 2026-12-11 15:47 · ISIN US68389XDM48 (Ask YTM 8.783%) · <a href="https://www.bondsupermart.com/bsm/bond-factsheet/US68389XDM48" target="_blank" rel="noopener noreferrer">https://www.bondsupermart.com/bsm/bond-factsheet/US68389XDM48</a></div></li>
+    <li><span class="ev-ref">[E7]</span><div><strong>The Edge Consultancy — Ratings Fitch BBB / Moody's Baa2 Neg / S&amp;P BBB- (Nivel 3)</strong> · Pub. 2026-11-02 · Emisión $10B Nov 2026 · <a href="https://edgeconsultancykw.com/oracle-10bn-notes-rated-fitch-bbb-moodys-baa2-sp-bbb-minus/" target="_blank" rel="noopener noreferrer">https://edgeconsultancykw.com/oracle-10bn-notes-rated-fitch-bbb-moodys-baa2-sp-bbb-minus/</a></div></li>
+    <li><span class="ev-ref">[E8]</span><div><strong>iFAST Global Markets — Rebaja S&amp;P a BBB-, CDS 198 bps y OpenAI $300B (Nivel 3)</strong> · Pub. 2026-07-30 · Periodo Jul 2026 · <a href="https://www.ifastgm.com.sg/igm/article/view/rcms383241/bond-update-oracle-downgraded-to-bbb-yields-as-high-as-7-8-opportunity-or-warning-signal" target="_blank" rel="noopener noreferrer">https://www.ifastgm.com.sg/igm/article/view/rcms383241/bond-update-oracle-downgraded-to-bbb-yields-as-high-as-7-8-opportunity-or-warning-signal</a></div></li>
+    <li><span class="ev-ref">[E9]</span><div><strong>MLQ.ai — Calendario de Deuda y Covenants FY2026 10-K Nota 6 (Nivel 3)</strong> · Pub. 2026-11-26 · Vencimientos al 2026-05-31 · <a href="https://mlq.ai/academy/three-statement-modeling/debt-schedule-and-interest/" target="_blank" rel="noopener noreferrer">https://mlq.ai/academy/three-statement-modeling/debt-schedule-and-interest/</a></div></li>
+    <li><span class="ev-ref">[E10]</span><div><strong>SEC-API — Propiedad 13F, Pignoración Ellison y Form 4 Insiders (Nivel 1/3)</strong> · Pub. 2026-12-14 · Periodo Dic 2025–Dic 2026 · <a href="https://sec-api.io/insights/who-holds-oracle-orcl-top-13f-holders-at-q3-2026-ellison-38-2-227-2m-new-shares-sec-filing-analysis" target="_blank" rel="noopener noreferrer">https://sec-api.io/insights/who-holds-oracle-orcl-top-13f-holders-at-q3-2026-ellison-38-2-227-2m-new-shares-sec-filing-analysis</a></div></li>
+    <li><span class="ev-ref">[E11]</span><div><strong>Luminix — Debate de Depreciación de GPUs y Servidores (Nivel 3)</strong> · Pub. 2026-11-05 · Periodo FY23–FY26 · <a href="https://www.useluminix.com/reports/industry-analysis/gpu-depreciation-debate/source/0" target="_blank" rel="noopener noreferrer">https://www.useluminix.com/reports/industry-analysis/gpu-depreciation-debate/source/0</a></div></li>
+    <li><span class="ev-ref">[E12]</span><div><strong>FullRatio — Rango Histórico P/E de ORCL 3A/5A/10A (Nivel 3)</strong> · Pub. 2026-12-17 · Serie 10 años · <a href="https://fullratio.com/stocks/nyse-orcl/pe-ratio" target="_blank" rel="noopener noreferrer">https://fullratio.com/stocks/nyse-orcl/pe-ratio</a></div></li>
+    <li><span class="ev-ref">[E13]</span><div><strong>OptionCharts — Volumen de Opciones y Put/Call Ratio ORCL (Nivel 3)</strong> · Pub. 2026-12-18 · Cierre 2026-12-18 · <a href="https://optioncharts.io/volume/ORCL" target="_blank" rel="noopener noreferrer">https://optioncharts.io/volume/ORCL</a></div></li>
+    <li><span class="ev-ref">[E14]</span><div><strong>Trefis / FRED — US 10Y Treasury DGS10 4.990% (Nivel 2/3)</strong> · Pub. 2026-12-17 · Serie FRED DGS10 · <a href="https://www.trefis.com/data/indicators?from=home_indicators" target="_blank" rel="noopener noreferrer">https://www.trefis.com/data/indicators?from=home_indicators</a></div></li>
+    <li><span class="ev-ref">[E15]</span><div><strong>StockAnalysis / S&amp;P Global — MSFT Statistics (Nivel 3)</strong> · Pub. 2026-12-20 · Cierre 2026-12-18 · <a href="https://stockanalysis.com/stocks/msft/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/msft/statistics/</a></div></li>
+    <li><span class="ev-ref">[E16]</span><div><strong>StockAnalysis / S&amp;P Global — SAP Statistics (Nivel 3)</strong> · Pub. 2026-12-19 · Cierre 2026-12-18 · <a href="https://stockanalysis.com/stocks/sap/statistics/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/sap/statistics/</a></div></li>
+  </ul>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO -->
+<section class="sec-s" id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano)</h2>
+<pre class="audit-md"># BLOQUE DE AUDITORÍA — RED TEAM v2.0 (ORCL)
+1. Parámetros efectivos: Empresa=Oracle Corporation (NYSE: ORCL); Pares=MSFT, SAP; Corte=2026-12-20 America/Mexico_City (último cierre oficial NYSE 2026-12-18 16:00 EST); Horizonte=3-5 años; Moneda=USD; Perfil=NO PROPORCIONADO; Lenguaje=HÍBRIDO; Formato=HTML_EDITORIAL_CLARO; Sin datos personales.
+2. Precio de referencia: $120.46 USD (cierre oficial NYSE 2026-12-18 16:00 EST; fuente [E1][E5]). Divergencia vs Sesión A = 0.00% => RT-0 APROBADO (sin BLOQUEO).
+3. Registro de Evidencia: 16 fuentes abiertas [E1]-[E16] (todas fechadas <= 2026-12-20; cero URLs inventadas).
+4. Valoración v2.0 (Vía SBC b: 3.150B acciones diluidas; ASC 842 Vía ii: EV $484.99B; WACC 12.20% con Rf 4.99% [E14], Beta 1.81 [E5], ERP 5.0%, Kd 8.783% [E6], t 17.97% [E5]):
+   - Método 1 DCF Base (UST 5.50%-4.50%): $71.24 - $86.19 (punto medio $78.72)
+   - Método 2 EV/EBITDA Vía ii (9.0x-11.5x FY27E $45.5B): $96.49 - $132.60 (punto medio $114.55)
+   - Método 3 P/E GAAP Fwd (13.0x-16.5x FY27E $6.30): $81.90 - $103.95 (punto medio $92.92)
+   - Método 4 EV/FCF post-CapEx mant.: [NO CUANTIFICABLE] (FCF TTM -$43.17B)
+   - Intersección completa: VACÍA => Valor justo central = $78.72 (método más conservador: DCF).
+   - MoS = -53.03% | Precio techo v2.0 (MoS exigido 25%) = $59.04 (no habilita compra por veto activo).
+5. Dictámenes reemitidos:
+   - A Calidad Bull's Eye: Mixta 50.6/100 (45.5/90 evaluables; Cobertura oficial 90%; Confianza Media-Alta).
+   - B Valoración: Evitar (Cobertura 75% [3/4 métodos]; Confianza Media).
+   - C Técnico: Constructivo sin confirmación (Cobertura 67% [6/9]; Confianza Media).
+6. Señal operativa final: DESCARTAR (degradada desde SOBRE TECHO de Sesión A por veto B = Evitar).
+7. Conteo epistémico (Checklist v3.5): 62/62 afirmaciones materiales etiquetadas (100%); 62/62 cifras verificables/derivadas trazadas a [E1]-[E16] o fórmulas con insumos [E#] (100%); 5 rubros declarados [NO DISPONIBLE]/[NO VERIFICABLE] en tabla única.
+8. Supuestos frágiles: ejecución OpenAI ($300B), inflexión FCF 2H FY28/FY29, defensa rating BBB-, vida útil GPUs 6 años, cese de dilución accionaria.</pre>
+</section>
+
+<footer class="disclaimer">
+  <strong>Cierre:</strong> cifras trazadas a fuentes abiertas, estimaciones etiquetadas, objeciones respondidas e incertidumbres documentadas. <strong>Análisis informativo, no asesoría financiera personalizada.</strong>
+</footer>
+
+</main>
+</body>
+</html>

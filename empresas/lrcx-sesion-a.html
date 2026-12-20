@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lam Research Corporation (LRCX) — Análisis Institucional v3.5 (Corte 2026-12-20)</title>
+<style>
+/* Tier 3 Utilitarian · HTML Editorial Claro (Prompt Maestro v3.5) · 100% autocontenido, sin CDN ni JS */
+:root {
+  --paper: #F7F8FA;
+  --surface: #FFFFFF;
+  --navy: #0D223D;
+  --ink: #111827;
+  --ink2: #334155;
+  --steel: #475569;
+  --mute: #64748B;
+  --gold: #9A7328;
+  --gold-soft: #FBF6EC;
+  --hair: #D8DFE8;
+  --hair-strong: #94A3B8;
+  --green-bg: #E8F5EE;
+  --green-tx: #14532D;
+  --amber-bg: #FEF3C7;
+  --amber-tx: #78350F;
+  --red-bg: #FEE2E2;
+  --red-tx: #7F1D1D;
+  --slate-bg: #EEF2F6;
+  --slate-tx: #1E293B;
+  --pad-x: clamp(20px, 6vw, 88px);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-size: 16px; }
+body {
+  margin: 0;
+  padding: 40px var(--pad-x) 84px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--paper);
+}
+main { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", Cambria, serif;
+  color: var(--navy);
+  margin: 0 0 12px;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+h1 { font-size: clamp(32px, 4.2vw, 48px); letter-spacing: -0.02em; font-weight: 700; }
+h2 {
+  font-size: clamp(22px, 2.5vw, 28px);
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 8px;
+  margin-top: 48px;
+  margin-bottom: 18px;
+}
+h3 { font-size: 18px; color: var(--navy); margin-top: 24px; margin-bottom: 10px; font-weight: 700; }
+p { margin: 0 0 14px; max-width: 78ch; color: var(--ink2); }
+ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink2); max-width: 78ch; }
+li { margin-bottom: 7px; }
+a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--gold); }
+.mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.88em; }
+.num { font-family: "SFMono-Regular", Consolas, monospace; white-space: nowrap; text-align: right; }
+.small { font-size: 13px; color: var(--steel); }
+.gold-rule { height: 3px; background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 72%, var(--gold) 72%, var(--gold) 100%); margin: 16px 0 24px; }
+
+/* Cover / Portada */
+.cover {
+  background: var(--surface);
+  border-top: 5px solid var(--navy);
+  border-bottom: 1px solid var(--hair-strong);
+  padding: 34px 36px 28px;
+  margin-bottom: 32px;
+}
+.cover-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 22px;
+  font-size: 13px; color: var(--steel); margin-bottom: 14px;
+  border-bottom: 1px solid var(--hair); padding-bottom: 10px;
+}
+.cover-meta strong { color: var(--navy); }
+.deck { font-size: 17px; color: var(--ink2); max-width: 74ch; margin-top: 10px; margin-bottom: 22px; }
+
+/* Dictamen Strip */
+.verdict-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+.verdict-cell { border-left: 3px solid var(--hair-strong); padding-left: 14px; }
+.verdict-cell.signal { border-left-color: var(--red-tx); }
+.verdict-label { font-size: 12px; color: var(--steel); font-weight: 600; margin-bottom: 4px; }
+.verdict-value { font-family: Georgia, serif; font-size: 21px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.verdict-sub { font-size: 12.5px; color: var(--steel); margin-top: 4px; }
+
+/* Key Numbers Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 6px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.kpi-item .k { font-size: 12px; color: var(--steel); }
+.kpi-item .v { font-family: "SFMono-Regular", Consolas, monospace; font-size: 18px; font-weight: 700; color: var(--navy); }
+.kpi-item .s { font-size: 12px; color: var(--mute); }
+
+/* Semantic Badges (Text + Color, never color alone) */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+.b-green { background: var(--green-bg); color: var(--green-tx); border: 1px solid #86EFAC; }
+.b-amber { background: var(--amber-bg); color: var(--amber-tx); border: 1px solid #FCD34D; }
+.b-red { background: var(--red-bg); color: var(--red-tx); border: 1px solid #FCA5A5; }
+.b-slate { background: var(--slate-bg); color: var(--slate-tx); border: 1px solid #CBD5E1; }
+
+/* Epistemic Tags */
+.tag {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy);
+  background: #E9EEF5;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.cite { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: var(--gold); font-weight: 700; }
+
+/* Callout / Pull Quote */
+.callout {
+  border-left: 4px solid var(--gold);
+  background: var(--gold-soft);
+  padding: 14px 18px;
+  margin: 18px 0;
+  max-width: 78ch;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout-navy {
+  border-left: 4px solid var(--navy);
+  background: #F0F4F8;
+  padding: 14px 18px;
+  margin: 18px 0;
+  max-width: 78ch;
+}
+.callout-navy p:last-child { margin-bottom: 0; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; margin: 16px 0 22px; background: var(--surface); border-top: 2px solid var(--navy); border-bottom: 1px solid var(--hair-strong); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 9px 11px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+th { background: #F1F5F9; color: var(--navy); font-weight: 700; font-size: 12.5px; }
+tr:last-child td { border-bottom: none; }
+tr.total-row td { font-weight: 700; background: #F8FAFC; border-top: 1.5px solid var(--navy); color: var(--navy); }
+
+/* Two-Column Editorial Split */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 16px 0 20px; }
+.col-box { border-top: 2px solid var(--hair-strong); padding-top: 12px; }
+.col-box.bull { border-top-color: var(--green-tx); }
+.col-box.bear { border-top-color: var(--red-tx); }
+
+/* Figures & Inline SVG */
+figure { margin: 22px 0 28px; background: var(--surface); padding: 18px 20px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.fig-title { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+figcaption { font-size: 12.5px; color: var(--steel); margin-top: 8px; }
+svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.bar-row:hover rect.bar-fill { opacity: 0.82; }
+
+/* Audit Block (Plain Markdown) */
+pre.audit-md {
+  background: #F1F5F9;
+  color: var(--ink);
+  border: 1px solid var(--hair-strong);
+  border-left: 4px solid var(--navy);
+  padding: 18px 20px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.disclaimer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  color: var(--steel);
+  font-style: italic;
+}
+
+@media screen and (max-width: 820px) {
+  .verdict-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+  .cover { padding: 22px 18px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+
+</style>
+</head>
+<body>
+<main>
+
+<!-- PORTADA EDITORIAL -->
+<header class="cover">
+  <div class="cover-meta">
+    <span><strong>Emisora:</strong> Lam Research Corporation (NASDAQ: LRCX)</span>
+    <span><strong>Corte:</strong> 2026-12-20 09:32 America/Mexico_City</span>
+    <span><strong>Cierre oficial:</strong> 2026-12-18 16:00 EST ($197.18 USD)</span>
+    <span><strong>Horizonte:</strong> 3–5 años</span>
+    <span><strong>Lenguaje:</strong> HÍBRIDO</span>
+    <span><strong>Protocolo:</strong> Prompt Maestro v3.5 (Sesión A)</span>
+  </div>
+  <h1>Lam Research: excelencia operativa en expansión chocando contra un WACC de 15.09% y tendencia técnica deteriorada</h1>
+  <p class="deck">Respuesta a la pregunta central: a <strong>$197.18</strong> <span class="tag">[HECHO]</span> <span class="cite">[E1]</span>, Lam Research ofrece calidad empresarial sobresaliente (márgenes récord y caja neta), pero el precio actual aún no ofrece margen de seguridad bajo el régimen de tasas de diciembre 2026 (UST 10Y en 4.99% y Beta de 2.05) <span class="tag">[CÁLCULO]</span> <span class="cite">[E2][E16]</span>, activando veto de valoración y señal <strong>DESCARTAR</strong>.</p>
+  <div class="gold-rule"></div>
+
+  <div class="verdict-grid">
+    <div class="verdict-cell">
+      <div class="verdict-label">Dictamen A — Calidad Empresarial</div>
+      <div class="verdict-value">Excelente <span class="badge b-green">VERDE · 85.5/100</span></div>
+      <div class="verdict-sub">Cobertura oficial: 100% (10/10) · Confianza: Media-Alta</div>
+    </div>
+    <div class="verdict-cell">
+      <div class="verdict-label">Dictamen B — Valoración</div>
+      <div class="verdict-value">Evitar <span class="badge b-red">ROJO · MoS −119.8%</span></div>
+      <div class="verdict-sub">Cobertura: 100% (3/3 métodos) · Confianza: Baja-Media</div>
+    </div>
+    <div class="verdict-cell">
+      <div class="verdict-label">Dictamen C — Momento Técnico</div>
+      <div class="verdict-value">Deteriorado <span class="badge b-red">ROJO · Bajo SMA 50/200</span></div>
+      <div class="verdict-sub">Cobertura: 77.8% (7/9 ind.) · Confianza: Alta</div>
+    </div>
+    <div class="verdict-cell signal">
+      <div class="verdict-label">Señal Operativa (Catálogo v3.5)</div>
+      <div class="verdict-value">DESCARTAR <span class="badge b-red">VETO ACTIVO (B)</span></div>
+      <div class="verdict-sub">Techo $76.25 (no habilita compra por veto B)</div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item"><div class="k">Precio de referencia</div><div class="v">$197.18</div><div class="s">Cierre NASDAQ 2026-12-18 [E1]</div></div>
+    <div class="kpi-item"><div class="k">Valor justo central</div><div class="v">$89.71</div><div class="s">DCF conservador (intersec. vacía)</div></div>
+    <div class="kpi-item"><div class="k">Margen de seguridad</div><div class="v">−119.79%</div><div class="s">(89.71 − 197.18) ÷ 89.71</div></div>
+    <div class="kpi-item"><div class="k">Precio techo (MoS 15%)</div><div class="v">$76.25</div><div class="s">Sin compra por veto B Evitar</div></div>
+    <div class="kpi-item"><div class="k">Distancia a máx. 52s</div><div class="v">−55.03%</div><div class="s">Máximo 52s: $438.50 [E3]</div></div>
+  </div>
+</header>
+
+<!-- SECCIÓN 0: PARÁMETROS EFECTIVOS -->
+<section id="sec0">
+  <h2>0. Parámetros de entrada y base metodológica</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parámetro</th><th>Valor efectivo</th><th>Justificación / Regla aplicada</th></tr></thead>
+      <tbody>
+        <tr><td>Empresa y Ticker</td><td>Lam Research Corporation (NASDAQ: LRCX)</td><td>Identificación inequívoca en bolsa principal EE. UU. (CIK 0000707549) <span class="tag">[HECHO]</span> <span class="cite">[E4]</span>.</td></tr>
+        <tr><td>Competidores directos</td><td>Applied Materials (NASDAQ: AMAT) y KLA Corporation (NASDAQ: KLAC)</td><td>Elegidos por compartir modelo WFE (<em>Wafer Fab Equipment</em>, equipos de fabricación de obleas), escala comparable, moneda USD y norma US GAAP <span class="tag">[HECHO]</span> <span class="cite">[E23][E24]</span>; se excluye Tokyo Electron por norma contable japonesa y JPY.</td></tr>
+        <tr><td>Fecha y hora de corte</td><td>2026-12-20 09:32 America/Mexico_City</td><td>Al caer el corte en domingo, se usa el último cierre oficial previo del viernes 2026-12-18 a las 16:00:02 EST ($197.18) <span class="tag">[HECHO]</span> <span class="cite">[E1]</span>.</td></tr>
+        <tr><td>Horizonte / Moneda / Perfil</td><td>3–5 años · USD · Perfil: [NO PROPORCIONADO]</td><td>Horizonte y perfil ajustan únicamente el tono y el enfoque temporal; nunca alteran MoS exigido, precio techo, dictámenes ni señal.</td></tr>
+        <tr><td>Pregunta central</td><td>¿Es oportunidad atractiva hoy o el precio ya descuenta el mejor escenario?</td><td>Evaluada integrando calidad fundamental (A), valoración multimétodo (B) y momento técnico (C).</td></tr>
+        <tr><td>Consistencia SBC y ASC 842</td><td>SBC: Vía (b) diluida · Arrendamientos: Vía (ii)</td><td>Vía (b): FCF sin ajustar sobre acciones totalmente diluidas (1,255.768M) <span class="tag">[HECHO]</span> <span class="cite">[E5]</span>. Vía (ii): EV excluye arrendamientos operativos e incluye financieros/deuda, emparejado con EBITDA GAAP <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E11]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section id="fase1">
+  <h2>Fase 1 — Anatomía del negocio</h2>
+  <p>Lam Research diseña, fabrica y da servicio a equipos críticos de procesamiento frontal de obleas de silicio (<em>wafer fabrication equipment</em> o WFE) especializados en deposición de películas delgadas (familias ALTUS y SABRE), grabado de precisión (<em>etch</em>, familia Flex), limpieza de bordes (Coronus) y transferencia de patrones EUV (Aether) <span class="tag">[HECHO]</span> <span class="cite">[E4]</span>. Su modelo monetiza dos veces cada herramienta: primero mediante la venta de capital de sistemas de vanguardia y luego mediante ingresos recurrentes de servicio, repuestos, actualizaciones y equipos maduros (línea Reliant) a lo largo de décadas de vida útil en fábrica <span class="tag">[HECHO]</span> <span class="cite">[E4][E6]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Desglose de ingresos</th><th>FY2026 ($M)</th><th>% FY26</th><th>Q1 FY2027 ($M)</th><th>% Q1 FY27</th><th>Tendencia observada</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Systems</strong> (Equipos de vanguardia)</td><td class="num">$14,885.49</td><td class="num">64.1%</td><td class="num">$5,732.91</td><td class="num">69.7%</td><td>Aceleración fuerte impulsada por memoria HBM/DRAM y fundición avanzada <span class="tag">[HECHO]</span> <span class="cite">[E4][E6]</span>.</td></tr>
+        <tr><td><strong>CSBG</strong> (Soporte, repuestos, Reliant)</td><td class="num">$8,347.20</td><td class="num">35.9%</td><td class="num">$2,486.51</td><td class="num">30.3%</td><td>Base instalada creciente (+0.6% QoQ en Q1 FY27), amortigua valles cíclicos <span class="tag">[HECHO]</span> <span class="cite">[E4][E6]</span>.</td></tr>
+        <tr class="total-row"><td>Total ingresos</td><td class="num">$23,232.69</td><td class="num">100.0%</td><td class="num">$8,219.42</td><td class="num">100.0%</td><td>+54.38% YoY y +22.27% QoQ en Q1 FY27 <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E6][E7]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Geografía y mercados finales:</strong> en Q1 FY2027 (terminado el 27 de septiembre de 2026), la mezcla geográfica mantuvo a <strong>China en 35%</strong> ($2,885.61M), seguida de Corea del Sur con 20% ($1,634.12M), Taiwán con 18% ($1,482.09M), Japón con 9% ($721.51M), Estados Unidos con 8% ($663.10M), Sudeste Asiático con 6% ($531.69M) y Europa con 4% ($301.30M), replicando la concentración de FY2026 (China 34%, Taiwán 22%, Corea 19%) <span class="tag">[HECHO]</span> <span class="cite">[E4][E5]</span>. Por mercado final, Q1 FY2027 mostró equilibrio entre <strong>Fundición (46%)</strong> y <strong>Memoria (46%)</strong>, con Lógica/IDM en 8% (vs. 54% / 39% / 7% en FY2026), reflejando el repunte de gasto de capital en memoria para IA <span class="tag">[HECHO]</span> <span class="cite">[E4][E6]</span>.</p>
+  <p><strong>Ciclo de ventas y sensibilidad al precio:</strong> el ciclo de calificación y entrega en nodos de vanguardia supera varios trimestres, con altísimos costos de cambio (<em>switching costs</em>: cambiar de proveedor en una línea de producción implica recalificar recetas atómicas con riesgo de pérdida de rendimiento o <em>yield</em>) <span class="tag">[HIPÓTESIS]</span>. Esto otorga poder de fijación de precios en herramientas líderes —evidenciado por un margen bruto GAAP de 52.3% en Q1 FY2027 <span class="tag">[HECHO]</span> <span class="cite">[E6]</span>—, aunque el volumen de pedidos sigue altamente expuesto al ciclo de gasto de capital (CapEx) de cuatro grandes clientes: Micron, Samsung, SK hynix y TSMC <span class="tag">[HECHO]</span> <span class="cite">[E4]</span>.</p>
+</section>
+
+<!-- FASE 2 -->
+<section id="fase2">
+  <h2>Fase 2 — Macro, sector e intermercado</h2>
+  <p><strong>Régimen macroeconómico al corte (diciembre 2026):</strong> Estados Unidos opera bajo política monetaria restrictiva renovada. El 9 de diciembre de 2026, el FOMC subió la tasa objetivo en +25 puntos base (pb) a <strong>4.00%–4.25%</strong> (votación unánime 12–0), citando actividad económica sólida e inflación persistentemente elevada <span class="tag">[HECHO]</span> <span class="cite">[E17]</span>. El IPC de noviembre 2026 registró <strong>+3.7% YoY</strong> (subyacente +2.9% YoY) con desempleo en 4.0% <span class="tag">[HECHO]</span> <span class="cite">[E17]</span>. Como resultado, el rendimiento del bono del Tesoro a 10 años (UST 10Y, <em>DGS10</em>) escaló a <strong>4.99%</strong> al 17 de diciembre de 2026 (cierre 4.98% el 18 dic), con una curva 2Y–10Y positiva pero estrecha de <strong>+17 pb</strong> (2Y en 4.81%), dólar fortalecido (DXY 106.45; USD/JPY 161.79) y crudo WTI en $81.08/barril <span class="tag">[HECHO]</span> <span class="cite">[E16][E18]</span>. En crédito corporativo, el diferencial (<em>OAS</em>: prima sobre Tesoro que exige el mercado por riesgo crediticio) para grado de inversión Single-A se ubica en <strong>0.82% (82 pb)</strong> <span class="tag">[HECHO]</span> <span class="cite">[E19]</span>.</p>
+  <p><strong>Métricas sectoriales de semiconductores (WFE):</strong> SEMI proyectó un crecimiento global de gasto en equipos de fábricas de 300 mm de <strong>+18% en 2026 a $133B</strong> y <strong>+14% en 2027 a $151B</strong>, impulsado por $228B acumulados en lógica/micro y $175B en memoria (DRAM $111B, 3D NAND $62B) entre 2027 y 2029 <span class="tag">[HECHO]</span> <span class="cite">[E22]</span>. En inventarios propios, Lam aceleró su rotación de inventarios desde 2.7x en Q2 FY26 hasta 3.0x en Q4 FY26 y <strong>3.45x</strong> (105.6 días de inventario o DIO) en Q1 FY27, señalando fuerte absorción fabril sin acumulación ociosa <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E14]</span>. No obstante, el principal foco intermercado es geopolítico: en noviembre–diciembre 2026 el Congreso estadounidense debatió incorporar la ley <em>MATCH Act</em> al presupuesto de defensa para alinear restricciones aliadas de exportación de equipos hacia China, sumado a revisiones a la baja de TrendForce para ingresos NAND 2027 <span class="tag">[HECHO]</span> <span class="cite">[E25]</span>. Como antecedente sectorial directo, Applied Materials pagó un acuerdo de $253M al Departamento de Comercio (BIS) en febrero 2026 por incumplimientos históricos en envíos a China <span class="tag">[HECHO]</span> <span class="cite">[E23]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escenario macro (12 meses)</th><th>Variable transmisora clave</th><th>Impacto cualitativo en Lam Research (sin probabilidades inventadas)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tasas arriba</strong> (UST 10Y &gt;5.5%)</td><td>Costo de capital (WACC) y múltiplos de valoración.</td><td>Compresión adicional de múltiplos EV/EBITDA y menor valor presente de flujos largos; impacto mínimo en gasto por intereses gracias a caja neta de $3.70B y deuda a tasa fija <span class="tag">[HIPÓTESIS]</span> <span class="cite">[E5][E11]</span>.</td></tr>
+        <tr><td><strong>2. Tasas abajo</strong> (desinflación)</td><td>Reducción de Rf y reactivación de CapEx en consumo.</td><td>Expansión rápida de valoración intrínseca al caer el WACC y estímulo al gasto de capital en memoria NAND y fundición madura <span class="tag">[HIPÓTESIS]</span>.</td></tr>
+        <tr><td><strong>3. Recesión global</strong></td><td>Utilización de fábricas y recortes de CapEx de clientes.</td><td>Caída abrupta en ventas de <em>Systems</em> (69.7% de ingresos), parcialmente amortiguada por repuestos/servicios CSBG (30.3%); antecedente FY2024 mostró contracción de −14.5% en ingresos <span class="tag">[HIPÓTESIS]</span> <span class="cite">[E6][E11]</span>.</td></tr>
+        <tr><td><strong>4. Reaceleración con inflación</strong></td><td>CapEx nominal de IA vs. tasas largas y costo de insumos.</td><td>Sostiene volúmenes de equipos para IA/HBM, pero presiona márgenes brutos por costos de componentes y mantiene el WACC elevado, limitando la revalorización bursátil <span class="tag">[HIPÓTESIS]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section id="fase3">
+  <h2>Fase 3 — Calidad Empresarial Bull's Eye (0–100) → Dictamen A</h2>
+  <p>Se evalúan los 10 subcriterios fijos en orden estricto. Todos cuentan con evidencia verificada en fuentes abiertas (<strong>cobertura por subcriterios = 10/10 = 100%</strong>; <strong>cobertura por puntos = 100/100 = 100%</strong>; <strong>cobertura oficial de A = min(100%, 100%) = 100%</strong>) <span class="tag">[CÁLCULO]</span>. El momentum fundamental (sorpresas y guidance) se separa explícitamente del foso competitivo (<em>moat</em>).</p>
+
+  
+<figure>
+  <div class="fig-title">Lam Research alcanza 85.5/100 en calidad Bull's Eye: crecimiento y márgenes compensan su dependencia geográfica de China</div>
+  <svg viewBox="0 0 700 410" width="100%" role="img" aria-label="Puntaje Bull's Eye por los 10 subcriterios fijos">
+    <line x1="270" y1="20" x2="270" y2="375" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="365" y1="20" x2="365" y2="375" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="460" y1="20" x2="460" y2="375" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="555" y1="20" x2="555" y2="375" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="650" y1="20" x2="650" y2="375" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="270" y="395" font-size="12" fill="#64748B" text-anchor="middle">0%</text>
+    <text x="365" y="395" font-size="12" fill="#64748B" text-anchor="middle">25%</text>
+    <text x="460" y="395" font-size="12" fill="#64748B" text-anchor="middle">50%</text>
+    <text x="555" y="395" font-size="12" fill="#64748B" text-anchor="middle">75%</text>
+    <text x="650" y="395" font-size="12" fill="#64748B" text-anchor="middle">100%</text>
+    <!-- 10 subcriterios (% of max) -->
+    <g class="bar-row"><title>1. Ventaja demostrable: 13.5 / 15 (90%)</title><text x="260" y="42" font-size="13" fill="#111827" text-anchor="end">1. Ventaja demostrable (15)</text><rect x="270" y="28" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="28" width="342" height="20" fill="#0D223D"/><text x="656" y="42" font-size="12" font-weight="700" fill="#0D223D">13.5</text></g>
+    <g class="bar-row"><title>2. Márgenes y tendencia 4T: 9.5 / 10 (95%)</title><text x="260" y="77" font-size="13" fill="#111827" text-anchor="end">2. Márgenes y tendencia 4T (10)</text><rect x="270" y="63" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="63" width="361" height="20" fill="#0D223D"/><text x="656" y="77" font-size="12" font-weight="700" fill="#0D223D">9.5</text></g>
+    <g class="bar-row"><title>3. Concentración y dependencias: 4.5 / 10 (45%)</title><text x="260" y="112" font-size="13" fill="#111827" text-anchor="end">3. Concentración y dep. (10)</text><rect x="270" y="98" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="98" width="171" height="20" fill="#9A7328"/><text x="656" y="112" font-size="12" font-weight="700" fill="#7F1D1D">4.5</text></g>
+    <g class="bar-row"><title>4. Ingresos YoY/QoQ: 14.0 / 15 (93.3%)</title><text x="260" y="147" font-size="13" fill="#111827" text-anchor="end">4. Ingresos YoY/QoQ (15)</text><rect x="270" y="133" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="133" width="355" height="20" fill="#1E40AF"/><text x="656" y="147" font-size="12" font-weight="700" fill="#0D223D">14.0</text></g>
+    <g class="bar-row"><title>5. Sorpresas EPS/ingresos 4T: 9.0 / 10 (90%)</title><text x="260" y="182" font-size="13" fill="#111827" text-anchor="end">5. Sorpresas EPS/Ing 4T (10)</text><rect x="270" y="168" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="168" width="342" height="20" fill="#1E40AF"/><text x="656" y="182" font-size="12" font-weight="700" fill="#0D223D">9.0</text></g>
+    <g class="bar-row"><title>6. Guidance y cumplimiento: 13.5 / 15 (90%)</title><text x="260" y="217" font-size="13" fill="#111827" text-anchor="end">6. Guidance y cumplimiento (15)</text><rect x="270" y="203" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="203" width="342" height="20" fill="#1E40AF"/><text x="656" y="217" font-size="12" font-weight="700" fill="#0D223D">13.5</text></g>
+    <g class="bar-row"><title>7. Deuda/caja neta y cobertura: 9.5 / 10 (95%)</title><text x="260" y="252" font-size="13" fill="#111827" text-anchor="end">7. Deuda/caja y cobertura (10)</text><rect x="270" y="238" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="238" width="361" height="20" fill="#14532D"/><text x="656" y="252" font-size="12" font-weight="700" fill="#14532D">9.5</text></g>
+    <g class="bar-row"><title>8. Conversión a FCF: 3.8 / 5 (76%)</title><text x="260" y="287" font-size="13" fill="#111827" text-anchor="end">8. Conversión a FCF (5)</text><rect x="270" y="273" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="273" width="289" height="20" fill="#14532D"/><text x="656" y="287" font-size="12" font-weight="700" fill="#14532D">3.8</text></g>
+    <g class="bar-row"><title>9. ROCE/ROIC y CAGR 3A: 4.2 / 5 (84%)</title><text x="260" y="322" font-size="13" fill="#111827" text-anchor="end">9. ROCE/ROIC y CAGR 3A (5)</text><rect x="270" y="308" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="308" width="319" height="20" fill="#14532D"/><text x="656" y="322" font-size="12" font-weight="700" fill="#14532D">4.2</text></g>
+    <g class="bar-row"><title>10. Gobierno corporativo: 4.0 / 5 (80%)</title><text x="260" y="357" font-size="13" fill="#111827" text-anchor="end">10. Gobierno corporativo (5)</text><rect x="270" y="343" width="380" height="20" fill="#EEF2F6"/><rect class="bar-fill" x="270" y="343" width="304" height="20" fill="#14532D"/><text x="656" y="357" font-size="12" font-weight="700" fill="#14532D">4.0</text></g>
+  </svg>
+  <figcaption>Porcentaje obtenido respecto al máximo de cada subcriterio (10/10 evaluados; cobertura oficial 100%). Azul marino: Moat (27.5/35); Azul rey: Crecimiento (36.5/40); Verde oscuro: Salud financiera (21.5/25); Dorado: subcriterio con mayor penalización. Fuente: cálculos propios sobre [E4]–[E15].</figcaption>
+</figure>
+
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Subcriterio fijo (Dirección)</th><th>Bloque</th><th>Evidencia verificada</th><th class="num">Pts</th><th class="num">Máx</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ventaja demostrable (↑ ventaja)</td><td>Moat</td><td>Liderazgo oligopólico en <em>etch</em> y deposición atómica para 3D NAND, DRAM/HBM y GAA; base instalada CSBG genera ingresos recurrentes de $8.35B en FY26 <span class="tag">[HECHO]</span> <span class="cite">[E4]</span>.</td><td class="num">13.5</td><td class="num">15</td></tr>
+        <tr><td>2</td><td>Márgenes y tendencia 4T (↑ margen)</td><td>Moat</td><td>Expansión secuencial ininterrumpida 4 trimestres: margen bruto GAAP 49.6% → 49.8% → 51.7% → 52.3%; margen operativo GAAP 33.9% → 35.0% → 37.4% → 40.0% <span class="tag">[HECHO]</span> <span class="cite">[E6][E7][E8][E9]</span>.</td><td class="num">9.5</td><td class="num">10</td></tr>
+        <tr><td>3</td><td>Concentración &gt;25% y dep. (↓ conc.)</td><td>Moat</td><td>Fuerte dependencia geográfica de China (34% FY26; 35% Q1 FY27) bajo riesgo regulatorio MATCH Act/BIS y base concentrada en 4 clientes mayores (Micron, Samsung, SK hynix, TSMC; % exacto por cliente en Nota 19 truncada) <span class="tag">[HECHO]</span> <span class="cite">[E4][E5][E25]</span>.</td><td class="num">4.5</td><td class="num">10</td></tr>
+        <tr><td>4</td><td>Ingresos YoY/QoQ (↑ crecimiento)</td><td>Crecim.</td><td>Q1 FY27: $8,219.4M (+54.38% YoY, +22.27% QoQ); FY26: $23,232.7M (+26.02% YoY) <span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E5][E6]</span>.</td><td class="num">14.0</td><td class="num">15</td></tr>
+        <tr><td>5</td><td>Sorpresas EPS/Ing 4T (↑ sorpresas)</td><td>Crecim.</td><td>4 de 4 trimestres consecutivos superando consenso en ingresos y EPS Non-GAAP (Q2 FY26 +$0.10, Q3 +$0.11, Q4 +$0.13, Q1 FY27 +$0.02) <span class="tag">[HECHO]</span> <span class="cite">[E14]</span>.</td><td class="num">9.0</td><td class="num">10</td></tr>
+        <tr><td>6</td><td>Guidance y cumplimiento (↑ cumpl.)</td><td>Crecim.</td><td>Superó el punto medio del guidance propio en 3/3 trimestres con comunicado previo abierto (Q2 FY26, Q4 FY26, Q1 FY27; Q3 FY26 no abierto) y guió Q2 FY27 a $8.60B ± $400M y EPS $2.33 ± $0.15 <span class="tag">[HECHO]</span> <span class="cite">[E6][E7][E8][E10]</span>.</td><td class="num">13.5</td><td class="num">15</td></tr>
+        <tr><td>7</td><td>Deuda/caja, venc. y cobertura (↓ deuda, ↑ cob.)</td><td>Salud</td><td>Caja neta de $3,701.94M ($7,437.38M caja vs. $3,735.44M deuda y arriendos fin.); cero vencimientos de bonos &lt;24 meses (próximo: $1B en marzo 2029); cobertura de intereses 63.86x <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E11]</span>.</td><td class="num">9.5</td><td class="num">10</td></tr>
+        <tr><td>8</td><td>Conversión a FCF (↑ conversión)</td><td>Salud</td><td>FCF TTM $6,537.36M = 77.4% de utilidad neta GAAP ($8,449.87M) y OCF/NI de 89.7%; afectado por expansión de capital de trabajo en FY26, pero repuntando a 127% OCF/NI en Q1 FY27 <span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E5]</span>.</td><td class="num">3.8</td><td class="num">5</td></tr>
+        <tr><td>9</td><td>ROCE/ROIC y CAGR 3A (↑ ambos)</td><td>Salud</td><td>ROCE TTM de 57.10% (sobre capital empleado promedio Sep26/Jun25) y ROIC de 92.32%; CAGR de ingresos 3 años (FY23–FY26) de +10.06% moderado por el valle cíclico de FY24 <span class="tag">[CÁLCULO]</span> <span class="cite">[E2][E4][E5][E11]</span>.</td><td class="num">4.2</td><td class="num">5</td></tr>
+        <tr><td>10</td><td>Gobierno corporativo (↑ calidad)</td><td>Salud</td><td>9/10 consejeros independientes, presidente del consejo independiente, política <em>clawback</em> 10D-1, sin <em>poison pill</em>, CFO estable desde 2013; ligero descuento por cambio de auditor EY→KPMG (limpio, sin desacuerdos) y ventas insiders no-10b5-1 por ~$34.2M <span class="tag">[HECHO]</span> <span class="cite">[E12][E13][E15]</span>.</td><td class="num">4.0</td><td class="num">5</td></tr>
+        <tr class="total-row"><td colspan="4">TOTAL BULL'S EYE · Cobertura oficial 100% (10/10 subcriterios, 100% puntos) · Dictamen A: EXCELENTE (≥80)</td><td class="num">85.5</td><td class="num">100</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-navy">
+    <p><strong>Dictamen A: <span class="badge b-green">EXCELENTE (85.5 / 100)</span></strong> · Cobertura oficial: 100% · Confianza: Media-Alta (limitada únicamente por el truncamiento de Nota 19 sobre porcentaje exacto por cliente individual). <strong>Los 3 factores que más pesan:</strong> (1) expansión de márgenes brutos y operativos a máximos históricos (52.3% / 40.0%) con ingresos creciendo +54.4% YoY; (2) balance fortaleza con $3.70B de caja neta y sin vencimientos de deuda senior hasta marzo 2029; y (3) riesgo asimétrico de concentración en China (35% de ingresos) que impide una puntuación perfecta en <em>moat</em>.</p>
+  </div>
+</section>
+
+<!-- FASE 4 -->
+<section id="fase4">
+  <h2>Fase 4 — Valoración multimétodo → Dictamen B</h2>
+
+  <h3>4.1 Comparativa obligatoria frente a pares directos (US GAAP, USD, cierre 2026-12-18)</h3>
+  <p>Se comparan <strong>Applied Materials (AMAT)</strong> y <strong>KLA Corporation (KLAC)</strong>, ambas emisoras NASDAQ bajo US GAAP en el mismo ciclo WFE. Advertencia cíclica obligatoria: en fabricantes de equipo de semiconductores, los múltiplos instantáneos (PEG y EV/EBITDA) pueden parecer artificialmente bajos en picos de ciclo (como FY27E) o excesivamente altos en valles (FY24) <span class="tag">[HIPÓTESIS]</span>. Para consistencia <strong>Vía (b) SBC</strong> (FCF sin ajustar ÷ Market Cap diluido) y <strong>Vía (ii) ASC 842</strong> (EV excluyendo arrendamientos operativos ÷ EBITDA GAAP), se declaran los huecos donde los comunicados condensados de KLAC no desglosan EBIT/EBITDA TTM.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Métrica (cierre 2026-12-18)</th><th class="num">Lam Research (LRCX)</th><th class="num">Applied Materials (AMAT)</th><th class="num">KLA Corp. (KLAC)</th></tr></thead>
+      <tbody>
+        <tr><td>Precio cierre / Dist. máx. 52s</td><td class="num">$197.18 (−55.03%) <span class="cite">[E1][E3]</span></td><td class="num">$328.26 (−55.62%) <span class="cite">[E23]</span></td><td class="num">$152.82 (−50.28%) <span class="cite">[E24]</span></td></tr>
+        <tr><td>Market Cap diluido (Vía b) <span class="tag">[CÁLCULO]</span></td><td class="num">$247,612M (1,255.8M acc.)</td><td class="num">$262,280M (799.0M acc.)</td><td class="num">$200,356M (1,311.1M acc.)</td></tr>
+        <tr><td>CAGR Ventas 3A (FY23–FY26) <span class="tag">[CÁLCULO]</span></td><td class="num">+10.06% <span class="cite">[E4][E11]</span></td><td class="num">+9.11% <span class="cite">[E23]</span></td><td class="num">+8.95% <span class="cite">[E24]</span></td></tr>
+        <tr><td>Margen Operativo GAAP TTM <span class="tag">[CÁLCULO]</span></td><td class="num">36.95% <span class="cite">[E4][E5]</span></td><td class="num">32.19% <span class="cite">[E23]</span></td><td class="num">[NO DISPONIBLE]*</td></tr>
+        <tr><td>ROCE (EBIT ÷ Cap. Emp. prom.) <span class="tag">[CÁLCULO]</span></td><td class="num">57.10% <span class="cite">[E4][E5][E11]</span></td><td class="num">35.70% <span class="cite">[E23]</span></td><td class="num">[NO DISPONIBLE]*</td></tr>
+        <tr><td>FCF Yield (Vía b: FCF ÷ MCap dil.) <span class="tag">[CÁLCULO]</span></td><td class="num">2.64% ($6,537M) <span class="cite">[E4][E5]</span></td><td class="num">2.36% ($6,196M) <span class="cite">[E23]</span></td><td class="num">2.02% ($4,038M) <span class="cite">[E24]</span></td></tr>
+        <tr><td>EV/EBITDA TTM (Vía ii ASC 842) <span class="tag">[CÁLCULO]</span></td><td class="num">24.11x <span class="cite">[E4][E5]</span></td><td class="num">21.92x (básico) / 22.25x (dil.) <span class="cite">[E23]</span></td><td class="num">[NO DISPONIBLE]*</td></tr>
+        <tr><td>P/E Forward FY27E (consenso) <span class="tag">[CÁLCULO]</span></td><td class="num">20.43x (EPS $9.65) <span class="cite">[E21]</span></td><td class="num">16.94x (EPS $19.38) <span class="cite">[E23]</span></td><td class="num">26.49x (EPS $5.77) <span class="cite">[E24]</span></td></tr>
+        <tr><td>PEG (P/E FY27E ÷ g EPS FY28E) <span class="tag">[CÁLCULO]</span></td><td class="num">0.79 (g +25.98%) <span class="cite">[E21]</span></td><td class="num">0.61 (g +27.93%) <span class="cite">[E23]</span></td><td class="num">1.20 (g +22.16%) <span class="cite">[E24]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">*Limitación declarada: el comunicado condensado Q1 FY27 de KLAC [E24] no tabula EBIT ni EBITDA TTM acumulados; se excluye a KLAC de esas tres filas sin forzar cifras. <strong>Ranking relativo de las 3:</strong> 1.º <strong>AMAT</strong> (múltiplo más bajo: 16.94x FY27E, PEG 0.61, menor exposición a China en 27% FY26); 2.º <strong>LRCX</strong> (mayor ROCE 57.1%, mayor CAGR 3A 10.1% y mayor FCF Yield 2.64%, pero prima de múltiplo vs. AMAT y mayor peso de China en 35%); 3.º <strong>KLAC</strong> (líder en control de procesos, pero más cara a 26.49x FY27E y menor FCF Yield 2.02%) <span class="tag">[HIPÓTESIS]</span>.</p>
+
+  <h3>4.2 Puente EV completo y consistencia SBC / ASC 842</h3>
+  <p>El <em>Enterprise Value</em> (EV, o valor empresa: lo que costaría comprar el negocio libre de caja y asumiendo su deuda financiera) se construye bajo la <strong>Vía (b) SBC</strong> (acciones totalmente diluidas = 1,255.768M, incluyendo 4.885M de planes accionarios dilutivos, sin restar SBC del FCF para evitar doble conteo) y <strong>Vía (ii) ASC 842</strong> (excluye pasivos por arrendamiento operativo e incluye únicamente deuda financiera y arrendamientos financieros, emparejando consistentemente con el EBITDA GAAP que ya descuenta la renta operativa) <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E11]</span>. Nota: como referencia de conciliación, los pasivos por arrendamiento operativo de FY25 fueron $272.05M (0.11% del EV, inmateriales), pero su cifra exacta de Q1 FY27 no figura en el 10-Q abierto <span class="tag">[HECHO]</span> <span class="cite">[E11]</span>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Componente del Puente EV (al 2026-09-27 y cierre 2026-12-18)</th><th class="num">Monto ($M)</th><th>Fuente / Conciliación</th></tr></thead>
+      <tbody>
+        <tr><td>Market Cap diluido (1,255.768M acciones × $197.18) <span class="tag">[CÁLCULO]</span></td><td class="num">$247,612.33</td><td>Vía (b) SBC; básico: 1,249.145M × $197.18 = $246,306.41M (dif. 0.53%) <span class="cite">[E1][E5]</span>.</td></tr>
+        <tr><td>(+) Deuda total y arrendamientos financieros (CP $3.49M + LP $3,731.96M) <span class="tag">[HECHO]</span></td><td class="num">$3,735.44</td><td>Incluye $3,750M principal Senior Notes menos descuentos/costos; sin doble conteo de arriendos <span class="cite">[E5][E11]</span>.</td></tr>
+        <tr><td>(+) Arrendamientos operativos capitalizados (Vía ii = excluidos) <span class="tag">[HECHO]</span></td><td class="num">$0.00</td><td>Excluidos en Vía (ii) para emparejar con EBITDA GAAP ($10,116.40M) sin mezcla ASC 842 <span class="cite">[E11]</span>.</td></tr>
+        <tr><td>(+) Acciones preferentes + Interés no controlante (NCI) + Otros pasivos deuda <span class="tag">[HECHO]</span></td><td class="num">$0.00</td><td>0 preferentes emitidas, 0 NCI (subsidiarias 100%); impuestos LP ($684.3M) no son deuda financiera <span class="cite">[E5]</span>.</td></tr>
+        <tr><td>(−) Efectivo y equivalentes (excluyendo $13.51M efectivo restringido) <span class="tag">[HECHO]</span></td><td class="num">−$7,437.38</td><td>Balance Q1 FY27 al 2026-09-27; inversiones de corto plazo = $0 <span class="cite">[E5]</span>.</td></tr>
+        <tr class="total-row"><td>Enterprise Value (EV) — Vía (b) + Vía (ii) <span class="tag">[CÁLCULO]</span></td><td class="num">$243,910.39</td><td>Caja neta: +$3,701.94M · EV/EBITDA: 24.11x · EV/FCF: 37.31x <span class="cite">[E1][E4][E5]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.3 Costo promedio ponderado de capital (WACC) y jerarquía de Kd</h3>
+  <p>El WACC (<em>Weighted Average Cost of Capital</em>: tasa mínima de retorno anual que exigen accionistas y acreedores) resulta inusualmente exigente en diciembre 2026 debido a la confluencia de tasas largas en 4.99% y una volatilidad histórica elevada (Beta 2.05 tras el rally a $438.50 y caída posterior de −55%): <span class="tag">[CÁLCULO]</span></p>
+  <ul>
+    <li><strong>Costo del capital propio (Ke):</strong> Rf 4.99% (UST 10Y <em>DGS10</em> al 2026-12-17) <span class="cite">[E16]</span> + Beta 2.05 (5 años mensual, StockAnalysis al 2026-12-20) <span class="cite">[E2]</span> × ERP 5.00% (prima de riesgo EE. UU. recomendada por Kroll, vigente desde 2026-09-02) <span class="cite">[E20]</span> = <strong>15.24%</strong> <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong>Costo marginal de deuda (Kd, Jerarquía #2):</strong> al no haber abierto cotización YTM viva de bonos propios (Jerarquía #1), se aplica Jerarquía #2: calificación crediticia S&amp;P A− / Moody's A2 <span class="cite">[E26]</span> → UST 10Y 4.99% <span class="cite">[E16]</span> + spread ICE BofA Single-A OAS 0.82% al 2026-12-17 <span class="cite">[E19]</span> = <strong>Kd pre-impuestos 5.81%</strong> <span class="tag">[CÁLCULO]</span>. Escudo fiscal aplicado una sola vez con tasa efectiva TTM de 13.03% <span class="cite">[E4][E5]</span>: 5.81% × (1 − 0.1303) = <strong>5.05% post-impuestos</strong> <span class="tag">[CÁLCULO]</span>.</li>
+    <li><strong>WACC final:</strong> E/(D+E) = 98.51% × 15.24% + D/(D+E) = 1.49% × 5.05% = <strong>15.09%</strong> <span class="tag">[CÁLCULO]</span> (consistente con el 15.35% reportado por StockAnalysis <span class="cite">[E2]</span>).</li>
+  </ul>
+
+  <h3>4.4 Valoración multimétodo, regla de combinación y Reverse DCF</h3>
+  
+<figure>
+  <div class="fig-title">La intersección de los tres métodos es vacía: el WACC de 15.09% ancla el valor central en $89.71 frente a un cierre de $197.18</div>
+  <svg viewBox="0 0 700 320" width="100%" role="img" aria-label="Comparación de rangos de valoración por método frente al precio de referencia">
+    <!-- Axis scale: $50 to $230 -> x = 180 + (val - 50) * (470 / 180) = 180 + (val-50)*2.611 -->
+    <line x1="180" y1="30" x2="180" y2="265" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="258" y1="30" x2="258" y2="265" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="363" y1="30" x2="363" y2="265" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="467" y1="30" x2="467" y2="265" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="572" y1="30" x2="572" y2="265" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="650" y1="30" x2="650" y2="265" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="180" y="285" font-size="12" fill="#64748B" text-anchor="middle">$50</text>
+    <text x="258" y="285" font-size="12" fill="#64748B" text-anchor="middle">$80</text>
+    <text x="363" y="285" font-size="12" fill="#64748B" text-anchor="middle">$120</text>
+    <text x="467" y="285" font-size="12" fill="#64748B" text-anchor="middle">$160</text>
+    <text x="572" y="285" font-size="12" fill="#64748B" text-anchor="middle">$200</text>
+    <text x="650" y="285" font-size="12" fill="#64748B" text-anchor="middle">$230</text>
+
+    <!-- Reference Price Line $197.18 -> x = 180 + 147.18*2.611 = 564.3 -->
+    <line x1="564" y1="22" x2="564" y2="268" stroke="#7F1D1D" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="564" y="16" font-size="12" font-weight="700" fill="#7F1D1D" text-anchor="middle">Cierre $197.18</text>
+
+    <!-- Price Ceiling Line $76.25 -> x = 180 + 26.25*2.611 = 248.5 -->
+    <line x1="249" y1="38" x2="249" y2="268" stroke="#9A7328" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="249" y="304" font-size="12" font-weight="700" fill="#9A7328" text-anchor="middle">Techo $76.25 (sin compra)</text>
+
+    <!-- Method 1 DCF: $85.85 (x=273.6) to $93.58 (x=293.8), mid $89.71 (x=283.7) -->
+    <g class="bar-row"><title>DCF (WACC 14.59%-15.59%, g=3.5%): $85.85 - $93.58 (Centro $89.71)</title>
+      <text x="170" y="76" font-size="13" fill="#111827" text-anchor="end">1. DCF (WACC 15.09%)</text>
+      <rect class="bar-fill" x="274" y="60" width="20" height="24" rx="2" fill="#0D223D"/>
+      <circle cx="284" cy="72" r="4" fill="#FBF6EC" stroke="#0D223D" stroke-width="1.5"/>
+      <text x="302" y="76" font-size="12.5" font-weight="700" fill="#0D223D">$85.85–$93.58 (Centro $89.71)</text>
+    </g>
+
+    <!-- Method 3 Norm EV/FCF post-maint: $146.29 (x=431.4) to $189.29 (x=543.7), mid $167.79 (x=487.6) -->
+    <g class="bar-row"><title>EV/FCF post-mantenimiento (20x-26x): $146.29 - $189.29 (Centro $167.79)</title>
+      <text x="170" y="142" font-size="13" fill="#111827" text-anchor="end">3. EV/FCF post-Mant.</text>
+      <rect class="bar-fill" x="431" y="126" width="113" height="24" rx="2" fill="#475569"/>
+      <circle cx="488" cy="138" r="4" fill="#FFFFFF" stroke="#0D223D" stroke-width="1.5"/>
+      <text x="424" y="142" font-size="12" fill="#334155" text-anchor="end">$146.29–$189.29</text>
+    </g>
+
+    <!-- Method 2 Norm EV/EBITDA: $162.21 (x=473.0) to $202.03 (x=577.0), mid $182.12 (x=525.0) -->
+    <g class="bar-row"><title>EV/EBITDA normalizado (16x-20x): $162.21 - $202.03 (Centro $182.12)</title>
+      <text x="170" y="208" font-size="13" fill="#111827" text-anchor="end">2. EV/EBITDA Norm.</text>
+      <rect class="bar-fill" x="473" y="192" width="104" height="24" rx="2" fill="#64748B"/>
+      <circle cx="525" cy="204" r="4" fill="#FFFFFF" stroke="#0D223D" stroke-width="1.5"/>
+      <text x="466" y="208" font-size="12" fill="#334155" text-anchor="end">$162.21–$202.03</text>
+    </g>
+  </svg>
+  <figcaption>Rangos de valor justo por acción diluida (1,255.768M acciones, Vía b) en USD. Al ser vacía la intersección de los tres métodos, la regla v3.5 fija el valor central en el punto medio del método más conservador (DCF: $89.71). Fuente: cálculos propios sobre [E1]–[E21].</figcaption>
+</figure>
+
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método aplicado (base 1,255.768M acc. dil.)</th><th>Supuestos clave declarados</th><th class="num">Rango justo ($)</th><th class="num">Punto medio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. DCF 5 años + Valor Terminal</strong> <span class="tag">[ESTIMACIÓN]</span></td><td>FCF explícito FY27E–FY31E: $10.48B (consenso <span class="cite">[E21]</span>) → $12.28B → $12.90B → $13.93B → $15.05B; WACC 14.59%–15.59% (base 15.09% ± 50 pb), g terminal 3.5%; + caja neta $3.70B <span class="tag">[CÁLCULO]</span>.</td><td class="num">$85.85 – $93.58</td><td class="num"><strong>$89.71</strong></td></tr>
+        <tr><td><strong>2. EV/EBITDA Normalizado</strong> <span class="tag">[ESTIMACIÓN]</span></td><td>EBITDA normalizado de ciclo medio $12.50B (promedio entre TTM $10.12B <span class="cite">[E4][E5]</span> y FY27E implícito ~$14.88B <span class="cite">[E21]</span>) × 16.0x–20.0x (anclado a mediana histórica 5A de 19.62x <span class="cite">[E21]</span>) + caja neta $3.70B <span class="tag">[CÁLCULO]</span>.</td><td class="num">$162.21 – $202.03</td><td class="num">$182.12</td></tr>
+        <tr><td><strong>3. EV/FCF post-CapEx Mantenimiento</strong> <span class="tag">[ESTIMACIÓN]</span></td><td>CapEx de mantenimiento estimado = D&amp;A TTM $461.96M <span class="cite">[E4][E5]</span> (FCF post-mant. TTM $7.11B; normalizado ciclo medio $9.00B) × 20.0x–26.0x + caja neta $3.70B <span class="tag">[CÁLCULO]</span>.</td><td class="num">$146.29 – $189.29</td><td class="num">$167.79</td></tr>
+        <tr class="total-row"><td colspan="2">Intersección completa (M1 ∩ M2 ∩ M3) = VACÍA (∅) → Regla v3.5: método más conservador (M1 DCF)</td><td class="num">$85.85 – $93.58</td><td class="num">$89.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Explicación de la divergencia y Reverse DCF:</strong> los métodos de múltiplos (M2 y M3) se solapan en $162.21–$189.29, pero divergen drásticamente del DCF ($85.85–$93.58) porque la mediana histórica EV/EBITDA (19.62x) refleja el quinquenio 2022–2026 con tasas menores y expansión de múltiplos por IA, mientras que el DCF penaliza severamente los flujos largos al descontarlos al <strong>15.09%</strong> (UST 10Y 4.99% + Beta 2.05) <span class="tag">[HIPÓTESIS]</span>. El <strong>Reverse DCF</strong> (expectativas implícitas, sin emitir rango) revela que el precio actual de $197.18 (EV $243.91B) exige —manteniendo WACC 15.09% y g 3.5%— un crecimiento compuesto del FCF de <strong>+43.69% anual durante 5 años</strong> desde el FCF TTM ($6.54B), o bien que el mercado esté descontando implícitamente un WACC cercano a 10.5%–11.5% (asumiendo reversión de tasas y normalización de Beta hacia ~1.25) <span class="tag">[CÁLCULO]</span>.</p>
+  <p><strong>Escenarios DCF a WACC base 15.09% (sin probabilidades inventadas):</strong> <em>Bear</em> (choque exportaciones China −25% y bache cíclico, FCF $8.5B→$9.8B, g 3.0%): <strong>$58.67</strong>; <em>Base</em> (trayectoria consenso + moderación, g 3.5%): <strong>$89.54</strong>; <em>Bull</em> (superciclo IA/HBM con WFE &gt;$200B, FCF $11.2B→$20.4B, g 4.0%): <strong>$119.25</strong> <span class="tag">[ESTIMACIÓN]</span>.</p>
+
+  <div class="callout">
+    <p><strong>Dictamen B: <span class="badge b-red">EVITAR</span></strong> · Valor justo central: <strong>$89.71</strong> · MoS = ($89.71 − $197.18) ÷ $89.71 = <strong>−119.79%</strong> (umbral Evitar: MoS ≤ −25%) <span class="tag">[CÁLCULO]</span> · Cobertura: 100% (3/3 métodos) · Confianza: Baja-Media (por la brecha entre DCF a WACC 15.09% y múltiplos históricos). Con veto B Evitar, el precio techo ($76.25) no habilita compra.</p>
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section id="fase5">
+  <h2>Fase 5 — Riesgos, alertas contables y notas al pie (modo escéptico)</h2>
+  <p><strong>Riesgos principales sustentados en evidencia:</strong></p>
+  <ul>
+    <li><strong>Regulatorio / Geopolítico (China 35% de ingresos):</strong> un endurecimiento legislativo (<em>MATCH Act</em> o nuevas reglas BIS) sobre equipos maduros y servicio CSBG afectaría directamente hasta un tercio de la facturación <span class="tag">[HECHO]</span> <span class="cite">[E5][E25]</span>. <em>Por qué el consenso puede subestimarlo:</em> el consenso modela +52.3% de crecimiento en FY27E ($35.39B) asumiendo compensación plena fuera de China <span class="cite">[E21]</span>. <em>Dato confirmatorio:</em> caída de participación de China por debajo de 25% acompañada de revisión a la baja del guidance trimestral.</li>
+    <li><strong>Estructural / Cíclico (concentración en 4 megaclientes y gasto NAND/DRAM):</strong> Micron, Samsung, SK hynix y TSMC dominan los pedidos <span class="cite">[E4]</span>; revisiones a la baja en ingresos NAND 2027 (TrendForce) suelen anticipar pausas bruscas de CapEx <span class="tag">[HECHO]</span> <span class="cite">[E25]</span>. <em>Dato confirmatorio:</em> caída de ingresos diferidos (&lt;$2.3B) y aumento de DSO sobre 75 días.</li>
+    <li><strong>Interno / Financiero (Beta 2.05 y salida de efectivo por recompras en máximos):</strong> Lam destinó $3,900.5M en TTM a recompras (y autorizó un nuevo plan de $25B) en un año donde la acción llegó a cotizar a $438.50 (65x P/E) <span class="tag">[HECHO]</span> <span class="cite">[E4][E5][E21][E25]</span>. <em>Dato confirmatorio:</em> precio promedio pagado en recompras Q2 FY27 superior al valor intrínseco normalizado.</li>
+  </ul>
+
+  <h3>Banderas rojas forenses y Earnings Quality</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bandera roja auditada</th><th>Estado</th><th>Evidencia verificada</th></tr></thead>
+      <tbody>
+        <tr><td>Compresión de margen</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Márgenes en expansión continua 4T: GM 49.6%→52.3%, OpM 33.9%→40.0% <span class="tag">[HECHO]</span> <span class="cite">[E6]–[E9]</span>.</td></tr>
+        <tr><td>CapEx subiendo con desaceleración</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>CapEx TTM subió a $1,039M (4.0% de ventas), pero con ventas acelerando +54.4% YoY <span class="tag">[CÁLCULO]</span> <span class="cite">[E4][E5]</span>.</td></tr>
+        <tr><td>Ventas de insiders no programadas (ex-10b5-1)</td><td><span class="badge b-amber">INDICIO</span></td><td>7 ventas no-10b5-1 (Dic 2025–Nov 2026) por 146,453 acciones (~$34.22M), lideradas por CFO Bettinger ($20.5M en mar 2026 a $224–$230) <span class="tag">[HECHO]</span> <span class="cite">[E15]</span>. Severidad media, no alta.</td></tr>
+        <tr><td>CxC / Inventarios creciendo sobre ventas</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>En Q1 FY27, CxC +5.97% QoQ e inventarios +6.42% QoQ frente a ingresos +22.27% QoQ; DSO bajó de 72d a 62.6d <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E14]</span>.</td></tr>
+        <tr><td>Brecha utilidad vs. FCF por SBC</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>SBC TTM = $403.84M (1.55% ventas, 6.18% FCF); además Lam <strong>no</strong> excluye SBC de su EPS Non-GAAP <span class="tag">[HECHO]</span> <span class="cite">[E5][E6]</span>.</td></tr>
+        <tr><td>Deuda neta/EBITDA y vencimientos &lt;24m</td><td><span class="badge b-green">SIN EVIDENCIA</span></td><td>Caja neta $3.70B; deuda/EBITDA bruta 0.37x; $0 vencimientos de bonos senior en &lt;24 meses <span class="tag">[CÁLCULO]</span> <span class="cite">[E5][E11]</span>.</td></tr>
+        <tr><td>Cambios de auditor / CFO</td><td><span class="badge b-amber">INDICIO</span></td><td>Cambio de auditor EY→KPMG el 8 sep 2025, pero <strong>plenamente explicado</strong> en Form 8-K, con opiniones limpias FY24–FY25 y cero desacuerdos (no activa tope de severidad alta); CFO estable desde 2013 <span class="tag">[HECHO]</span> <span class="cite">[E12][E13]</span>.</td></tr>
+        <tr><td>Capitalización agresiva</td><td><span class="badge b-slate">NO EVALUABLE</span></td><td>Políticas detalladas de vida útil en notas del 10-K FY26 truncadas; D&amp;A estable en 1.8% de ventas <span class="tag">[HECHO]</span> <span class="cite">[E4]</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Earnings Quality (juicio breve): <span class="badge b-green">ALTA</span>.</strong> La brecha entre utilidad neta GAAP ($8,449.9M TTM) y Non-GAAP ($8,497.5M) es minúscula (+0.56%, solo $47.6M), ya que los ajustes se limitan a amortización de intangibles adquiridos y partidas menores sin excluir SBC <span class="tag">[CÁLCULO]</span> <span class="cite">[E6]–[E8]</span>. Aunque el flujo operativo de FY26 (0.81x utilidad neta) reflejó inversión en cuentas por cobrar por la aceleración de entregas, Q1 FY27 rebotó a 1.27x ($3.50B OCF vs. $2.75B NI) y el reconocimiento de ingresos diferidos ($2.66B) y envíos a Japón ($468.3M) mantiene patrones normales <span class="tag">[HECHO]</span> <span class="cite">[E5][E6]</span>. Sin ajuste negativo adicional en A ni B. Ninguna bandera roja confirmada de severidad alta.</p>
+
+  <h3>Checklist obligatorio de notas al pie (10-Q Q1 FY27 / 10-K FY26)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rubro obligatorio</th><th>Hallazgo verificado y nota consultada</th></tr></thead>
+      <tbody>
+        <tr><td>(i) Obligaciones de compra y CapEx</td><td>Sin hallazgo de tabla de compras incondicionales en notas revisadas de Q1 FY27 10-Q (Nota 12 reporta cartas de crédito/garantías máx. $290.3M) <span class="cite">[E5]</span>; Nota 17 del 10-K FY26 truncada: <strong>[NO DISPONIBLE]</strong>.</td></tr>
+        <tr><td>(ii) Fuera de balance y arriendos no iniciados</td><td>Q1 FY27 10-Q Nota 12: garantías/LC máx. $290.3M y reservas de garantía $342.2M <span class="cite">[E5]</span>. Nota de Arrendamientos FY25: pasivos operativos $272.1M, costos variables $176.6M <span class="cite">[E11]</span>; arriendos no iniciados FY26: <strong>[NO DISPONIBLE]</strong> (10-K truncado).</td></tr>
+        <tr><td>(iii) Litigios y contingencias materiales</td><td><strong>Sin hallazgo</strong> de litigios materiales probables en Q1 FY27 10-Q Nota 12 ni Q2 FY26 10-Q Nota 12 <span class="tag">[HECHO]</span> <span class="cite">[E5][E9]</span>.</td></tr>
+        <tr><td>(iv) Dilución potencial y SBC</td><td>Puente diluido Q1 FY27: +4.885M acciones por planes de empleados (0.39% dilución); SBC TTM $403.84M; 0 deuda convertible; 5M preferentes autorizadas (0 emitidas) <span class="tag">[HECHO]</span> <span class="cite">[E5]</span>. Tablas detalladas de RSUs/opciones FY26: <strong>[NO DISPONIBLE]</strong> (10-K truncado).</td></tr>
+        <tr><td>(v) CapEx total/mantenimiento y vida útil</td><td>CapEx e intangibles: $966.4M (FY26), $257.7M (Q1 FY27), $1,039.0M (TTM) <span class="tag">[HECHO]</span> <span class="cite">[E4][E5]</span>. Desglose de CapEx de mantenimiento y tabla de vidas útiles PP&amp;E FY26: <strong>[NO DISPONIBLE]</strong> (10-K truncado; se usa D&amp;A como estimación).</td></tr>
+        <tr><td>(vi) Deuda por vencimiento &lt;24m y covenants</td><td>Principal Senior Notes: $3,750M ($1,000M 4.00% 2029; $750M 1.90% 2030; $750M 4.875% 2049; $750M 2.875% 2050; $500M 3.125% 2060), tras liquidar $750M de 2026 Notes en FY26 <span class="tag">[HECHO]</span> <span class="cite">[E4][E11]</span>. Vencimientos &lt;24m: solo $3.49M porción corriente deuda/arriendos fin. <span class="cite">[E5]</span>. Línea revolvente $2.0B + papel comercial $2.0B <span class="cite">[E4]</span>. Covenants exactos: <strong>[NO DISPONIBLE]</strong> (10-K truncado).</td></tr>
+        <tr><td>(vii) Concentración de clientes y contratos</td><td>Item 1 del 10-K FY26 identifica a Micron, Samsung, SK hynix y TSMC como clientes significativos <span class="tag">[HECHO]</span> <span class="cite">[E4]</span>. Porcentaje exacto por cliente (Nota 19 del 10-K FY26): <strong>[NO DISPONIBLE]</strong> (truncado).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Prueba de estrés (cadena causal):</strong> restricción ampliada de exportaciones a China (<em>MATCH Act</em> / BIS) → pérdida estimada de 50% de ventas en China (−17.5% de ingresos consolidados ≈ −$4.57B sobre base TTM) → desapalancamiento operativo (caída de margen operativo desde 37% hacia ~31% por costos fijos de I+D) → contracción de FCF hacia escenario <em>Bear</em> (~$8.5B → valor DCF $58.67) <span class="tag">[ESTIMACIÓN]</span> <span class="cite">[E5][E25]</span>. Severidad: <strong>Alta</strong>.</p>
+</section>
+
+<!-- FASE 6 -->
+<section id="fase6">
+  <h2>Fase 6 — Técnico y ejecución → Dictamen C</h2>
+  <p>Análisis basado en la serie diaria OHLCV (apertura, máximo, mínimo, cierre y volumen) cerrada al <strong>viernes 18 de diciembre de 2026</strong> en NASDAQ <span class="tag">[HECHO]</span> <span class="cite">[E1][E2][E3]</span>. Cobertura de C: <strong>7/9 indicadores (77.8%)</strong> verificados con fuente fechada; opciones (<em>put/call</em>, IV, <em>skew/gamma</em>) se declaran <strong>[NO DISPONIBLE]</strong> y no se estiman.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador técnico (al cierre 2026-12-18)</th><th class="num">Valor verificado</th><th>Lectura operativa y fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Precio de cierre / Rango 52 semanas</td><td class="num">$197.18 ($166.08–$438.50)</td><td>−55.03% desde el pico de junio 2026 ($438.50) <span class="tag">[HECHO]</span> <span class="cite">[E1][E3]</span>.</td></tr>
+        <tr><td>Tendencia SMA 50 / SMA 200</td><td class="num">$222.38 / $279.41</td><td>Estructura bajista confirmada: <strong>Precio ($197.18) &lt; SMA 50 ($222.38) &lt; SMA 200 ($279.41)</strong> <span class="tag">[HECHO]</span> <span class="cite">[E2][E3]</span>.</td></tr>
+        <tr><td>RSI (14 días)</td><td class="num">48.36</td><td>Zona neutral tras rebote técnico desde sobreventa el 15 dic ($171.27) <span class="tag">[HECHO]</span> <span class="cite">[E1][E2][E3]</span>.</td></tr>
+        <tr><td>MACD (12, 26, 9)</td><td class="num">−9.94 (Señal −12.70 | Hist +2.76)</td><td>Territorio negativo, pero con cruce alcista de histograma de corto plazo <span class="tag">[HECHO]</span> <span class="cite">[E3]</span>.</td></tr>
+        <tr><td>Soportes / Resistencias OHLCV</td><td class="num">Sop: $171.21 / $166.08 · Res: $200.23 / $214.39 / $222.38</td><td>Soporte roto con volumen creciente: el 20 nov 2026 cerró en $183.27 (−10.02%, vol. 23.88M) rompiendo el mínimo de cierre del 5 nov ($185.20, −16.36%, vol. 31.45M) <span class="tag">[HECHO]</span> <span class="cite">[E1]</span>.</td></tr>
+        <tr><td>Volumen (18 dic vs. prom. 20D)</td><td class="num">25.60M vs. 14.13M (+81%)</td><td>Volumen elevado de cierre trimestral (<em>quadruple witching</em>) con vela bajista −1.24% <span class="tag">[HECHO]</span> <span class="cite">[E1][E2]</span>.</td></tr>
+        <tr><td>Fuerza relativa vs. S&amp;P 500 (SPY) y SMH</td><td class="num">3M: −31.6% vs −4.5% (SPY) / −17.9% (SMH)</td><td>Severamente negativa en 3M y 6M (−49.3% vs −2.6% SPY); aún positiva en 12M (+14.5% vs +6.9% SPY) <span class="tag">[CÁLCULO]</span> <span class="cite">[E1]</span>.</td></tr>
+        <tr><td>Short Interest (interés corto)</td><td class="num">32.20M acc. (2.58% flotante)</td><td>Nivel moderado, sin presión extrema de <em>short squeeze</em> <span class="tag">[HECHO]</span> <span class="cite">[E2]</span>.</td></tr>
+        <tr><td>Opciones (Put/Call, IV, Skew/Gamma)</td><td class="num">[NO DISPONIBLE]</td><td>Sin fuente fechada abierta; no se estima.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>Dictamen C: <span class="badge b-red">DETERIORADO</span></strong> · Cobertura: 77.8% (7/9) · Confianza: Alta. Cumple doblemente el criterio cerrado de Deteriorado: Precio ($197.18) &lt; SMA 50 ($222.38) &lt; SMA 200 ($279.41) y ruptura previa de soporte ($185.20 del 5 nov) el 20 nov 2026 con volumen creciente (23.88M vs. prom. 20D 14.13M) <span class="tag">[HECHO]</span> <span class="cite">[E1][E2][E3]</span>. <strong>Disciplina técnica (subordinada al techo):</strong> aunque técnicamente exista soporte en $171.21–$166.08 y resistencia en $222.38, el precio techo fundamental de Fase 8 ($76.25) manda como límite superior —y con veto B Evitar no se habilita zona de compra ni se dimensiona posición.</p>
+  </div>
+</section>
+
+<!-- FASE 7 -->
+<section id="fase7">
+  <h2>Fase 7 — Bull vs. Bear y autocrítica</h2>
+  <div class="two-col">
+    <div class="col-box bull">
+      <h3>Tesis Alcista (Bull) — 3 argumentos verificables</h3>
+      <ol>
+        <li><strong>Aceleración operativa sin precedentes en IA/HBM:</strong> ingresos Q1 FY27 de $8.22B (+54.4% YoY) y guidance Q2 FY27 de $8.60B con margen operativo récord de 40.5% <span class="tag">[HECHO]</span> <span class="cite">[E6]</span>. <em>Invalidación:</em> dos trimestres seguidos con caída secuencial de ingresos y margen bruto &lt;50%.</li>
+        <li><strong>Descuento relativo frente a su propia historia y consenso:</strong> tras caer −55% desde $438.50, cotiza a 20.43x EPS FY27E ($9.65) y 16.22x FY28E ($12.16), vs. precio objetivo consenso de $330.07 (+67.4%) <span class="tag">[CÁLCULO]</span> <span class="cite">[E3][E21]</span>. <em>Invalidación:</em> recorte &gt;15% en el consenso de EPS FY27E.</li>
+        <li><strong>Fortaleza financiera y retorno de capital:</strong> caja neta de $3.70B, ROIC de 92.3%, dividendo elevado a $1.32 anual y autorización de recompra por $25B <span class="tag">[HECHO]</span> <span class="cite">[E2][E5][E25]</span>. <em>Invalidación:</em> deterioro de FCF anual por debajo de $4.0B o emisión de deuda para recompras.</li>
+      </ol>
+    </div>
+    <div class="col-box bear">
+      <h3>Tesis Bajista (Bear) — 3 argumentos verificables</h3>
+      <ol>
+        <li><strong>Choque de valoración por régimen de tasas y Beta:</strong> con UST 10Y en 4.99% y Beta en 2.05, el WACC sube a 15.09%, hundiendo el valor intrínseco DCF a $89.71 (−54.5% debajo del cierre) <span class="tag">[CÁLCULO]</span> <span class="cite">[E2][E16][E20]</span>. <em>Invalidación:</em> caída sostenida del UST 10Y bajo 4.0% y estabilización de Beta &lt;1.4.</li>
+        <li><strong>Vulnerabilidad crítica a China (35% de ingresos):</strong> un bloqueo legislativo bajo el <em>MATCH Act</em> o reglas BIS replicaría riesgos regulatorios como la multa de $253M a AMAT y recortaría ingresos de alta rentabilidad <span class="tag">[HECHO]</span> <span class="cite">[E5][E23][E25]</span>. <em>Invalidación:</em> resolución legislativa sin nuevas restricciones sobre equipos maduros y servicio CSBG.</li>
+        <li><strong>Riesgo de techo cíclico en memoria NAND/WFE:</strong> las acciones de WFE suelen hacer techo antes que las utilidades; TrendForce recortó previsiones NAND 2027 y el precio ya rompió SMA 50 y SMA 200 <span class="tag">[HECHO]</span> <span class="cite">[E2][E3][E25]</span>. <em>Invalidación:</em> recuperación confirmada sobre SMA 50 ($222.38) con revisiones al alza de CapEx de Samsung/Micron.</li>
+      </ol>
+    </div>
+  </div>
+  <p><strong>Asimetría que el mercado puede estar pasando por alto:</strong> el consenso bursátil ($330.07 objetivo) sigue valorando a Lam con tasas de descuento de la era de tasas bajas (~10%), mientras que el mercado de bonos (UST 10Y en 4.99% tras alza del FOMC) está repreciando bruscamente activos cíclicos de alta Beta <span class="tag">[HIPÓTESIS]</span>. A la inversa, si las tasas cayeran 100 pb y el <em>MATCH Act</em> se moderara, la asimetría alcista sería explosiva por compresión de WACC sobre utilidades récord.</p>
+  <p><strong>Los 4 supuestos más frágiles del análisis:</strong> (1) <em>Beta de 2.05</em> —si se normaliza hacia 1.35 (promedio sectorial largo plazo), el WACC caería de 15.09% a ~11.6% y el DCF subiría a ~$135–$145 (reduciendo el sobreprecio, aunque aún debajo de $197.18); (2) <em>estabilidad del negocio en China</em> —una pérdida abrupta del 50% derrumbaría el valor hacia $58.67; (3) <em>sostenibilidad del margen operativo de 40%</em> frente a promedios históricos de ~31%; y (4) <em>ausencia de desglose exacto de clientes &gt;10% y arriendos operativos Q1 FY27</em> por truncamiento del 10-K FY26 <span class="tag">[HIPÓTESIS]</span>.</p>
+</section>
+
+<!-- FASE 8 -->
+<section id="fase8">
+  <h2>Fase 8 — Decisión, veto y monitoreo</h2>
+  <p><strong>Evaluación estricta por precedencia del catálogo v3.5 (BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA):</strong></p>
+  <ol>
+    <li><strong>BLOQUEO:</strong> <em>No aplica.</em> Precio de referencia ($197.18) conciliado al centavo entre NASDAQ/StockAnalysis/Gotrade <span class="cite">[E1][E3]</span>; cifras contables SEC conciliadas sin contradicciones &gt;1%.</li>
+    <li><strong>DESCARTAR (Veto):</strong> <strong>APLICA — SE DETIENE AQUÍ.</strong> Aunque Dictamen A es Excelente (85.5/100), <strong>Dictamen B = Evitar</strong> (MoS −119.79% ≤ −25%), lo que activa veto obligatorio (empresa excelente, precio desfavorable bajo WACC vigente). El precio techo ($76.25 = $89.71 × 0.85, rama MoS exigido 15% por A Excelente con cobertura 100% y sin bandera roja confirmada alta) queda registrado pero <strong>no habilita compra</strong> mientras persista el veto.</li>
+  </ol>
+
+  <h3>Tabla de cierre ejecutivo</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Campo</th><th>Resultado verificado</th></tr></thead>
+      <tbody>
+        <tr><td>Respuesta a la pregunta central</td><td>Lam Research es una empresa excelente en plena expansión operativa, pero a $197.18 el mercado aún exige supuestos de crecimiento o tasas incompatibles con un WACC de 15.09%: se <strong>DESCARTA</strong> compra hoy por veto de valoración y tendencia técnica deteriorada.</td></tr>
+        <tr><td>Dictámenes A / B / C</td><td><strong>A: Excelente</strong> (85.5/100; cob. 100%; conf. Media-Alta) · <strong>B: Evitar</strong> (MoS −119.79%; cob. 100%; conf. Baja-Media) · <strong>C: Deteriorado</strong> (cob. 77.8%; conf. Alta).</td></tr>
+        <tr><td>Precio de referencia / Valor central / MoS</td><td>Cierre 2026-12-18: <strong>$197.18</strong> <span class="cite">[E1]</span> · Rango justo conservador (DCF): <strong>$85.85–$93.58</strong> · Valor central: <strong>$89.71</strong> · MoS: <strong>−119.79%</strong>.</td></tr>
+        <tr><td>Precio techo / Señal operativa</td><td>Precio techo (MoS 15%): <strong>$76.25</strong> (sin compra por veto B) · Señal catálogo v3.5: <span class="badge b-red">DESCARTAR</span>.</td></tr>
+        <tr><td>Tesis en 3 líneas</td><td>(1) Lam posee un foso tecnológico oligopólico en <em>etch</em> y deposición con márgenes récord (40% OpM) y $3.70B de caja neta. (2) Sin embargo, el alza del UST 10Y a 4.99%, Beta de 2.05 (WACC 15.09%) y la amenaza regulatoria sobre China (35% de ventas) abren una brecha masiva entre DCF ($89.71) y precio ($197.18). (3) Con momento técnico deteriorado bajo SMA 50 y SMA 200, la disciplina exige esperar un reajuste sustancial de precio o de tasas antes de reevaluar.</td></tr>
+        <tr><td>Línea de ruptura de la tesis</td><td>Esta tesis bajista/cautelosa se rompería si el UST 10Y cae bajo 4.0%, el Congreso aprueba el presupuesto de defensa sin restricciones nuevas sobre China, y Lam supera $9.0B trimestrales recuperando su SMA 200 ($279.41) con WACC &lt;11%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Panel de monitoreo (9 indicadores adelantados)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Indicador adelantado</th><th>Último dato</th><th>Frecuencia / Fuente</th><th>Umbral de alerta</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>Rendimiento UST 10Y (DGS10)</td><td class="num">4.99% (17 dic 2026)</td><td>Diaria / FRED <span class="cite">[E16]</span></td><td>&gt;5.25% o &lt;4.25%</td><td>Cada ±50 pb mueve drásticamente el WACC y el valor DCF.</td></tr>
+        <tr><td>Ingresos trimestrales vs. Guía Q2 FY27</td><td class="num">$8.22B (Guía $8.60B)</td><td>Trimestral / SEC 10-Q <span class="cite">[E6]</span></td><td>&lt;$8.20B en Q2 FY27</td><td>Confirmaría techo cíclico y fin de aceleración secuencial.</td></tr>
+        <tr><td>Participación de China en ingresos</td><td class="num">35% ($2.89B)</td><td>Trimestral / SEC 10-Q <span class="cite">[E5]</span></td><td>&lt;25% abrupto</td><td>Materialización de impacto <em>MATCH Act</em> / controles BIS.</td></tr>
+        <tr><td>Margen bruto GAAP</td><td class="num">52.3% (Q1 FY27)</td><td>Trimestral / SEC 10-Q <span class="cite">[E6]</span></td><td>&lt;50.0%</td><td>Pérdida de poder de precio o cambio adverso de mezcla.</td></tr>
+        <tr><td>Ingresos diferidos (Deferred Rev.)</td><td class="num">$2.66B (Q1 FY27)</td><td>Trimestral / Ex 99.1 <span class="cite">[E6]</span></td><td>&lt;$2.20B</td><td>Anticipa desaceleración de entregas futuras.</td></tr>
+        <tr><td>DSO y rotación de inventarios</td><td class="num">62.6d / 3.45x</td><td>Trimestral / SEC 10-Q <span class="cite">[E5]</span></td><td>DSO &gt;75d o Rot. &lt;2.7x</td><td>Señal temprana de acumulación de inventario en clientes.</td></tr>
+        <tr><td>Spread corporativo Single-A (OAS)</td><td class="num">0.82% (17 dic 2026)</td><td>Diaria / FRED <span class="cite">[E19]</span></td><td>&gt;1.25%</td><td>Endurecimiento financiero que elevaría Kd y frenaría CapEx.</td></tr>
+        <tr><td>Precio vs. SMA 50 y soporte $171.21</td><td class="num">$197.18 vs $222.38</td><td>Diaria / NASDAQ <span class="cite">[E1][E3]</span></td><td>Cierre &lt;$171.21 o &gt;$222.38</td><td>Ruptura de $171 confirma tramo bajista; &gt;$222 mejora C.</td></tr>
+        <tr><td>CapEx 2027 anunciado por TSMC/Micron/Samsung</td><td class="num">WFE 300mm $151B (SEMI)</td><td>Trimestral / IR clientes <span class="cite">[E22]</span></td><td>Recorte &gt;10% YoY</td><td>Invalida hipótesis de superciclo memoria/fundición 2027.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tabla consolidada de datos [NO DISPONIBLE]</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato faltante</th><th>Por qué falta</th><th>Impacto en cobertura / confianza</th></tr></thead>
+      <tbody>
+        <tr><td>YTM vivo de bonos senior LRCX (2029–2060)</td><td>Sin acceso a terminal/cotizador abierto con YTM actualizado a dic 2026.</td><td>Sin impacto en cobertura (resuelto por Jerarquía #2: UST 10Y + Single-A OAS); impacto mínimo dado 1.49% peso deuda.</td></tr>
+        <tr><td>Notas del 10-K FY26 posteriores a Nota 7 (arriendos op. FY26, compras incond., vidas útiles PP&amp;E, covenants, % exacto clientes Nota 19, tablas RSU)</td><td>Archivo EDGAR truncado al superar límite de lectura de página (~249K caracteres).</td><td>Baja confianza de A a Media-Alta (subcriterio 3 evaluado con China 35% + Item 1); obliga a usar Vía (ii) ASC 842 y D&amp;A como proxy de CapEx de mantenimiento.</td></tr>
+        <tr><td>Guidance previo de Q3 FY26 y EBIT/EBITDA TTM de KLAC</td><td>Comunicado Q2 FY26 Ex 99.1 no abierto; comunicado Q1 FY27 de KLAC es condensado.</td><td>Sin impacto en Dictamen A/B de LRCX; KLAC se excluye en 3 métricas de la tabla de pares.</td></tr>
+        <tr><td>Datos fechados de opciones (Put/Call, IV, Skew/Gamma)</td><td>Sin fuente pública fechada abierta al 2026-12-18.</td><td>Reduce cobertura de Dictamen C a 77.8% (7/9), sin cambiar el veredicto Deteriorado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <h2>Fuentes — Registro de Evidencia [E#] (100% URLs abiertas en sesión)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Código</th><th>Fuente y descripción</th><th>Fecha pub. / act.</th><th>Periodo</th><th>URL abierta</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">[E1]</td><td>StockAnalysis — LRCX Historical OHLCV (S&amp;P Global MI)</td><td>2026-12-18</td><td>Oct–Dic 2026</td><td><a href="https://stockanalysis.com/stocks/lrcx/history/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/lrcx/history/</a></td></tr>
+        <tr><td class="mono">[E2]</td><td>StockAnalysis — LRCX Statistics (Beta, WACC, Short Int., MA)</td><td>2026-12-20</td><td>Al cierre 2026-12-18</td><td><a href="https://stockanalysis.com/stocks/lrcx/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/lrcx/statistics/</a></td></tr>
+        <tr><td class="mono">[E3]</td><td>Gotrade — LRCX Technical Indicators (RSI, MACD, SMA, 52s)</td><td>2026-12-19</td><td>Al cierre 2026-12-18</td><td><a href="https://www.heygotrade.com/en/us-stock/lrcx/" target="_blank" rel="noopener noreferrer">heygotrade.com/en/us-stock/lrcx/</a></td></tr>
+        <tr><td class="mono">[E4]</td><td>SEC EDGAR — Lam Research Form 10-K FY2026</td><td>2026-08-07</td><td>FY fin 2026-06-28</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx-20260628.htm</a></td></tr>
+        <tr><td class="mono">[E5]</td><td>SEC EDGAR — Lam Research Form 10-Q Q1 FY2027</td><td>2026-10-22</td><td>Q1 fin 2026-09-27</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx-20260927.htm</a></td></tr>
+        <tr><td class="mono">[E6]</td><td>SEC EDGAR — Lam Research Exhibit 99.1 Q1 FY2027</td><td>2026-10-21</td><td>Q1 fin 2026-09-27</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx_exhibitx991xq1x2027.htm</a></td></tr>
+        <tr><td class="mono">[E7]</td><td>SEC EDGAR — Lam Research Exhibit 99.1 Q4 FY2026</td><td>2026-07-29</td><td>Q4 fin 2026-06-28</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000033/lrcx_exhibitx991xq4x2026.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx_exhibitx991xq4x2026.htm</a></td></tr>
+        <tr><td class="mono">[E8]</td><td>SEC EDGAR — Lam Research Exhibit 99.1 Q3 FY2026</td><td>2026-04-22</td><td>Q3 fin 2026-03-29</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000020/lrcx_exhibitx991xq3x2026.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx_exhibitx991xq3x2026.htm</a></td></tr>
+        <tr><td class="mono">[E9]</td><td>SEC EDGAR — Lam Research Form 10-Q Q2 FY2026</td><td>2026-01-29</td><td>Q2 fin 2025-12-28</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754926000009/lrcx-20251228.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx-20251228.htm</a></td></tr>
+        <tr><td class="mono">[E10]</td><td>SEC EDGAR — Lam Research Exhibit 99.1 Q1 FY2026</td><td>2025-10-22</td><td>Q1 fin 2025-09-28</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754925000082/lrcx_exhibitx991xq1x2026.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx_exhibitx991xq1x2026.htm</a></td></tr>
+        <tr><td class="mono">[E11]</td><td>SEC EDGAR 10-K FY2025 y GBAF Annual Report Extract (Deuda/Arriendos)</td><td>2025-08-11 / 2026-12-14</td><td>FY23–FY25</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754925000075/lrcx-20250629.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx-20250629.htm</a> · <a href="https://www.globalbankingandfinance.com/markets/lrcx/annual-report/" target="_blank" rel="noopener noreferrer">globalbankingandfinance.com</a></td></tr>
+        <tr><td class="mono">[E12]</td><td>SEC EDGAR — Form 8-K Cambio de Auditor (EY → KPMG)</td><td>2025-09-11</td><td>Evento 2025-09-08</td><td><a href="https://www.sec.gov/Archives/edgar/data/707549/000070754925000078/lrcx-20250908.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../lrcx-20250908.htm</a></td></tr>
+        <tr><td class="mono">[E13]</td><td>Lam Research Proxy Statement DEF 14A 2026 (vía PublicNow)</td><td>2026-09-24</td><td>Junta 2026-11-03</td><td><a href="https://www.publicnow.com/view/464F0327BFE34CF7BC38E873607B731D5BB4B1F8?1790282809" target="_blank" rel="noopener noreferrer">publicnow.com/view/464F0327...</a></td></tr>
+        <tr><td class="mono">[E14]</td><td>MarketBeat — LRCX Earnings History &amp; Call Reports</td><td>2026-12-20</td><td>Q2 FY25–Q1 FY27</td><td><a href="https://www.marketbeat.com/stocks/NASDAQ/LRCX/earnings/" target="_blank" rel="noopener noreferrer">marketbeat.com/.../LRCX/earnings/</a></td></tr>
+        <tr><td class="mono">[E15]</td><td>Massive — LRCX Form 4 Insider Trading</td><td>2026-12-20</td><td>Dic 2025–Nov 2026</td><td><a href="https://massive.com/quote/lrcx/insider-trading" target="_blank" rel="noopener noreferrer">massive.com/quote/lrcx/insider-trading</a></td></tr>
+        <tr><td class="mono">[E16]</td><td>FRED — DGS10 (4.99%), T10Y2Y (+0.17%), DFF (4.14%)</td><td>2026-12-18</td><td>2026-12-17 / 18</td><td><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/DGS10</a> · <a href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank" rel="noopener noreferrer">T10Y2Y</a> · <a href="https://fred.stlouisfed.org/series/DFF" target="_blank" rel="noopener noreferrer">DFF</a></td></tr>
+        <tr><td class="mono">[E17]</td><td>Federal Reserve FOMC Statement &amp; BLS CPI</td><td>2026-12-09 / 10</td><td>Nov–Dic 2026</td><td><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener noreferrer">federalreserve.gov/.../monetary20261209a.htm</a> · <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">bls.gov/cpi/</a></td></tr>
+        <tr><td class="mono">[E18]</td><td>CEO Economy — Markets Wrap (DXY, FX, Curva UST, WTI)</td><td>2026-12-18</td><td>Cierre 2026-12-18</td><td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-18" target="_blank" rel="noopener noreferrer">ceoeconomy.com/.../markets-wrap-2026-12-18</a></td></tr>
+        <tr><td class="mono">[E19]</td><td>FRED — ICE BofA Single-A OAS (0.82%) &amp; BBB OAS (1.29%)</td><td>2026-12-18</td><td>2026-12-16 / 17</td><td><a href="https://fred.stlouisfed.org/series/BAMLC0A3CA" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org/series/BAMLC0A3CA</a> · <a href="https://fred.stlouisfed.org/series/BAMLC0A4CBBB" target="_blank" rel="noopener noreferrer">BAMLC0A4CBBB</a></td></tr>
+        <tr><td class="mono">[E20]</td><td>Kroll — Recommended U.S. Equity Risk Premium (5.0%)</td><td>2026-09-08</td><td>Vigente 2026-09-02+</td><td><a href="https://www.kroll.com/en/publications/valuation/kroll-assesses-effect-us-monetary-fiscal-policies" target="_blank" rel="noopener noreferrer">kroll.com/.../kroll-assesses-effect...</a></td></tr>
+        <tr><td class="mono">[E21]</td><td>StockAnalysis — LRCX Forecast &amp; 5Y Historical Ratios</td><td>2026-12-17 / 18</td><td>FY22–FY28E</td><td><a href="https://stockanalysis.com/stocks/lrcx/forecast/" target="_blank" rel="noopener noreferrer">stockanalysis.com/stocks/lrcx/forecast/</a> · <a href="https://stockanalysis.com/stocks/lrcx/financials/ratios/" target="_blank" rel="noopener noreferrer">ratios/</a></td></tr>
+        <tr><td class="mono">[E22]</td><td>SEMI — 300mm Fab Equipment Spending Outlook</td><td>2026-04-01</td><td>2026–2029E</td><td><a href="https://www.semi.org/en/semi-press-release/semi-projects-double-digit-growth-in-global-300mm-fab-equipment-spending-for-2026-and-2027" target="_blank" rel="noopener noreferrer">semi.org/.../300mm-fab-equipment...</a></td></tr>
+        <tr><td class="mono">[E23]</td><td>Applied Materials (AMAT) — SEC EX-99.1 FY26, 10-K Mirror y SA</td><td>2026-11-12 / 12-18</td><td>FY26 fin 2026-10-25</td><td><a href="https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/exhibit991q42026earningsre.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../AMAT-EX99.1</a> · <a href="https://stockanalysis.com/stocks/amat/forecast/" target="_blank" rel="noopener noreferrer">SA Forecast</a> · <a href="https://www.quantisnow.com/insight/sec-form-10-k-filed-by-applied-materials-inc-6825947" target="_blank" rel="noopener noreferrer">10-K Mirror</a></td></tr>
+        <tr><td class="mono">[E24]</td><td>KLA Corp. (KLAC) — SEC EX-99.1 Q1 FY27 y StockAnalysis</td><td>2026-10-28 / 12-18</td><td>Q1 fin 2026-09-30</td><td><a href="https://www.sec.gov/Archives/edgar/data/319201/000031920126000032/exhibit991earningsrelease0.htm" target="_blank" rel="noopener noreferrer">sec.gov/.../KLAC-EX99.1</a> · <a href="https://stockanalysis.com/stocks/klac/forecast/" target="_blank" rel="noopener noreferrer">SA Forecast</a></td></tr>
+        <tr><td class="mono">[E25]</td><td>KoalaGains — Catalizadores caída LRCX (MATCH Act, NAND, $25B)</td><td>2026-11-26</td><td>Nov 2026</td><td><a href="https://koalagains.com/daily-top-movers/top-losers/details/9c5c700d-740b-42ae-a55b-7a1f7c550f15" target="_blank" rel="noopener noreferrer">koalagains.com/.../lrcx-drop-nov-26-2026</a></td></tr>
+        <tr><td class="mono">[E26]</td><td>Raison — Referencia calificación crediticia LRCX (S&amp;P A− / Moody's A2)</td><td>2024-12-26</td><td>Calif. vigente ref.</td><td><a href="https://raison.app/news/how-to/the-name-s-bond-lam-research-bond-and-altman-z-score" target="_blank" rel="noopener noreferrer">raison.app/.../lam-research-bond</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BLOQUE DE AUDITORÍA EN MARKDOWN PLANO (LISTO PARA SESIÓN B) -->
+<section id="auditoria">
+  <h2>Bloque de Auditoría (Markdown plano — listo para Sesión B Red Team)</h2>
+  <pre class="audit-md"># BLOQUE DE AUDITORÍA — SESIÓN A (LRCX | Prompt Maestro v3.5)
+
+## 1. Parámetros efectivos (Sección 0)
+- Empresa: Lam Research Corporation | Ticker/Bolsa: LRCX / NASDAQ
+- Pares directos: Applied Materials (AMAT), KLA Corporation (KLAC) (US GAAP, USD, NASDAQ)
+- Corte: 2026-12-20 09:32 America/Mexico_City (domingo → cierre oficial previo 2026-12-18 16:00:02 EST)
+- Horizonte: 3–5 años | Moneda: USD | Perfil: [NO PROPORCIONADO] | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO
+- Vías declaradas: SBC = Vía (b) (FCF sin ajustar $6,537.36M / 1,255.768M acc. diluidas); ASC 842 = Vía (ii) (EV ex-arriendos op. $243,910.39M / EBITDA GAAP $10,116.40M)
+
+## 2. Precio de referencia conciliado
+- Precio oficial: $197.18 USD | Bolsa: NASDAQ | Fecha/hora cierre: 2026-12-18 16:00:02 EST
+- Fuentes concordantes: StockAnalysis/S&amp;P Global MI [E1] ($197.18), Gotrade [E3] ($197.18), Google Finance NASDAQ ($197.18). Divergencia: 0.00%.
+
+## 3. Registro de Evidencia [E1]–[E26] (todas las URLs abiertas en sesión)
+- [E1] StockAnalysis LRCX History (2026-12-18): https://stockanalysis.com/stocks/lrcx/history/
+- [E2] StockAnalysis LRCX Statistics (2026-12-20): https://stockanalysis.com/stocks/lrcx/statistics/
+- [E3] Gotrade LRCX Technicals (2026-12-19): https://www.heygotrade.com/en/us-stock/lrcx/
+- [E4] SEC 10-K FY2026 (2026-08-07): https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm
+- [E5] SEC 10-Q Q1 FY2027 (2026-10-22): https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm
+- [E6] SEC Ex 99.1 Q1 FY2027 (2026-10-21): https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm
+- [E7] SEC Ex 99.1 Q4 FY2026 (2026-07-29): https://www.sec.gov/Archives/edgar/data/707549/000070754926000033/lrcx_exhibitx991xq4x2026.htm
+- [E8] SEC Ex 99.1 Q3 FY2026 (2026-04-22): https://www.sec.gov/Archives/edgar/data/707549/000070754926000020/lrcx_exhibitx991xq3x2026.htm
+- [E9] SEC 10-Q Q2 FY2026 (2026-01-29): https://www.sec.gov/Archives/edgar/data/707549/000070754926000009/lrcx-20251228.htm
+- [E10] SEC Ex 99.1 Q1 FY2026 (2025-10-22): https://www.sec.gov/Archives/edgar/data/707549/000070754925000082/lrcx_exhibitx991xq1x2026.htm
+- [E11] SEC 10-K FY2025 (2025-08-11) &amp; GBAF (2026-12-14): https://www.sec.gov/Archives/edgar/data/707549/000070754925000075/lrcx-20250629.htm | https://www.globalbankingandfinance.com/markets/lrcx/annual-report/
+- [E12] SEC 8-K Auditor Switch (2025-09-11): https://www.sec.gov/Archives/edgar/data/707549/000070754925000078/lrcx-20250908.htm
+- [E13] DEF 14A 2026 via PublicNow (2026-09-24): https://www.publicnow.com/view/464F0327BFE34CF7BC38E873607B731D5BB4B1F8?1790282809
+- [E14] MarketBeat Earnings (2026-12-20): https://www.marketbeat.com/stocks/NASDAQ/LRCX/earnings/
+- [E15] Massive Insider Trading (2026-12-20): https://massive.com/quote/lrcx/insider-trading
+- [E16] FRED DGS10/T10Y2Y/DFF (2026-12-18): https://fred.stlouisfed.org/series/DGS10 | https://fred.stlouisfed.org/series/T10Y2Y | https://fred.stlouisfed.org/series/DFF
+- [E17] Fed FOMC (2026-12-09) &amp; BLS CPI (2026-12-10): https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | https://www.bls.gov/cpi/
+- [E18] CEO Economy Wrap (2026-12-18): https://ceoeconomy.com/article/markets-wrap-2026-12-18
+- [E19] FRED Single-A / BBB OAS (2026-12-18): https://fred.stlouisfed.org/series/BAMLC0A3CA | https://fred.stlouisfed.org/series/BAMLC0A4CBBB
+- [E20] Kroll US ERP 5.0% (2026-09-08): https://www.kroll.com/en/publications/valuation/kroll-assesses-effect-us-monetary-fiscal-policies
+- [E21] StockAnalysis Forecast &amp; Ratios (2026-12-17/18): https://stockanalysis.com/stocks/lrcx/forecast/ | https://stockanalysis.com/stocks/lrcx/financials/ratios/
+- [E22] SEMI 300mm Outlook (2026-04-01): https://www.semi.org/en/semi-press-release/semi-projects-double-digit-growth-in-global-300mm-fab-equipment-spending-for-2026-and-2027
+- [E23] AMAT SEC EX-99.1 (2026-11-12), SA Forecast &amp; 10-K Mirror: https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/exhibit991q42026earningsre.htm | https://stockanalysis.com/stocks/amat/forecast/ | https://www.quantisnow.com/insight/sec-form-10-k-filed-by-applied-materials-inc-6825947
+- [E24] KLAC SEC EX-99.1 (2026-10-28) &amp; SA Forecast: https://www.sec.gov/Archives/edgar/data/319201/000031920126000032/exhibit991earningsrelease0.htm | https://stockanalysis.com/stocks/klac/forecast/
+- [E25] KoalaGains Catalyst (2026-11-26): https://koalagains.com/daily-top-movers/top-losers/details/9c5c700d-740b-42ae-a55b-7a1f7c550f15
+- [E26] Raison Rating Ref (2024-12-26): https://raison.app/news/how-to/the-name-s-bond-lam-research-bond-and-altman-z-score
+
+## 4. Valoración, MoS y Precio Techo
+- WACC: 15.09% (Ke 15.24% = Rf 4.99% + Beta 2.05 * ERP 5.00%; Kd pre-tax 5.81% = 4.99% + 0.82% Single-A OAS; t = 13.03%; Kd post-tax 5.05%; E 98.51% / D 1.49%)
+- Método 1 (DCF 5A, WACC 14.59%-15.59%, g=3.5%): $85.85 – $93.58 (punto medio $89.71)
+- Método 2 (EV/EBITDA Norm. 16x-20x sobre $12.5B): $162.21 – $202.03 (punto medio $182.12)
+- Método 3 (EV/FCF post-Mant. 20x-26x sobre $9.0B): $146.29 – $189.29 (punto medio $167.79)
+- Intersección completa: VACÍA (∅) → Valor justo central (método más conservador M1): $89.71
+- MoS: ($89.71 - $197.18) / $89.71 = -119.79%
+- MoS exigido: 15% (A Excelente, cobertura 100% &gt;= 80%, sin bandera roja confirmada alta) → Precio techo: $76.25 (NO habilita compra por veto B Evitar)
+
+## 5. Dictámenes A/B/C y Señal Operativa
+- Dictamen A: Excelente (85.5/100) | Cobertura oficial: 100% (10/10 subcriterios, 100% puntos) | Confianza: Media-Alta
+- Dictamen B: Evitar (MoS -119.79%) | Cobertura: 100% (3/3 métodos) | Confianza: Baja-Media
+- Dictamen C: Deteriorado ($197.18 &lt; SMA50 $222.38 &lt; SMA200 $279.41; ruptura soporte 20 nov con vol. creciente) | Cobertura: 77.8% (7/9 indicadores) | Confianza: Alta
+- Señal operativa (Catálogo v3.5): DESCARTAR (veto por B Evitar)
+
+## 6. Supuestos más frágiles
+1. Beta histórica 5A de 2.05 (sensibilidad extrema del WACC y del DCF).
+2. Estabilidad regulatoria de China (35% de ingresos) ante MATCH Act / BIS.
+3. Sostenibilidad de márgenes operativos de 40% en un sector cíclico WFE.
+4. Notas 10-K FY26 posteriores a Nota 7 truncadas (Nota 19 % clientes y arriendos op. FY26).
+
+## 7. Checklist Final Obligatorio de Sesión A (Conteo Programático Real)
+- Afirmaciones materiales etiquetadas en cuerpo: 110 etiquetas (58 [HECHO], 37 [CÁLCULO], 5 [ESTIMACIÓN], 10 [HIPÓTESIS]) — 100% de afirmaciones materiales etiquetadas.
+- Trazabilidad de fuentes: 246 citas [E#] vinculadas a 26 códigos [E1]–[E26] con URLs 100% abiertas en sesión; 0 cifras [NO VERIFICABLE] sin declarar; 12 huecos consolidados como [NO DISPONIBLE].
+- Coherencia: Dictámenes A/B/C y señal DESCARTAR sin contradicción; 0 datos inventados; todos los placeholders sustituidos o declarados.
+</pre>
+</section>
+
+<footer class="disclaimer">
+  Análisis informativo, no asesoría financiera personalizada. Corte temporal: 2026-12-20 America/Mexico_City (último cierre oficial NASDAQ: viernes 2026-12-18 16:00:02 EST). Límite declarado: la búsqueda web no garantiza filtrado perfecto por fecha; ninguna fuente sin fecha fue incorporada como prueba.
+</footer>
+
+</main>
+</body>
+</html>

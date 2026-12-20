@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Team v2.0 — Auditoría Institucional Independiente: ASML Holding N.V. (NASDAQ:ASML)</title>
+<style>
+/* Utilitarian Financial Editorial · Answer-first cover with cutoff & verdicts · RT-0 to RT-5 + Evidence + Audit Block · System Serif/Sans/Mono (100% offline/self-contained per Prompt Maestro v3.5) · Crisp Gallery White + Navy/Slate/Muted Gold · 0px radius · 1 emphasis numeral · 2 inline SVG data charts */
+:root {
+  --paper: #FFFFFF;
+  --paper-alt: #F6F8FA;
+  --ink: #0B1926;
+  --ink2: #243447;
+  --mute: #4A5A6A;
+  --hair: #D4DCE3;
+  --navy: #0F2537;
+  --accent: #0F2537;
+  --accent-text: #0B1D2C;
+  --gold: #9A7532;
+  --gold-text: #6E511D;
+  --red: #9B2226;
+  --red-bg: #FBEFEF;
+  --amber: #8A5A00;
+  --amber-bg: #FDF6E7;
+  --green: #145A32;
+  --green-bg: #EAF6EE;
+  --pad-x: clamp(24px, 8vw, 96px);
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Cover / Hero */
+.cover {
+  border-top: 4px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  padding: 28px 0 32px;
+  margin-bottom: 48px;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+
+.cover-meta strong { color: var(--ink); font-weight: 600; }
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+.deck {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 72ch;
+  margin: 0 0 28px;
+}
+
+/* Verdict Strip (Open multi-column strip with hairlines, 0 cards) */
+.verdict-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+
+.v-col {
+  border-left: 2px solid var(--hair);
+  padding-left: 14px;
+}
+
+.v-col.primary { border-left-color: var(--red); }
+.v-col.gold { border-left-color: var(--gold); }
+
+.v-label {
+  font-size: 12px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+.v-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.v-sub {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+/* Traffic-light inline badges (text + color, never color alone) */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+.b-red { color: var(--red); background: var(--red-bg); }
+.b-amber { color: var(--amber); background: var(--amber-bg); }
+.b-green { color: var(--green); background: var(--green-bg); }
+.b-navy { color: var(--navy); background: var(--paper-alt); }
+
+/* Epistemic tags */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+
+/* Sections */
+.sec-s {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.5vw, 30px);
+  line-height: 1.22;
+  color: var(--navy);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0 0 14px;
+  max-width: 72ch;
+  color: var(--ink2);
+}
+
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  max-width: 72ch;
+  color: var(--ink2);
+}
+
+li { margin-bottom: 8px; }
+
+/* Asymmetric Split Layout */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.split-left {
+  border-top: 2px solid var(--navy);
+  padding-top: 12px;
+}
+
+.emphasis-num {
+  font-family: var(--font-mono);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1.05;
+  margin: 4px 0 8px;
+}
+
+/* Multi-column open strip */
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 16px;
+}
+
+.col-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 12px;
+}
+
+/* Full-bleed band (max 1) */
+.band {
+  margin: 48px calc(-1 * var(--pad-x));
+  padding: 36px var(--pad-x);
+  background: var(--paper-alt);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Pull quote */
+blockquote {
+  margin: 28px 0;
+  padding: 6px 0 6px 22px;
+  border-left: 3px solid var(--gold);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--navy);
+  max-width: 60ch;
+}
+
+/* Open Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding: 10px 10px 8px;
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody tr.highlight td {
+  font-weight: 700;
+  color: var(--ink);
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+}
+
+.num {
+  font-family: var(--font-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Figures & Inline SVG */
+figure {
+  margin: 26px 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+
+figcaption {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg-mark { transition: opacity 0.15s ease; }
+svg.chart:hover .svg-mark { opacity: 0.55; }
+svg.chart .svg-mark:hover { opacity: 1; }
+
+/* Formula block */
+.formula {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--navy);
+  border-left: 2px solid var(--navy);
+  padding: 8px 14px;
+  margin: 14px 0 18px;
+  max-width: 72ch;
+}
+
+/* Plain Markdown Audit Block */
+pre.audit-block {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--hair);
+  padding: 18px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+footer.legal {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 2px solid var(--navy);
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+@media screen and (max-width: 860px) {
+  .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: 1fr; }
+  .cols-3, .cols-2 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="cover">
+  <div class="cover-meta">
+    <span><strong>Protocolo:</strong> Red Team v2.0 Institucional (Prompt Maestro v3.5)</span>
+    <span><strong>Emisor:</strong> ASML Holding N.V. (NASDAQ:ASML)</span>
+    <span><strong>Corte:</strong> 2026-12-20 America/Mexico_City</span>
+    <span><strong>Cierre oficial:</strong> 2026-12-18 16:00 EST</span>
+    <span><strong>Horizonte / Moneda:</strong> 3–5 años · USD · Lenguaje Híbrido</span>
+  </div>
+  <h1>ASML conserva un monopolio excepcional, pero a $1,434.43 el veto de valoración y el riesgo geopolítico ratifican DESCARTAR</h1>
+  <p class="deck">Auditoría adversarial independiente sobre la Sesión A de ASML Holding N.V. El precio de referencia concilia al centavo sin activar BLOQUEO, pero la depuración del flujo libre por anticipos de clientes (€7.88B), el salto en cuentas por cobrar (DSO de 85.6 días), la concentración de clientes (61% en cuatro compradores) y la amenaza extraterritorial del MATCH Act reducen la calidad de 89 a 85.6/100 y confirman un margen de seguridad negativo de −28.91%.</p>
+
+  <div class="verdict-strip">
+    <div class="v-col primary">
+      <div class="v-label">Señal Operativa v2.0</div>
+      <div class="v-val"><span class="badge b-red">DESCARTAR</span></div>
+      <div class="v-sub">Sin cambio vs Sesión A (veto B)</div>
+    </div>
+    <div class="v-col">
+      <div class="v-label">Dictamen A · Calidad</div>
+      <div class="v-val"><span class="badge b-green">Excelente 85.6</span></div>
+      <div class="v-sub">Cob. 90% · Conf. Media-Alta</div>
+    </div>
+    <div class="v-col primary">
+      <div class="v-label">Dictamen B · Valoración</div>
+      <div class="v-val"><span class="badge b-red">Evitar</span></div>
+      <div class="v-sub">MoS −28.91% · Conf. Media</div>
+    </div>
+    <div class="v-col primary">
+      <div class="v-label">Dictamen C · Técnico</div>
+      <div class="v-val"><span class="badge b-red">Deteriorado</span></div>
+      <div class="v-sub">P &lt; SMA 50 &lt; SMA 200</div>
+    </div>
+    <div class="v-col gold">
+      <div class="v-label">Valor Central / Techo</div>
+      <div class="v-val">$1,112.72</div>
+      <div class="v-sub">Techo v2.0: $945.81 (inactivo)</div>
+    </div>
+  </div>
+</header>
+
+<!-- RT-0 & RT-1 -->
+<section class="sec-s">
+  <div class="split">
+    <div class="split-left">
+      <h2>RT-0 y RT-1 · Integridad, conciliación de precio y taxonomía</h2>
+      <div class="emphasis-num">0.00%</div>
+      <p>Desviación entre el precio de Sesión A ($1,434.43) y el cierre oficial NASDAQ del 18-dic-2026 [E3][E12]. <strong>Estado RT-0: SIN BLOQUEO</strong>.</p>
+    </div>
+    <div>
+      <p><span class="tag">[HECHO]</span> Dado que la fecha de corte (domingo 20 de diciembre de 2026) cae en fin de semana, el precio de referencia oficial es el último cierre de la bolsa principal estadounidense (NASDAQ:ASML) del viernes 18 de diciembre de 2026 a las 16:00 EST: <strong>$1,434.43 USD</strong> (+2.74% en la sesión; volumen 2.61M acciones) [E3][E12]. En paralelo, la acción ordinaria en Euronext Amsterdam (AMS:ASML) cerró el 18-dic-2026 a las 17:40 CET en <strong>€1,322.60</strong>, que al tipo de cambio EUR/USD de <strong>1.06735</strong> al cierre del 18-dic-2026 equivale a $1,411.68 USD —diferencia explicada por el desfase horario de 4.5 horas entre ambos cierres [E12].</p>
+      <p><span class="tag">[HECHO]</span> <strong>Aplicación estricta de la regla de BLOQUEO (v3.5):</strong> El insumo recibido de Sesión A contiene únicamente el resumen de dictámenes y cifras clave (A 89/100, B Evitar, C Deteriorado, DESCARTAR, precio $1,434.43, valor $1,107.24, MoS −29.55%, techo $941.15), sin adjuntar el cuerpo analítico, el Bloque de Auditoría ni el Registro de Evidencia [E#]. Conforme al Anexo de Reglas v3.5, <em>«la mera ausencia de URL abierta, fecha o corroboración es [NO VERIFICABLE], baja cobertura/confianza y no es BLOQUEO por sí sola»</em>. Al conciliarse el precio al 0.00% y reproducirse exactamente la aritmética de Sesión A (<var>MoS</var> = (1,107.24 − 1,434.43) ÷ 1,107.24 = −29.55%; techo = 1,107.24 × 0.85 = $941.15) <span class="tag">[CÁLCULO]</span> sin evidencia de manipulación, <strong>no se activa BLOQUEO</strong>; la falta de respaldo adjunto de Sesión A se registra como <span class="tag">[NO VERIFICABLE]</span> y se reconstruye la auditoría íntegramente desde fuentes primarias abiertas en esta sesión.</p>
+      <p><span class="tag">[HECHO]</span> <strong>Límite de filtrado temporal declarado:</strong> La búsqueda web no garantiza filtrado absoluto por fecha de publicación; toda fuente sin fecha verificable fue excluida. Todas las cifras materiales de este informe Red Team v2.0 citan URLs efectivamente abiertas en esta sesión ([E1]–[E11]) o cotizaciones oficiales fechadas de Google Finance ([E12]).</p>
+    </div>
+  </div>
+</section>
+
+<!-- RT-2 -->
+<section class="sec-s">
+  <h2>RT-2 · Auditoría contable forense: calidad del beneficio, anticipos y puente EV</h2>
+  <p><span class="tag">[HECHO]</span> ASML reporta sus estados trimestrales y anuales ante la SEC bajo <strong>US GAAP</strong> (principios contables estadounidenses; el reporte paralelo bajo EU-IFRS ante la AFM neerlandesa no se mezcla aquí), lo que asegura comparabilidad contable directa con sus pares estadounidenses AMAT, LRCX y KLAC [E1][E2]. Al cruzar los cuatro trimestres cerrados al 27 de septiembre de 2026 (Q4 2025 + 9M 2026, o <em>TTM — últimos doce meses</em>) contra la guía anual 2026 (€44B–€45B en ventas) [E1][E2], emergen cuatro hallazgos forenses críticos que el titular de Sesión A no refleja:</p>
+
+  <div class="cols-2">
+    <div class="col-item">
+      <h3>1. Ganancia no operativa de €509.7M y Calidad del Beneficio: Media</h3>
+      <p><span class="tag">[HECHO]</span> En Q3 2026, ASML registró una partida no operativa de <strong>€509.7M</strong> en <em>Gain on equity investments</em> (ganancia por inversiones accionarias), que infló la utilidad neta trimestral (€4,960.4M) en ~10.3% antes de impuestos y elevó el margen neto a 42.5% [E1]. En el estado de flujo de efectivo se reversa (€508.8M) al no generar caja operativa [E1]. Excluyendo ese efecto puntual, la utilidad neta TTM recurrente es ~€13.05B frente a €13.47B reportados <span class="tag">[CÁLCULO]</span>. El reconocimiento de ingresos y el gasto íntegro de R&amp;D (€4.90B TTM) son conservadores (Beneish M-Score −2.90, zona limpia [E11]), pero la partida no recurrente y la volatilidad de capital de trabajo sitúan la <strong>Earnings Quality en Media</strong> <span class="tag">[HIPÓTESIS]</span>.</p>
+    </div>
+    <div class="col-item">
+      <h3>2. FCF titular inflado en €7.88B por anticipos y salto en DSO a 85.6 días</h3>
+      <p><span class="tag">[HECHO]</span> El flujo de efectivo libre (<em>FCF — caja operativa menos inversiones en activo fijo</em>) TTM titular alcanzó <strong>€20,999.4M ($22.41B)</strong>, pero <strong>€7,876.9M (37.5% del FCF)</strong> provienen de entradas de capital de trabajo, lideradas por el aumento de <em>Contract liabilities</em> (anticipos de clientes no corrientes) de €3,366.3M a <strong>€9,300.6M</strong> en 9 meses [E1]. Depurado ese viento de cola no perpetuo, el <strong>FCF normalizado TTM es €13,122.5M ($14.01B)</strong> y post-SBC es <strong>€12,904.1M ($13.77B)</strong> <span class="tag">[CÁLCULO]</span>. Simultáneamente, <em>Accounts receivable, net</em> (cuentas por cobrar) saltó +206% de €3,023.0M (dic-2025) a <strong>€9,252.8M</strong> (sep-2026) [E1], elevando los días de cobro (<em>DSO</em>) de ~34 días a <strong>85.6 días</strong> sobre ventas TTM (DIO en 241.1 días) <span class="tag">[CÁLCULO]</span>.</p>
+    </div>
+    <div class="col-item">
+      <h3>3. SBC y dilución: Vía (a) estricta sin doble conteo</h3>
+      <p><span class="tag">[HECHO]</span> La compensación basada en acciones (<em>SBC</em>) TTM fue de apenas <strong>€218.4M ($0.23B, 0.55% de ventas)</strong> [E1]. Las acciones promedio ponderadas Q3 2026 fueron <strong>383.1M básicas</strong> y <strong>383.5M diluidas</strong> (dilución de 0.10%), con recompras por €6,148.4M en 9M 2026 reduciendo el conteo −1.34% YoY [E1][E3]. Se declara exclusivamente la <strong>Vía (a)</strong>: restar SBC del FCF y usar acciones básicas (383.1M) tanto en el Market Cap ($549.53B) como en el valor por acción y el FCF Yield (normalizado post-SBC: <strong>2.51%</strong>; titular post-SBC: 4.04%) <span class="tag">[CÁLCULO]</span>.</p>
+    </div>
+    <div class="col-item">
+      <h3>4. Deuda depurada, ASC 842 Vía (ii) y CapEx</h3>
+      <p><span class="tag">[HECHO]</span> Tras amortizar €1,693.7M de deuda en 9M 2026 (incluyendo el bono de €1,000M de julio 2026) [E1], quedan vigentes cuatro eurobonos por €2,750M nominales: €750M (may-2027, hoy en pasivo corriente), €750M (may-2029), €750M (feb-2030) y €500M (may-2032) [E4]. Sumando deuda LP contable (€1,963.0M) + tramo corriente may-2027 (€750M) = <strong>€2,713.0M ($2.90B)</strong> contra <strong>€12,735.1M ($13.59B)</strong> en caja e inversiones CP → <strong>caja neta de €10,022.1M ($10.70B o $27.92/acción)</strong> <span class="tag">[CÁLCULO]</span>. El 6-K resumido reporta activos por derecho de uso (<em>ROU</em>) de €320.1M [E1] sin desglosar pasivos de arrendamiento operativo vs financiero <span class="tag">[NO DISPONIBLE]</span>; se aplica <strong>ASC 842 Vía (ii)</strong>: EV sin arrendamientos operativos (<strong>$538.83B</strong>) emparejado con EBITDA US GAAP ($17.34B TTM) que ya descuenta el gasto operativo de arrendamientos. CapEx TTM = €1,725.9M (4.37% ventas; 1.68× D&amp;A de €1,024.4M) [E1]; notas completas de compromisos de compra y vida útil exacta del 20-F 2025 son <span class="tag">[NO DISPONIBLE]</span>.</p>
+    </div>
+  </div>
+
+  <div class="formula">
+    Puente EV (Vía ii · ASC 842 · USD a 1.06735 EUR/USD · Base Vía a: 383.1M acciones básicas) [CÁLCULO]:<br>
+    Market Cap ($549.53B) + Deuda bruta depurada ($2.90B) + Arrend. financieros/operativos excl. en Vía ii ($0.00B) + Preferentes ($0) + NCI ($0) − Efectivo e inv. CP ($13.59B) = <strong>EV $538.83B</strong>
+  </div>
+</section>
+
+<!-- RT-3 -->
+<section class="sec-s">
+  <h2>RT-3 · Valoración multimétodo independiente, sensibilidad a tasas y pares</h2>
+  <p><span class="tag">[CÁLCULO]</span> Para el costo promedio ponderado de capital (<em>WACC — tasa mínima de rendimiento exigida por accionistas y acreedores</em>) en USD al corte del 18-dic-2026: tasa libre de riesgo <strong>Rf = 4.98%</strong> (Bono del Tesoro EE.UU. a 10 años [E5]), <strong>Beta 5A = 1.37</strong> [E3], prima de riesgo de mercado <strong>ERP = 4.50%</strong> <span class="tag">[ESTIMACIÓN]</span> → <strong>Ke = 11.14%</strong>. Para el costo marginal de deuda (<em>Kd</em>), al no existir YTM público abierto de bonos USD de ASML <span class="tag">[NO DISPONIBLE]</span>, se aplica la jerarquía nivel 2/3 usando el rating <strong>Fitch A+ / Moody's A1</strong> [E4][E6] más un spread corporativo A+ de ~75 bps <span class="tag">[ESTIMACIÓN]</span> sobre UST 10Y = <strong>5.73% antes de impuestos</strong>; aplicando la tasa impositiva efectiva de guía FY26 (<strong>17%</strong> [E2]) una sola vez: <strong>Kd·(1−t) = 4.76%</strong>. Con pesos de mercado E = 99.48% y D = 0.52%, el <strong>WACC resulta en 11.11%</strong>.</p>
+
+  <figure>
+    <div class="fig-title">Los tres métodos intersectan entre $1,057 y $1,168, dejando el precio de $1,434 con un sobreprecio de 28.9%</div>
+    <svg class="chart" viewBox="0 0 700 390" role="img" aria-label="Comparativa de rangos de valoración multimétodo de ASML en USD por acción">
+      <!-- Gridlines -->
+      <line x1="170" y1="45" x2="170" y2="310" stroke="#D4DCE3" stroke-width="1"/>
+      <line x1="255" y1="45" x2="255" y2="310" stroke="#D4DCE3" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="340" y1="45" x2="340" y2="310" stroke="#D4DCE3" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="425" y1="45" x2="425" y2="310" stroke="#D4DCE3" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="510" y1="45" x2="510" y2="310" stroke="#D4DCE3" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="595" y1="45" x2="595" y2="310" stroke="#D4DCE3" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- Scale: $600 at x=170, $1600 at x=595 -> 0.425 px per $1 -->
+      <!-- Intersection shaded band: $1,056.96 (x=364.2) to $1,168.48 (x=411.6) -->
+      <rect x="364.2" y="45" width="47.4" height="265" fill="#9A7532" fill-opacity="0.14"/>
+      <text x="388" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#6E511D">Intersección</text>
+
+      <!-- Current Market Price Line: $1,434.43 -> 170 + (834.43 * 0.425) = 524.6 -->
+      <line x1="524.6" y1="45" x2="524.6" y2="310" stroke="#9B2226" stroke-width="2.5"/>
+      <text x="530" y="62" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#9B2226">Precio: $1,434.43</text>
+
+      <!-- Price Ceiling Line: $945.81 -> 170 + (345.81 * 0.425) = 317.0 -->
+      <line x1="317.0" y1="45" x2="317.0" y2="310" stroke="#145A32" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <text x="311" y="62" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#145A32">Techo: $946</text>
+
+      <!-- Bar 1: DCF 10Y ($785.81 -> 249.0, $1,168.48 -> 411.6, mid $977 -> 330.3) -->
+      <g class="svg-mark">
+        <title>DCF 10 años (WACC 10.61%-11.61%): $785.81 - $1,168.48 (Base $951.98)</title>
+        <text x="160" y="114" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="600" fill="#0B1926">DCF 10 años</text>
+        <rect x="249.0" y="96" width="162.6" height="26" fill="#0F2537"/>
+        <circle cx="319.6" cy="109" r="5" fill="#FFFFFF" stroke="#0F2537" stroke-width="2"/>
+        <text x="420" y="114" font-family="ui-monospace, monospace" font-size="13" fill="#243447">$786 – $1,168</text>
+      </g>
+
+      <!-- Bar 2: EV/EBITDA FY26E 20x-25x ($1,056.96 -> 364.2, $1,314.22 -> 473.5) -->
+      <g class="svg-mark">
+        <title>EV/EBITDA FY26E (20x-25x): $1,056.96 - $1,314.22</title>
+        <text x="160" y="176" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="600" fill="#0B1926">EV/EBITDA FY26E</text>
+        <rect x="364.2" y="158" width="109.3" height="26" fill="#35506B"/>
+        <text x="482" y="176" font-family="ui-monospace, monospace" font-size="13" fill="#243447">$1,057 – $1,314</text>
+      </g>
+
+      <!-- Bar 3: EV/FCF Norm post-SBC 25x-32x ($988.83 -> 335.3, $1,257.89 -> 449.6) -->
+      <g class="svg-mark">
+        <title>EV/FCF Normalizado post-SBC (25x-32x): $988.83 - $1,257.89</title>
+        <text x="160" y="238" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="600" fill="#0B1926">EV/FCF Norm.</text>
+        <rect x="335.3" y="220" width="114.3" height="26" fill="#5A738C"/>
+        <text x="458" y="238" font-family="ui-monospace, monospace" font-size="13" fill="#243447">$989 – $1,258</text>
+      </g>
+
+      <!-- Bar 4: Intersección & Valor Central ($1,112.72 -> 387.9) -->
+      <g class="svg-mark">
+        <title>Intersección completa: $1,056.96 - $1,168.48 | Valor Central v2.0: $1,112.72</title>
+        <text x="160" y="294" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#6E511D">Valor Central v2.0</text>
+        <rect x="364.2" y="276" width="47.4" height="26" fill="#9A7532"/>
+        <text x="420" y="294" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#6E511D">$1,112.72 (MoS −28.9%)</text>
+      </g>
+
+      <!-- X-axis ticks -->
+      <line x1="170" y1="310" x2="640" y2="310" stroke="#0B1926" stroke-width="1.2"/>
+      <text x="170" y="332" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4A5A6A">$600</text>
+      <text x="255" y="332" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4A5A6A">$800</text>
+      <text x="340" y="332" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4A5A6A">$1,000</text>
+      <text x="425" y="332" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4A5A6A">$1,200</text>
+      <text x="510" y="332" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4A5A6A">$1,400</text>
+      <text x="595" y="332" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#4A5A6A">$1,600</text>
+      <text x="405" y="362" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4A5A6A">Valor intrínseco estimado por acción (USD, base 383.1M acciones básicas)</text>
+    </svg>
+    <figcaption>Unidades: USD por acción. Base: FCF normalizado FY26E post-SBC $14.72B (31% margen sobre guía €44.5B a 1.06735 EUR/USD), EBITDA FY26E $19.71B, caja neta $10.70B [E1][E2][E5][E12].</figcaption>
+  </figure>
+
+  <p><span class="tag">[CÁLCULO]</span> <strong>Expectativas implícitas (Reverse DCF — no entra al rango):</strong> Para justificar $1,434.43 con WACC de 11.11% y crecimiento terminal de 3.5%, ASML tendría que componer su FCF normalizado al <strong>~21.0% anual durante 5 años</strong> seguido de <strong>12.6% anual en los años 6–10</strong>, sin contracciones cíclicas ni impacto adverso del MATCH Act. <strong>Sensibilidad al bono US 10Y (DCF Base):</strong> si el UST 10Y cae a 3.98%, el valor sube a $1,106.91; en 4.48% es $1,023.89; en el nivel actual de <strong>4.98% es $951.98</strong>; en 5.48% cae a $889.10; y en 5.98% cae a $833.69. <strong>Múltiplos históricos (5–10 años):</strong> EV/EBITDA 5A promedió 32.3× (mediana 30.1×, mínimo 28.6×, máximo 43.4× [E9]) y P/E 10A mostró mediana de 35.4× (rango 22.9×–49.0× [E11]), pero en regímenes con UST 10Y sustancialmente inferior al 4.98% actual.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emisor (US GAAP · 18-dic-2026)</th>
+          <th class="num">Market Cap</th>
+          <th class="num">P/E Fwd</th>
+          <th class="num">EV/EBITDA</th>
+          <th class="num">Margen Op.</th>
+          <th class="num">ROCE</th>
+          <th class="num">FCF Yield</th>
+          <th class="num">Dist. Máx. 52s</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>ASML Holding (ASML) [E1][E3]</td>
+          <td class="num">$549.5B</td>
+          <td class="num">23.08×</td>
+          <td class="num">31.08×*</td>
+          <td class="num">38.55%</td>
+          <td class="num">44.66%</td>
+          <td class="num">2.51%**</td>
+          <td class="num">−28.3%</td>
+        </tr>
+        <tr>
+          <td>Applied Materials (AMAT) [E7]</td>
+          <td class="num">$258.4B</td>
+          <td class="num">16.94×</td>
+          <td class="num">21.51×</td>
+          <td class="num">32.94%</td>
+          <td class="num">33.55%</td>
+          <td class="num">2.40%</td>
+          <td class="num">−55.6%</td>
+        </tr>
+        <tr>
+          <td>Lam Research (LRCX) [E8]</td>
+          <td class="num">$246.3B</td>
+          <td class="num">19.20×</td>
+          <td class="num">23.98×</td>
+          <td class="num">36.95%</td>
+          <td class="num">50.70%</td>
+          <td class="num">2.65%</td>
+          <td class="num">−55.0%</td>
+        </tr>
+        <tr>
+          <td>KLA Corporation (KLAC) [E10]</td>
+          <td class="num">$199.1B</td>
+          <td class="num">24.60×</td>
+          <td class="num">30.45×</td>
+          <td class="num">42.64%</td>
+          <td class="num">44.66%</td>
+          <td class="num">2.03%</td>
+          <td class="num">−50.3%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12.5px; color:var(--mute);">*EV/EBITDA TTM propio de ASML ($538.83B ÷ $17.34B = 31.08×; StockAnalysis reporta 28.56× usando FX/EV de cierre distinto). **FCF Yield normalizado ex-capital de trabajo y post-SBC (titular post-SBC = 4.04%). Todos los pares reportan bajo US GAAP y cotizan por debajo de sus medias de 50 y 200 días [E3][E7][E8][E10].</p>
+</section>
+
+<!-- EVIDENCIA CONTRARIA & MATRIZ DE HALLAZGOS -->
+<section class="sec-s">
+  <h2>Matriz adversarial de hallazgos y evidencia contraria fechada</h2>
+  <p><span class="tag">[HECHO]</span> Separando estrictamente la auditoría de la recalificación, la matriz siguiente concentra las debilidades materiales detectadas en la Sesión A y los 5 supuestos más vulnerables del modelo de valoración:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Afirmación original (Sesión A)</th>
+          <th>Problema detectado en Red Team v2.0</th>
+          <th>Severidad</th>
+          <th>Corrección propuesta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Dictamen A: Excelente 89/100 sin desglose adjunto</td>
+          <td>Sobreestima resiliencia de concentración: 4 clientes = 61% de ventas 2025 (top 2 = 38%) [E6] y China (~20% FY26E) enfrenta el MATCH Act (NDAA FY2027) [E13].</td>
+          <td><span class="badge b-red">ALTA</span></td>
+          <td>Rebajar subcriterio 3 a 3/10 y recalificar A a <strong>85.6/100 (Excelente)</strong> con cobertura oficial 90% (9/10; sorpresas 4T [NO DISPONIBLE]).</td>
+        </tr>
+        <tr>
+          <td>Ausencia de Bloque de Auditoría y Registro [E#] en insumo A</td>
+          <td>0/8 cifras de Sesión A traen URL abierta o fórmula adjunta; impide auditar supuestos originales (sin constituir manipulación ni BLOQUEO).</td>
+          <td><span class="badge b-amber">MEDIA</span></td>
+          <td>Marcar respaldo de Sesión A como [NO VERIFICABLE] y sustituir por trazabilidad completa [E1]–[E12] propia de RT v2.0.</td>
+        </tr>
+        <tr>
+          <td>Uso implícito de FCF titular o utilidad neta sin depurar</td>
+          <td>FCF TTM (€21.0B) incluye €7.88B de anticipos de clientes; utilidad Q3 incluye €509.7M no operativos; DSO subió a 85.6 días [E1].</td>
+          <td><span class="badge b-red">ALTA</span></td>
+          <td>Anclar DCF y EV/FCF en FCF normalizado ex-WC post-SBC ($13.77B TTM / $14.72B FY26E) y clasificar Earnings Quality como Media.</td>
+        </tr>
+        <tr>
+          <td>Valor central $1,107.24 y Techo $941.15 (MoS −29.55%)</td>
+          <td>Convergente en magnitud (+0.49% vs $1,112.72 de RT v2.0), pero vulnerable a tasas UST 10Y = 4.98% y a la brecha frente a pares AMAT/LRCX (17×–19× P/E Fwd).</td>
+          <td><span class="badge b-amber">MEDIA</span></td>
+          <td>Mantener B = <strong>Evitar</strong> (MoS −28.91%) y techo $945.81 inactivo por veto; no mejorar señal ni referencia conservadora.</td>
+        </tr>
+        <tr>
+          <td>Dictamen C: Deteriorado</td>
+          <td>Confirmado con serie fechada NASDAQ: $1,434.43 &lt; SMA 50 ($1,467.26) &lt; SMA 200 ($1,591.19); retorno 3M −14.3% vs S&amp;P 500 −5.5% [E3][E11].</td>
+          <td><span class="badge b-green">BAJA</span></td>
+          <td>Ratificar C = <strong>Deteriorado</strong> (cobertura 83%, confianza Media-Alta); advertir rebote de corto plazo (+9.2% en 5 días) aún sin confirmación.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols-2">
+    <div class="col-item">
+      <h3>5 supuestos más vulnerables y su impacto en el rango</h3>
+      <ol>
+        <li><strong>Normalización de anticipos (WC):</strong> Si los anticipos se revierten en 2027–2028 (−3% de ventas como estima Fitch [E6]), el FCF cae ~$1.4B/año (−$90/acción en DCF) <span class="tag">[ESTIMACIÓN]</span>.</li>
+        <li><strong>Alcance del MATCH Act:</strong> Recorte del 10% en ingresos hacia 2028 (~€4.5B) recorta el valor intrínseco en ~$140–$170/acción <span class="tag">[ESTIMACIÓN]</span>.</li>
+        <li><strong>Bono US 10Y (4.98%):</strong> Cada +50 bps en Rf reduce el DCF Base en ~$63/acción (−6.6%) <span class="tag">[CÁLCULO]</span>.</li>
+        <li><strong>Sostenibilidad del margen bruto (56%–57.5%):</strong> Si los upgrades de <em>Installed Base</em> normalizan y el margen vuelve a 52%–53%, el EBITDA FY26E baja ~9% (−$105/acción) <span class="tag">[ESTIMACIÓN]</span>.</li>
+        <li><strong>Múltiplo de salida:</strong> Si el mercado valora ASML a múltiplo promedio de pares (24× EBITDA vs 30× histórico), el límite superior cae de $1,314 a $1,260 <span class="tag">[CÁLCULO]</span>.</li>
+      </ol>
+    </div>
+    <div class="col-item">
+      <h3>Evidencia contraria fechada (bonos, opciones, insiders, 13F)</h3>
+      <ul>
+        <li><strong>Bonos / Crédito:</strong> Fitch afirmó <strong>A+ Estable</strong> (03-sep-2026 [E6]) y Moody's <strong>A1 Positiva</strong> (24-jul-2026 [E4]); liquidez (€12.74B + €1.5B RCF) descarta estrés financiero, pero Fitch señala geopolítica y concentración de clientes como topes del rating.</li>
+        <li><strong>Opciones (17-dic-2026):</strong> Interés abierto en récord 52s (245,114 contratos; Put/Call 0.94 vs media 1.21; IV30 42.3% en percentil 18% [E14]). Mayor posición abierta: <strong>Puts Ene-15-2027 strike $1,300 (1,911 contratos)</strong>, reflejando cobertura táctica bajista.</li>
+        <li><strong>Short Interest (30-nov-2026):</strong> Subió +38.8% mensual a 2.12M acciones, pero sigue bajo (0.55% del total; 1.10 días para cubrir) frente a AMAT (2.79%) y LRCX (2.58%) [E3][E7][E8].</li>
+        <li><strong>Insiders y 13F:</strong> En AFM, la consejera B.M. Conix compró €682.4K en 2026 (última 15-oct-2026 [E15]); en contraste, en 13F Q3 2026 <strong>4 de 6 superinversores recortaron</strong> (Lone Pine −25%, Point72 −55%, Coatue −53%, Bridgewater −32%) y Dan Loeb liquidó 100% ($59.6M) [E16].</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RT-4 BAND -->
+<section class="band">
+  <div class="band-inner">
+    <h2>RT-4 · Steel-Man Bear Case: la tesis bajista más sólida</h2>
+    <blockquote>«El mercado está pagando un crecimiento compuesto de 21% anual en flujo libre durante cinco años justo cuando Washington busca controlar extraterritorialmente el 20% de los ingresos de ASML y las tasas a 10 años rozan el 5%.»</blockquote>
+    <div class="cols-2">
+      <div>
+        <p><span class="tag">[HIPÓTESIS]</span> La tesis bajista más rigurosa no cuestiona la superioridad tecnológica de ASML en EUV, sino la <strong>asimetría entre un precio que exige perfección y tres frenos simultáneos</strong>: (1) la inclusión del <strong>MATCH Act</strong> en el borrador del NDAA FY2027 (dic-2026), que daría 150 días a Países Bajos para alinearse con Washington y exigiría permiso estadounidense incluso para dar mantenimiento a equipos DUV ya instalados en China [E13]; (2) la digestión inevitable del ciclo de inversión en IA hacia 2027–2028 tras la expansión de +30% de capacidad anual anunciada [E2]; y (3) un rendimiento libre de riesgo del 4.98% [E5] que castiga múltiplos superiores a 30× EBITDA.</p>
+        <p><span class="tag">[CÁLCULO]</span> <strong>Impacto cuantificado en EPS y FCF:</strong> Estimaciones citadas por parlamentarios neerlandeses proyectan que el MATCH Act podría recortar un <strong>10% adicional los ingresos de ASML hacia 2028</strong> (~€4.5B / $4.8B sobre la base FY26E), concentrado en servicio/upgrades de alto margen [E13]. Con un margen operativo incremental estimado de 50% <span class="tag">[ESTIMACIÓN]</span> y tasa impositiva de 17%, el golpe reduciría el FCF normalizado en <strong>~$1.99B (−13.5%)</strong> y el EPS en <strong>~$5.20/acción</strong>. Aplicando simultáneamente compresión de múltiplo a 20× EBITDA o UST 10Y en 5.48%, el valor intrínseco cae a <strong>$740 – $890</strong> (−38% a −48% desde $1,434.43). <em>Sin probabilidades inventadas</em> al carecer de calibración estadística legislativa.</p>
+      </div>
+      <div>
+        <figure style="margin-top:0;">
+          <div class="fig-title">Cada +50 bps en el bono US 10Y recorta ~$63/acción del DCF Base</div>
+          <svg class="chart" viewBox="0 0 640 320" role="img" aria-label="Sensibilidad del DCF Base de ASML al rendimiento del bono US 10Y">
+            <!-- Horizontal bars: x0=150, max $1200 -> 400px (0.333px/$) -->
+            <g class="svg-mark">
+              <title>UST 10Y 3.98% (WACC 10.11%): $1,106.91</title>
+              <text x="140" y="54" text-anchor="end" font-family="ui-monospace, monospace" font-size="13.5" fill="#243447">3.98% (10.1%)</text>
+              <rect x="150" y="36" width="369" height="26" fill="#5A738C"/>
+              <text x="528" y="54" font-family="ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#0B1926">$1,107</text>
+            </g>
+            <g class="svg-mark">
+              <title>UST 10Y 4.48% (WACC 10.61%): $1,023.89</title>
+              <text x="140" y="106" text-anchor="end" font-family="ui-monospace, monospace" font-size="13.5" fill="#243447">4.48% (10.6%)</text>
+              <rect x="150" y="88" width="341" height="26" fill="#35506B"/>
+              <text x="500" y="106" font-family="ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#0B1926">$1,024</text>
+            </g>
+            <g class="svg-mark">
+              <title>UST 10Y actual 4.98% (WACC 11.11%): $951.98</title>
+              <text x="140" y="158" text-anchor="end" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#0F2537">4.98% Actual</text>
+              <rect x="150" y="140" width="317" height="26" fill="#0F2537"/>
+              <text x="476" y="158" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#0F2537">$952</text>
+            </g>
+            <g class="svg-mark">
+              <title>UST 10Y 5.48% (WACC 11.61%): $889.10</title>
+              <text x="140" y="210" text-anchor="end" font-family="ui-monospace, monospace" font-size="13.5" fill="#243447">5.48% (11.6%)</text>
+              <rect x="150" y="192" width="296" height="26" fill="#9A7532"/>
+              <text x="455" y="210" font-family="ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#6E511D">$889</text>
+            </g>
+            <g class="svg-mark">
+              <title>UST 10Y 5.98% (WACC 12.11%): $833.69</title>
+              <text x="140" y="262" text-anchor="end" font-family="ui-monospace, monospace" font-size="13.5" fill="#243447">5.98% (12.1%)</text>
+              <rect x="150" y="244" width="278" height="26" fill="#9B2226"/>
+              <text x="437" y="262" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#9B2226">$834</text>
+            </g>
+            <text x="340" y="302" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4A5A6A">Valor intrínseco DCF Base (USD/acción) según tasa UST 10Y (WACC entre paréntesis)</text>
+          </svg>
+        </figure>
+        <h3>3 gatillos cuantitativos de invalidación del Bear Case</h3>
+        <ol>
+          <li>Retiro definitivo del MATCH Act del NDAA FY2027 promulgado o exención vinculante para servicio DUV en China.</li>
+          <li>Ingresos Q4 2026 ≥ €15.2B, guía FY 2027 ≥ +20% YoY y normalización del DSO por debajo de 55 días.</li>
+          <li>UST 10Y sostenido &lt; 4.00% junto con precio de ASML &gt; SMA 200 ($1,591.19) y fuerza relativa positiva vs S&amp;P 500.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RT-5 -->
+<section class="sec-s">
+  <h2>RT-5 · Decisión final, tabla obligatoria y Bloque de Auditoría</h2>
+  <p><span class="tag">[HECHO]</span> Aplicando la precedencia única del catálogo v3.5 (BLOQUEO &gt; DESCARTAR &gt; SOBRE TECHO &gt; ESPERAR &gt; EN ZONA) y la regla de que el Red Team solo degrada y nunca mejora la señal: <strong>RT-0 no activa BLOQUEO</strong>, mientras <strong>Dictamen B = Evitar (MoS −28.91% ≤ −25%) activa el veto DESCARTAR</strong>. El horizonte de 3–5 años no altera el MoS exigido, el precio techo ni la señal.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campo obligatorio RT-5</th>
+          <th>Resultado Red Team v2.0 (2026-12-20)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Estado RT-0</strong></td>
+          <td><span class="badge b-green">SIN BLOQUEO</span> — Precio NASDAQ:ASML $1,434.43 (cierre 18-dic-2026 16:00 EST) conciliado al 0.00%; respaldo de Sesión A no adjunto marcado [NO VERIFICABLE].</td>
+        </tr>
+        <tr>
+          <td><strong>Rango justo v2.0 y valor central</strong></td>
+          <td>Intersección 3 métodos: <strong>$1,056.96 – $1,168.48</strong> · Valor central: <strong>$1,112.72</strong> (DCF $786–$1,168; EV/EBITDA $1,057–$1,314; EV/FCF Norm. $989–$1,258).</td>
+        </tr>
+        <tr>
+          <td><strong>Margen de Seguridad (MoS %)</strong></td>
+          <td><strong>−28.91%</strong> (Sesión A: −29.55%; diferencia +0.64 pp dentro de banda Evitar ≤ −25%).</td>
+        </tr>
+        <tr>
+          <td><strong>Precio techo v2.0</strong></td>
+          <td><strong>$945.81</strong> (15% MoS exigido sobre $1,112.72; referencia Sesión A $941.15). <em>Inactivo: no habilita compra por veto de Dictamen B.</em></td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>Señal operativa final</strong></td>
+          <td><span class="badge b-red">DESCARTAR</span> (confirmada; sin degradación a BLOQUEO y sin mejora permitida).</td>
+        </tr>
+        <tr>
+          <td><strong>Dictámenes A, B y C reemitidos</strong></td>
+          <td><strong>A:</strong> Excelente 85.6/100 (cob. oficial 90%, conf. Media-Alta) · <strong>B:</strong> Evitar (cob. 100%, conf. Media) · <strong>C:</strong> Deteriorado (cob. 83%, conf. Media-Alta).</td>
+        </tr>
+        <tr>
+          <td><strong>Desacuerdos con Sesión A</strong></td>
+          <td>(1) Calidad A rebajada de 89 a 85.6/100 por concentración de clientes (61% top 4) y MATCH Act; (2) Calidad del beneficio calificada Media por €509.7M no operativos, €7.88B de anticipos en FCF y DSO 85.6 días; (3) Insumo de Sesión A sin [E#] adjunto [NO VERIFICABLE]. Sin desacuerdo en señal final DESCARTAR.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Bloque de Auditoría (Markdown plano)</h3>
+  <pre class="audit-block">## BLOQUE DE AUDITORÍA — RED TEAM v2.0 · ASML HOLDING N.V. (NASDAQ:ASML)
+1. Parámetros efectivos: ASML Holding N.V. (NASDAQ:ASML) | Pares: AMAT, LRCX, KLAC | Corte: 2026-12-20 America/Mexico_City | Horizonte: 3-5 años | Moneda: USD | Lenguaje: HÍBRIDO | Formato: HTML_EDITORIAL_CLARO | Sin datos personales.
+2. Precio de referencia: $1,434.43 USD (cierre oficial NASDAQ 2026-12-18 16:00 EST; AMS:ASML €1,322.60; FX EUR/USD 1.06735). Conciliación RT-0 vs Sesión A: 0.00% -> SIN BLOQUEO.
+3. Valoración v2.0 (Vía a SBC: 383.1M acciones básicas; ASC 842 Vía ii: EV $538.83B):
+   - DCF 10A (WACC 11.11%, UST 10Y 4.98%, FCF Norm FY26E $14.72B): $785.81 - $1,168.48 (Base $951.98)
+   - EV/EBITDA FY26E (20x-25x sobre $19.71B): $1,056.96 - $1,314.22
+   - EV/FCF Norm post-SBC FY26E (25x-32x sobre $14.72B): $988.83 - $1,257.89
+   - Intersección completa: $1,056.96 - $1,168.48 | Valor central: $1,112.72 | MoS: -28.91% | Techo (15% MoS): $945.81 (inactivo por veto).
+4. Dictámenes reemitidos:
+   - A: Excelente 85.6/100 (77/90 evaluables; cob. oficial 90%; conf. Media-Alta) [vs Sesión A: 89/100]
+   - B: Evitar (cob. 100%; conf. Media) [vs Sesión A: Evitar]
+   - C: Deteriorado ($1,434.43 &lt; SMA 50 $1,467.26 &lt; SMA 200 $1,591.19; cob. 83%; conf. Media-Alta) [vs Sesión A: Deteriorado]
+5. Señal operativa final: DESCARTAR.
+6. Huecos [NO DISPONIBLE]: (a) cuerpo, fórmulas y [E#] originales de Sesión A; (b) desglose exacto pasivo arrendamiento operativo vs financiero en 6-K resumido Q3 2026; (c) serie completa de 4 trimestres de sorpresas EPS/ingresos; (d) YTM de mercado en USD de bonos propios ASML; (e) notas íntegras de compromisos de compra y vida útil de activos del 20-F 2025.
+7. RESUMEN_RT_ASML: Señal tras Red Team = DESCARTAR (sin cambio vs Sesión A; sin BLOQUEO). Cambios: A bajó de 89/100 a 85.6/100 (Excelente, cob. 90%); valor central recalibrado de $1,107.24 a $1,112.72 (MoS -28.91%, B permanece Evitar; techo $945.81 inactivo por veto); C ratificado Deteriorado; Earnings Quality fijada en Media por €509.7M no operativos, €7.88B de anticipos en FCF y salto de DSO a 85.6 días.</pre>
+</section>
+
+<!-- FUENTES -->
+<section class="sec-s">
+  <h2>Fuentes · Registro de Evidencia [E#] (URLs abiertas en esta sesión)</h2>
+  <ol>
+    <li><strong>[E1] SEC EDGAR (Nivel 1)</strong> — ASML Financial Statements US GAAP Q3 2026 (Form 6-K, Exhibit 99.3), publicado 14-oct-2026, periodo Q3/9M 2026 cerrado 27-sep-2026: <a href="https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm" target="_blank" rel="noopener noreferrer">sec.gov — financial_statementsxusx.htm</a></li>
+    <li><strong>[E2] ASML Investor Relations (Nivel 1)</strong> — Comunicado oficial resultados Q3 2026 y guía Q4/FY 2026, publicado 14-oct-2026: <a href="https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026" target="_blank" rel="noopener noreferrer">investor.asml.com — Q3 2026 Press Release</a></li>
+    <li><strong>[E3] StockAnalysis / S&amp;P Global Market Intelligence (Nivel 3)</strong> — Estadísticas, medias móviles 50/200, RSI, beta y short interest NASDAQ:ASML al cierre 18-dic-2026 (act. 20-dic-2026): <a href="https://stockanalysis.com/stocks/asml/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com — ASML Statistics</a></li>
+    <li><strong>[E4] ASML Investor Relations (Nivel 1)</strong> — Estructura de deuda, eurobonos vigentes, RCF 2031 y calificaciones crediticias Moody's/Fitch, consultado 20-dic-2026: <a href="https://investor.asml.com/investor-resources/capital-return-and-financing" target="_blank" rel="noopener noreferrer">investor.asml.com — Capital Return &amp; Financing</a></li>
+    <li><strong>[E5] ETFdb / VettaFi (Nivel 3)</strong> — Rendimientos del Tesoro EE.UU. (UST 10Y = 4.98%, UST 2Y = 4.81%), cierre 18-dic-2026: <a href="https://etfdb.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/" target="_blank" rel="noopener noreferrer">etfdb.com — Treasury Yields Snapshot Dec 18, 2026</a></li>
+    <li><strong>[E6] Fitch Ratings (Nivel 2/3)</strong> — Afirmación rating A+ Estable de ASML (concentración de clientes 61% top 4, exposición China 20%, supuestos de flujo), publicado 03-sep-2026: <a href="https://www.fitchratings.com/research/corporate-finance/fitch-affirms-asml-at-a-outlook-stable-03-09-2026" target="_blank" rel="noopener noreferrer">fitchratings.com — Fitch Affirms ASML at A+</a></li>
+    <li><strong>[E7] StockAnalysis (Nivel 3)</strong> — Estadísticas y múltiplos de Applied Materials (NASDAQ:AMAT) al cierre 18-dic-2026: <a href="https://stockanalysis.com/stocks/amat/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com — AMAT Statistics</a></li>
+    <li><strong>[E8] StockAnalysis (Nivel 3)</strong> — Estadísticas y múltiplos de Lam Research (NASDAQ:LRCX) al cierre 18-dic-2026: <a href="https://stockanalysis.com/stocks/lrcx/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com — LRCX Statistics</a></li>
+    <li><strong>[E9] Investing.com Pro (Nivel 3)</strong> — Serie histórica 5 años EV/EBITDA de ASML (2021–2025), fecha 16-dic-2026: <a href="https://au.investing.com/pro/XNGS:ASML/explorer/ev_to_ebitda_ltm" target="_blank" rel="noopener noreferrer">au.investing.com — ASML EV/EBITDA History</a></li>
+    <li><strong>[E10] StockAnalysis (Nivel 3)</strong> — Estadísticas y múltiplos de KLA Corporation (NASDAQ:KLAC), actualizado 18-dic-2026: <a href="https://stockanalysis.com/stocks/klac/statistics/" target="_blank" rel="noopener noreferrer">stockanalysis.com — KLAC Statistics</a></li>
+    <li><strong>[E11] Dividend Line (Nivel 3)</strong> — Rango P/E 10 años, retornos vs S&amp;P 500 y Beneish M-Score de ASML al cierre 18-dic-2026: <a href="https://dividend-line.com/analysis/ASML" target="_blank" rel="noopener noreferrer">dividend-line.com — ASML Analysis</a></li>
+    <li><strong>[E12] Google Finance (Nivel 2/3, herramienta en sesión)</strong> — Cierres oficiales 18-dic-2026 NASDAQ:ASML ($1,434.43), AMS:ASML (€1,322.60), AMAT, KLAC, LRCX y tipo de cambio EUR/USD (1.06735).</li>
+    <li><strong>[E13] EU Insider / EPIC (Nivel 3)</strong> — Cobertura del MATCH Act en el NDAA FY2027 y estimación de recorte de 10% en ingresos de ASML hacia 2028, publicado 10-dic-2026: <a href="https://www.euinsider.eu/news/match-act-ndaa-asml-netherlands-nvidia-smuggling-2026" target="_blank" rel="noopener noreferrer">euinsider.eu — MATCH Act &amp; ASML</a></li>
+    <li><strong>[E14] Market Chameleon (Nivel 3)</strong> — Interés abierto de opciones, ratio Put/Call e IV30 de ASML al cierre 17-dic-2026: <a href="https://marketchameleon.com/Overview/ASML/OpenInterestTrends/" target="_blank" rel="noopener noreferrer">marketchameleon.com — ASML Open Interest Trends</a></li>
+    <li><strong>[E15] InsidersAlpha / AFM MAR Art. 19 (Nivel 3 sobre registro Nivel 1)</strong> — Compras de consejera B.M. Conix en 2026, actualizado 02-dic-2026: <a href="https://www.insidersalpha.com/insiders/b-m-conix" target="_blank" rel="noopener noreferrer">insidersalpha.com — B.M. Conix AFM Filings</a></li>
+    <li><strong>[E16] MEDGE Capital / SEC 13F &amp; Form 4 (Nivel 3 sobre SEC)</strong> — Movimientos de superinversores Q3 2026 y ausencia de compras Form 4, actualizado 06-dic-2026: <a href="https://medgecapital.com/stocks/asml" target="_blank" rel="noopener noreferrer">medgecapital.com — ASML 13F &amp; Insiders</a></li>
+  </ol>
+</section>
+
+<footer class="legal">
+  Cierre de auditoría v2.0: cifras trazadas a fuentes abiertas, estimaciones etiquetadas, objeciones respondidas e incertidumbres documentadas. <strong>Análisis informativo, no asesoría financiera personalizada.</strong>
+</footer>
+
+</main>
+</body>
+</html>
