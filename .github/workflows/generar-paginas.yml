@@ -15,31 +15,31 @@ jobs:
           python3 - <<'PY'
           import os
           D='''msft|Microsoft|MSFT|Tecnología e IA|85|SOBRE TECHO|BLOQUEO|em4XJxVgYALb|20c670b12c506569|XN5iy1KSfauY|a37fe5286788125f
-googl|Alphabet|GOOGL|Tecnología e IA|87|SOBRE TECHO|DESCARTAR|JFJzGkivbPxP|c88b3af585c45dfe|QNRikSMPfDgT|3c4918c9995d1f49
-meta|Meta Platforms|META|Tecnología e IA|82|SOBRE TECHO|DESCARTAR|9MNLP0tiVhiK|90293a68bbf493e7|EBFOUlEzMqHD|8cbbfb25c1a5e5d9
-orcl|Oracle|ORCL|Tecnología e IA|63|SOBRE TECHO|DESCARTAR|0LRuY5xLTzv1|38bddf7d26f7bc25|taYnZXfZqVsF|dc2935aa521c677d
-tsm|TSMC|TSM|Semiconductores|85|SOBRE TECHO|DESCARTAR|fUpklqR4I3e1|dea1e40724aa16f8|NJVfVJS2iBFQ|8c9e0031e27a9095
-asml|ASML|ASML|Semiconductores|85|SOBRE TECHO|DESCARTAR|FSROhZ1UJBSh|7ec267ab9d69cb5e|ruJQJGCQlfl3|1efc958077af1133
-mu|Micron|MU|Semiconductores|78|SOBRE TECHO|DESCARTAR|JJcBHFGvaxTk|8f3e18d4fe6b0758||d53efe09c51ef60b
-amat|Applied Materials|AMAT|Semiconductores|78|SOBRE TECHO|DESCARTAR|zaKov4EXto4C|ed304a85a05b8202||1fefde7c0db4e1e4
-nvda|NVIDIA|NVDA|Semiconductores|86|SOBRE TECHO|DESCARTAR|JaG4GCTnTu0k|9cf1651d3591bd50||7c061e8b6f6f245c
-sk|SK Hynix|000660.KS|Semiconductores|76|SOBRE TECHO|DESCARTAR|W9A7C5SVhx2A|c24f45e0e608d4e5||d3942f526046dae9
-lrcx|Lam Research|LRCX|Semiconductores|82|SOBRE TECHO|DESCARTAR|eGTv3j3jAmqd|b813ba7ac104289d||db8ab6a5fe4bb58e
-wdc|Western Digital|WDC|Semiconductores|67|BLOQUEO|BLOQUEO|wWRp86KSp7bU|2fcad2921ea8d2d7||b1323fe3abaa8512
-smh|VanEck Semiconductor ETF|SMH|ETF|78|SOBRE TECHO|DESCARTAR|6VU7NYW3v3Ub|3596989e1bc82be7||9a7085ec4346cf90
-soxq|Invesco PHLX Semiconductor ETF|SOXQ|ETF|74|SOBRE TECHO|DESCARTAR|FRVRqmlh2Jdg|a99e6fe80af9a330||adf762c14ce896eb
-soxx|iShares Semiconductor ETF|SOXX|ETF|76|SOBRE TECHO|DESCARTAR|dL7g48tI1uR6|d0237f17d69b4a20||eb77e7fc48d61d56
-jpm|JPMorgan Chase|JPM|Financiero|75|SOBRE TECHO|DESCARTAR|PxqeRicP0f9l|4a782a743e1b7b58|eyoTY27cJPXu|6a4ea65b9b76b1d9
-ma|Mastercard|MA|Financiero|86|SOBRE TECHO|DESCARTAR|mg9fHo90GAs9|1a3ce50b9aa29924|RXWrDTwlMEht|98a58f968c611b9c
-v|Visa|V|Financiero|86|SOBRE TECHO|DESCARTAR|ASiD5WSvKRR3|d46e1aa5b2b92b12|A1FGo93jjPz2|02bc42029d7bd2c2
-brk-b|Berkshire Hathaway|BRK.B|Financiero|78|SOBRE TECHO|DESCARTAR|PbAbeWBWBIPI|8f251e8fb00bbc0d|y3EVJxdZeZfu|dc1f88ac3f771001
-wmt|Walmart|WMT|Consumo defensivo y salud|84|SOBRE TECHO|DESCARTAR|vqwLrNButITl|273edec1c8f1f657||72c3fde388cac5b9
-mcd|McDonald's|MCD|Consumo defensivo y salud|80|SOBRE TECHO|BLOQUEO|EO3wMUSWjNKW|bcc9cc83ea42815b||ec6cc39e413b7197
-ko|Coca-Cola|KO|Consumo defensivo y salud|75|SOBRE TECHO|BLOQUEO|8zoY8x9t4atQ|7a382a38722cf32e||c7db629c3235d5a8
-jnj|Johnson & Johnson|JNJ|Consumo defensivo y salud|76|SOBRE TECHO|DESCARTAR|2LqjNt2ZtaB3|fa28220ab69fb8bf|1DMGOs86t6La|7579cb5b24df8b8d
-amzn|Amazon|AMZN|E-commerce global|85|SOBRE TECHO|DESCARTAR|9jou8JtpDbKx|a4d74efc4698df9c|tZdDMJmtdwqk|db1bfa27cec120e1
-se|Sea Limited|SE|E-commerce global|76|SOBRE TECHO|DESCARTAR|SzCXYETTiqhk|05e96bcea96e303e||45e2e9d736a203f8
-meli|MercadoLibre|MELI|E-commerce global|85|SOBRE TECHO|DESCARTAR|RpWQPR5fvkmN|5f5d2cd006941fd2||ca1f78fed2eb9095'''
+            googl|Alphabet|GOOGL|Tecnología e IA|87|SOBRE TECHO|DESCARTAR|JFJzGkivbPxP|c88b3af585c45dfe|QNRikSMPfDgT|3c4918c9995d1f49
+            meta|Meta Platforms|META|Tecnología e IA|82|SOBRE TECHO|DESCARTAR|9MNLP0tiVhiK|90293a68bbf493e7|EBFOUlEzMqHD|8cbbfb25c1a5e5d9
+            orcl|Oracle|ORCL|Tecnología e IA|63|SOBRE TECHO|DESCARTAR|0LRuY5xLTzv1|38bddf7d26f7bc25|taYnZXfZqVsF|dc2935aa521c677d
+            tsm|TSMC|TSM|Semiconductores|85|SOBRE TECHO|DESCARTAR|fUpklqR4I3e1|dea1e40724aa16f8|NJVFvJS2iBFQ|8c9e0031e27a9095
+            asml|ASML|ASML|Semiconductores|85|SOBRE TECHO|DESCARTAR|FSRohZ1UJBSh|7ec267ab9d69cb5e|ruJQJGCQlfl3|1efc958077af1133
+            mu|Micron|MU|Semiconductores|78|SOBRE TECHO|DESCARTAR|JJcBHFGvaxTk|8f3e18d4fe6b0758||d53efe09c51ef60b
+            amat|Applied Materials|AMAT|Semiconductores|78|SOBRE TECHO|DESCARTAR|zaKov4EXto4C|ed304a85a05b8202||1fefde7c0db4e1e4
+            nvda|NVIDIA|NVDA|Semiconductores|86|SOBRE TECHO|DESCARTAR|JaG4GCTnTu0k|9cf1651d3591bd50||7c061e8b6f6f245c
+            sk|SK Hynix|000660.KS|Semiconductores|76|SOBRE TECHO|DESCARTAR|W9A7C5SVhx2A|c24f45e0e608d4e5||d3942f526046dae9
+            lrcx|Lam Research|LRCX|Semiconductores|82|SOBRE TECHO|DESCARTAR|eGTv3j3jAmqd|b813ba7ac104289d||db8ab6a5fe4bb58e
+            wdc|Western Digital|WDC|Semiconductores|67|BLOQUEO|BLOQUEO|wWRp86KSp7bU|2fcad2921ea8d2d7||b1323fe3abaa8512
+            smh|VanEck Semiconductor ETF|SMH|ETF|78|SOBRE TECHO|DESCARTAR|6VU7NYW3v3Ub|3596989e1bc82be7||9a7085ec4346cf90
+            soxq|Invesco PHLX Semiconductor ETF|SOXQ|ETF|74|SOBRE TECHO|DESCARTAR|FRVRqmlh2Jdg|a99e6fe80af9a330||adf762c14ce896eb
+            soxx|iShares Semiconductor ETF|SOXX|ETF|76|SOBRE TECHO|DESCARTAR|dL7g48tI1uR6|d0237f17d69b4a20||eb77e7fc48d61d56
+            jpm|JPMorgan Chase|JPM|Financiero|75|SOBRE TECHO|DESCARTAR|PxqeRicP0f9l|4a782a743e1b7b58|eyoTY27cJPXu|6a4ea65b9b76b1d9
+            ma|Mastercard|MA|Financiero|86|SOBRE TECHO|DESCARTAR|mg9fHo90GAs9|1a3ce50b9aa29924|RXWrDTwlMEht|98a58f968c611b9c
+            v|Visa|V|Financiero|86|SOBRE TECHO|DESCARTAR|ASiD5WSvKRR3|d46e1aa5b2b92b12|A1FGo93jjPz2|02bc42029d7bd2c2
+            brk-b|Berkshire Hathaway|BRK.B|Financiero|78|SOBRE TECHO|DESCARTAR|PbAbeWBWBIPI|8f251e8fb00bbc0d|y3EVJxdZeZfu|dc1f88ac3f771001
+            wmt|Walmart|WMT|Consumo defensivo y salud|84|SOBRE TECHO|DESCARTAR|vqwLrNButITl|273edec1c8f1f657||72c3fde388cac5b9
+            mcd|McDonald's|MCD|Consumo defensivo y salud|80|SOBRE TECHO|BLOQUEO|EO3wMUSWjNKW|bcc9cc83ea42815b||ec6cc39e413b7197
+            ko|Coca-Cola|KO|Consumo defensivo y salud|75|SOBRE TECHO|BLOQUEO|8zoY8x9t4atQ|7a382a38722cf32e||c7db629c3235d5a8
+            jnj|Johnson & Johnson|JNJ|Consumo defensivo y salud|76|SOBRE TECHO|DESCARTAR|2LqjNt2ZtaB3|fa28220ab69fb8bf|1DMGOs86t6La|7579cb5b24df8b8d
+            amzn|Amazon|AMZN|E-commerce global|85|SOBRE TECHO|DESCARTAR|9jou8JtpDbKx|a4d74efc4698df9c|tZdDMJmtdwqk|db1bfa27cec120e1
+            se|Sea Limited|SE|E-commerce global|76|SOBRE TECHO|DESCARTAR|SzCXYETTiqhk|05e96bcea96e303e||45e2e9d736a203f8
+            meli|MercadoLibre|MELI|E-commerce global|85|SOBRE TECHO|DESCARTAR|RpWQPR5fvkmN|5f5d2cd006941fd2||ca1f78fed2eb9095'''
           os.makedirs('empresas',exist_ok=True)
           for linea in D.splitlines():
               f,nombre,ticker,sector,calidad,senal,final,shareA,convA,shareRT,convRT=linea.split('|')
