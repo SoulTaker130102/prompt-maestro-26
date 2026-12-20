@@ -132,4 +132,4 @@ function apply(){const s=q.value.toLowerCase();document.querySelectorAll('.card'
 document.querySelectorAll('section').forEach(sec=>{sec.style.display=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none'})}
 q.addEventListener('input',apply);
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply()});
-</script></body></html>
+</script><script src="empresas/botones.js"></script></body></html>
