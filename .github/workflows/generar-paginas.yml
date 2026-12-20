@@ -41,8 +41,8 @@ jobs:
             se|Sea Limited|SE|E-commerce global|71.1|ESPERAR|SOBRE TECHO|SzCXYETTiqhk|05e96bcea96e303e||45e2e9d736a203f8
             meli|MercadoLibre|MELI|E-commerce global|70|SOBRE TECHO|DESCARTAR|RpWQPR5fvkmN|5f5d2cd006941fd2||ca1f78fed2eb9095'''
           os.makedirs('empresas',exist_ok=True)
-          for linea in D.splitlines():
-              f,nombre,ticker,sector,calidad,senal,final,shareA,convA,shareRT,convRT=linea.split('|')
+          [os.remove('empresas/'+x) for x in os.listdir('empresas') if x!=x.strip()];for linea in D.splitlines():
+              f,nombre,ticker,sector,calidad,senal,final,shareA,convA,shareRT,convRT=linea.strip().split('|')
               if shareRT:
                   rt=f'<a class="btn rt" target="_blank" rel="noopener" href="https://share.gemini.google/{shareRT}">Ver dashboard completo Red Team</a>'
               else:
