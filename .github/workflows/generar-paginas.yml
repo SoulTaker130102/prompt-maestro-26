@@ -1,0 +1,67 @@
+name: Generar paginas individuales
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/generar-paginas.yml']
+permissions:
+  contents: write
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar empresas/*.html
+        run: |
+          python3 - <<'PY'
+          import os
+          D='''msft|Microsoft|MSFT|Tecnología e IA|85|SOBRE TECHO|BLOQUEO|em4XJxVgYALb|20c670b12c506569|XN5iy1KSfauY|a37fe5286788125f
+googl|Alphabet|GOOGL|Tecnología e IA|87|SOBRE TECHO|DESCARTAR|JFJzGkivbPxP|c88b3af585c45dfe|QNRikSMPfDgT|3c4918c9995d1f49
+meta|Meta Platforms|META|Tecnología e IA|82|SOBRE TECHO|DESCARTAR|9MNLP0tiVhiK|90293a68bbf493e7|EBFOUlEzMqHD|8cbbfb25c1a5e5d9
+orcl|Oracle|ORCL|Tecnología e IA|63|SOBRE TECHO|DESCARTAR|0LRuY5xLTzv1|38bddf7d26f7bc25|taYnZXfZqVsF|dc2935aa521c677d
+tsm|TSMC|TSM|Semiconductores|85|SOBRE TECHO|DESCARTAR|fUpklqR4I3e1|dea1e40724aa16f8|NJVfVJS2iBFQ|8c9e0031e27a9095
+asml|ASML|ASML|Semiconductores|85|SOBRE TECHO|DESCARTAR|FSROhZ1UJBSh|7ec267ab9d69cb5e|ruJQJGCQlfl3|1efc958077af1133
+mu|Micron|MU|Semiconductores|78|SOBRE TECHO|DESCARTAR|JJcBHFGvaxTk|8f3e18d4fe6b0758||d53efe09c51ef60b
+amat|Applied Materials|AMAT|Semiconductores|78|SOBRE TECHO|DESCARTAR|zaKov4EXto4C|ed304a85a05b8202||1fefde7c0db4e1e4
+nvda|NVIDIA|NVDA|Semiconductores|86|SOBRE TECHO|DESCARTAR|JaG4GCTnTu0k|9cf1651d3591bd50||7c061e8b6f6f245c
+sk|SK Hynix|000660.KS|Semiconductores|76|SOBRE TECHO|DESCARTAR|W9A7C5SVhx2A|c24f45e0e608d4e5||d3942f526046dae9
+lrcx|Lam Research|LRCX|Semiconductores|82|SOBRE TECHO|DESCARTAR|eGTv3j3jAmqd|b813ba7ac104289d||db8ab6a5fe4bb58e
+wdc|Western Digital|WDC|Semiconductores|67|BLOQUEO|BLOQUEO|wWRp86KSp7bU|2fcad2921ea8d2d7||b1323fe3abaa8512
+smh|VanEck Semiconductor ETF|SMH|ETF|78|SOBRE TECHO|DESCARTAR|6VU7NYW3v3Ub|3596989e1bc82be7||9a7085ec4346cf90
+soxq|Invesco PHLX Semiconductor ETF|SOXQ|ETF|74|SOBRE TECHO|DESCARTAR|FRVRqmlh2Jdg|a99e6fe80af9a330||adf762c14ce896eb
+soxx|iShares Semiconductor ETF|SOXX|ETF|76|SOBRE TECHO|DESCARTAR|dL7g48tI1uR6|d0237f17d69b4a20||eb77e7fc48d61d56
+jpm|JPMorgan Chase|JPM|Financiero|75|SOBRE TECHO|DESCARTAR|PxqeRicP0f9l|4a782a743e1b7b58|eyoTY27cJPXu|6a4ea65b9b76b1d9
+ma|Mastercard|MA|Financiero|86|SOBRE TECHO|DESCARTAR|mg9fHo90GAs9|1a3ce50b9aa29924|RXWrDTwlMEht|98a58f968c611b9c
+v|Visa|V|Financiero|86|SOBRE TECHO|DESCARTAR|ASiD5WSvKRR3|d46e1aa5b2b92b12|A1FGo93jjPz2|02bc42029d7bd2c2
+brk-b|Berkshire Hathaway|BRK.B|Financiero|78|SOBRE TECHO|DESCARTAR|PbAbeWBWBIPI|8f251e8fb00bbc0d|y3EVJxdZeZfu|dc1f88ac3f771001
+wmt|Walmart|WMT|Consumo defensivo y salud|84|SOBRE TECHO|DESCARTAR|vqwLrNButITl|273edec1c8f1f657||72c3fde388cac5b9
+mcd|McDonald's|MCD|Consumo defensivo y salud|80|SOBRE TECHO|BLOQUEO|EO3wMUSWjNKW|bcc9cc83ea42815b||ec6cc39e413b7197
+ko|Coca-Cola|KO|Consumo defensivo y salud|75|SOBRE TECHO|BLOQUEO|8zoY8x9t4atQ|7a382a38722cf32e||c7db629c3235d5a8
+jnj|Johnson & Johnson|JNJ|Consumo defensivo y salud|76|SOBRE TECHO|DESCARTAR|2LqjNt2ZtaB3|fa28220ab69fb8bf|1DMGOs86t6La|7579cb5b24df8b8d
+amzn|Amazon|AMZN|E-commerce global|85|SOBRE TECHO|DESCARTAR|9jou8JtpDbKx|a4d74efc4698df9c|tZdDMJmtdwqk|db1bfa27cec120e1
+se|Sea Limited|SE|E-commerce global|76|SOBRE TECHO|DESCARTAR|SzCXYETTiqhk|05e96bcea96e303e||45e2e9d736a203f8
+meli|MercadoLibre|MELI|E-commerce global|85|SOBRE TECHO|DESCARTAR|RpWQPR5fvkmN|5f5d2cd006941fd2||ca1f78fed2eb9095'''
+          os.makedirs('empresas',exist_ok=True)
+          for linea in D.splitlines():
+              f,nombre,ticker,sector,calidad,senal,final,shareA,convA,shareRT,convRT=linea.split('|')
+              if shareRT:
+                  rt=f'<a class="btn rt" target="_blank" rel="noopener" href="https://share.gemini.google/{shareRT}">Ver dashboard completo Red Team</a>'
+              else:
+                  rt=f'<p class="nota">El Red Team no generó Canvas HTML: el resultado completo está en la conversación de Gemini. Señal degradada: {senal} (Sesión A) → {final} (final tras Red Team).</p><a class="btn rt" target="_blank" rel="noopener" href="https://gemini.google.com/app/{convRT}">Ver resultado completo Red Team en Gemini</a>'
+              html=f'''<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{ticker} - Dashboard completo | Prompt Maestro v3.5</title><link rel="stylesheet" href="estilo.css"></head><body><header><div class="sector">{sector}</div><h1>{nombre} ({ticker})</h1><p>Dashboard completo Sesión A y resultado Red Team. El HTML del Canvas vive en Gemini; esta página individual en GitHub enlaza directo a cada dashboard público.</p></header><main class="wrap"><section class="card"><h2>Sesión A - Prompt Maestro v3.5</h2><p>Calidad {calidad}/100 · Señal Sesión A: {senal}</p><a class="btn" target="_blank" rel="noopener" href="https://share.gemini.google/{shareA}">Ver dashboard completo</a><a class="sec" target="_blank" rel="noopener" href="https://gemini.google.com/app/{convA}">Conversación Gemini Sesión A</a></section><section class="card"><h2>Red Team</h2><p>Señal final tras Red Team: {final}</p>{rt}<a class="sec" target="_blank" rel="noopener" href="https://gemini.google.com/app/{convRT}">Conversación Gemini Red Team</a></section></main><footer>Prompt Maestro v3.5 · Corte 2026-12-20 · No es asesoría financiera.</footer><script src="menu.js"></script></body></html>'''
+              open(f'empresas/{f}.html','w',encoding='utf-8').write(html)
+          menu="const S={'Tecnología e IA':[['msft','MSFT'],['googl','GOOGL'],['meta','META'],['orcl','ORCL']],'Semiconductores':[['tsm','TSM'],['asml','ASML'],['mu','MU'],['amat','AMAT'],['nvda','NVDA'],['sk','SK Hynix'],['lrcx','LRCX'],['wdc','WDC']],'ETF':[['smh','SMH'],['soxq','SOXQ'],['soxx','SOXX']],'Financiero':[['jpm','JPM'],['ma','MA'],['v','V'],['brk-b','BRK.B']],'Consumo defensivo y salud':[['wmt','WMT'],['mcd','MCD'],['ko','KO'],['jnj','JNJ']],'E-commerce global':[['amzn','AMZN'],['se','SE'],['meli','MELI']]};const n=document.createElement('nav');n.className='menu';n.innerHTML='<a href=\"../index.html\">Dashboard principal (26)</a>'+Object.entries(S).map(([k,v])=>'<h2>'+k+'</h2>'+v.map(([f,t])=>'<a href=\"'+f+'.html\">'+t+'</a>').join('')).join('');document.body.prepend(n);"
+          open('empresas/menu.js','w',encoding='utf-8').write(menu)
+          botones="const M={'(MSFT)':'msft','(GOOGL)':'googl','(META)':'meta','(ORCL)':'orcl','(TSM)':'tsm','(ASML)':'asml','(MU)':'mu','(AMAT)':'amat','(NVDA)':'nvda','SK Hynix':'sk','(LRCX)':'lrcx','(WDC)':'wdc','(SMH)':'smh','(SOXQ)':'soxq','(SOXX)':'soxx','(JPM)':'jpm','(MA)':'ma','Visa (V)':'v','(BRK.B)':'brk-b','(WMT)':'wmt','(MCD)':'mcd','(KO)':'ko','(JNJ)':'jnj','(AMZN)':'amzn','(SE)':'se','(MELI)':'meli'};document.querySelectorAll('.card').forEach(c=>{const h=c.querySelector('h3');if(!h)return;const k=Object.keys(M).find(x=>h.textContent.includes(x));if(!k)return;const a=document.createElement('a');a.href='empresas/'+M[k]+'.html';a.textContent='Ver dashboard completo';a.style.cssText='display:block;text-align:center;background:#0b5cad;color:#fff;font-weight:700;padding:12px;border-radius:10px;text-decoration:none;margin:10px 0';const l=c.querySelector('.links');if(l)l.prepend(a);else c.appendChild(a);});"
+          open('empresas/botones.js','w',encoding='utf-8').write(botones)
+          idx=open('index.html',encoding='utf-8').read()
+          if 'empresas/botones.js' not in idx:
+              idx=idx.replace('</body>','<script src="empresas/botones.js"></script></body>')
+              open('index.html','w',encoding='utf-8').write(idx)
+          PY
+      - name: Publicar cambios
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add empresas index.html
+          git diff --cached --quiet || git commit -m 'Paginas individuales por empresa con dashboard Sesion A y Red Team'
+          git push
