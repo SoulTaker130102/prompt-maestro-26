@@ -57,12 +57,12 @@ jobs:
           if 'empresas/botones.js' not in idx:
               idx=idx.replace('</body>','<script src="empresas/botones.js"></script></body>')
               for linea in D.splitlines():
-              f,nombre,ticker,sector,calidad,senal,final,shareA,convA,shareRT,convRT=linea.strip().split('|')
-              archivo='sk-hynix' if f=='sk' else f
-              idx=idx.replace(f'href="https://gemini.google.com/app/{convA}">Sesión A ↗</a>',f'href="empresas/{archivo}-sesion-a.html">Sesión A · dashboard HTML ↗</a>')
-              if shareRT:
+                  f,nombre,ticker,sector,calidad,senal,final,shareA,convA,shareRT,convRT=linea.strip().split('|')
+                  archivo='sk-hynix' if f=='sk' else f
+                  idx=idx.replace(f'href="https://gemini.google.com/app/{convA}">Sesión A ↗</a>',f'href="empresas/{archivo}-sesion-a.html">Sesión A · dashboard HTML ↗</a>')
+                  if shareRT:
                   idx=idx.replace(f'href="https://gemini.google.com/app/{convRT}">Red Team ↗</a>',f'href="empresas/{f}-red-team.html">Red Team · dashboard HTML ↗</a>')
-              else:
+                  else:
                   idx=idx.replace(f'href="https://gemini.google.com/app/{convRT}">Red Team ↗</a>',f'href="https://gemini.google.com/app/{convRT}">Red Team (sin Canvas · Gemini) ↗</a>')
           open('index.html','w',encoding='utf-8').write(idx)
           PY
